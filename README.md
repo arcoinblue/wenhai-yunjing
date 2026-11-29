@@ -39,7 +39,13 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
 - **Write Tangut** (`write.html`): build sentences by radical code (with the radical table; reduced search
   optional), GHC reading, English / Chinese meaning, or pasted Tangut text (split into dictionary words). Each word
   shows its reading (GHC, GX, Miyake or MB) and gloss; the Tangut, reading and gloss lines can be copied. Named
-  drafts are kept in the browser.
+  drafts are kept in the browser. A **Write / Parse** switch turns the page into a parser: pasted Tangut text is split
+  into dictionary words (longest first, or one character at a time), each word with its characters, readings and
+  meanings beneath it. Click a word or character for all its readings, its Wenhai position (opens the page scan in the
+  rhyme tables, `tables.html#pos=<position>`) and rhyme-table cell, its radical code with the radical pictures, each
+  part of the code with the other characters that contain it, characters with the same code, and the dictionary words
+  that contain it. The split can be changed (split a word, join with a neighbour, or pick another dictionary word that
+  covers a character), sent to the writer as a new draft, or shared as a link (`write.html#p=<text>`).
 
 - **Character groups** (`groups.html`, provisional: generated automatically, not checked by hand): characters grouped by (1) sound, (2) character and (3) meaning. Sound is a
   gate after Gong Hwang-cherng's *Phonological Alternations in Tangut* (1988): the same initial, or voiced ~ voiceless

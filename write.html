@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Write Tangut · 文海 / The Tangut Wenhai</title>
 <link rel="stylesheet" href="site.css?v=30">
-<link rel="stylesheet" href="tg.css?v=30">
+<link rel="stylesheet" href="tg.css?v=31">
 <link rel="icon" href="data:,">
 </head>
 <body class="shell tg-page">
@@ -29,9 +29,9 @@
 </header>
 <div id="pairsApp" class="page split tgApp">
   <aside id="pside" class="controls">
-    <h1>Write Tangut</h1>
+    <h1 id="ttl">Write Tangut</h1>
 
-    <fieldset class="opts">
+    <fieldset class="opts w-only">
       <legend>Draft</legend>
       <div class="drafts"><select id="draftSel" aria-label="Draft"></select>
         <button type="button" class="btn sm" id="dNew">New</button></div>
@@ -45,7 +45,13 @@
       <label class="blk"><input type="radio" name="sys" value="miy"> Miyake</label>
       <label class="blk"><input type="radio" name="sys" value="mb"> MB <span class="side-note">Wenhai characters only</span></label>
     </fieldset>
-    <fieldset class="opts">
+    <fieldset class="opts p-only">
+      <legend>Parsing</legend>
+      <label class="blk"><input type="checkbox" id="optWords" checked> split into dictionary words</label>
+      <div class="side-note">Off: one character at a time.</div>
+      <label class="blk"><input type="checkbox" id="optCharGl" checked> show each character of a word</label>
+    </fieldset>
+    <fieldset class="opts w-only">
       <legend>Radical search</legend>
       <label class="blk"><input type="checkbox" id="optReduced"> reduced radicals</label>
       <div class="side-note">From two radicals on, each radical also stands for the others in its group (the dictionary site's groups).</div>
@@ -57,17 +63,22 @@
       <summary>How to use</summary>
       <p><b>Radicals</b>: type a code (hyphens optional) or click radicals in the table; characters whose code, or one of its parts, starts that way are listed. <b>Reading</b>: GHC in plain letters, with or without tone (<i>dzjwo2</i>, <i>dzjwo</i>; ɨ/ə as i, e or y; several syllables for a word). <b>Meaning</b>: English or Chinese. <b>Tangut</b>: paste text; it is split into dictionary words.</p>
       <p><span class="kbd">Enter</span> adds the highlighted result at the cursor · <span class="kbd">↑</span><span class="kbd">↓</span> choose · with the box empty, <span class="kbd">←</span><span class="kbd">→</span> move the cursor and <span class="kbd">⌫</span> deletes · <span class="kbd">Alt</span>+<span class="kbd">1</span>–<span class="kbd">4</span> switch search. In the sentence: click to place the cursor, drag to reorder, <span class="kbd">Shift</span>+<span class="kbd">←</span><span class="kbd">→</span> moves a word, ① ② switches between a character's readings, double-click a gloss to write your own.</p>
+      <p><b>Parse</b> (the switch above the sentence): paste Tangut text, a passage or one character. It is split into dictionary words (longest first); under each word are its characters with their own readings and meanings. Click a word or a character for everything about it: all readings, the Wenhai position and page, the radical code and its parts, characters sharing a part, and dictionary words with the character. From there, split a word, join it with the next one, or choose another dictionary word that covers the character. <b>Copy link</b> gives a link that opens the same text.</p>
       <p>Characters, words, readings (GHC, GX, Miyake), meanings and radical codes are from the Tangut Character Dictionary v2.2 (codes: Alan Downes, <i>Xixia Dictionaries</i>, 2008); MB readings from Mathieu Beaudouin's <i>Digital Wenhai</i>. Drafts are kept in this browser only.</p>
     </details>
   </aside>
 
   <main id="pmain">
+    <div class="views" id="views" role="tablist" aria-label="Mode">
+      <button type="button" role="tab" data-v="write" class="on">Write</button><button type="button" role="tab" data-v="parse">Parse</button>
+    </div>
+    <div id="vWrite">
     <div class="board" id="board" tabindex="0" aria-label="Sentence"><span class="empty">Loading…</span></div>
     <div class="lines">
-      <div class="ln"><span class="lab">Tangut</span><span class="val tgv" id="lT"></span><button type="button" class="btn sm" data-copy="T">Copy</button></div>
-      <div class="ln"><span class="lab" id="lRlab">GHC</span><span class="val" id="lR"></span><button type="button" class="btn sm" data-copy="R">Copy</button></div>
-      <div class="ln"><span class="lab">Gloss</span><span class="val gloss" id="lG"></span><button type="button" class="btn sm" data-copy="G">Copy</button></div>
-      <div class="ln"><span class="lab"></span><span class="val side-note" id="copied"></span><button type="button" class="btn sm" data-copy="all">Copy all</button></div>
+      <div class="ln"><span class="lab">Tangut</span><span class="val tgv" data-k="T"></span><button type="button" class="btn sm" data-copy="T">Copy</button></div>
+      <div class="ln"><span class="lab rlab">GHC</span><span class="val" data-k="R"></span><button type="button" class="btn sm" data-copy="R">Copy</button></div>
+      <div class="ln"><span class="lab">Gloss</span><span class="val gloss" data-k="G"></span><button type="button" class="btn sm" data-copy="G">Copy</button></div>
+      <div class="ln"><span class="lab"></span><span class="val side-note copied"></span><button type="button" class="btn sm" data-copy="all">Copy all</button></div>
     </div>
     <div class="inbar">
       <div class="modes" id="modes">
@@ -79,10 +90,30 @@
       <div class="results" id="res"></div>
       <div class="picker" id="pk"></div>
     </div>
+    </div>
+
+    <div id="vParse" hidden>
+      <textarea id="ptext" class="ptext" rows="3" spellcheck="false" autocomplete="off" placeholder="Paste Tangut text: a passage, a sentence or one character"></textarea>
+      <div class="pbar">
+        <button type="button" class="btn sm" id="pFromDraft" title="Parse the sentence of the current draft">Use the draft</button>
+        <button type="button" class="btn sm" id="pToDraft" title="Open this text, as split here, as a new draft in the writer">Open in the writer</button>
+        <button type="button" class="btn sm" id="pLink">Copy link</button>
+        <button type="button" class="btn sm" id="pClear">Clear</button>
+        <span class="hint" id="pcount"></span>
+      </div>
+      <div class="parsed" id="parsed" aria-label="Parsed text"></div>
+      <div class="lines">
+        <div class="ln"><span class="lab">Tangut</span><span class="val tgv" data-k="T"></span><button type="button" class="btn sm" data-copy="T">Copy</button></div>
+        <div class="ln"><span class="lab rlab">GHC</span><span class="val" data-k="R"></span><button type="button" class="btn sm" data-copy="R">Copy</button></div>
+        <div class="ln"><span class="lab">Gloss</span><span class="val gloss" data-k="G"></span><button type="button" class="btn sm" data-copy="G">Copy</button></div>
+        <div class="ln"><span class="lab"></span><span class="val side-note copied"></span><button type="button" class="btn sm" data-copy="all">Copy all</button></div>
+      </div>
+      <section class="pdet" id="pdet" aria-live="polite"></section>
+    </div>
   </main>
 </div>
 <script src="tg-common.js?v=30"></script>
-<script src="write.js?v=30"></script>
+<script src="write.js?v=31"></script>
 <script type="module" src="fonts.js?v=30"></script>
 </body>
 </html>

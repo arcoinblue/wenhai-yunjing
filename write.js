@@ -16,8 +16,8 @@
   document.querySelector(`input[name=sys][value=${ST.sys}]`).checked = true;
   document.querySelector(`input[name=lang][value=${lang()}]`).checked = true;
   $('#optReduced').checked = ST.reduced; $('#optPicker').checked = ST.picker;
-  document.querySelectorAll('input[name=sys]').forEach(i => i.onchange = () => { ST.sys = i.value; save(); draw(); search(); });
-  document.querySelectorAll('input[name=lang]').forEach(i => i.onchange = () => { TG.save({ lang: i.value }); draw(); search(); });
+  document.querySelectorAll('input[name=sys]').forEach(i => i.onchange = () => { ST.sys = i.value; save(); draw(); search(); if (ST.view === 'parse') drawParse(); });
+  document.querySelectorAll('input[name=lang]').forEach(i => i.onchange = () => { TG.save({ lang: i.value }); draw(); search(); if (ST.view === 'parse') drawParse(); });
   $('#optReduced').onchange = e => { ST.reduced = e.target.checked; save(); search(); };
   $('#optPicker').onchange = e => { ST.picker = e.target.checked; save(); $('#pk').hidden = !(ST.picker && ST.mode === 'code'); };
 
@@ -67,10 +67,7 @@
     U.forEach((u, i) => { if (i === caret) h += '<span class="caret"></span>'; h += cell(u, i); });
     if (caret === U.length) h += '<span class="caret"></span>';
     $('#board').innerHTML = U.length ? h : '<span class="caret"></span><span class="empty">Search below and press Enter, or click a result, to add words here.</span>';
-    $('#lT').textContent = U.map(u => u.t).join('');
-    $('#lR').textContent = U.map(rdg).join(' ');
-    $('#lG').textContent = U.map(u => short(mean(u)) || '–').join(' · ');
-    $('#lRlab').textContent = { ghc: 'GHC', gx: 'GX', miy: 'Miyake', mb: 'MB' }[ST.sys];
+    setLines('#vWrite', U.map(u => u.t).join(''), U.map(rdg).join(' '), U.map(u => short(mean(u)) || '–').join(' · '));
     drawDrafts();
   }
   const board = $('#board');
@@ -129,12 +126,22 @@
   });
 
   // ---- copying ------------------------------------------------------------------------------------------
-  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
-    const t = { T: $('#lT').textContent, R: $('#lR').textContent, G: $('#lG').textContent }, k = b.dataset.copy;
-    const text = k === 'all' ? [t.T, t.R, t.G].join('\n') : t[k];
-    try { await navigator.clipboard.writeText(text); $('#copied').textContent = 'Copied.'; }
-    catch (e) { $('#copied').textContent = 'Could not copy; select the text instead.'; }
-    setTimeout(() => { $('#copied').textContent = ''; }, 1600);
+  const SYSNAME = { ghc: 'GHC', gx: 'GX', miy: 'Miyake', mb: 'MB' };
+  function setLines(root, T, R, G) {
+    const el = document.querySelector(root);
+    el.querySelector('[data-k=T]').textContent = T;
+    el.querySelector('[data-k=R]').textContent = R;
+    el.querySelector('[data-k=G]').textContent = G;
+    el.querySelector('.rlab').textContent = SYSNAME[ST.sys];
+  }
+  async function copyText(text, note) {
+    try { await navigator.clipboard.writeText(text); note.textContent = 'Copied.'; }
+    catch (e) { note.textContent = 'Could not copy; select the text instead.'; }
+    setTimeout(() => { note.textContent = ''; }, 1600);
+  }
+  document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
+    const L = b.closest('.lines'), v = k => L.querySelector(`[data-k=${k}]`).textContent, k = b.dataset.copy;
+    copyText(k === 'all' ? [v('T'), v('R'), v('G')].join('\n') : v(k), L.querySelector('.copied'));
   });
 
   // ---- search ---------------------------------------------------------------------------------------------
@@ -214,8 +221,333 @@
     if (!q.value && boardKey(e)) e.preventDefault();
   });
   document.addEventListener('keydown', e => {
-    if (e.altKey && /^[1-4]$/.test(e.key) && document.activeElement !== q) { e.preventDefault(); setMode(['code', 'read', 'mean', 'text'][+e.key - 1]); }
+    if (e.altKey && /^[1-4]$/.test(e.key) && document.activeElement !== q && ST.view !== 'parse') { e.preventDefault(); setMode(['code', 'read', 'mean', 'text'][+e.key - 1]); }
   });
+
+  // ---- parse view ------------------------------------------------------------------------------------------
+  // The text is an array of code points A; units cover it in order:
+  // { s, e, k: 'w' (dictionary word) | 'c' (one character) | 'x' (anything not Tangut) | 'n' (line break), ri }.
+  const isTg = c => S.byChar.has(c) || /[\u{17000}-\u{18AFF}\u{18D00}-\u{18D8F}]/u.test(c);
+  const MAXW = Math.max(2, ...S.words.map(w => [...w.t].length));
+  const CIRC = '①②③④⑤⑥⑦⑧⑨';
+  let A = [], PU = [], psel = null, hist = [], pmore = {};
+  const utext = u => A.slice(u.s, u.e).join('');
+  const isUnit = u => u && (u.k === 'w' || u.k === 'c');
+  function segRange(s, e, out) {            // longest dictionary word first
+    for (let i = s; i < e;) {
+      let n = ST.pwords === false ? 1 : Math.min(MAXW, e - i), done = false;
+      for (; n >= 2; n--) if (S.byWord.has(A.slice(i, i + n).join(''))) { out.push({ s: i, e: i + n, k: 'w' }); i += n; done = true; break; }
+      if (!done) { out.push({ s: i, e: i + 1, k: 'c', ri: 0 }); i++; }
+    }
+    return out;
+  }
+  function segment() {
+    const out = [];
+    for (let i = 0; i < A.length;) {
+      let j = i + 1;
+      if (A[i] === '\n') out.push({ s: i, e: j, k: 'n' });
+      else if (isTg(A[i])) { while (j < A.length && isTg(A[j])) j++; segRange(i, j, out); }
+      else { while (j < A.length && A[j] !== '\n' && !isTg(A[j])) j++; out.push({ s: i, e: j, k: 'x' }); }
+      i = j;
+    }
+    return out;
+  }
+  const validUnits = (U, n) => Array.isArray(U) && U.every((u, i) => u.e > u.s && u.s === (i ? U[i - 1].e : 0)) && (U.length ? U[U.length - 1].e === n : n === 0);
+  function savePU() { ST.ptext = A.join(''); ST.pu = PU.map(u => [u.s, u.e, u.k, u.ri || 0]); save(); }
+  function setText(t, units = null) {
+    A = [...(t || '').replace(/\r\n?/g, '\n')];
+    PU = units && validUnits(units, A.length) ? units : segment();
+    psel = null; hist = []; pmore = {};
+    savePU(); drawParse();
+  }
+  // which reading of a character the word's own reading uses
+  function riInWord(t, j) {
+    const c = [...t][j], ch = S.byChar.get(c), syl = (S.byWord.get(t)?.g || '').split('.')[j];
+    if (!ch || !syl) return 0;
+    const k = ch.reads.findIndex(r => r[0] === syl);
+    return k < 0 ? 0 : k;
+  }
+  // a word's own reading of its j-th syllable (GHC, GX); other systems from the character
+  function wordSyl(t, j, ri) {
+    const w = S.byWord.get(t), v = w && (ST.sys === 'ghc' ? w.g : ST.sys === 'gx' ? w.x : '');
+    return (v && v.split('.')[j]) || charRdg([...t][j], ri);
+  }
+  const charGloss = (c, ri) => S.byChar.get(c) ? short(TG.meaningOf(c, ri, lang())) || '–' : 'not in the dictionary';
+  const charRdg = (c, ri) => S.byChar.get(c) ? TG.readingOf(c, ri, ST.sys) || '–' : '?';
+
+  function drawParse() {
+    const cgl = ST.pcgl !== false;
+    let h = '', nC = 0, nW = 0, nU = 0;
+    PU.forEach((u, i) => {
+      const t = utext(u), on = psel && !psel.ext && psel.u === i, onU = on && psel.j == null;
+      if (u.k === 'n') { h += '<div class="pbr"></div>'; return; }
+      if (u.k === 'x') { h += /^\s+$/.test(t) ? '<span class="psp"></span>' : `<span class="px">${esc(t)}</span>`; return; }
+      if (u.k === 'c') {
+        const ch = S.byChar.get(t), n = ch ? ch.reads.length : 0;
+        nC++; if (!ch) nU++;
+        h += `<button type="button" class="pu pc1${onU ? ' sel' : ''}${ch ? '' : ' unk'}" data-i="${i}">` +
+          (n > 1 ? `<span class="alt" title="Reading ${(u.ri || 0) + 1} of ${n}">${CIRC[u.ri || 0]}</span>` : '') +
+          `<span class="t">${esc(t)}</span><span class="r">${esc(charRdg(t, u.ri || 0))}</span><span class="g">${esc(charGloss(t, u.ri || 0))}</span></button>`;
+        return;
+      }
+      const cs = [...t], wg = short(TG.meaningOf(t, 0, lang())) || '–';
+      nW++; nC += cs.length;
+      if (!cgl) {
+        h += `<button type="button" class="pu pc1 pw1${onU ? ' sel' : ''}" data-i="${i}"><span class="t">${esc(t)}</span>` +
+          `<span class="r">${esc(TG.readingOf(t, 0, ST.sys) || '–')}</span><span class="g">${esc(wg)}</span></button>`;
+        return;
+      }
+      h += `<div class="pu pw${onU ? ' sel' : ''}" data-i="${i}"><div class="pcs">` + cs.map((c, j) => {
+        const ri = riInWord(t, j);
+        return `<button type="button" class="pch${on && psel.j === j ? ' sel' : ''}" data-i="${i}" data-j="${j}" title="This character">` +
+          `<span class="t">${esc(c)}</span><span class="r">${esc(wordSyl(t, j, ri))}</span><span class="g">${esc(charGloss(c, ri))}</span></button>`;
+      }).join('') + `</div><button type="button" class="wg" data-i="${i}" title="This word">${esc(wg)}</button></div>`;
+    });
+    $('#parsed').innerHTML = h || '<span class="empty">Paste Tangut text above. Words and characters will be laid out here with their readings and meanings.</span>';
+    $('#pcount').textContent = nC ? `${nC} character${nC === 1 ? '' : 's'} · ${nW} word${nW === 1 ? '' : 's'}${nU ? ` · ${nU} not in the dictionary` : ''}` : '';
+    // copyable lines, one line of text per line of input
+    const lines = [[]];
+    PU.forEach(u => { if (u.k === 'n') lines.push([]); else lines[lines.length - 1].push(u); });
+    const tok = (u, f) => u.k === 'x' ? (/^\s+$/.test(utext(u)) ? '' : utext(u).trim()) : f(u);
+    const R = u => u.k === 'w' ? TG.readingOf(utext(u), 0, ST.sys) || '–' : charRdg(utext(u), u.ri || 0);
+    const G = u => u.k === 'w' ? short(TG.meaningOf(utext(u), 0, lang())) || '–' : charGloss(utext(u), u.ri || 0);
+    const line = (L, f, sep) => L.map(u => tok(u, f)).filter(Boolean).join(sep);
+    setLines('#vParse', A.join(''), lines.map(L => line(L, R, ' ')).join('\n'), lines.map(L => line(L, G, ' · ')).join('\n'));
+    detail();
+  }
+
+  // ---- details ---------------------------------------------------------------------------------------------
+  let PARTS = null, CODES = null, WITH = null, CELL = null;
+  function indexes() {
+    if (PARTS) return;
+    PARTS = new Map(); CODES = new Map(); WITH = new Map();
+    for (const ch of S.chars) {
+      if (!ch.code) continue;
+      (CODES.get(ch.code) || CODES.set(ch.code, []).get(ch.code)).push(ch);
+      new Set(ch.parts).forEach(p => (PARTS.get(p) || PARTS.set(p, []).get(p)).push(ch));
+    }
+    for (const w of S.words) new Set(w.t).forEach(c => (WITH.get(c) || WITH.set(c, []).get(c)).push(w));
+  }
+  // character -> its cell in the rhyme tables (loaded only when a Wenhai character is shown)
+  async function cells() {
+    if (CELL) return CELL;
+    const d = await (await fetch('data/wenhai.json?v=19')).json();
+    const g2c = {};
+    d.charts.forEach(c => Object.entries(c.cells).forEach(([k, ids]) => ids.forEach(id => { g2c[id] = g2c[id] || `c=${c.n}&s=${encodeURIComponent(k)}`; })));
+    CELL = new Map();
+    for (const [id, g] of Object.entries(d.groups)) if (g2c[id]) g.m.forEach(m => { if (!CELL.has(m.c)) CELL.set(m.c, g2c[id]); });
+    return CELL;
+  }
+  const chBtn = (c, extra = '') => `<button type="button" class="dch" data-go="${esc(c)}" title="${esc(TG.meaningOf(c, 0, lang()))}">${esc(c)}${extra}</button>`;
+  const wordBtn = w => `<button type="button" class="dw" data-gow="${esc(w.t)}" title="${esc(lang() === 'zh' ? w.zh || w.en : w.en || w.zh)}">` +
+    `<span class="t">${esc(w.t)}</span><span class="r">${esc(TG.readingOf(w.t, 0, ST.sys) || '')}</span><span class="g">${esc(short(lang() === 'zh' ? w.zh || w.en : w.en || w.zh))}</span></button>`;
+  const more = (key, list, n, f) => list.slice(0, pmore[key] ? list.length : n).map(f).join('') +
+    (list.length > n && !pmore[key] ? `<button type="button" class="btn sm dmore" data-more="${key}">all ${list.length}</button>` : '');
+
+  // dictionary words in the text that overlap the span [s, e), other than the unit itself
+  function covers(s, e, u) {
+    let a0 = s, b0 = e;                      // stay inside the run of Tangut characters
+    while (a0 > 0 && isTg(A[a0 - 1]) && A[a0 - 1] !== '\n') a0--;
+    while (b0 < A.length && isTg(A[b0])) b0++;
+    const out = [];
+    for (let a = Math.max(a0, s - MAXW + 1); a < e; a++)
+      for (let b = Math.max(a + 2, s + 1); b <= Math.min(b0, a + MAXW); b++) {
+        if (u && a === u.s && b === u.e) continue;
+        const t = A.slice(a, b).join('');
+        if (S.byWord.has(t)) out.push({ a, b, w: S.byWord.get(t) });
+      }
+    return out.sort((x, y) => (y.b - y.a) - (x.b - x.a) || x.a - y.a);
+  }
+
+  function detail() {
+    const el = $('#pdet');
+    if (!psel) { el.innerHTML = PU.some(isUnit) ? '<p class="muted">Click a word or a character to see everything about it.</p>' : ''; return; }
+    indexes();
+    let t, kind, u = null, ri = 0;
+    if (psel.ext) { t = psel.t; kind = psel.ext; ri = psel.ri || 0; }
+    else {
+      u = PU[psel.u];
+      if (!isUnit(u)) { psel = null; return detail(); }
+      t = utext(u);
+      if (psel.j != null) { ri = riInWord(t, psel.j); t = [...t][psel.j]; kind = 'c'; }
+      else { kind = u.k === 'w' ? 'w' : 'c'; ri = u.ri || 0; }
+    }
+    const top = (hist.length ? '<button type="button" class="btn sm" data-a="back">← Back</button> ' : '') +
+      (psel.ext ? '<span class="side-note dnote">not in your text</span>' : '') +
+      '<button type="button" class="btn sm dclose" data-a="close" title="Close">×</button>';
+    el.innerHTML = `<div class="dtop">${top}</div>` + (kind === 'w' ? wordDet(t, u) : charDet(t, u, ri));
+    // fill in the rhyme-table links once known
+    if (kind === 'c' && S.byChar.get(t)?.wh) cells().then(M => {
+      const k = M.get(t), a = el.querySelector('[data-tab]'), p = el.querySelector('a.dpos');
+      if (!k || !a || a.dataset.tab !== t) return;
+      a.href = 'tables.html#' + k; a.hidden = false;
+      if (p) p.href = 'tables.html#' + k + '&pos=' + encodeURIComponent(p.dataset.pos);
+    }).catch(() => {});
+  }
+  function actions(u) {
+    if (!u) return '';
+    const i = PU.indexOf(u), nx = PU[i + 1], canJoin = isUnit(nx) && S.byWord.has(utext(u) + utext(nx));
+    const pv = PU[i - 1], canJoinP = isUnit(pv) && S.byWord.has(utext(pv) + utext(u));
+    return `<div class="dact">` +
+      (u.k === 'w' ? `<button type="button" class="btn sm" data-a="split">Split into characters</button>` : '') +
+      (isUnit(pv) ? `<button type="button" class="btn sm" data-a="joinp" ${canJoinP ? '' : 'disabled title="Together they are not a dictionary word"'}>Join with the previous</button>` : '') +
+      (isUnit(nx) ? `<button type="button" class="btn sm" data-a="join" ${canJoin ? '' : 'disabled title="Together they are not a dictionary word"'}>Join with the next</button>` : '') +
+      `</div>`;
+  }
+  function coverList(s, e, u) {
+    const C = covers(s, e, u);
+    if (!C.length) return '';
+    return `<h3>Other dictionary words here</h3><div class="dws">` + C.map(x =>
+      `<button type="button" class="dw cov" data-cov="${x.a},${x.b}" title="Read these characters as this word">` +
+      `<span class="t">${esc(x.w.t)}</span><span class="r">${esc(TG.readingOf(x.w.t, 0, ST.sys) || '')}</span><span class="g">${esc(short(lang() === 'zh' ? x.w.zh || x.w.en : x.w.en || x.w.zh))}</span></button>`).join('') + '</div>';
+  }
+  const sysRow = (lab, v, note = '') => v ? `<span class="dsys"><b>${lab}</b> <span class="ipa">${esc(v)}</span>${note ? ` <span class="side-note in">${note}</span>` : ''}</span>` : '';
+  function wordDet(t, u) {
+    const w = S.byWord.get(t), cs = [...t];
+    const L1 = lang(), en = w?.en || '', zh = w?.zh || '';
+    return `<div class="dh"><span class="dt dtw">${esc(t)}</span><div class="dinfo">
+      <div class="dsyss">${sysRow('GHC', w?.g)}${sysRow('GX', w?.x)}${sysRow('Miyake', TG.readingOf(t, 0, 'miy').replace(/^[–.]+$/, ''), 'from the characters')}${sysRow('MB', TG.readingOf(t, 0, 'mb').replace(/^[–.]+$/, ''), 'from the characters')}</div>
+      <div class="dmean">${esc(L1 === 'zh' ? zh || en : en || zh)}</div>${(L1 === 'zh' ? en : zh) && en !== zh ? `<div class="dmean alt">${esc(L1 === 'zh' ? en : zh)}</div>` : ''}
+      </div></div>${actions(u)}
+      <h3>Characters</h3><table class="dtab"><tbody>${cs.map((c, j) => {
+        const ri = riInWord(t, j), ch = S.byChar.get(c);
+        return `<tr><td>${chBtn(c)}</td><td class="ipa">${esc(ch ? TG.readingOf(c, ri, ST.sys) || '–' : '?')}</td><td class="mono code">${esc(ch?.code || '')}</td><td>${esc(ch ? TG.meaningOf(c, ri, L1) : 'not in the dictionary')}</td></tr>`;
+      }).join('')}</tbody></table>${u ? coverList(u.s, u.e, u) : ''}`;
+  }
+  function charDet(c, u, ri) {
+    const ch = S.byChar.get(c), L1 = lang();
+    if (!ch) return `<div class="dh"><span class="dt">${esc(c)}</span><div class="dinfo"><p class="muted">U+${c.codePointAt(0).toString(16).toUpperCase()} is not in the Tangut Character Dictionary.</p></div></div>${actions(u)}`;
+    const single = u && u.k === 'c' && psel.j == null;
+    const reads = ch.reads.length ? `<table class="dtab dreads"><thead><tr><th></th><th>GHC</th><th>GX</th><th>Miyake</th><th>Meaning</th>${single && ch.reads.length > 1 ? '<th></th>' : ''}</tr></thead><tbody>` +
+      ch.reads.map((r, k) => `<tr class="${k === ri && ch.reads.length > 1 ? 'cur' : ''}"><td class="n">${ch.reads.length > 1 ? CIRC[k] : ''}</td><td class="ipa">${esc(r[0])}</td><td class="ipa">${esc(r[1])}</td><td class="ipa">${esc(r[2])}</td>` +
+        `<td>${esc(L1 === 'zh' ? r[4] || r[3] : r[3] || r[4])}${(L1 === 'zh' ? r[3] : r[4]) ? ` <span class="side-note in">${esc(L1 === 'zh' ? r[3] : r[4])}</span>` : ''}</td>` +
+        (single && ch.reads.length > 1 ? `<td>${k === ri ? '<span class="side-note in">used</span>' : `<button type="button" class="btn sm" data-ri="${k}">Use</button>`}</td>` : '') + '</tr>').join('') + '</tbody></table>'
+      : '<p class="muted">No reading in the dictionary.</p>';
+    const pos = ch.wh ? `<span><b>Wenhai</b> <a class="dpos" href="tables.html#pos=${encodeURIComponent(ch.wh)}" data-pos="${esc(ch.wh)}" title="Open this page of the Wenhai">${esc(ch.wh)}</a></span>` : '<span class="side-note in">Not in the Wenhai</span>';
+    const links = `<div class="dlinks">${pos}${ch.mb ? sysRow('MB', ch.mb) : ''}` +
+      (ch.wh ? `<a data-tab="${esc(c)}" hidden>Rhyme tables</a>` : '') +
+      `<a href="groups.html#ch=${encodeURIComponent(c)}">Character groups</a></div>`;
+    // the code and its parts
+    let code = '<p class="muted">No radical code.</p>';
+    if (ch.code) {
+      const same = (CODES.get(ch.code) || []).filter(x => x.c !== c);
+      const parts = [...new Set(ch.parts)];
+      code = `<div class="dcode"><span class="mono">${esc(ch.code)}</span> ${TG.codePics(ch.code)}</div>` +
+        (same.length ? `<div class="dline"><span class="dlab">Same code</span><span class="dchs">${same.map(x => chBtn(x.c)).join('')}</span></div>` : '') +
+        parts.map(p => {
+          const L = (PARTS.get(p) || []).filter(x => x.c !== c), as = (CODES.get(p) || []).filter(x => x.c !== c || ch.parts.length > 1);
+          return `<div class="dpart"><div class="dline"><span class="rpart">${syls(p).map(x => TG.radImg(x)).join('')}</span> <span class="mono">${esc(p)}</span>` +
+            (as.length ? ` <span class="side-note in">written alone: </span>${as.map(x => chBtn(x.c)).join('')}` : '') +
+            ` <span class="side-note in">· a part of ${L.length} other character${L.length === 1 ? '' : 's'}</span></div>` +
+            (L.length ? `<div class="dchs">${more('p:' + p, L, 60, x => chBtn(x.c))}</div>` : '') + '</div>';
+        }).join('');
+    }
+    const W = WITH.get(c) || [];
+    const words = W.length ? `<h3>Words with <span class="tg">${esc(c)}</span> <span class="side-note in">${W.length}</span></h3><div class="dws">${more('w:' + c, W.slice().sort((a, b) => a.t.length - b.t.length), 30, wordBtn)}</div>` : '';
+    const p0 = u ? u.s + (psel.j || 0) : 0;
+    return `<div class="dh"><span class="dt">${esc(c)}</span><div class="dinfo">${reads}${links}</div></div>${psel.j == null ? actions(u) : ''}
+      <h3>Radical code</h3>${code}${words}${u ? coverList(p0, p0 + 1, u) : ''}`;
+  }
+
+  // ---- editing the split -------------------------------------------------------------------------------------
+  function useWord(a, b) {
+    const out = []; let put = false;
+    const W = { s: a, e: b, k: 'w' };
+    for (const v of PU) {
+      if (v.e <= a || v.s >= b) { if (v.s >= b && !put) { out.push(W); put = true; } out.push(v); continue; }
+      if (v.s < a) segRange(v.s, a, out);
+      if (!put) { out.push(W); put = true; }
+      if (v.e > b) segRange(b, v.e, out);
+    }
+    if (!put) out.push(W);
+    PU = out; psel = { u: PU.indexOf(W), j: null }; hist = [];
+    savePU(); drawParse();
+  }
+  $('#parsed').addEventListener('click', e => {
+    const b = e.target.closest('[data-i]'); if (!b) return;
+    psel = { u: +b.dataset.i, j: b.dataset.j != null ? +b.dataset.j : null }; hist = []; pmore = {};
+    drawParse();
+    $('#parsed').querySelector('.sel')?.focus({ preventScroll: true });
+    if (innerWidth < 900 || $('#pdet').getBoundingClientRect().top > innerHeight * .8) $('#pdet').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+  $('#pdet').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset, u = psel && !psel.ext ? PU[psel.u] : null, i = u ? PU.indexOf(u) : -1;
+    const go = next => { hist.push(psel); psel = next; pmore = {}; detail(); $('#pdet').scrollIntoView({ block: 'nearest' }); };
+    if (d.go) return go({ ext: 'c', t: d.go });
+    if (d.gow) return go({ ext: 'w', t: d.gow });
+    if (d.more) { pmore[d.more] = true; detail(); return; }
+    if (d.cov) { const [a, z] = d.cov.split(',').map(Number); useWord(a, z); return; }
+    if (d.ri != null && u) { u.ri = +d.ri; savePU(); drawParse(); return; }
+    if (d.a === 'back') { psel = hist.pop() || null; pmore = {}; detail(); return; }
+    if (d.a === 'close') { psel = null; hist = []; drawParse(); return; }
+    if (!u) return;
+    if (d.a === 'split') {
+      const t = utext(u);
+      PU.splice(i, 1, ...[...t].map((c, j) => ({ s: u.s + j, e: u.s + j + 1, k: 'c', ri: riInWord(t, j) })));
+      psel = { u: i, j: null };
+    } else if (d.a === 'join' || d.a === 'joinp') {
+      const a = d.a === 'join' ? i : i - 1;
+      PU.splice(a, 2, { s: PU[a].s, e: PU[a + 1].e, k: 'w' });
+      psel = { u: a, j: null };
+    } else return;
+    hist = []; savePU(); drawParse();
+  });
+  // ← → move between the words and characters of the text
+  $('#parsed').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const stops = [];
+    PU.forEach((u, i) => { if (!isUnit(u)) return; if (u.k === 'w' && ST.pcgl !== false) [...utext(u)].forEach((c, j) => stops.push({ u: i, j })); else stops.push({ u: i, j: null }); });
+    if (!stops.length) return;
+    e.preventDefault();
+    let k = psel && !psel.ext ? stops.findIndex(s => s.u === psel.u && (s.j === psel.j || psel.j == null)) : -1;
+    k = k < 0 ? 0 : Math.max(0, Math.min(stops.length - 1, k + (e.key === 'ArrowLeft' ? -1 : 1)));
+    psel = stops[k]; hist = []; pmore = {}; drawParse();
+    $('#parsed').querySelector('.sel')?.focus();
+  });
+
+  let pt = null;
+  $('#ptext').addEventListener('input', e => { clearTimeout(pt); pt = setTimeout(() => setText(e.target.value), 180); });
+  $('#pClear').onclick = () => { $('#ptext').value = ''; setText(''); $('#ptext').focus(); };
+  $('#pFromDraft').onclick = () => {
+    const U = draft().units; let s = 0;
+    const units = U.map(u => { const n = [...u.t].length, o = { s, e: s + n, k: n > 1 ? 'w' : 'c', ri: u.ri || 0 }; s += n; return o; });
+    const t = U.map(u => u.t).join('');
+    $('#ptext').value = t; setText(t, units);
+  };
+  $('#pToDraft').onclick = () => {
+    const units = PU.filter(isUnit).map(u => ({ t: utext(u), k: u.k, ri: u.ri || 0 }));
+    if (!units.length) return;
+    const id = 'd' + Date.now().toString(36);
+    let n = 1; while (ST.drafts.some(d => d.name === 'Parsed ' + n)) n++;
+    ST.drafts.push({ id, name: 'Parsed ' + n, units }); ST.cur = id; caret = units.length; save(); draw(); setView('write');
+  };
+  $('#pLink').onclick = () => copyText(location.origin + location.pathname + '#p=' + encodeURIComponent(A.join('')), $('#vParse .copied'));
+  $('#optWords').checked = ST.pwords !== false; $('#optCharGl').checked = ST.pcgl !== false;
+  $('#optWords').onchange = e => { ST.pwords = e.target.checked; PU = segment(); psel = null; hist = []; savePU(); drawParse(); };
+  $('#optCharGl').onchange = e => { ST.pcgl = e.target.checked; save(); drawParse(); };
+
+  // ---- write / parse switch ------------------------------------------------------------------------------------
+  function setView(v) {
+    ST.view = v === 'parse' ? 'parse' : 'write'; save();
+    const p = ST.view === 'parse';
+    document.querySelectorAll('#views button').forEach(b => { b.classList.toggle('on', b.dataset.v === ST.view); b.setAttribute('aria-selected', b.dataset.v === ST.view); });
+    $('#vWrite').hidden = p; $('#vParse').hidden = !p;
+    document.body.classList.toggle('parsing', p);
+    $('#ttl').textContent = p ? 'Parse Tangut' : 'Write Tangut';
+    if (p) { drawParse(); if (!A.length) $('#ptext').focus(); }
+    else { $('#pk').hidden = !(ST.picker && ST.mode === 'code'); $('#q').focus(); }
+  }
+  $('#views').onclick = e => { const b = e.target.closest('button[data-v]'); if (b) setView(b.dataset.v); };
+  {
+    const h = new URLSearchParams(location.hash.slice(1)).get('p');
+    if (h != null) { ST.view = 'parse'; A = []; ST.pu = null; ST.ptext = h; history.replaceState(null, '', location.pathname + location.search); }
+    const t = ST.ptext || '';
+    $('#ptext').value = t;
+    A = [...t];
+    const units = Array.isArray(ST.pu) ? ST.pu.map(([s, e, k, ri]) => ({ s, e, k, ri })) : null;
+    PU = units && validUnits(units, A.length) ? units : segment();
+  }
 
   pk = TG.picker($('#pk'), {
     onPick: n => { q.value += n; search(); q.focus(); },
@@ -223,5 +555,5 @@
     onUndo: () => { q.value = TG.undoSyl(q.value); search(); q.focus(); },
     onClear: () => { q.value = ''; search(); q.focus(); },
   });
-  draw(); setMode(ST.mode || 'code');
+  draw(); setMode(ST.mode || 'code'); setView(ST.view);
 })();
