@@ -5,7 +5,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = n => Number(n).toLocaleString('en');
-  const DV = '2';   // data version: bump when b/data/accent is rebuilt, so browsers fetch the new files
+  const DV = '3';   // data version: bump when b/data/accent is rebuilt, so browsers fetch the new files
   const LO = ['A', 'B', 'C', 'AB', 'AC', 'BC', 'ABC'];
   const PAIRS = ['A–B', 'A–C', 'B–C'];
   let IDX = null; const cache = new Map();
