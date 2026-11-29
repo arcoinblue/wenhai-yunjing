@@ -90,14 +90,14 @@
         <dt>C · G · V</dt><dd class="ipa">${esc(s.C)} · ${esc(s.G)} · ${esc(s.V || 'Ø')}</dd>
         ${s.alt.length ? `<dt>also</dt><dd class="k">${s.alt.map(esc).join('　')}</dd>` : ''}
         ${s.chart ? `<dt>chart</dt><dd class="k">${esc(s.chart)}</dd>` : ''}
-        <dt>words</dt><dd>${n.toLocaleString()} in 3.8</dd>
+        <dt>words</dt><dd>${n.toLocaleString()} in ${esc(P.ver)}</dd>
       </dl>
       ${n ? `<div class="chips"><button data-g="" aria-pressed="${!grp}">all</button>${GROUPS.map(g =>
           `<button data-g="${g}" aria-pressed="${grp === g}" ${c[g] ? '' : 'disabled'}><i style="background:var(--${g})"></i>${P.groups[g]} <span>${fmt(c[g] || 0)}</span></button>`).join('')}</div>
         <ul class="ex">${ex.map(e => word(e, sel)).join('')}</ul>
         ${ex.length ? '' : '<p class="ph">No sampled words for this group.</p>'}
         <p class="note">A sample of up to ${P.perGroup} words per group; counts are all words in the dictionary.</p>`
-      : '<p class="ph">No word in the 3.8 dictionary uses this spelling.</p>'}`;
+      : `<p class="ph">No word in the ${esc(P.ver)} dictionary uses this spelling.</p>`}`;
   }
   det.addEventListener('click', e => {
     const b = e.target.closest('.chips button'); if (b) { grp = b.dataset.g; render(); return; }
