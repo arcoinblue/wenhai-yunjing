@@ -1,8 +1,13 @@
-/* xoj mjun (b/): the other side of the Wenhai site. Same paper, ink and hairlines (../site.css);
+/* xoj mjun (b/): the other side of the Wenhai site, printed in blue (palette below overrides ../site.css);
    the home page is the Wenhai's mirrored, and the series A / B / C get the only strong colours,
    in printers' inks: 朱 vermilion, 藍 indigo, 緑 green, and their mixes. */
 .side-b {
   --jp: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", var(--cjk);
+  /* side B is printed in blue: navy ink and frames, a cool paper, 縹 (hanada) for links and selection */
+  --paper: #f8fafd; --white: #ffffff;
+  --ink: #16202e; --ink-2: #4c5a6d; --ink-3: #8390a2;
+  --line: #1d3352; --hair: #d0d9e5; --hair-2: #e6ecf4; --fill: #edf2f8; --empty: #b9c5d3;
+  --accent: #2a64a8; --accent-2: #1c4a82; --wash: #e3ecf8;
   --sA: #b3361f; --sB: #2b5797; --sC: #2e6b39;
   --sAB: #6c4a8c; --sAC: #98680f; --sBC: #1f6f74; --sABC: #5b5852;
 }
