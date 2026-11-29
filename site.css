@@ -172,6 +172,10 @@ body.home { min-height: 100%; }
 /* the title slip (題簽) pasted on the cover of a thread-bound book */
 .slip { writing-mode: vertical-rl; border: 2px solid var(--line); outline: 1px solid var(--line); outline-offset: -6px;
   padding: 22px 14px; font: 600 44px/1 var(--cjk); letter-spacing: .3em; background: var(--white); }
+/* The slip is also the way to the other side (b/: xoj mjun); it turns over on hover. */
+a.slip { color: var(--ink); text-decoration: none; transition: transform .45s ease, box-shadow .2s; }
+a.slip:hover { transform: rotateY(180deg); text-decoration: none; box-shadow: -3px 3px 0 rgba(29, 28, 26, .08); }
+@media (prefers-reduced-motion: reduce) { a.slip { transition: none; } a.slip:hover { transform: none; } }
 .slip small { display: inline-block; font: 400 15px var(--cjk); letter-spacing: .15em; margin-top: 14px; color: var(--ink-2); }
 .home h1 { font: 400 34px/1.2 var(--serif); margin: 4px 0 8px; }
 .home .lede { color: var(--ink-2); margin: 0 0 30px; max-width: 34em; }

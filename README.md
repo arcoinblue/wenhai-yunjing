@@ -80,3 +80,18 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
 - `fonts/WenhaiSerif-*.woff2`: Latin, IPA and Cyrillic text face, a subset of Charis 7.000 by SIL Global, renamed as the SIL Open Font License requires for modified versions (see `fonts/Charis-OFL.txt`)
 - `fonts/NotoSerifTangut.woff2`: Noto Serif Tangut, all Tangut characters (SIL Open Font License 1.1)
 - `fonts/BabelStoneTangutWenhai.ttf`: BabelStone Tangut Wenhai v1.002 by Andrew West, unmodified (SIL Open Font License 1.1, see `fonts/BabelStoneTangutWenhai-OFL.txt`)
+
+## xoj mjun (`b/`): the Ryukyuan side
+
+The 文海 slip on the home page turns over on hover and opens **xoj mjun** (`b/`), the site's other side for the
+Ryukyuan languages; its own slip (海文) leads back.
+
+- **Noun accent groups** (`b/accent.html`): for each lect, the accent groups of nouns of up to 3 syllables and
+  4 morae by word length (σ × μ), every noun in each group with its series tag (A / B / C, from UniCog and 類別語彙),
+  and the guess of which series are merged or kept apart, overall and per proto shape. From 琉球諸語語彙集成（二次付き）3.7;
+  sources with fewer than 100 nouns are left out. Views: **Sources** (the guess for every source), **Map** (lects
+  coloured by system or by one pair's verdict; approximate points from `tools/ryukyu_places.tsv`; coastlines from
+  Global Map Japan 1:1,000,000, GSI), **Find a noun** (kana, romanization or gloss across all lects; a row opens the
+  word in its group). Links: `b/accent.html#l=<lect>&s=<source>&len=<σ>-<μ>`, `#view=map`, `#view=find&q=…`.
+- Data: `b/data/accent/` built by `tools/build_accent.py` from the analysis HTML (琉球諸語_名詞アクセント系列対応_3_7.html);
+  `b/data/ryukyu-land.json` by `tools/build_ryukyu_map.py`.

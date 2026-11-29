@@ -1,0 +1,25 @@
+/* xoj mjun (b/): the other side of the Wenhai site. Same paper, ink and hairlines (../site.css);
+   the home page is the Wenhai's mirrored, and the series A / B / C get the only strong colours,
+   in printers' inks: 朱 vermilion, 藍 indigo, 緑 green, and their mixes. */
+.side-b {
+  --jp: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", var(--cjk);
+  --sA: #b3361f; --sB: #2b5797; --sC: #2e6b39;
+  --sAB: #6c4a8c; --sAC: #98680f; --sBC: #1f6f74; --sABC: #5b5852;
+}
+
+/* home: the Wenhai's cover turned over — slip on the right */
+.side-b.home .home-in { grid-template-columns: 1fr auto; }
+.side-b.home .home-in > .slip { order: 2; }
+.side-b.home h1 { font-style: italic; }
+@media (max-width: 640px) {
+  .side-b.home .home-in { grid-template-columns: 1fr; }
+  .side-b.home .home-in > .slip { order: 0; }
+}
+
+/* header: brand + a way back to the Wenhai */
+.side-b .site .brand .zh { font-family: var(--cjk); }
+.side-b .site .brand .en { font-style: italic; }
+.other-side { margin-left: auto; align-self: center; font: 600 var(--fs-s) var(--cjk); color: var(--ink-2);
+  border: 1px solid var(--hair); border-radius: var(--r); padding: 3px 9px; white-space: nowrap; }
+.other-side:hover { color: var(--ink); border-color: var(--ink-3); text-decoration: none; }
+@media (max-width: 900px) { .other-side { height: auto; } }
