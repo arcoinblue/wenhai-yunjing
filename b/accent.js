@@ -5,6 +5,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = n => Number(n).toLocaleString('en');
+  const DV = '2';   // data version: bump when b/data/accent is rebuilt, so browsers fetch the new files
   const LO = ['A', 'B', 'C', 'AB', 'AC', 'BC', 'ABC'];
   const PAIRS = ['A–B', 'A–C', 'B–C'];
   let IDX = null; const cache = new Map();
@@ -169,7 +170,7 @@
       <select id="findIn"><option value="any">form or gloss</option><option value="form">form</option><option value="gloss">gloss</option></select>
       <label class="ex"><input type="checkbox" id="findEx"> whole</label></div><div id="findOut"><p class="muted">${WORDS ? '' : 'Loading the word list…'}</p></div>`;
     if (!WORDS) {
-      WORDS = await fetch('data/accent/words.json').then(r => r.json());
+      WORDS = await fetch('data/accent/words.json?v=' + DV).then(r => r.json());
       WORDS.w.forEach(x => { x.push(kata(x[0]), fold(x[1]), x[2]); });
     }
     const go = () => { st.q = $('#findQ').value.trim(); writeHash(); results(); };
@@ -234,7 +235,7 @@
   }
 
   async function lectData(code) {
-    if (!cache.has(code)) cache.set(code, fetch(`data/accent/${code}.json`).then(r => r.json()));
+    if (!cache.has(code)) cache.set(code, fetch(`data/accent/${code}.json?v=${DV}`).then(r => r.json()));
     return cache.get(code);
   }
 
@@ -315,5 +316,5 @@
     if (!st.hl) $('#accMain').scrollTop = 0;
   }
   window.addEventListener('hashchange', route);
-  fetch('data/accent/index.json').then(r => r.json()).then(d => { IDX = d; sidebar(); route(); });
+  fetch('data/accent/index.json?v=' + DV).then(r => r.json()).then(d => { IDX = d; sidebar(); route(); });
 })();
