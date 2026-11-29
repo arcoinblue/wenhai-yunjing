@@ -188,7 +188,7 @@ h4.ph .n { font-size: var(--fs-s); margin-left: 6px; }
 .pd { fill: var(--ink); } .pd.q { fill: #8d8982; fill-opacity: 1; }
 .pm { fill: var(--white); } .pm.q { fill: var(--white); stroke-dasharray: 2 1.5; }
 .pu { fill: #d8d5ce; } .pn { fill: none; stroke: #b9b5ad !important; }
-.mapkey { position: absolute; left: 10px; bottom: 10px; display: grid; gap: 2px; padding: 6px 10px; background: rgba(253, 253, 251, .92);
+.mapkey { position: absolute; left: 10px; bottom: 10px; display: grid; gap: 2px; padding: 6px 10px; background: rgba(248, 250, 253, .92);
   border: 1px solid var(--hair); font-size: var(--fs-xs); }
 .mapkey span { display: flex; align-items: center; gap: 6px; }
 .mapkey svg { width: 13px; height: 13px; overflow: visible; }
