@@ -116,6 +116,7 @@ function fromHash() {
   $('#chartSel').value = c;
   render();
   showPanel();
+  if (p.get('pos')) openPage(p.get('pos'));     // tables.html#pos=05.131 opens that Wenhai page (from other pages)
 }
 function setHash() {
   const p = new URLSearchParams({ c: cur });
@@ -487,4 +488,7 @@ function turnPage(d) {
   const i = PAGES.indexOf(PV.page) + d;
   if (i >= 0 && i < PAGES.length) showPage(PAGES[i]);
 }
-function closePage() { $('#pageView').hidden = true; document.body.classList.remove('pv-open'); $('#pvImg').removeAttribute('src'); }
+function closePage() {
+  $('#pageView').hidden = true; document.body.classList.remove('pv-open'); $('#pvImg').removeAttribute('src');
+  if (/(^#|&)pos=/.test(location.hash)) setHash();
+}
