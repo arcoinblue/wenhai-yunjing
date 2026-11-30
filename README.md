@@ -123,7 +123,8 @@ Ryukyuan languages; its own slip (海文) leads back.
 ## Side C (`c/`): Tibetan verb stems
 
 A door at the foot of the home page (below the contents, reached by scrolling) opens **side C** (`c/`), printed in
-reverse on dark paper with a gold accent; its slip is the 文海 slip mirrored and leads back.
+reverse on dark paper with a gold accent; its slip is the 文海 slip mirrored and leads back. A light switch
+(`c/light.js`, top right) turns side C onto light paper; the choice is remembered.
 
 - **Verb stems** (`c/verbs.html`): Classical Tibetan verbs looked up by any stem (present, past, future, imperative)
   in Wylie or Tibetan script. Each verb page puts the stems from every source side by side with Tibetan script and
