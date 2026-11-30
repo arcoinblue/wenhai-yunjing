@@ -43,6 +43,7 @@ async function init(){
   for (const [b,w] of Object.entries(idx.bo)) { BO2W[b]=w; W2BO[w]=b; }
   try { $('#optBo').checked = localStorage.getItem('tv-bo') !== '0'; } catch(e) {}
   applyBo();
+  renderBrowse(0);
   route();
 }
 function applyBo(){ document.body.classList.toggle('hide-bo', !$('#optBo').checked); }
@@ -143,7 +144,7 @@ function detail(r, uni){
           h += `<tr><td class="g">${d.g!==last?`<abbr title="${esc(GROUPS[d.g]||'')}">${d.g}</abbr>`:''}</td><td class="d">${codes}</td><td class="ipa">${esc(d.f)}</td></tr>`;
           last=d.g;
         }
-        h += `</tbody></table><p class="note">Dialect forms only; CDTD’s glosses and quoted dictionary citations are not reproduced. Codes like cEA / ncA are CDTD’s verb classes; see <a href="#/about">Sources</a> or the CDTD short guide, p. 118.</p>`;
+        h += `</tbody></table><p class="note">Dialect forms only; CDTD’s glosses and quoted dictionary citations are not reproduced. Codes like cEA / ncA are CDTD’s verb classes; see <a href="#" data-open="srcs">Sources</a> or the CDTD short guide, p. 118.</p>`;
       }
       return h + '</div>';
     }
@@ -162,6 +163,7 @@ async function showLemma(id, hitKey, others){
   if (!meta){ $('#view').innerHTML = `<div class="card">No entry “${esc(id)}”.</div>`; return; }
   $('#view').innerHTML = '<p class="loading">Loading…</p>';
   const {L, uni} = await getLemma(id);
+  curLemma = id; if (meta.root!==browseRoot || $('#browse').open) renderBrowse(meta.root);
   const bo = boOf(id, uni);
   let h = '';
   if (hitKey && hitKey !== id){
@@ -215,39 +217,49 @@ async function showQuery(q){
   $('#view').innerHTML = h;
 }
 
-function showBrowse(root){
-  root = root==null || root==='' ? 0 : +root;
-  let h = `<div class="letters">${ROOTS.map((c,i)=>`<a href="#/browse/${i}" class="${i===root?'on':''}">${c}</a>`).join('')}</div><div class="card"><div class="list">`;
-  for (const m of LEMMA.values()) if (m.root===root)
-    h += `<a href="#/v/${encodeURIComponent(m.id)}">${esc(m.id)} <span class="tok-bo">${esc(W2BO[m.id]||'')}</span> <span class="g">${esc((m.gloss||'').slice(0,40))}</span></a>`;
-  $('#view').innerHTML = h + '</div></div>';
-  document.title = 'Browse · Tibetan verbs · side C';
+/* ---------- browse + sources: panels in the left column ---------- */
+let browseRoot = 0, curLemma = null;
+function renderBrowse(root){
+  if (root!=null && root!=='') browseRoot = +root;
+  $('#letters').innerHTML = ROOTS.map((c,i)=>`<button type="button" data-root="${i}" class="${i===browseRoot?'on':''}" title="${i+1}">${c}</button>`).join('');
+  let h = '';
+  for (const m of LEMMA.values()) if (m.root===browseRoot)
+    h += `<a href="#/v/${encodeURIComponent(m.id)}"${m.id===curLemma?' aria-current="true"':''} title="${esc(m.gloss||'')}">${esc(m.id)} <span class="tok-bo">${esc(W2BO[m.id]||'')}</span></a>`;
+  $('#vlist').innerHTML = h || '<p class="muted">No verbs.</p>';
+  const cur = $('#vlist [aria-current]'); if (cur && $('#browse').open) cur.scrollIntoView({block:'nearest'});
 }
+$('#letters').addEventListener('click', e=>{ const b=e.target.closest('button[data-root]'); if (b) renderBrowse(b.dataset.root); });
+let srcsLoaded = false;
+async function loadSources(){
+  if (srcsLoaded) return; srcsLoaded = true;
+  try { $('#srcsBody').innerHTML = await fetch('about.html').then(r=>r.text()); }
+  catch(e){ srcsLoaded = false; $('#srcsBody').innerHTML = '<p>Could not load the sources.</p>'; }
+}
+$('#srcs').addEventListener('toggle', ()=>{ if ($('#srcs').open) loadSources(); });
+function openPanel(id){
+  const d = $('#'+id); d.open = true;
+  if (id==='srcs') loadSources();
+  d.scrollIntoView({block:'start', behavior:'smooth'});
+}
+document.addEventListener('click', e=>{ const a=e.target.closest('[data-open]'); if (a){ e.preventDefault(); openPanel(a.dataset.open); } });
 
 function showHome(){
   const n = LEMMA.size, k = KEYS.length;
+  curLemma = null;
   $('#view').innerHTML = `<div class="card"><p>Search ${n.toLocaleString()} verbs by any of ${k.toLocaleString()} attested stem forms. Type a form in Wylie (<a href="#/q/bklags">bklags</a>, <a href="#/q/btang">btang</a>, <a href="#/q/'khrud">'khrud</a>, <a href="#/q/zos">zos</a>) or Tibetan script (<a href="#/q/${encodeURIComponent('བསྒྲུབས')}">བསྒྲུབས</a>), or an English word to search the glosses.</p>
-  <p class="note">Each verb page gathers the four stems from every source, with Tibetan script, source sigla, CDTD dialect forms and the full source entries.</p></div>`;
-  document.title = 'Tibetan Verb Stems';
-}
-
-async function showAbout(){
-  const r = await fetch('about.html').then(r=>r.text());
-  $('#view').innerHTML = `<div class="card srcs">${r}</div>`;
-  document.title = 'Sources · Tibetan verbs · side C';
+  <p class="note">Each verb page gathers the four stems from every source, with Tibetan script, source sigla, CDTD dialect forms and the full source entries. Turn on <b>Lhasa homophones</b> to find forms that sound like a Wylie syllable (<a href="#/h/cod">cod</a>). <a href="#" data-open="browse">Browse by root letter</a> and <a href="#" data-open="srcs">Sources</a> are in the left column.</p></div>`;
+  document.title = 'Tibetan verbs · side C';
 }
 
 function route(){
   const h = decodeURIComponent(location.hash.replace(/^#\/?/,''));
   $('#sugg').hidden = true;
   const [p, a, b] = (()=>{ const i=h.indexOf('/'); if(i<0) return [h]; const rest=h.slice(i+1); const j=rest.indexOf('/'); return j<0?[h.slice(0,i),rest]:[h.slice(0,i),rest.slice(0,j),rest.slice(j+1)]; })();
-  const cur = p==='browse' ? 'browse' : p==='about' ? 'about' : 'search';
-  document.querySelectorAll('[data-nav]').forEach(x=>{ if (x.dataset.nav===cur) x.setAttribute('aria-current','page'); else x.removeAttribute('aria-current'); });
   if (p==='v') return showLemma(a, b ? norm(b) : null);
   if (p==='q') return showQuery(a);
   if (p==='h'){ if(!$('#optHomo').checked){ $('#optHomo').checked=true; applyHomo(); } return showHomo(a); }
-  if (p==='browse') return showBrowse(a);
-  if (p==='about') return showAbout();
+  if (p==='browse'){ renderBrowse(a); openPanel('browse'); }
+  if (p==='about') openPanel('srcs');
   showHome();
 }
 
@@ -403,8 +415,8 @@ function applyHomo(){
   const on = $('#optHomo').checked;
   document.body.classList.toggle('homo-on', on);
   $('#optToneL').hidden = !on;
-  $('#q').placeholder = on ? 'One Wylie syllable: cod, kyab, sgrub, bstan…' : "Wylie or Tibetan: bklags, btang, 'khrud, བཀླགས…";
-  $('#hint').textContent = on ? 'Finds every verb form spelled differently that would sound the same in Lhasa Tibetan (e.g. cod → gcod, bcod, dpyod, spyod).' : 'Any stem works (present, past, future, imperative). English words search the glosses.';
+  $('#q').placeholder = on ? 'One Wylie syllable: cod, kyab…' : 'bklags, btang, བཀླགས…';
+  $('#hint').textContent = on ? 'Finds every verb form spelled differently that would sound the same in Lhasa Tibetan (cod → gcod, dpyod, spyod…).' : 'Any stem works (present, past, future, imperative). English words search the glosses.';
 }
 
 /* ---------- suggestions ---------- */

@@ -1,30 +1,40 @@
 /* Tibetan verb stems (c/verbs.html), on the Wenhai base (../site.css) with the side C palette (c.css). */
-.verbs-page { min-height: 100%; }
 .bo { font-family: var(--bo); font-size: 1.15em; line-height: 1.7; }
-.vwrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+.verbs-page .page.split { grid-template-columns: 290px minmax(0, 1fr); }
+.verbs-page .page.split > main { padding: 18px 28px 60px; }
 
-/* search */
-#sform { margin: 26px 0 8px; position: relative; }
-.sbox { display: flex; gap: 8px; }
-#q { flex: 1; font: 19px/1.3 var(--serif); padding: 9px 12px; border: 1px solid var(--hair); border-radius: var(--r);
+/* left column: search, options, browse, sources */
+#sform { position: relative; margin: 0 0 6px; }
+.sbox { display: flex; gap: 6px; }
+#q { flex: 1; min-width: 0; font: 17px/1.3 var(--serif); padding: 6px 9px; border: 1px solid var(--hair); border-radius: var(--r);
   background: var(--white); color: var(--ink); outline: none; }
 #q:focus { border-color: var(--line); }
-.sbox .btn { padding: 0 18px; font-size: var(--fs); }
-.side-c .btn.pri { background: var(--accent); border-color: var(--accent); color: #14120d; }
-.opts-row { display: flex; gap: 6px 18px; align-items: center; flex-wrap: wrap; margin-top: 9px; font-size: var(--fs-s); color: var(--ink-2); }
-.opts-row input { accent-color: var(--accent); margin: 0 5px 0 0; vertical-align: -1px; }
-.opts-row .homo { color: var(--accent); }
-#optToneL { display: inline-flex; gap: 12px; flex-wrap: wrap; }
-#optToneL[hidden] { display: none; }
 body.homo-on #q { border-color: var(--accent); }
-.sugg { position: absolute; z-index: 5; left: 0; right: 96px; top: 46px; margin: 0; padding: 4px 0; list-style: none;
-  background: var(--white); border: 1px solid var(--line); box-shadow: 3px 3px 0 rgba(0,0,0,.35); max-height: 340px; overflow: auto; }
-.sugg li { padding: 5px 12px; cursor: pointer; display: flex; gap: 12px; align-items: baseline; }
+.side-c .btn.pri { background: var(--accent); border-color: var(--accent); }
+.controls .opts input { accent-color: var(--accent); }
+#optToneL { padding-left: 20px; }
+#optToneL .side-note { margin: 2px 0 1px; }
+.sugg { position: absolute; z-index: 5; left: 0; right: 0; top: 38px; margin: 0; padding: 4px 0; list-style: none;
+  background: var(--white); border: 1px solid var(--line); box-shadow: 3px 3px 0 rgba(0,0,0,.25); max-height: 320px; overflow: auto; }
+.sugg li { padding: 4px 10px; cursor: pointer; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
 .sugg li.on, .sugg li:hover { background: var(--fill); }
 .sugg .k { font-weight: 600; }
-.sugg .r { font-size: var(--fs-xs); color: var(--ink-2); }
+.sugg .r { font-size: var(--fs-xs); color: var(--ink-2); flex-basis: 100%; }
+.about .letters { display: flex; flex-wrap: wrap; gap: 3px; margin: 8px 0 6px; }
+.about .letters button { font: 1rem/1.5 var(--bo); padding: 0 5px; min-width: 26px; border: 1px solid var(--hair); border-radius: var(--r);
+  background: var(--white); color: var(--ink); cursor: pointer; }
+.about .letters button:hover { border-color: var(--ink-3); }
+.about .letters button.on { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.vlist { max-height: 46vh; overflow-y: auto; border-top: 1px solid var(--hair-2); font-size: var(--fs-s); }
+.vlist a { display: block; padding: 1px 4px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vlist a:hover { background: var(--fill); text-decoration: none; }
+.vlist a[aria-current] { background: var(--wash); color: var(--ink); }
+.about .srcs { font-size: var(--fs-xs); }
+.srcs h2 { font: 600 var(--fs-s)/1.3 var(--serif); color: var(--ink); margin: 10px 0 4px; }
+.srcs h3 { font: 600 var(--fs-xs)/1.3 var(--serif); color: var(--ink); margin: 12px 0 2px; }
+.srcs p { margin: 4px 0; }
 
-#view { margin: 20px 0 36px; }
+#view { min-width: 0; }
 .card { background: var(--white); border: 1px solid var(--hair); padding: 16px 20px; margin-bottom: 14px; }
 h1.lemma { font: 600 30px/1.2 var(--serif); margin: 0; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
 h1.lemma .bo { font-size: 1.35em; font-weight: 400; color: var(--accent); }
@@ -72,16 +82,8 @@ details.src .body { padding: 2px 16px 12px; border-top: 1px solid var(--hair-2);
 .ipa { font-family: var(--ipa); }
 
 /* lists */
-.list { columns: 3 200px; }
-.list a { display: block; padding: 2px 0; color: var(--ink); }
-.list a:hover { color: var(--accent); text-decoration: none; }
-.list .g { color: var(--ink-3); font-size: var(--fs-s); }
 .results .row { padding: 8px 0; border-bottom: 1px solid var(--hair-2); display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
 .results .row .r { font-size: var(--fs-s); color: var(--ink-2); }
-.letters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.letters a { font-family: var(--bo); font-size: 1.2rem; padding: 1px 9px; border: 1px solid var(--hair); border-radius: var(--r); background: var(--white); color: var(--ink); }
-.letters a:hover { border-color: var(--ink-3); text-decoration: none; }
-.letters a.on { background: var(--accent); color: #14120d; border-color: var(--accent); }
 
 /* homophones */
 .hres .row { display: grid; grid-template-columns: minmax(140px, 220px) 1fr; gap: 4px 16px; padding: 9px 0; border-bottom: 1px solid var(--hair-2); align-items: baseline; }
@@ -96,16 +98,12 @@ details.src .body { padding: 2px 16px 12px; border-top: 1px solid var(--hair-2);
 .parsed { font-size: var(--fs-s); color: var(--ink-2); margin: 0 0 6px; }
 .parsed b { color: var(--ink); }
 
-.srcs h2 { margin-top: 0; }
-.srcs h3 { font: 600 var(--fs)/1.3 var(--serif); margin: 18px 0 4px; }
 .srcs p { margin: 4px 0; }
-.foot { font-size: var(--fs-xs); color: var(--ink-3); padding-bottom: 30px; }
 .loading { color: var(--ink-2); }
 @media (max-width: 640px) {
-  .vwrap { padding: 0 12px; }
   .vkv { grid-template-columns: 1fr; }
   .para td.src { white-space: normal; }
-  .sugg { right: 0; }
+  .vlist { max-height: 40vh; }
   h1.lemma { font-size: 25px; }
   .hres .row { grid-template-columns: 1fr; }
 }
