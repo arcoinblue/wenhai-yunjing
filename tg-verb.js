@@ -48,7 +48,11 @@
   // light verbs: a noun or verb + “do” is one predicate (§19.5.6)
   const LV = { '𘃡': 'LV', '𗉵': 'LV', '𗣬': 'LV[ʙ]' };
   // never a verb root: case markers and other nominal or clause clitics
-  const CLITIC = new Set([...'𗀔𗅁𗅉𗑠𗖌𗖵𗗂𗗙𗙼𗫂𗯴𗳒𗸒𘂤𘂧𘃞𘄢𘅍𘆄𘇂𘋩𘏚𘑶𘔼𘕿𘝨𗇋𗦇']);
+  const CLITIC = new Set([...'𗀔𗅁𗅉𗑠𗖌𗖵𗗂𗗙𗙼𗫂𗯴𗳒𗸒𘂤𘂧𘃞𘄢𘅍𘆄𘇂𘋩𘏚𘑶𘔼𘕿𘝨𗇋𗦇𗏣']);
+  // copulas and existential verbs are predicates even with no affix (§19.2, §19.4)
+  const COPEX = { '𘟂': 'COP', '𗅔': 'NEG.COP', '𗿷': 'EX.V', '𗁁': 'EX.V', '𘟣': 'EX.V', '𘂬': 'EX.V.on', '𗋐': 'EX.V.in', '𗤋': 'NEG.EX.V' };
+  // auxiliaries after the (non-finite) root take the person suffixes: “go₁ … can-12PL” (§19.5.5)
+  const AUX = { '𗩱': 'can', '𗧠': 'want' };
   // what may follow a verb complex and shows that a weak suffix belongs to it: the quotative “say”, the
   // verbal enclitics (§25.1.6–8) and the clause-linking “then”, “when” (§17)
   const AFTER = new Set([...'𘘣𘃞𘄢𗗂𘉒𗌭𘅍𘝨𘓁']);
@@ -85,6 +89,7 @@
       // light verb is the root itself (“what do-FUT”)
       const rt = [j]; let k = j + 1;
       if (one(k) && LV[one(k)]) { if (pre.length) rt.push(k++); else return null; }
+      const aux = one(k) && AUX[one(k)] && !AUX[T[j]] ? k++ : -1;
       // suffixes, in template order
       const suf = []; let ls = 5, strong = false;
       for (; one(k) && SUF[one(k)]; k++) {
@@ -93,13 +98,13 @@
         if (s.weak && !weakOk(c, k)) break;
         suf.push(k); ls = s.slot; strong = true;
       }
-      if (!pre.length && !strong) return null;
+      if (!pre.length && !strong && !(COPEX[T[j]] && U[j].k === 'c' && aux < 0)) return null;
       // the concessive ljɨ̣¹- standing first is mostly the clitic “also, even” of the word before; as a preverb it
       // comes after another preverb or goes with the testimonial (§25.1.3)
       if (pre.length && PRE[one(pre[0])].conc && !suf.some(x => one(x) === '𗫶')) return null;
-      const ks = [...pre, ...rt, ...suf];
+      const ks = [...pre, ...rt, ...(aux >= 0 ? [aux] : []), ...suf];
       const m = ks.map(x => ({ s: U[x].s, e: U[x].e, k: U[x].k, ri: U[x].ri || 0,
-        role: pre.includes(x) ? 'p' : suf.includes(x) ? 's' : x === j ? 'r' : 'l' }));
+        role: pre.includes(x) ? 'p' : suf.includes(x) ? 's' : x === j ? 'r' : x === aux ? 'a' : 'l' }));
       return { u: { s: U[i].s, e: U[k - 1].e, k: 'v', m }, next: k };
     }
     function later(k, slot) { const c = one(k); return !!(c && SUF[c] && SUF[c].slot > slot && !SUF[c].weak); }
@@ -129,7 +134,7 @@
   }
 
   // ---- labels ------------------------------------------------------------------------------------------
-  function morphs(v, text) {
+  function morphs(v, text, after) {   // after: the unit that follows the block
     return v.m.map((x, n) => {
       const t = text(x), nx = v.m[n + 1] ? text(v.m[n + 1]) : '';
       if (x.role === 'p') {
@@ -137,10 +142,15 @@
         return { ...x, t, g: t === '𗈪' && nx === '𗉘' ? 'INTRG' : p.g, d: p.d };
       }
       if (x.role === 's') return { ...x, t, g: SUF[t].g, d: SUF[t].d };
-      if (x.role === 'l') return { ...x, t, g: LV[t], d: 'light verb “do”' };
+      if (x.role === 'l') return { ...x, t, g: LV[t], d: 'light verb “do” (§19.5.6)' };
+      if (x.role === 'e') {
+        const G = root.TGG, e = G && G.E[t], nx = v.m[n + 1] ? null : after;
+        return { ...x, t, g: e ? G.label(t, nx) : t, d: e ? `${e.d} (§${e.s})` : '', sep: e ? e.a : '=' };
+      }
+      if (x.role === 'a') return { ...x, t, d: 'auxiliary, after a non-finite verb (§19.5.5)' };
       return { ...x, t };
     });
   }
-  root.TGV = { group, force, morphs, PRE, SUF, LV, CLITIC };
+  root.TGV = { group, force, morphs, PRE, SUF, LV, CLITIC, COPEX, AUX };
   if (typeof module !== 'undefined') module.exports = root.TGV;
 })(typeof window !== 'undefined' ? window : globalThis);

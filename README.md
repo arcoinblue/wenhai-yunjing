@@ -54,6 +54,16 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   𘙌 preverb / 1DU, 𗉘 “this” / EXP, 𘓁 “also” / CONC, 𗈪 “one” / PFV:UP) are only read as affixes where the template
   allows it. On the grammar's own glossed examples (358 sentences) about 90% of the blocks match its analysis and
   about 88% of its verb complexes are found. Click a verb for its morphemes; split it up, or make a verb from a word.
+  Copulas and existential verbs (𘟂 COP, 𗿷 EX.V …) count as verbs on their own, and the auxiliaries 𗩱 “can”,
+  𗧠 “want” join the verb before its person suffix.
+  **Enclitics** (`tg-gram.js`, option *attach enclitics*): case markers (ERG, GEN/ANTIERG, ASSC, TERM, INS, COMP, REF,
+  CAUS), the locatives LOC SUPE SUBE INTESS DIR, TIME[ᴀ]/[ʙ], TOP, the plural, the nominalisers NMLS:A NMLS:N.A
+  NMLS:LOC and the sentence-final EXCLAM, INTRG.RTH, HYP lean on the word before them (a dotted rule:
+  `person-PL=ERG`, `PFV-V=NMLS:A=TOP`); APPROX, OVER and ORDN only after a numeral, HYP only after a verb. Which ones
+  attach follows the grammar's own glossing: 𗗙 =·jij¹ in 54 of 56 examples, but the postpositions 𗅁 ·u², 𗅉, 𘇂 and
+  the indefinite 𗖌 stand apart, so they keep their own block with their label. Pronouns, demonstratives,
+  interrogatives, quantifiers, conjunctions and numerals are listed too: the details panel gives what the grammar says
+  of each, with the section. On the grammar's examples 94% of the attached enclitics match its glossing.
 
 - **Character groups** (`groups.html`, provisional: generated automatically, not checked by hand): characters grouped by (1) sound, (2) character and (3) meaning. Sound is a
   gate after Gong Hwang-cherng's *Phonological Alternations in Tangut* (1988): the same initial, or voiced ~ voiceless
