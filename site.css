@@ -197,3 +197,20 @@ a.slip:hover { transform: rotateY(180deg); text-decoration: none; box-shadow: -3
   .slip { writing-mode: horizontal-tb; justify-self: start; font-size: 32px; padding: 12px 18px; margin-bottom: 20px; }
   .slip small { margin: 0 0 0 10px; }
 }
+
+/* ------------------------------------------------- the door to side C ---- */
+/* Below the front page's contents: a door drawn in the slip's double rule; it opens on hover onto side C's dark paper. */
+.threshold { display: flex; justify-content: center; padding: 58vh 0 14vh; }
+.door { position: relative; display: block; width: 92px; height: 164px; border: 2px solid var(--line); border-bottom-width: 5px;
+  background: #13151b; perspective: 700px; }
+.door::before { content: ""; position: absolute; inset: 5px; border: 1px solid #3a3d45;
+  background: radial-gradient(ellipse at 50% 100%, rgba(214, 165, 72, .28), transparent 70%); }
+.door-leaf { position: absolute; inset: 4px; background: var(--white); border: 1px solid var(--line);
+  transform-origin: left center; transition: transform .7s cubic-bezier(.3, .7, .3, 1); backface-visibility: hidden; }
+.door-leaf::before, .door-leaf::after { content: ""; position: absolute; left: 11px; right: 11px; border: 1px solid var(--hair); }
+.door-leaf::before { top: 12px; height: 52px; }
+.door-leaf::after { bottom: 12px; height: 62px; }
+.door-leaf .knob { position: absolute; right: 9px; top: 52%; width: 7px; height: 7px; border: 1px solid var(--line); border-radius: 50%; }
+.door:hover .door-leaf, .door:focus-visible .door-leaf { transform: rotateY(-72deg); }
+.door:hover { text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .door-leaf { transition: none; } }

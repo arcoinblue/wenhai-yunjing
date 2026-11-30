@@ -119,3 +119,22 @@ Ryukyuan languages; its own slip (海文) leads back.
   (tabs '1-4 filtered', '1-4 compounds 2+2', '1-4', and 'Class reflexes', whose green and yellow reflex cells mark
   the regular reflexes and the classes whose regular reflex is unknown). Rebuild after changing the sheet, and bump
   `DV` in `b/classes.js`.
+
+## Side C (`c/`): Tibetan verb stems
+
+A door at the foot of the home page (below the contents, reached by scrolling) opens **side C** (`c/`), printed in
+reverse on dark paper with a gold accent; its slip is the 文海 slip mirrored and leads back.
+
+- **Verb stems** (`c/verbs.html`): Classical Tibetan verbs looked up by any stem (present, past, future, imperative)
+  in Wylie or Tibetan script. Each verb page puts the stems from every source side by side with Tibetan script and
+  source sigla, then the full source entries. Sources: Hill's Verbinator, Hopkins Tenses 2015, bod rgya tshig mdzod
+  chen mo, Dag yig gsar bsgrigs, Negi, Bialek, LIM Verb Valency (from the TibetanDictionary MDX build of
+  christiansteinert/tibetan-dictionary); CDTD Vol. 2 (Written Tibetan stem sets and dialect forms only); Coblin 1976
+  (appendix, from OCR); Jacques 2012 (verb tables). Details on the Sources page (`c/about.html`).
+- **Lhasa homophones**: with the toggle on, one Wylie syllable finds every verb form that would sound the same in Lhasa
+  (cod → gcod, dpyod, spyod, skyod, mchod), then looser matches (tone, vowel fronting, coda). Readings are rule-based
+  (`c/tools/lhasa.py`, ported in `c/verbs.js`).
+- Links: `c/verbs.html#/q/<form>`, `#/v/<verb>`, `#/h/<syllable>`, `#/browse/<root>`, `#/about`.
+- Data: `c/data/index.json` (form index, lemma list, Lhasa readings) and `c/data/l/NN.json` (64 shards), built by the
+  scripts in `c/tools/` (`split_sources.py` → `extract.py`, `cdtd_text.py` → `cdtd_parse.py`, `coblin_parse.py`,
+  `merge.py`). Tibetan font: Noto Serif Tibetan (SIL OFL, `c/fonts/`).

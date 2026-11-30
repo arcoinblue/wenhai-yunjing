@@ -1,0 +1,33 @@
+/* Side C (c/): Tibetan verb stems, behind the door at the foot of the Wenhai's front page.
+   Printed in reverse, like gold ink on the dark blue-black paper of Tibetan manuscripts:
+   the palette below overrides ../site.css; the one accent is gold. */
+@font-face { font-family: "Tibetan Local"; font-weight: 400; font-display: swap;
+  src: url("fonts/noto-serif-tibetan-tibetan-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Tibetan Local"; font-weight: 600; font-display: swap;
+  src: url("fonts/noto-serif-tibetan-tibetan-600-normal.woff2") format("woff2"); }
+
+.side-c {
+  color-scheme: dark;
+  --bo: "Tibetan Local", "Noto Serif Tibetan", "Kailasa", "Microsoft Himalaya", "Jomolhari", serif;
+  --paper: #13151b; --white: #1a1d24;
+  --ink: #e6e2d8; --ink-2: #a8a397; --ink-3: #6f6b63;
+  --line: #cfc8b6; --hair: #333741; --hair-2: #252830; --fill: #1f2229; --empty: #4a4e57;
+  --accent: #d6a548; --accent-2: #f0c46c; --wash: #3a3120;
+  --ok: #8fbf86; --ok-wash: #1f2b20; --warn: #d8b25a; --warn-wash: #2e2818; --bad: #e0806a; --bad-wash: #321f1b;
+}
+.side-c ::selection { background: var(--wash); }
+
+/* the logo seen from the other side: the slip's characters mirrored */
+.side-c .mir { display: inline-block; transform: scaleX(-1); }
+.side-c .slip { background: var(--white); color: var(--ink); border-color: var(--line); outline-color: var(--line); }
+.side-c a.slip:hover { box-shadow: -3px 3px 0 rgba(0, 0, 0, .4); }
+.side-c.home h1 { font-style: normal; }
+.side-c.home h1 .bo { font-family: var(--bo); font-size: .8em; color: var(--accent); margin-left: 12px; }
+.side-c .contents .t .zh { font-family: var(--bo); }
+
+/* header */
+.side-c .site .brand .zh { font-family: var(--cjk); }
+.side-c .site .brand .en { font-style: normal; }
+.other-side { margin-left: auto; align-self: center; font: 600 var(--fs-s) var(--cjk); color: var(--ink-2);
+  border: 1px solid var(--hair); border-radius: var(--r); padding: 3px 9px; white-space: nowrap; }
+.other-side:hover { color: var(--ink); border-color: var(--ink-3); text-decoration: none; }
