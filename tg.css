@@ -163,6 +163,12 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 .dverb td.n { font-size: var(--fs-xs); white-space: nowrap; }
 .dverb tr.cur td { background: var(--fill); }
 .dinv { margin: 0 0 6px; font-size: var(--fs-s); }
+/* phrases: a word and its enclitics, a dotted rule */
+.pp .wg { border-top: 2px dotted var(--ink-2); }
+.pp.sel .wg { border-top-color: var(--accent); }
+.pp .pch.aff .t, .pp .pch.aff .g { color: var(--ink-2); }
+.pw1.pp { border-bottom: 2px dotted var(--ink-2); }
+.dgram { margin: 4px 0 6px; font-size: var(--fs-s); }
 .parsed button:focus { outline: none; }
 .parsed button:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
 

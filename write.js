@@ -227,14 +227,20 @@
   // ---- parse view ------------------------------------------------------------------------------------------
   // The text is an array of code points A; units cover it in order:
   // { s, e, k: 'w' (dictionary word) | 'c' (one character) | 'v' (verb complex) | 'x' (anything not Tangut) | 'n' (line break), ri }.
-  // A verb complex (tg-verb.js) has its morphemes in m: [{ s, e, k: 'c' | 'w', ri, role: 'p' | 'r' | 'l' | 's' }].
+  // A verb complex (tg-verb.js) has its morphemes in m: [{ s, e, k: 'c' | 'w', ri, role: 'p' | 'r' | 'l' | 'a' | 's' | 'e' }];
+  // a phrase 'p' (tg-gram.js) is a word with the enclitics leaning on it: m [host 'h', enclitics 'e'].
   const isTg = c => S.byChar.has(c) || /[\u{17000}-\u{18AFF}\u{18D00}-\u{18D8F}]/u.test(c);
   const MAXW = Math.max(2, ...S.words.map(w => [...w.t].length));
   const CIRC = '①②③④⑤⑥⑦⑧⑨';
   let A = [], PU = [], psel = null, hist = [], pmore = {};
   const utext = u => A.slice(u.s, u.e).join('');
-  const isUnit = u => u && (u.k === 'w' || u.k === 'c' || u.k === 'v');
-  const verbs = U => ST.pverbs === false ? U : TGV.group(U, utext);
+  const isUnit = u => u && (u.k === 'w' || u.k === 'c' || u.k === 'v' || u.k === 'p');
+  const isBlock = u => u && (u.k === 'v' || u.k === 'p');
+  function grammar(U) {             // verb complexes, then enclitics onto the word before them
+    if (ST.pverbs !== false) U = TGV.group(U, utext);
+    if (ST.pclit !== false) U = TGG.attach(U, utext);
+    return U;
+  }
   function segRange(s, e, out) {            // longest dictionary word first
     for (let i = s; i < e;) {
       let n = ST.pwords === false ? 1 : Math.min(MAXW, e - i), done = false;
@@ -252,17 +258,17 @@
       else { while (j < A.length && A[j] !== '\n' && !isTg(A[j])) j++; out.push({ s: i, e: j, k: 'x' }); }
       i = j;
     }
-    return verbs(out);
+    return grammar(out);
   }
   const chain = (U, a, b) => U.length > 0 && U.every((u, i) => u.e > u.s && u.s === (i ? U[i - 1].e : a)) && U[U.length - 1].e === b;
   const validUnits = (U, n) => Array.isArray(U) && (U.length ? chain(U, 0, n) : n === 0) &&
-    U.every(u => u.k !== 'v' || (Array.isArray(u.m) && chain(u.m, u.s, u.e) && u.m.some(x => x.role === 'r')));
+    U.every(u => !isBlock(u) || (Array.isArray(u.m) && chain(u.m, u.s, u.e) && u.m.some(x => x.role === (u.k === 'v' ? 'r' : 'h'))));
   function savePU() {
     ST.ptext = A.join('');
-    ST.pu = PU.map(u => u.k === 'v' ? [u.s, u.e, 'v', 0, u.m.map(x => [x.s, x.e, x.k, x.ri || 0, x.role])] : [u.s, u.e, u.k, u.ri || 0]);
+    ST.pu = PU.map(u => isBlock(u) ? [u.s, u.e, u.k, 0, u.m.map(x => [x.s, x.e, x.k, x.ri || 0, x.role])] : [u.s, u.e, u.k, u.ri || 0]);
     save();
   }
-  const loadPU = P => Array.isArray(P) ? P.map(([s, e, k, ri, m]) => k === 'v' && Array.isArray(m)
+  const loadPU = P => Array.isArray(P) ? P.map(([s, e, k, ri, m]) => (k === 'v' || k === 'p') && Array.isArray(m)
     ? { s, e, k, m: m.map(([s, e, k, ri, role]) => ({ s, e, k, ri, role })) } : { s, e, k, ri }) : null;
   function setText(t, units = null) {
     A = [...(t || '').replace(/\r\n?/g, '\n')];
@@ -285,11 +291,14 @@
   const charGloss = (c, ri) => S.byChar.get(c) ? short(TG.meaningOf(c, ri, lang())) || '–' : 'not in the dictionary';
   const charRdg = (c, ri) => S.byChar.get(c) ? TG.readingOf(c, ri, ST.sys) || '–' : '?';
 
-  // ---- verb complexes ----------------------------------------------------------------------------------------
-  // the characters of a verb, one by one: { c, m (its morpheme), j (index in the verb), r, g, gram }
+  // ---- verb complexes and phrases ----------------------------------------------------------------------------------
+  const morphsOf = u => TGV.morphs(u, utext, PU[PU.indexOf(u) + 1]);
+  // a grammatical word standing alone: its label for the gloss line (tg-gram.js; lab: labels like TOP, REFL, INE)
+  const gramLab = (t, i) => { const e = TGG.E[t]; return e && e.lab ? TGG.label(t, PU[i + 1]) : null; };
+  // the characters of a verb or phrase, one by one: { c, m (its morpheme), j (index in the block), r, g, gram }
   function vChars(u) {
     const out = [];
-    TGV.morphs(u, utext).forEach(x => {
+    morphsOf(u).forEach(x => {
       const cs = [...x.t];
       cs.forEach((c, jj) => {
         const ri = x.k === 'w' ? riInWord(x.t, jj) : x.ri || 0;
@@ -299,11 +308,12 @@
     });
     return out;
   }
-  // Leipzig-style reading and gloss: PFV:IN-compose-CAUS, kjɨ¹-ɣjɨr¹-pʰji¹ (light verbs with =, compounds with .)
+  // Leipzig-style reading and gloss: PFV:IN-compose-CAUS, kjɨ¹-ɣjɨr¹-pʰji¹ (light verbs and enclitics with =,
+  // compounds with .); a phrase: person-PL=ERG
   function vLine(u) {
     let r = '', g = '', h = '';
-    TGV.morphs(u, utext).forEach((x, n) => {
-      const sep = !n ? '' : x.role === 'l' ? '=' : '-';
+    morphsOf(u).forEach((x, n) => {
+      const sep = !n ? '' : x.role === 'l' ? '=' : x.role === 'e' ? x.sep || '=' : '-';
       const xr = x.k === 'w' ? TG.readingOf(x.t, 0, ST.sys) || '–' : charRdg(x.t, x.ri || 0);
       const xg = x.g || (x.k === 'w' ? short(TG.meaningOf(x.t, 0, lang())) || '–' : charGloss(x.t, x.ri || 0)).replace(/\s+/g, '.');
       r += sep + xr; g += sep + xg; h += sep + (x.g ? `<span class="gram">${esc(xg)}</span>` : esc(xg));
@@ -313,7 +323,7 @@
 
   function drawParse() {
     const cgl = ST.pcgl !== false;
-    let h = '', nC = 0, nW = 0, nU = 0, nV = 0;
+    let h = '', nC = 0, nW = 0, nU = 0, nV = 0, nP = 0;
     PU.forEach((u, i) => {
       const t = utext(u), on = psel && !psel.ext && psel.u === i, onU = on && psel.j == null;
       if (u.k === 'n') { h += '<div class="pbr"></div>'; return; }
@@ -321,23 +331,25 @@
       if (u.k === 'c') {
         const ch = S.byChar.get(t), n = ch ? ch.reads.length : 0;
         nC++; if (!ch) nU++;
-        h += `<button type="button" class="pu pc1${onU ? ' sel' : ''}${ch ? '' : ' unk'}" data-i="${i}">` +
+        const gl = gramLab(t, i);
+        h += `<button type="button" class="pu pc1${onU ? ' sel' : ''}${ch ? '' : ' unk'}" data-i="${i}"${gl ? ` title="${esc(TGG.E[t].c + ': ' + TGG.E[t].d)}"` : ''}>` +
           (n > 1 ? `<span class="alt" title="Reading ${(u.ri || 0) + 1} of ${n}">${CIRC[u.ri || 0]}</span>` : '') +
-          `<span class="t">${esc(t)}</span><span class="r">${esc(charRdg(t, u.ri || 0))}</span><span class="g">${esc(charGloss(t, u.ri || 0))}</span></button>`;
+          `<span class="t">${esc(t)}</span><span class="r">${esc(charRdg(t, u.ri || 0))}</span><span class="g">${gl ? `<span class="gram">${esc(gl)}</span>` : esc(charGloss(t, u.ri || 0))}</span></button>`;
         return;
       }
-      if (u.k === 'v') {
-        const V = vChars(u), L = vLine(u);
-        nV++; nC += V.length;
+      if (isBlock(u)) {
+        const V = vChars(u), L = vLine(u), cls = u.k === 'v' ? 'pv' : 'pp', what = u.k === 'v' ? 'verb' : 'phrase';
+        if (u.k === 'v') nV++; else { nP++; if (u.m[0].k === 'w') nW++; }
+        nC += V.length;
         if (!cgl) {
-          h += `<button type="button" class="pu pc1 pw1 pv${onU ? ' sel' : ''}" data-i="${i}" title="Verb"><span class="t">${esc(t)}</span>` +
+          h += `<button type="button" class="pu pc1 pw1 ${cls}${onU ? ' sel' : ''}" data-i="${i}" title="This ${what}"><span class="t">${esc(t)}</span>` +
             `<span class="r">${esc(L.r)}</span><span class="g">${L.h}</span></button>`;
           return;
         }
-        h += `<div class="pu pw pv${onU ? ' sel' : ''}" data-i="${i}"><div class="pcs">` + V.map(x =>
-          `<button type="button" class="pch${x.gram ? ' aff' : ''}${x.m.role === 'r' || x.m.role === 'l' ? ' root' : ''}${on && psel.j === x.j ? ' sel' : ''}" data-i="${i}" data-j="${x.j}" title="${esc(x.gram ? x.m.d : 'This character')}">` +
+        h += `<div class="pu pw ${cls}${onU ? ' sel' : ''}" data-i="${i}"><div class="pcs">` + V.map(x =>
+          `<button type="button" class="pch${x.gram ? ' aff' : ''}${'rlah'.includes(x.m.role) ? ' root' : ''}${on && psel.j === x.j ? ' sel' : ''}" data-i="${i}" data-j="${x.j}" title="${esc(x.gram ? x.m.d : 'This character')}">` +
           `<span class="t">${esc(x.c)}</span><span class="r">${esc(x.r)}</span><span class="g">${x.gram ? `<span class="gram">${esc(x.g)}</span>` : esc(x.g)}</span></button>`).join('') +
-          `</div><button type="button" class="wg" data-i="${i}" title="This verb">${L.h}</button></div>`;
+          `</div><button type="button" class="wg" data-i="${i}" title="This ${what}">${L.h}</button></div>`;
         return;
       }
       const cs = [...t], wg = short(TG.meaningOf(t, 0, lang())) || '–';
@@ -354,13 +366,13 @@
       }).join('') + `</div><button type="button" class="wg" data-i="${i}" title="This word">${esc(wg)}</button></div>`;
     });
     $('#parsed').innerHTML = h || '<span class="empty">Paste Tangut text above. Words and characters will be laid out here with their readings and meanings.</span>';
-    $('#pcount').textContent = nC ? `${nC} character${nC === 1 ? '' : 's'} · ${nW} word${nW === 1 ? '' : 's'}${nV ? ` · ${nV} verb${nV === 1 ? '' : 's'}` : ''}${nU ? ` · ${nU} not in the dictionary` : ''}` : '';
+    $('#pcount').textContent = nC ? `${nC} character${nC === 1 ? '' : 's'} · ${nW} word${nW === 1 ? '' : 's'}${nV ? ` · ${nV} verb${nV === 1 ? '' : 's'}` : ''}${nP ? ` · ${nP} with enclitics` : ''}${nU ? ` · ${nU} not in the dictionary` : ''}` : '';
     // copyable lines, one line of text per line of input
     const lines = [[]];
     PU.forEach(u => { if (u.k === 'n') lines.push([]); else lines[lines.length - 1].push(u); });
     const tok = (u, f) => u.k === 'x' ? (/^\s+$/.test(utext(u)) ? '' : utext(u).trim()) : f(u);
-    const R = u => u.k === 'v' ? vLine(u).r : u.k === 'w' ? TG.readingOf(utext(u), 0, ST.sys) || '–' : charRdg(utext(u), u.ri || 0);
-    const G = u => u.k === 'v' ? vLine(u).g : u.k === 'w' ? short(TG.meaningOf(utext(u), 0, lang())) || '–' : charGloss(utext(u), u.ri || 0);
+    const R = u => isBlock(u) ? vLine(u).r : u.k === 'w' ? TG.readingOf(utext(u), 0, ST.sys) || '–' : charRdg(utext(u), u.ri || 0);
+    const G = u => isBlock(u) ? vLine(u).g : u.k === 'w' ? short(TG.meaningOf(utext(u), 0, lang())) || '–' : gramLab(utext(u), PU.indexOf(u)) || charGloss(utext(u), u.ri || 0);
     const line = (L, f, sep) => L.map(u => tok(u, f)).filter(Boolean).join(sep);
     setLines('#vParse', A.join(''), lines.map(L => line(L, R, ' ')).join('\n'), lines.map(L => line(L, G, ' · ')).join('\n'));
     detail();
@@ -419,14 +431,14 @@
       u = PU[psel.u];
       if (!isUnit(u)) { psel = null; return detail(); }
       t = utext(u);
-      if (psel.j != null && u.k === 'v') { const x = vChars(u)[psel.j]; if (!x) { psel.j = null; return detail(); } ri = x.ri; t = x.c; kind = 'c'; }
+      if (psel.j != null && isBlock(u)) { const x = vChars(u)[psel.j]; if (!x) { psel.j = null; return detail(); } ri = x.ri; t = x.c; kind = 'c'; }
       else if (psel.j != null) { ri = riInWord(t, psel.j); t = [...t][psel.j]; kind = 'c'; }
       else { kind = u.k; ri = u.ri || 0; }
     }
     const top = (hist.length ? '<button type="button" class="btn sm" data-a="back">← Back</button> ' : '') +
       (psel.ext ? '<span class="side-note dnote">not in your text</span>' : '') +
       '<button type="button" class="btn sm dclose" data-a="close" title="Close">×</button>';
-    el.innerHTML = `<div class="dtop">${top}</div>` + (kind === 'v' ? verbDet(u) : kind === 'w' ? wordDet(t, u) : charDet(t, u, ri));
+    el.innerHTML = `<div class="dtop">${top}</div>` + (kind === 'v' || kind === 'p' ? verbDet(u) : kind === 'w' ? wordDet(t, u) : charDet(t, u, ri));
     // fill in the rhyme-table links once known
     if (kind === 'c' && S.byChar.get(t)?.wh) cells().then(M => {
       const k = M.get(t), a = el.querySelector('[data-tab]'), p = el.querySelector('a.dpos');
@@ -438,9 +450,9 @@
   function actions(u) {
     if (!u) return '';
     const i = PU.indexOf(u);
-    if (u.k === 'v') return `<div class="dact"><button type="button" class="btn sm" data-a="unverb" title="Back to words and characters">Split up the verb</button></div>`;
-    const nx = PU[i + 1], canJoin = isUnit(nx) && nx.k !== 'v' && S.byWord.has(utext(u) + utext(nx));
-    const pv = PU[i - 1], canJoinP = isUnit(pv) && pv.k !== 'v' && S.byWord.has(utext(pv) + utext(u));
+    if (isBlock(u)) return `<div class="dact"><button type="button" class="btn sm" data-a="unverb" title="Back to words and characters">Split up the ${u.k === 'v' ? 'verb' : 'phrase'}</button></div>`;
+    const nx = PU[i + 1], canJoin = isUnit(nx) && !isBlock(nx) && S.byWord.has(utext(u) + utext(nx));
+    const pv = PU[i - 1], canJoinP = isUnit(pv) && !isBlock(pv) && S.byWord.has(utext(pv) + utext(u));
     const canVerb = !!TGV.force(PU, i, utext);
     return `<div class="dact">` +
       (u.k === 'w' ? `<button type="button" class="btn sm" data-a="split">Split into characters</button>` : '') +
@@ -457,42 +469,48 @@
       `<span class="t">${esc(x.w.t)}</span><span class="r">${esc(TG.readingOf(x.w.t, 0, ST.sys) || '')}</span><span class="g">${esc(short(lang() === 'zh' ? x.w.zh || x.w.en : x.w.en || x.w.zh))}</span></button>`).join('') + '</div>';
   }
   const sysRow = (lab, v, note = '') => v ? `<span class="dsys"><b>${lab}</b> <span class="ipa">${esc(v)}</span>${note ? ` <span class="side-note in">${note}</span>` : ''}</span>` : '';
+  // what the grammar says of a grammatical word (tg-gram.js), as a line under its readings
+  function gramNote(t) {
+    const e = TGG.entry(t);
+    if (!e) return '';
+    return `<div class="dgram"><span class="gram">${esc(e.g)}</span> <b>${esc(e.c)}</b>${e.d ? ` · ${esc(e.d)}` : ''}${e.s ? ` <span class="side-note in">§${esc(e.s)}</span>` : ''}</div>`;
+  }
   function wordDet(t, u) {
     const w = S.byWord.get(t), cs = [...t];
     const L1 = lang(), en = w?.en || '', zh = w?.zh || '';
     return `<div class="dh"><span class="dt dtw">${esc(t)}</span><div class="dinfo">
       <div class="dsyss">${sysRow('GHC', w?.g)}${sysRow('GX', w?.x)}${sysRow('Miyake', TG.readingOf(t, 0, 'miy').replace(/^[–.]+$/, ''), 'from the characters')}${sysRow('MB', TG.readingOf(t, 0, 'mb').replace(/^[–.]+$/, ''), 'from the characters')}</div>
-      <div class="dmean">${esc(L1 === 'zh' ? zh || en : en || zh)}</div>${(L1 === 'zh' ? en : zh) && en !== zh ? `<div class="dmean alt">${esc(L1 === 'zh' ? en : zh)}</div>` : ''}
+      <div class="dmean">${esc(L1 === 'zh' ? zh || en : en || zh)}</div>${(L1 === 'zh' ? en : zh) && en !== zh ? `<div class="dmean alt">${esc(L1 === 'zh' ? en : zh)}</div>` : ''}${gramNote(t)}
       </div></div>${actions(u)}
       <h3>Characters</h3><table class="dtab"><tbody>${cs.map((c, j) => {
         const ri = riInWord(t, j), ch = S.byChar.get(c);
         return `<tr><td>${chBtn(c)}</td><td class="ipa">${esc(ch ? TG.readingOf(c, ri, ST.sys) || '–' : '?')}</td><td class="mono code">${esc(ch?.code || '')}</td><td>${esc(ch ? TG.meaningOf(c, ri, L1) : 'not in the dictionary')}</td></tr>`;
       }).join('')}</tbody></table>${u ? coverList(u.s, u.e, u) : ''}`;
   }
-  const SLOT = { p: 'prefix', r: 'root', l: 'light verb', s: 'suffix' };
+  const SLOT = { p: 'prefix', r: 'root', l: 'light verb', a: 'auxiliary', s: 'suffix', h: 'host', e: 'enclitic' };
   function verbDet(u) {
-    const L1 = lang(), L = vLine(u), M = TGV.morphs(u, utext), V = vChars(u);
-    const rt = M.find(x => x.role === 'r'), rtm = rt ? TG.meaningOf(rt.t, rt.k === 'w' ? 0 : rt.ri || 0, L1) : '';
+    const L1 = lang(), L = vLine(u), M = morphsOf(u), V = vChars(u), isV = u.k === 'v';
+    const rt = M.find(x => x.role === 'r' || x.role === 'h'), rtm = rt ? TG.meaningOf(rt.t, rt.k === 'w' ? 0 : rt.ri || 0, L1) : '';
     let j = 0;
     const rows = M.map(x => {
       const n = [...x.t].length, cs = V.slice(j, j + n); j += n;
       const btns = [...x.t].map(c => chBtn(c)).join('');
       const what = x.g ? `<span class="gram">${esc(x.g)}</span> <span class="side-note in">${esc(x.d)}</span>`
         : esc(x.k === 'w' ? TG.meaningOf(x.t, 0, L1) : TG.meaningOf(x.t, x.ri || 0, L1)) + (x.k === 'w' ? ` <button type="button" class="btn sm" data-gow="${esc(x.t)}">word</button>` : '');
-      return `<tr class="${x.role === 'r' ? 'cur' : ''}"><td class="n">${SLOT[x.role]}</td><td>${btns}</td><td class="ipa">${esc(cs.map(v => v.r).join(x.k === 'w' ? '.' : ''))}</td><td>${what}</td></tr>`;
+      return `<tr class="${x.role === 'r' || x.role === 'h' ? 'cur' : ''}"><td class="n">${SLOT[x.role]}</td><td>${btns}</td><td class="ipa">${esc(cs.map(v => v.r).join(x.k === 'w' ? '.' : ''))}</td><td>${what}</td></tr>`;
     }).join('');
     return `<div class="dh"><span class="dt dtw">${esc(utext(u))}</span><div class="dinfo">
       <div class="dsyss"><span class="dsys"><b>${{ ghc: 'GHC', gx: 'GX', miy: 'Miyake', mb: 'MB' }[ST.sys]}</b> <span class="ipa">${esc(L.r)}</span></span></div>
-      <div class="dmean">${L.h}</div>${rtm ? `<div class="dmean alt">root: ${esc(rtm)}</div>` : ''}
+      <div class="dmean">${L.h}</div>${rtm ? `<div class="dmean alt">${isV ? 'root' : 'host'}: ${esc(rtm)}</div>` : ''}
       </div></div>${actions(u)}
-      <h3>Morphemes <span class="side-note in">the verbal template: preverb · negation · modal · root · person · future · inferential · testimonial</span></h3>
+      <h3>Morphemes <span class="side-note in">${isV ? 'the verbal template: preverb · negation · modal · root · person · future · inferential · testimonial' : 'a word and the enclitics that lean on it'}</span></h3>
       <table class="dtab dverb"><tbody>${rows}</tbody></table>
-      <p class="side-note">Found by the prefixes and suffixes of the verbal template (Beaudouin, <i>Grammar of Tangut</i>, ch. 21–27). A guess: check it, or split it up.</p>${coverList(u.s, u.e, u, u.m.filter(x => x.k === 'w'))}`;
+      <p class="side-note">${isV ? 'Found by the prefixes and suffixes of the verbal template (Beaudouin, <i>Grammar of Tangut</i>, ch. 21–27); copulas and existential verbs count as verbs on their own.' : 'Case markers, the topic, the plural and nominalisers lean on the word before them (Beaudouin, <i>Grammar of Tangut</i>, ch. 11–17); the noun phrase they mark may start earlier.'} A guess: check it, or split it up.</p>${coverList(u.s, u.e, u, u.m.filter(x => x.k === 'w'))}`;
   }
   function charDet(c, u, ri) {
     const ch = S.byChar.get(c), L1 = lang();
     if (!ch) return `<div class="dh"><span class="dt">${esc(c)}</span><div class="dinfo"><p class="muted">U+${c.codePointAt(0).toString(16).toUpperCase()} is not in the Tangut Character Dictionary.</p></div></div>${actions(u)}`;
-    const vx = u && u.k === 'v' && psel.j != null ? vChars(u)[psel.j] : null;
+    const vx = u && isBlock(u) && psel.j != null ? vChars(u)[psel.j] : null;
     const single = u && ((u.k === 'c' && psel.j == null) || (vx && vx.m.k === 'c'));
     const reads = ch.reads.length ? `<table class="dtab dreads"><thead><tr><th></th><th>GHC</th><th>GX</th><th>Miyake</th><th>Meaning</th>${single && ch.reads.length > 1 ? '<th></th>' : ''}</tr></thead><tbody>` +
       ch.reads.map((r, k) => `<tr class="${k === ri && ch.reads.length > 1 ? 'cur' : ''}"><td class="n">${ch.reads.length > 1 ? CIRC[k] : ''}</td><td class="ipa">${esc(r[0])}</td><td class="ipa">${esc(r[1])}</td><td class="ipa">${esc(r[2])}</td>` +
@@ -521,8 +539,8 @@
     const W = WITH.get(c) || [];
     const words = W.length ? `<h3>Words with <span class="tg">${esc(c)}</span> <span class="side-note in">${W.length}</span></h3><div class="dws">${more('w:' + c, W.slice().sort((a, b) => a.t.length - b.t.length), 30, wordBtn)}</div>` : '';
     const p0 = u ? u.s + (psel.j || 0) : 0;
-    const inV = vx ? `<p class="dinv">In the verb <button type="button" class="btn sm" data-a="upverb"><span class="tg">${esc(utext(u))}</span></button> as the ${SLOT[vx.m.role]}${vx.gram ? `: <span class="gram">${esc(vx.g)}</span> <span class="side-note in">${esc(vx.m.d)}</span>` : ''}</p>` : '';
-    return `<div class="dh"><span class="dt">${esc(c)}</span><div class="dinfo">${inV}${reads}${links}</div></div>${psel.j == null ? actions(u) : ''}
+    const inV = vx ? `<p class="dinv">In the ${u.k === 'v' ? 'verb' : 'phrase'} <button type="button" class="btn sm" data-a="upverb"><span class="tg">${esc(utext(u))}</span></button> as the ${SLOT[vx.m.role]}${vx.gram ? `: <span class="gram">${esc(vx.g)}</span> <span class="side-note in">${esc(vx.m.d)}</span>` : ''}</p>` : '';
+    return `<div class="dh"><span class="dt">${esc(c)}</span><div class="dinfo">${inV}${vx && vx.gram ? '' : gramNote(c)}${reads}${links}</div></div>${psel.j == null ? actions(u) : ''}
       <h3>Radical code</h3>${code}${words}${u ? coverList(p0, p0 + 1, u) : ''}`;
   }
 
@@ -556,7 +574,7 @@
     if (d.more) { pmore[d.more] = true; detail(); return; }
     if (d.cov) { const [a, z] = d.cov.split(',').map(Number); useWord(a, z); return; }
     if (d.ri != null && u) {
-      if (u.k === 'v') { const x = vChars(u)[psel.j]; if (x && x.m.k === 'c') u.m.find(m => m.s === x.m.s).ri = +d.ri; }
+      if (isBlock(u)) { const x = vChars(u)[psel.j]; if (x && x.m.k === 'c') u.m.find(m => m.s === x.m.s).ri = +d.ri; }
       else u.ri = +d.ri;
       savePU(); drawParse(); return;
     }
@@ -570,7 +588,7 @@
       psel = { u: i, j: null };
     } else if (d.a === 'unverb') {
       PU.splice(i, 1, ...u.m.map(x => ({ s: x.s, e: x.e, k: x.k, ri: x.ri || 0 })));
-      psel = { u: i + u.m.findIndex(x => x.role === 'r'), j: null };
+      psel = { u: i + Math.max(0, u.m.findIndex(x => x.role === 'r' || x.role === 'h')), j: null };
     } else if (d.a === 'verb') {
       const f = TGV.force(PU, i, utext); if (!f) return;
       PU.splice(f.a, f.b - f.a, f.u);
@@ -586,7 +604,7 @@
   $('#parsed').addEventListener('keydown', e => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     const stops = [];
-    PU.forEach((u, i) => { if (!isUnit(u)) return; if ((u.k === 'w' || u.k === 'v') && ST.pcgl !== false) [...utext(u)].forEach((c, j) => stops.push({ u: i, j })); else stops.push({ u: i, j: null }); });
+    PU.forEach((u, i) => { if (!isUnit(u)) return; if ((u.k === 'w' || isBlock(u)) && ST.pcgl !== false) [...utext(u)].forEach((c, j) => stops.push({ u: i, j })); else stops.push({ u: i, j: null }); });
     if (!stops.length) return;
     e.preventDefault();
     let k = psel && !psel.ext ? stops.findIndex(s => s.u === psel.u && (s.j === psel.j || psel.j == null)) : -1;
@@ -603,10 +621,10 @@
     const units = U.map(u => { const n = [...u.t].length, o = { s, e: s + n, k: n > 1 ? 'w' : 'c', ri: u.ri || 0 }; s += n; return o; });
     const t = U.map(u => u.t).join('');
     A = [...t];
-    $('#ptext').value = t; setText(t, verbs(units));
+    $('#ptext').value = t; setText(t, grammar(units));
   };
   $('#pToDraft').onclick = () => {
-    const units = PU.flatMap(u => u.k === 'v' ? u.m : isUnit(u) ? [u] : []).map(u => ({ t: utext(u), k: u.k, ri: u.ri || 0 }));
+    const units = PU.flatMap(u => isBlock(u) ? u.m : isUnit(u) ? [u] : []).map(u => ({ t: utext(u), k: u.k, ri: u.ri || 0 }));
     if (!units.length) return;
     const id = 'd' + Date.now().toString(36);
     let n = 1; while (ST.drafts.some(d => d.name === 'Parsed ' + n)) n++;
@@ -615,6 +633,8 @@
   $('#pLink').onclick = () => copyText(location.origin + location.pathname + '#p=' + encodeURIComponent(A.join('')), $('#vParse .copied'));
   $('#optWords').checked = ST.pwords !== false; $('#optCharGl').checked = ST.pcgl !== false; $('#optVerbs').checked = ST.pverbs !== false;
   $('#optVerbs').onchange = e => { ST.pverbs = e.target.checked; PU = segment(); psel = null; hist = []; savePU(); drawParse(); };
+  $('#optClit').checked = ST.pclit !== false;
+  $('#optClit').onchange = e => { ST.pclit = e.target.checked; PU = segment(); psel = null; hist = []; savePU(); drawParse(); };
   $('#optWords').onchange = e => { ST.pwords = e.target.checked; PU = segment(); psel = null; hist = []; savePU(); drawParse(); };
   $('#optCharGl').onchange = e => { ST.pcgl = e.target.checked; save(); drawParse(); };
 
@@ -638,7 +658,8 @@
     A = [...t];
     const units = loadPU(ST.pu);
     PU = units && validUnits(units, A.length) ? units : segment();
-    if (!ST.pv1) { if (!PU.some(u => u.k === 'v')) PU = verbs(PU); ST.pv1 = true; savePU(); }   // text kept from before verbs were grouped
+    if (!ST.pv1) { if (!PU.some(u => u.k === 'v') && ST.pverbs !== false) PU = TGV.group(PU, utext); ST.pv1 = true; savePU(); }   // text kept from before verbs were grouped
+    if (!ST.pv2) { if (!PU.some(u => u.k === 'p') && ST.pclit !== false) PU = TGG.attach(PU, utext); ST.pv2 = true; savePU(); }   // … or before enclitics leaned on words
   }
 
   pk = TG.picker($('#pk'), {
