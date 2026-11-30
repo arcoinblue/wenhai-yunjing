@@ -6,7 +6,7 @@
 <title>Noun accent groups · xoj mjun</title>
 <link rel="stylesheet" href="../site.css?v=32">
 <link rel="stylesheet" href="b.css?v=2">
-<link rel="stylesheet" href="accent.css?v=1">
+<link rel="stylesheet" href="accent.css?v=2">
 <link rel="icon" href="data:,">
 </head>
 <body class="shell side-b accent-page">
@@ -31,6 +31,7 @@
       <summary>About</summary>
       <p><b>Scope.</b> Nouns of at most 3 syllables and 4 morae from the sources of 琉球諸語語彙集成（二次付き）3.7 that mark accent. Syllables (σ) and morae (μ) are counted on the unified kana: a long vowel, ン, ッ and a small coda kana add a mora but no syllable. Sources with fewer than 100 nouns are left out. 伊良部 is left out (its mark is a glottal stop); 多良間 patterns are read from the 〔…まい〕 form. Sources for one lect by the same author are merged. 瀬底 (平山輝男編 1997) is not in 語彙集成 3.7; it was added from a separate word list under the same criteria.</p>
       <p><b>Patterns.</b> Marks that belong to a sound (the devoicing ring, ʲ, ʰ, ˑ) and 上野's particle dot ･ are not counted as morae. 皆川 uses 上野's own type column (o light, ○ heavy syllable) and his syllable count, so ˀコイ is a one-syllable word there.</p>
+      <p><b>Pitch circles.</b> Each source's notation is redrawn as one circle a mora: black high, white low, half black and half white a rise or fall within the mora; a small circle after a gap is the following particle, where the source marks it. An unmarked start is low, but the morae before a first fall are high; a fall before the first mora is a fall within it. 皆川's heavy syllables are wide circles. A source that gives only pattern labels (A/B, ⓪/①, m1/L0 …) keeps them as text; 白保's labels (1F1: rise on syllable 1, fall after 1) and 波照間's H/F/R are read as pitch tentatively (dashed). Uwano's word-final = and _ are kept as marks on the particle. Hover over the circles for the source's own notation.</p>
       <p><b>Accent group.</b> The word's shape (σ, μ) plus the source's own notation with every mora written ○, or the source's own label (a source's own A/B/C are pattern names, not the series). 伊平屋, 船浮, 茶花 and 瀬利覚 mark only some words; their unmarked nouns are shown as <i>unmarked</i> and not used.</p>
       <p><b>Series.</b> Each noun was matched against UniCog (Proto-Ryukyuan) and 類別語彙. The tag after a word is its own series; hover over it for the matched proto form. A tag with a yellow ring is a word whose series is in none of its group's names. The matching is loose: wrong matches make real distinctions look weaker.</p>
       <p><b>Merged or distinct.</b> For each proto shape and each pair of series, the two distributions over the lect's groups (shape + pattern) are compared (d = total variation distance, permutation test). <b>distinct</b>: p &lt; 0.01 and d at least 0.20 above chance; <b>distinct?</b>: p &lt; 0.05 and 0.12 above; <b>merged</b>: p ≥ 0.10, no excess, both series ≥ 15 words; <b>merged?</b>: the same with ≥ 10; otherwise <b>unclear</b>. Overall, a pair is distinct if it is distinct for some proto shape and merged if merged for every proto shape that could be judged.</p>
@@ -40,6 +41,7 @@
   </aside>
   <main id="accMain"><p class="muted">Loading…</p></main>
 </div>
-<script src="accent.js?v=3"></script>
+<script src="pitch.js?v=1"></script>
+<script src="accent.js?v=4"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = n => Number(n).toLocaleString('en');
-  const DV = '3';   // data version: bump when b/data/accent is rebuilt, so browsers fetch the new files
+  const DV = '4';   // data version: bump when b/data/accent is rebuilt, so browsers fetch the new files
   const LO = ['A', 'B', 'C', 'AB', 'AC', 'BC', 'ABC'];
   const PAIRS = ['A–B', 'A–C', 'B–C'];
   let IDX = null; const cache = new Map();
@@ -23,6 +23,27 @@
   const VC = { merged: 'v-m', 'merged?': 'v-m v-q', distinct: 'v-d', 'distinct?': 'v-d v-q', unclear: 'v-u' };
   const verdict = (v, t) => `<span class="v ${VC[v] || 'v-n'}"${t ? ` title="${esc(t)}"` : ''}>${esc(!v || v === '—' || v === 'nodata' ? 'no data' : v)}</span>`;
   const shape = s => esc(String(s).replace(/(\d)σ(\d)μ/, '$1σ·$2μ'));
+  const syl = sh => +String(sh).match(/(\d)σ/)?.[1] || 0;
+  const pitch = (pat, note, o = {}) => window.Pitch.html(pat, note, o);
+  // the 2-syllable correspondences of a source: one cell per series; a merged class spans its series
+  function c2cells(w) {
+    if (!w.c2) return '<td class="c2 na" colspan="3">—</td>';
+    const cls = w.c2.cls, ent = ['A', 'B', 'C'].map(x => cls.find(c => c.l === x) || cls.find(c => c.l.includes(x)) || null);
+    const cell = (e, x) => {
+      if (!e) return '<span class="s-none">—</span>';
+      const t = `${e.l}: ` + e.rx.map(r => `${r[0]} (${r[1].replace('・', ', ')})`).join(' · ');
+      return pitch(e.rx[0][0], w.note, { n: syl(e.rx[0][1]), title: t }) + (e.l !== x ? `<span class="c2l">${esc(e.l)}</span>` : '');
+    };
+    let out = '';
+    for (let i = 0; i < 3; i++) {
+      let span = 1;
+      while (i + span < 3 && ent[i] && ent[i + span] === ent[i] && ent[i].l.length > 1) span++;
+      const merged = span > 1;
+      out += `<td class="c2${merged ? ' mg' : ''}"${merged ? ` colspan="${span}"` : ''}>${merged ? pitch(ent[i].rx[0][0], w.note, { n: syl(ent[i].rx[0][1]), title: `${ent[i].l}: ` + ent[i].rx.map(r => `${r[0]} (${r[1].replace('・', ', ')})`).join(' · ') }) + `<span class="c2l">${esc(ent[i].l)}</span>` : cell(ent[i], 'ABC'[i])}</td>`;
+      i += span - 1;
+    }
+    return out;
+  }
   const split = p => { const i = p.lastIndexOf(' '); return i < 0 ? [p, ''] : [p.slice(0, i), p.slice(i + 1)]; };
 
   // ---------- address ----------
@@ -62,7 +83,9 @@
         ? item(i.lects[0], `${esc(i.name)}${i.lects[0].name && i.lects[0].name + '島' !== i.name ? ` <small>${esc(i.lects[0].name)}</small>` : ''}`)
         : `<div class="li-isl"><div class="li-ih">${esc(i.name)}</div>${i.lects.map(l => item(l, esc(l.name), true)).join('')}</div>`).join('')}</div>`).join('');
     $('#legend').innerHTML = `<div>${LO.map(lab).join(' ')}</div><div>group names (series)</div>
-      <div>${verdict('distinct')} ${verdict('merged')} ${verdict('distinct?')} ${verdict('unclear')}</div><div>pair verdicts</div>`;
+      <div>${verdict('distinct')} ${verdict('merged')} ${verdict('distinct?')} ${verdict('unclear')}</div><div>pair verdicts</div>
+      <div class="pc-key"><span class="pcs"><i class="pc pc-H"></i></span> high <span class="pcs"><i class="pc pc-L"></i></span> low <span class="pcs"><i class="pc pc-R"></i></span> rise <span class="pcs"><i class="pc pc-F"></i></span> fall</div>
+      <div class="pc-key"><span class="pcs"><i class="pc pc-H"></i><i class="pc pc-H"></i><span class="pj"></span><i class="pc pp pc-L"></i></span> following particle</div><div>pitch, one circle a mora</div>`;
   }
   function markSidebar() {
     $$('#lects .li').forEach(a => a.classList.toggle('on', a.dataset.l === st.l));
@@ -81,14 +104,15 @@
     let last = '';
     const rows = IDX.lects.flatMap(l => l.works.map((w, i) => {
       const [isl, name] = split(l.place);
-      const g = l.grp !== last ? `<tr class="g"><th colspan="8">${esc(last = l.grp)}</th></tr>` : '';
+      const g = l.grp !== last ? `<tr class="g"><th colspan="11">${esc(last = l.grp)}</th></tr>` : '';
       return `${g}<tr data-go="l=${esc(l.code)}${l.works.length > 1 ? `&s=${esc(w.id)}` : ''}">
         <td class="lect">${i ? '' : `<a href="#l=${esc(l.code)}">${esc(name || isl)}</a>${name ? `<span class="isl">${esc(isl)}</span>` : ''}`}</td>
         <td class="src">${esc(w.src)}</td><td class="n">${num(w.nouns)}</td><td class="n">${num(w.matched)}</td>
-        <td>${sys(w.sys)}</td>${w.pairs.map(v => `<td>${verdict(v)}</td>`).join('')}</tr>`;
+        <td>${sys(w.sys)}</td>${c2cells(w)}${w.pairs.map(v => `<td>${verdict(v)}</td>`).join('')}</tr>`;
     })).join('');
-    $('#ovBody').innerHTML = `<p class="muted lede">Choose a lect to see its accent groups by word length, the nouns in each group, and which of the series A, B and C the groups keep apart. Below, the guess for every source.</p>
-      <table class="ov"><thead><tr><th>Lect</th><th>Source</th><th class="n">Nouns</th><th class="n">Matched</th><th>Guess</th>${PAIRS.map(p => `<th>${p}</th>`).join('')}</tr></thead>
+    $('#ovBody').innerHTML = `<p class="muted lede">Choose a lect to see its accent groups by word length, the nouns in each group, and which of the series A, B and C the groups keep apart. Below, the guess for every source, with the pitch pattern each series of two-syllable nouns (proto 2σ·2μ) most often has: a pattern spanning two columns is shared by both series. Hover over a pattern for the source's notation and the other reflexes.</p>
+      <table class="ov"><thead><tr class="h1"><th colspan="5"></th><th colspan="3" class="c2g">two-syllable nouns <span class="n">*2σ·2μ</span></th><th colspan="3"></th></tr>
+      <tr><th>Lect</th><th>Source</th><th class="n">Nouns</th><th class="n">Matched</th><th>Guess</th>${['A', 'B', 'C'].map(x => `<th class="c2h">${lab(x)}</th>`).join('')}${PAIRS.map(p => `<th>${p}</th>`).join('')}</tr></thead>
       <tbody>${rows}</tbody></table>
       <p class="muted foot">Left out (fewer than ${IDX.min} nouns): ${IDX.left_out.map(x => `${esc(x[1])} (${esc(x[2])}, ${x[3]})`).join(' · ')}.</p>`;
   }
@@ -197,7 +221,7 @@
         const nm = g[5] === 'unmarked' ? '<span class="sl s-u">unmarked</span>' : g[5] ? g[5].split(' · ').map(lab).join(' ') : '<span class="s-none">—</span>';
         return `<tr data-go="${esc(go)}"${first ? ' class="first"' : ''}><td class="lect">${first ? `${esc(n || isl)}${n ? `<span class="isl">${esc(isl)}</span>` : ''}` : ''}${l.works.length > 1 ? `<div class="n">${esc(w.src)}</div>` : ''}</td>
           <td><span class="wk" lang="ja">${esc(x[0] || x[1])}</span>${x[0] && x[1] ? ` <span class="wr">${esc(x[1])}</span>` : ''}</td><td lang="ja">${esc(x[2])}</td>
-          <td class="n">${g[2]}σ·${g[3]}μ</td><td><span class="pat">${esc(g[4])}</span></td><td>${nm}</td><td>${ser}</td></tr>`;
+          <td class="n">${g[2]}σ·${g[3]}μ</td><td>${g[5] === 'unmarked' ? `<span class="pat">${esc(g[4])}</span>` : pitch(g[4], w.note, { n: g[2], raw: true })}</td><td>${nm}</td><td>${ser}</td></tr>`;
       }).join('')}</tbody></table>`;
   }
 
@@ -210,7 +234,7 @@
       <div class="cc-p">${c.pairs.map((p, i) => `<span><span class="cc-pl">${PAIRS[i]}</span>${verdict(p[0], p[1])}</span>`).join('')}</div>
       <table class="cc-t">${c.cls.map(x => `<tr><td>${lab(x.l)}</td><td class="arr">→</td><td>${x.rx.slice(0, 4).map(r => {
         const [sh, pc] = r[1].split('・');
-        return `<span class="rx"><span class="pat">${esc(r[0])}</span><small>${shape(sh)} · ${esc(pc || '')}</small></span>`;
+        return `<span class="rx">${pitch(r[0], w.note, { n: syl(sh), raw: true })}<small>${shape(sh)} · ${esc(pc || '')}</small></span>`;
       }).join('')}</td></tr>`).join('')}</table></div>`).join('')}</div>`;
   }
   function word(x) {
@@ -218,7 +242,7 @@
     const s = ser ? (ser.length === 1 ? ser : 'm') : 'n';
     return `<li class="w" data-s="${s}" data-k="${esc((kana || roma) + '|' + gloss)}"><span class="wk" lang="ja">${esc(kana || roma)}</span>${kana && roma ? `<span class="wr">${esc(roma)}</span>` : ''}${gloss ? `<span class="wg" lang="ja">${esc(gloss)}</span>` : ''}${ser ? `<span class="tg-s t-${s}${bad ? ' bad' : ''}" title="${esc(title || '')}">${esc(ser)}</span>` : ''}</li>`;
   }
-  function group(g) {
+  function group(g, w, b) {
     let names;
     if (g.names === 'unmarked') names = '<span class="sl s-u">unmarked</span>';
     else if (g.names.length) names = g.names.map(n => `<span class="gn">${lab(n.l)}${n.from ? `<span class="from">← ${shape(n.from)}</span>` : ''}${n.part ? `<span class="part">+ part of ${esc(n.part)}</span>` : ''}</span>`).join('');
@@ -228,7 +252,7 @@
       <span class="abc">${['A', 'B', 'C'].map((s, i) => g.abc[i] ? `<span class="k-${s}">${s} ${g.abc[i]}</span>` : '').join('')}</span>` : '';
     const many = g.w.length > 60;
     return `<article class="grp${g.names === 'unmarked' ? ' unmarked' : ''}">
-      <header><div class="gnames">${names}</div><span class="pat big">${esc(g.pat)}</span>
+      <header><div class="gnames">${names}</div><span class="gpat">${g.names === 'unmarked' ? `<span class="pat big">${esc(g.pat)}</span>` : pitch(g.pat, w.note, { n: b.s, raw: true })}</span>
         <div class="gstats"><span class="cnt">${num(g.n)}</span>${bar}</div></header>
       <ul class="ws${many ? ' clip' : ''}">${g.w.map(word).join('')}</ul>
       ${many ? `<button type="button" class="more">Show all ${num(g.w.length)} words</button>` : ''}</article>`;
@@ -275,7 +299,7 @@
       cur = b; st.len = key(b); writeHash();
       $$('.shp button').forEach(x => x.setAttribute('aria-pressed', x.dataset.len === st.len));
       const nm = b.g.reduce((n, g) => n + g.w.filter(x => x[3]).length, 0);
-      $('#panel').innerHTML = `<h4 class="ph">${b.s} syllable${b.s > 1 ? 's' : ''}, ${b.m} mora${b.m > 1 ? 'e' : ''} <span class="n">${num(sum(b))} nouns · ${num(nm)} matched · ${b.g.length} group${b.g.length > 1 ? 's' : ''}</span></h4>${b.g.map(group).join('')}`;
+      $('#panel').innerHTML = `<h4 class="ph">${b.s} syllable${b.s > 1 ? 's' : ''}, ${b.m} mora${b.m > 1 ? 'e' : ''} <span class="n">${num(sum(b))} nouns · ${num(nm)} matched · ${b.g.length} group${b.g.length > 1 ? 's' : ''}</span></h4>${b.g.map(g => group(g, w, b)).join('')}`;
       filter();
       if (st.hl) {
         const el = $$('#panel .w').find(x => x.dataset.k === st.hl);

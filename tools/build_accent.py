@@ -82,6 +82,14 @@ for line in open(a.places, encoding='utf-8'):
     if line.startswith('#') or f[0] == 'code' or len(f) < 3: continue
     PLACES[f[0]] = [float(f[1]), float(f[2])]
 
+def index_work(w):
+    """The index line of a source: its guess plus the notation and the 2-syllable correspondences
+    (series -> reflexes for proto 2σ·2μ), drawn as pitch circles in the overview."""
+    x = {k: w[k] for k in ('id', 'src', 'sys', 'pairs', 'nouns', 'matched', 'note')}
+    c2 = next((c for c in w['corr'] if c['ps'] == '2σ2μ'), None)
+    if c2: x['c2'] = {'sys': c2['sys'], 'n': c2['n'], 'cls': c2['cls']}
+    return x
+
 def gname(g):
     if g['names'] == 'unmarked': return 'unmarked'
     return ' · '.join(dict.fromkeys(n['l'] for n in g['names']))
@@ -101,7 +109,7 @@ for dl in soup.select('details.lect'):
     json.dump(lect, open(os.path.join(a.out, code + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     if code not in PLACES: print('  no map point for', code)
     index.append({'code': code, 'grp': grp, 'place': place, 'pt': PLACES.get(code),
-                  'works': [{k: w[k] for k in ('id', 'src', 'sys', 'pairs', 'nouns', 'matched')} for w in works]})
+                  'works': [index_work(w) for w in works]})
     li = len(W['lects']); W['lects'].append(code)
     for wi, w in enumerate(works):
         for b in w['blocks']:
