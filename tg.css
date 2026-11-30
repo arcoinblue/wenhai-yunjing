@@ -152,6 +152,17 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 .parsed .sel, .pw.sel { border-color: var(--accent); background: var(--wash); }
 .pw.sel .wg { border-top-color: var(--accent); }
 .pch.sel { border-color: var(--accent); background: var(--white); }
+/* verb complexes: a double rule, affixes in small capitals */
+.gram { font-variant-caps: all-small-caps; letter-spacing: .02em; }
+.pv .wg { border-top: 3px double var(--ink-2); }
+.pv.sel .wg { border-top-color: var(--accent); }
+.pv .pch.aff .t { color: var(--ink-2); }
+.pv .pch.aff .g { color: var(--ink-2); }
+.pv .pch.root .g { color: var(--ink); }
+.pw1.pv { border-bottom: 3px double var(--ink-2); }
+.dverb td.n { font-size: var(--fs-xs); white-space: nowrap; }
+.dverb tr.cur td { background: var(--fill); }
+.dinv { margin: 0 0 6px; font-size: var(--fs-s); }
 .parsed button:focus { outline: none; }
 .parsed button:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
 
