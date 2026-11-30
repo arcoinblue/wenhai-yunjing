@@ -6,7 +6,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = n => Number(n).toLocaleString('en');
   const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
-  const DV = '1';   // data version: bump when b/data/classes is rebuilt
+  const DV = '2';   // data version: bump when b/data/classes is rebuilt
   const MARKED = ['Tk', 'Kt', 'Kg'];
   let IDX, W, CL, LECT;
   let st = { view: 'grid', len: '2', c: '', l: '', a: '', b: '', q: '', only: '' };

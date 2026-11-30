@@ -42,9 +42,11 @@ MARKED = ['Tk', 'Kt', 'Kg']
 
 # ---------- word class ----------
 MERGE = re.compile(r'(^|[^0-9.])([23]\.2)[abx](\\/[ab]|/[ab])?([^a-z]|$)')
+FOLD = re.compile(r'(^|[^0-9.])(2\.1|3\.1|2\.5)a([^a-z]|$)')
 def norm_class(s):
     """Martin's class formula -> one class ('2.3', '3.7b', '3.5x') or (None, reason)."""
     s = MERGE.sub(r'\1\2\4', s.strip())           # 2.2 and 3.2 are not split into a, b and x
+    s = FOLD.sub(r'\1\2\3', s)                    # 2.1a, 3.1a and 2.5a count as 2.1, 3.1 and 2.5
     if not s: return None, 'empty'
     if '?' in s: return None, 'question mark'
     if re.search(r'\(\\?/', s): return None, 'alternative classes'
