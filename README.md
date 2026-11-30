@@ -109,3 +109,13 @@ Ryukyuan languages; its own slip (海文) leads back.
   word in its group). Links: `b/accent.html#l=<lect>&s=<source>&len=<σ>-<μ>`, `#view=map`, `#view=find&q=…`.
 - Data: `b/data/accent/` built by `tools/build_accent.py` from the analysis HTML (琉球諸語_名詞アクセント系列対応_3_7.html);
   `b/data/ryukyu-land.json` by `tools/build_ryukyu_map.py`.
+- **Accent classes** (`b/classes.html`): Martin's word classes (類別語彙) and their reflexes in Myōgi-shō, Tōkyō, Kyōto
+  and Kagoshima, drawn as pitch contours. Views: a **class grid** per word length (the regular reflex of each class
+  and the share of its words that have it; 4-mora classes as counts only) with the **mergers** it implies; a **class
+  page** (every pattern per lect and every word, exceptions shaded); **Compounds 2+2** (by the classes of the two
+  nouns); **Find a word**. Links: `b/classes.html#len=<n>`, `#c=<class>&l=<Tk|Kt|Kg>`, `#view=cmp&a=<class>&b=<class>`,
+  `#view=find&q=…`.
+- Data: `b/data/classes/` built by `tools/build_classes.py` from an .xlsx download of the MartinCorrected_final sheet
+  (tabs '1-4 filtered', '1-4 compounds 2+2', '1-4', and 'Class reflexes', whose green and yellow reflex cells mark
+  the regular reflexes and the classes whose regular reflex is unknown). Rebuild after changing the sheet, and bump
+  `DV` in `b/classes.js`.
