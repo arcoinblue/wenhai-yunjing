@@ -7,9 +7,20 @@ window.Pitch = (() => {
   const RISE = '[˹⌈｢┌↑⸢', FALL = ']˺⌉｣┐↓⸣⌝˥', UNIT = '○o●◎';
   const VARS = /\s*(?:～|〜|~|、| \/ )\s*/;
 
+  // readings set for one source (by source id prefix), where its notation needs more than the note says
+  const SRC = [
+    ['AM.ER.CHN', { f0: 'LR' }], ['AM.ER.WAD', { f0: 'LR' }], ['AM.TK.KAM', { f0: 'LR' }],   // ⌝○○: L…LR / L…L-H
+    ['OK.KD', { f0: 'LH' }],          // ↓○○: L…LH / L…L-H (provisional)
+    ['YE.HM', { f0: 'L' }],           // ↓○○: L…L
+    ['AM.ER.MNG', { dbl: true }],     // [[: a rise within the syllable
+    ['YO.YN.SON-1+', { fam: 'son' }], ['OK.CS.SHU', { fam: 'shu' }], ['MY.MN', { fam: 'mn' }], ['MY.IK.NSH', { fam: 'nsh' }],
+  ];
+  const opts = id => (SRC.find(([k]) => id && String(id).startsWith(k)) || [, {}])[1];
+
   // which reader a source needs, from its notation note
-  function family(note, pat) {
+  function family(note, pat, id) {
     note = note || '';
+    if (opts(id).fam) return opts(id).fam;
     if (/pattern name \+ ●○/.test(note)) return 'hl';
     if (/o light \/ ○ heavy/.test(note)) return 'mng';
     if (/kana form with ˥/.test(note)) return 'se';
@@ -23,27 +34,53 @@ window.Pitch = (() => {
 
   // rise / fall marks between units. An unmarked start is low, except that the units before
   // a first fall mark are high (a fall needs something high to fall from).
-  function marks(s) {
+  function marks(s, o = {}) {
     s = s.replace(/[･%:]/g, '');
-    const u = []; let st = null, tail = '', f0 = false;
+    // a fall before the first unit: by default it falls within that unit; some sources say otherwise
+    if (o.f0 && FALL.includes(s[0])) {
+      const rest = s.slice(1), n = [...rest].filter(c => UNIT.includes(c)).length;
+      if (o.f0 === 'L' || /[^○o●◎]/.test(rest)) return marks(rest);
+      const low = Array(n - 1).fill('L');
+      return [{ u: [...low, o.f0[1]] }, { u: [...low, 'L'], p: 'H' }];
+    }
+    const u = []; let st = null, tail = '', f0 = false, rr = false, prev = '';
     for (const ch of s) {
-      if (UNIT.includes(ch)) { u.push(f0 && !u.length ? 'F' : st); tail = ''; }
+      if (UNIT.includes(ch)) { u.push(rr ? 'R' : f0 && !u.length ? 'F' : st); rr = false; tail = ''; }
+      else if (o.dbl && ch === '[' && prev === '[') { rr = true; st = 'H'; tail = 'H'; }
       else if (RISE.includes(ch)) { st = 'H'; tail = 'H'; }
       else if (FALL.includes(ch) && !u.length) { f0 = true; st = 'L'; }   // a fall before the first unit: it falls within that unit
       else if (FALL.includes(ch)) { for (let i = 0; i < u.length; i++) if (u[i] === null) u[i] = 'H'; st = 'L'; tail = 'L'; }
       else if (ch === '¯') tail = st || 'H';
       else if (ch === '=' || ch === '_') tail = ch;
+      prev = ch;
     }
     return { u: u.map(x => x || 'L'), p: tail || null };
   }
 
   // one variant → { u: ['H','L','R','F'…], p: 'H'|'L'|'='|'_'|null } or null (not readable)
-  function read1(pat, fam) {
-    pat = pat.trim();
+  const lo = n => Array(n).fill('L'), hi = n => Array(n).fill('H');
+  function read1(pat, fam, o = {}, m = 2) {
+    pat = pat.trim().replace(/\*$/, '');
     if (!pat || pat === '-' || pat === 'None') return null;
     switch (fam) {
-      case 'mk': return /[○o●]/.test(pat) ? marks(pat) : null;
-      case 'mng': { if (!/[○o]/.test(pat)) return null; const r = marks(pat); r.heavy = [...pat].filter(c => UNIT.includes(c)).map(c => c === '○'); return r; }
+      case 'mk': return /[○o●]/.test(pat) ? marks(pat, o) : null;
+      case 'mng': { if (!/[○o]/.test(pat)) return null; const r = marks(pat, o); r.heavy = [...pat].filter(c => UNIT.includes(c)).map(c => c === '○'); return r; }
+      case 'son': {  // 与那国 祖納: = L…LH, _ L…L, ] L…LH / L…LF (F when the word ends in a heavy syllable)
+        const mm = pat.match(/^([○o]+)([=_\]])$/); if (!mm) return /[○o]/.test(pat) ? marks(pat) : null;
+        const k = mm[1].length;
+        return mm[2] === '_' ? { u: lo(k) } : mm[2] === '=' ? { u: [...lo(k - 1), 'H'] } : [{ u: [...lo(k - 1), 'H'] }, { u: [...lo(k - 1), 'F'] }];
+      }
+      case 'shu': return pat === '①' ? { u: ['H', ...lo(m - 1)] } : pat === '⓪' ? { u: lo(m) } : null;   // 沖縄語辞典 ① HL…, ⓪ LL…
+      case 'mn': {   // 水納 as 多良間: L0 no fall; mN fall after mora N; pN fall within the particle
+        if (pat === 'L0') return { u: lo(m) };
+        const mm = pat.match(/^([mp])(\d)$/); if (!mm) return null;
+        if (mm[1] === 'p') return { u: hi(m), p: 'H' };
+        const k = +mm[2]; return k <= m ? { u: [...hi(k), ...lo(m - k)], p: 'L' } : null;
+      }
+      case 'nsh': {  // 池間 西原 =kara=mai: A ○[○]=kara=mai, B ○[○]=kara=[ma]i, C ○[○=kara]=mai
+        const w = ['L', ...hi(m - 1)];
+        return { A: { u: w, pp: [lo(2), lo(2)] }, B: { u: w, pp: [lo(2), ['H', 'L']] }, C: { u: w, pp: [hi(2), lo(2)] } }[pat] || null;
+      }
       case 'hl': {   // ●○ written out; 《isolation、with particle ▷ low / ▶ high》: the second form
         const m = pat.match(/《[^、》]*、([^》]*)》/), s = (m ? m[1] : pat.replace(/^\S+\s+/, '')).trim();
         if (!/^[●○]+[▷▶]?$/.test(s)) return null;
@@ -87,23 +124,25 @@ window.Pitch = (() => {
     }
     return r;
   }
-  function read(pat, note, n) {
-    const fam = family(note, pat);
+  // pat: the source's pattern; n, m: syllables and morae of the word (for labels); id: the source
+  function read(pat, note, n, id, m) {
+    const fam = family(note, pat, id), o = opts(id);
     if (fam === 'label') return null;
-    const vs = String(pat).replace(/^⌉／/, '').replace(/《[^》]*》/g, m => m.replace(/、/g, '\u0001')).split(VARS).filter(Boolean).map(v => v.replace(/\u0001/g, '、'));
-    const out = vs.map(v => fit(read1(v, fam), n || (v.match(/[○o●]/g) || []).length || 2));
-    return out.every(Boolean) ? out : null;
+    const vs = String(pat).replace(/^⌉／/, '').replace(/《[^》]*》/g, x => x.replace(/、/g, '\u0001')).split(VARS).filter(Boolean).map(v => v.replace(/\u0001/g, '、'));
+    const out = vs.flatMap(v => { const r = read1(v, fam, o, m || n || 2); return Array.isArray(r) ? r : [fit(r, n || (v.match(/[○o●]/g) || []).length || 2)]; });
+    return out.length && out.every(Boolean) ? out : null;
   }
 
   // ---- drawing ----
   const dot = (t, heavy) => `<i class="pc pc-${t}${heavy ? ' hv' : ''}"></i>`;
   function one(r) {
-    const p = r.p === 'H' || r.p === 'L' ? `<i class="pc pp pc-${r.p}"></i>` : r.p ? `<i class="pc pp pc-x" title="Particle: ${esc(r.p)} in the source (Uwano's notation)">${esc(r.p)}</i>` : '';
+    const p = r.pp ? r.pp.map((g, i) => (i ? '<span class="pj"></span>' : '') + g.map(t => `<i class="pc pp pc-${t}"></i>`).join('')).join('')
+      : r.p === 'H' || r.p === 'L' ? `<i class="pc pp pc-${r.p}"></i>` : r.p ? `<i class="pc pp pc-x" title="Particle: ${esc(r.p)} in the source (Uwano's notation)">${esc(r.p)}</i>` : '';
     return `<span class="pcs${r.guess ? ' g' : ''}">${r.u.map((t, i) => dot(t, r.heavy && r.heavy[i])).join('')}${p ? `<span class="pj"></span>${p}` : ''}</span>`;
   }
   // html for a pattern: circles (with the source's notation in the tooltip) or the label as text
   function html(pat, note, opt = {}) {
-    const rs = read(pat, note, opt.n);
+    const rs = read(pat, note, opt.n, opt.id, opt.m);
     const t = esc(opt.title ? `${pat}\n${opt.title}` : pat);
     if (!rs) return `<span class="pc-lab" title="${t}">${esc(pat)}</span>`;
     return `<span class="pcw" title="${t}${rs.some(r => r.guess) ? '\n(label read as pitch: tentative)' : ''}">${rs.map(one).join('<span class="pcv">/</span>')}${opt.raw ? `<span class="pc-raw">${esc(pat)}</span>` : ''}</span>`;

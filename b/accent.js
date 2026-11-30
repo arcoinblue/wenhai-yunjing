@@ -24,6 +24,7 @@
   const verdict = (v, t) => `<span class="v ${VC[v] || 'v-n'}"${t ? ` title="${esc(t)}"` : ''}>${esc(!v || v === '—' || v === 'nodata' ? 'no data' : v)}</span>`;
   const shape = s => esc(String(s).replace(/(\d)σ(\d)μ/, '$1σ·$2μ'));
   const syl = sh => +String(sh).match(/(\d)σ/)?.[1] || 0;
+  const mor = sh => +String(sh).match(/(\d)μ/)?.[1] || 0;
   const pitch = (pat, note, o = {}) => window.Pitch.html(pat, note, o);
   // the 2-syllable correspondences of a source: one cell per series; a merged class spans its series
   function c2cells(w) {
@@ -32,14 +33,14 @@
     const cell = (e, x) => {
       if (!e) return '<span class="s-none">—</span>';
       const t = `${e.l}: ` + e.rx.map(r => `${r[0]} (${r[1].replace('・', ', ')})`).join(' · ');
-      return pitch(e.rx[0][0], w.note, { n: syl(e.rx[0][1]), title: t }) + (e.l !== x ? `<span class="c2l">${esc(e.l)}</span>` : '');
+      return pitch(e.rx[0][0], w.note, { n: syl(e.rx[0][1]), m: mor(e.rx[0][1]), id: w.id, title: t }) + (e.l !== x ? `<span class="c2l">${esc(e.l)}</span>` : '');
     };
     let out = '';
     for (let i = 0; i < 3; i++) {
       let span = 1;
       while (i + span < 3 && ent[i] && ent[i + span] === ent[i] && ent[i].l.length > 1) span++;
       const merged = span > 1;
-      out += `<td class="c2${merged ? ' mg' : ''}"${merged ? ` colspan="${span}"` : ''}>${merged ? pitch(ent[i].rx[0][0], w.note, { n: syl(ent[i].rx[0][1]), title: `${ent[i].l}: ` + ent[i].rx.map(r => `${r[0]} (${r[1].replace('・', ', ')})`).join(' · ') }) + `<span class="c2l">${esc(ent[i].l)}</span>` : cell(ent[i], 'ABC'[i])}</td>`;
+      out += `<td class="c2${merged ? ' mg' : ''}"${merged ? ` colspan="${span}"` : ''}>${merged ? pitch(ent[i].rx[0][0], w.note, { n: syl(ent[i].rx[0][1]), m: mor(ent[i].rx[0][1]), id: w.id, title: `${ent[i].l}: ` + ent[i].rx.map(r => `${r[0]} (${r[1].replace('・', ', ')})`).join(' · ') }) + `<span class="c2l">${esc(ent[i].l)}</span>` : cell(ent[i], 'ABC'[i])}</td>`;
       i += span - 1;
     }
     return out;
@@ -221,7 +222,7 @@
         const nm = g[5] === 'unmarked' ? '<span class="sl s-u">unmarked</span>' : g[5] ? g[5].split(' · ').map(lab).join(' ') : '<span class="s-none">—</span>';
         return `<tr data-go="${esc(go)}"${first ? ' class="first"' : ''}><td class="lect">${first ? `${esc(n || isl)}${n ? `<span class="isl">${esc(isl)}</span>` : ''}` : ''}${l.works.length > 1 ? `<div class="n">${esc(w.src)}</div>` : ''}</td>
           <td><span class="wk" lang="ja">${esc(x[0] || x[1])}</span>${x[0] && x[1] ? ` <span class="wr">${esc(x[1])}</span>` : ''}</td><td lang="ja">${esc(x[2])}</td>
-          <td class="n">${g[2]}σ·${g[3]}μ</td><td>${g[5] === 'unmarked' ? `<span class="pat">${esc(g[4])}</span>` : pitch(g[4], w.note, { n: g[2], raw: true })}</td><td>${nm}</td><td>${ser}</td></tr>`;
+          <td class="n">${g[2]}σ·${g[3]}μ</td><td>${g[5] === 'unmarked' ? `<span class="pat">${esc(g[4])}</span>` : pitch(g[4], w.note, { n: g[2], m: g[3], id: w.id, raw: true })}</td><td>${nm}</td><td>${ser}</td></tr>`;
       }).join('')}</tbody></table>`;
   }
 
@@ -234,7 +235,7 @@
       <div class="cc-p">${c.pairs.map((p, i) => `<span><span class="cc-pl">${PAIRS[i]}</span>${verdict(p[0], p[1])}</span>`).join('')}</div>
       <table class="cc-t">${c.cls.map(x => `<tr><td>${lab(x.l)}</td><td class="arr">→</td><td>${x.rx.slice(0, 4).map(r => {
         const [sh, pc] = r[1].split('・');
-        return `<span class="rx">${pitch(r[0], w.note, { n: syl(sh), raw: true })}<small>${shape(sh)} · ${esc(pc || '')}</small></span>`;
+        return `<span class="rx">${pitch(r[0], w.note, { n: syl(sh), m: mor(sh), id: w.id, raw: true })}<small>${shape(sh)} · ${esc(pc || '')}</small></span>`;
       }).join('')}</td></tr>`).join('')}</table></div>`).join('')}</div>`;
   }
   function word(x) {
@@ -252,7 +253,7 @@
       <span class="abc">${['A', 'B', 'C'].map((s, i) => g.abc[i] ? `<span class="k-${s}">${s} ${g.abc[i]}</span>` : '').join('')}</span>` : '';
     const many = g.w.length > 60;
     return `<article class="grp${g.names === 'unmarked' ? ' unmarked' : ''}">
-      <header><div class="gnames">${names}</div><span class="gpat">${g.names === 'unmarked' ? `<span class="pat big">${esc(g.pat)}</span>` : pitch(g.pat, w.note, { n: b.s, raw: true })}</span>
+      <header><div class="gnames">${names}</div><span class="gpat">${g.names === 'unmarked' ? `<span class="pat big">${esc(g.pat)}</span>` : pitch(g.pat, w.note, { n: b.s, m: b.m, id: w.id, raw: true })}</span>
         <div class="gstats"><span class="cnt">${num(g.n)}</span>${bar}</div></header>
       <ul class="ws${many ? ' clip' : ''}">${g.w.map(word).join('')}</ul>
       ${many ? `<button type="button" class="more">Show all ${num(g.w.length)} words</button>` : ''}</article>`;
