@@ -46,6 +46,14 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   part of the code with the other characters that contain it, characters with the same code, and the dictionary words
   that contain it. The split can be changed (split a word, join with a neighbour, or pick another dictionary word that
   covers a character), sent to the writer as a new draft, or shared as a link (`write.html#p=<text>`).
+  **Verbs** (`tg-verb.js`, option *group verbs*): a verb root with the prefixes and suffixes of the Tangut verbal
+  template becomes one block with a morpheme-by-morpheme gloss (`PFV:IN-compose-CAUS`): the series-1 and series-2
+  orientation preverbs, negation (`NEG`, `NEG.PFV`, `NEG.MOD`, `PROHIB`), modals (`EXP`, `CONC`, `PROB`), the person
+  indexes, `FUT`, `IFR` and `TESTIM`, the causative and a following light verb, after Mathieu Beaudouin, *Grammar of
+  Tangut* (*Grammaire du tangoute*, 2023), ch. 21 (table 21.1) and ch. 23–27. Ambiguous characters (𗧓 “I” / 1SG,
+  𘙌 preverb / 1DU, 𗉘 “this” / EXP, 𘓁 “also” / CONC, 𗈪 “one” / PFV:UP) are only read as affixes where the template
+  allows it. On the grammar's own glossed examples (358 sentences) about 90% of the blocks match its analysis and
+  about 88% of its verb complexes are found. Click a verb for its morphemes; split it up, or make a verb from a word.
 
 - **Character groups** (`groups.html`, provisional: generated automatically, not checked by hand): characters grouped by (1) sound, (2) character and (3) meaning. Sound is a
   gate after Gong Hwang-cherng's *Phonological Alternations in Tangut* (1988): the same initial, or voiced ~ voiceless
