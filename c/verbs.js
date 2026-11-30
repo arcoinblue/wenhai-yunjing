@@ -184,7 +184,7 @@ async function showLemma(id, hitKey, others){
     h += `<details class="src" id="src-${s}" open><summary>${esc(SRC[s].full)} <span class="note">${rs.length>1?rs.length+' entries':''}</span></summary><div class="body">${rs.map(r=>detail(r,uni)).join('')}</div></details>`;
   }
   $('#view').innerHTML = h;
-  document.title = id + ' · Tibetan verbs · side C';
+  document.title = id + ' · Tibetan verbs · The Back Pile';
 }
 
 async function showQuery(q){
@@ -248,7 +248,7 @@ function showHome(){
   curLemma = null;
   $('#view').innerHTML = `<div class="card"><p>Search ${n.toLocaleString()} verbs by any of ${k.toLocaleString()} attested stem forms. Type a form in Wylie (<a href="#/q/bklags">bklags</a>, <a href="#/q/btang">btang</a>, <a href="#/q/'khrud">'khrud</a>, <a href="#/q/zos">zos</a>) or Tibetan script (<a href="#/q/${encodeURIComponent('བསྒྲུབས')}">བསྒྲུབས</a>), or an English word to search the glosses.</p>
   <p class="note">Each verb page gathers the four stems from every source, with Tibetan script, source sigla, CDTD dialect forms and the full source entries. Turn on <b>Lhasa homophones</b> to find forms that sound like a Wylie syllable (<a href="#/h/cod">cod</a>). <a href="#" data-open="browse">Browse by root letter</a> and <a href="#" data-open="srcs">Sources</a> are in the left column.</p></div>`;
-  document.title = 'Tibetan verbs · side C';
+  document.title = 'Tibetan verbs · The Back Pile';
 }
 
 function route(){
@@ -409,7 +409,7 @@ function showHomo(q){
   });
   if (!tiers.some(T=>T.size)) h += '<p>No verb forms sound like this.</p>';
   $('#view').innerHTML = h + '</div>';
-  document.title = w + ' (homophones) · Tibetan verbs · side C';
+  document.title = w + ' (homophones) · Tibetan verbs · The Back Pile';
 }
 function applyHomo(){
   const on = $('#optHomo').checked;
