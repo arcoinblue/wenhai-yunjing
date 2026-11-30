@@ -120,7 +120,7 @@ Ryukyuan languages; its own slip (海文) leads back.
   the regular reflexes and the classes whose regular reflex is unknown). Rebuild after changing the sheet, and bump
   `DV` in `b/classes.js`.
 
-## Side C (`c/`): Tibetan verb stems
+## Side C (`c/`): The Back Pile
 
 A door at the foot of the home page (below the contents, reached by scrolling) opens **side C** (`c/`), printed in
 reverse on dark paper with a gold accent; its slip is the 文海 slip mirrored and leads back. A light switch
@@ -152,3 +152,12 @@ reverse on dark paper with a gold accent; its slip is the 文海 slip mirrored a
   Links: `c/oc.html#q=<finals>&lay=groups|vc|pivot&r=<dim>&c=<dim>&s=<dim>&col=div|she|cls|none&sel=<cell>`.
   Data: `c/data/oc.json`, built by `c/tools/oc_build.py` from `c/tools/oc_sheet_grid.json` (the sheet's first tab
   with its colours) and the examples collected by `c/tools/oc_bs_examples.py` from a text copy of the book.
+- **Old Chinese onsets** (`c/onsets.html`): the onset correspondences of Baxter & Sagart (2014), ch. 4
+  (Tables 4.27–4.83 and a few cases from the text), for every OC main initial with no preinitial, a tight one
+  (*N. *m. *s. *p. *t. *k. *C.) or a loose one (*Nə. *mə. *sə. *kə. *Cə.). The grid splits each cell four ways:
+  type A above and type B below, without and with *-r-. Type MC initials (Baxter `tsy dzy`, 字母 `章 以`, or a class
+  `舌上`, `全濁`) to light up the OC onsets they come from; options count or leave out reflexes before front vowels,
+  eastern/western dialect reflexes and predicted ones. Arrange by initial × preinitial, by MC initial (every source of
+  each 字母), or any two parameters; colour by 七音, 清濁 or OC manner; show 字母 or Baxter initials. The cell panel
+  gives the book's row with its Proto-Mǐn, Vietnamese and Proto-Hmong-Mien correspondences.
+  Data: `c/data/onsets.json`, built by `c/tools/onsets_build.py` (the table rows are transcribed in the script).

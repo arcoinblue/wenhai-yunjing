@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Chinese onsets · The Back Pile</title>
+<link rel="stylesheet" href="../site.css?v=33">
+<link rel="stylesheet" href="c.css?v=2">
+<script src="light.js?v=1"></script>
+<link rel="stylesheet" href="oc.css?v=2">
+<link rel="stylesheet" href="onsets.css?v=1">
+<link rel="icon" href="data:,">
+</head>
+<body class="shell side-c oc-page on-page">
+<header class="site">
+  <a class="brand" href="./"><span class="zh"><span class="mir">文海</span></span><span class="en">The Back Pile</span></a>
+  <nav>
+    <a href="verbs.html">Verb stems</a>
+    <a href="oc.html">Old Chinese rhymes</a>
+    <a href="onsets.html" aria-current="page">Old Chinese onsets</a>
+  </nav>
+  <button class="lightswitch" type="button" aria-pressed="false" aria-label="Light switch"><span class="rocker"></span></button>
+  <a class="other-side" href="../" title="The Tangut Wenhai">文海 ›</a>
+</header>
+<div class="page split">
+  <aside class="controls">
+    <h1>Old Chinese onsets <span class="sub">Baxter &amp; Sagart 2014, ch. 4</span></h1>
+    <form id="sform" autocomplete="off" role="search">
+      <div class="sbox">
+        <input id="q" type="search" spellcheck="false" placeholder="tsy dzy, 以, x…" aria-label="Middle Chinese initials">
+      </div>
+      <p class="hint">Type one or more Middle Chinese initials, in Baxter’s notation (tsy, dzy, ', x, hj, y…) or as 字母 (章 常 影 曉 云 以…), or a class (舌上, 正齒三, 全濁), to light up every Old Chinese onset they come from.</p>
+      <p class="qinfo" id="qinfo" hidden></p>
+    </form>
+    <fieldset class="opts">
+      <legend>Reflexes counted</legend>
+      <label><input type="checkbox" id="optF" checked> before front vowels <span class="side-note">F</span></label>
+      <label><input type="checkbox" id="optEW" checked> one dialect only <span class="side-note">E, W</span></label>
+      <label><input type="checkbox" id="optPred" checked> predicted, not attested <span class="side-note">[ ]</span></label>
+      <label><input type="checkbox" id="optHide"> hide what does not match</label>
+    </fieldset>
+    <fieldset class="opts">
+      <legend>Arrange by</legend>
+      <label><input type="radio" name="lay" value="grid" checked> initial × preinitial</label>
+      <label><input type="radio" name="lay" value="mc"> Middle Chinese initial <span class="side-note">where each comes from</span></label>
+      <label><input type="radio" name="lay" value="pivot"> two parameters</label>
+      <div id="pivotOpts" class="pivot-opts" hidden>
+        <label class="sel">rows <select id="pRow"></select></label>
+        <label class="sel">columns <select id="pCol"></select></label>
+        <label class="sel">then <select id="pSub"></select></label>
+        <button type="button" class="btn sm" id="pSwap" title="Swap rows and columns">⇄ swap</button>
+      </div>
+    </fieldset>
+    <fieldset class="opts">
+      <legend>Colour by</legend>
+      <label><input type="radio" name="col" value="cls" checked> MC initial class <span class="side-note">七音</span></label>
+      <label><input type="radio" name="col" value="qz"> MC voicing <span class="side-note">清濁</span></label>
+      <label><input type="radio" name="col" value="manner"> OC manner</label>
+      <label><input type="radio" name="col" value="none"> none</label>
+      <div class="legend" id="legend"></div>
+    </fieldset>
+    <fieldset class="opts">
+      <legend>Cells show</legend>
+      <label><input type="radio" name="lab" value="z" checked> 字母</label>
+      <label><input type="radio" name="lab" value="b"> Baxter’s MC initial</label>
+    </fieldset>
+    <details class="about">
+      <summary>About</summary>
+      <p>The correspondences in the tables of William H. Baxter and Laurent Sagart, <i>Old Chinese: A New Reconstruction</i> (Oxford, 2014), ch. 4 (Tables 4.27–4.83, with a few combinations given only in the text), for every Old Chinese main initial with no preinitial, a tightly attached preinitial (*N. *m. *s. *p. *t. *k. *C.) or a loosely attached one (*Nə. *mə. *sə. *kə. *Cə.).</p>
+      <p>In the first arrangement each cell is split four ways: type A (pharyngealized, *Cˤ-) above and type B below, without *-r- on the left and with *-r- on the right. A table row written *C(ˤ)- covers both types; a row with no *-r- covers syllables with *-r- too, unless the same table gives an *-r- row for that initial. A hatched square is a combination the book lists with no clear example; an empty one is not in the tables.</p>
+      <p>Reflexes marked F occur before front vowels; E and W are the eastern and western dialect reflexes Baxter &amp; Sagart posit for voiceless resonants and *qʰr-; ~ marks one of two outcomes; [ ] a reflex predicted but not attested. The cell panel adds the Proto-Mǐn, Vietnamese and Proto-Hmong-Mien correspondences of the same table row.</p>
+    </details>
+  </aside>
+  <main id="view" class="oc-main">
+    <div id="board" class="board"><p class="muted">Loading…</p></div>
+    <aside id="detail" class="detail" hidden></aside>
+  </main>
+</div>
+<script src="onsets.js?v=2"></script>
+</body>
+</html>
