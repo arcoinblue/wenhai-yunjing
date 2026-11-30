@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Chinese rhymes · side C</title>
+<link rel="stylesheet" href="../site.css?v=33">
+<link rel="stylesheet" href="c.css?v=2">
+<script src="light.js?v=1"></script>
+<link rel="stylesheet" href="oc.css?v=2">
+<link rel="icon" href="data:,">
+</head>
+<body class="shell side-c oc-page">
+<header class="site">
+  <a class="brand" href="./"><span class="zh"><span class="mir">文海</span></span><span class="en">side C</span></a>
+  <nav>
+    <a href="verbs.html">Verb stems</a>
+    <a href="oc.html" aria-current="page">Old Chinese rhymes</a>
+  </nav>
+  <button class="lightswitch" type="button" aria-pressed="false" aria-label="Light switch"><span class="rocker"></span></button>
+  <a class="other-side" href="../" title="The Tangut Wenhai">文海 ›</a>
+</header>
+<div class="page split">
+  <aside class="controls">
+    <h1>Old Chinese rhymes <span class="sub">Baxter &amp; Sagart 2014</span></h1>
+    <form id="sform" autocomplete="off" role="search">
+      <div class="sbox">
+        <input id="q" type="search" spellcheck="false" placeholder="-jo -ju, jwe, *en, 先…" aria-label="Middle Chinese finals (Baxter)">
+      </div>
+      <p class="hint" id="hint">Type one or more Middle Chinese finals in Baxter’s notation (separate them with spaces or commas). A whole syllable works too (kjwon → -jwon); tone letters X and H are ignored; * is a wildcard; Guǎngyùn rhyme names also work (先, 支開 B).</p>
+      <p class="qinfo" id="qinfo" hidden></p>
+    </form>
+    <fieldset class="opts">
+      <legend>Match</legend>
+      <label><input type="checkbox" id="optAB"> ignore chóngniǔ (A ~ B)</label>
+      <label><input type="checkbox" id="optW"> ignore -w- (開 ~ 合)</label>
+      <label><input type="checkbox" id="optHide"> hide what does not match</label>
+    </fieldset>
+    <fieldset class="opts">
+      <legend>Arrange by</legend>
+      <label><input type="radio" name="lay" value="groups" checked> traditional rhyme groups <span class="side-note">the sheet</span></label>
+      <label><input type="radio" name="lay" value="vc"> vowel × coda <span class="side-note">B&amp;S table 5.3</span></label>
+      <label><input type="radio" name="lay" value="pivot"> two parameters</label>
+      <div id="pivotOpts" class="pivot-opts" hidden>
+        <label class="sel">rows <select id="pRow"></select></label>
+        <label class="sel">columns <select id="pCol"></select></label>
+        <label class="sel">then <select id="pSub"></select></label>
+        <button type="button" class="btn sm" id="pSwap" title="Swap rows and columns">⇄ swap</button>
+      </div>
+    </fieldset>
+    <fieldset class="opts">
+      <legend>Colour by</legend>
+      <label><input type="radio" name="col" value="div" checked> division (等) <span class="side-note">as in the sheet</span></label>
+      <label><input type="radio" name="col" value="she"> 攝</label>
+      <label><input type="radio" name="col" value="cls"> onset class</label>
+      <label><input type="radio" name="col" value="none"> none</label>
+      <div class="legend" id="legend"></div>
+    </fieldset>
+    <fieldset class="opts">
+      <legend>Cells show</legend>
+      <label><input type="radio" name="lab" value="gy" checked> Guǎngyùn rhyme</label>
+      <label><input type="radio" name="lab" value="fin"> Baxter’s MC final</label>
+    </fieldset>
+    <details class="about">
+      <summary>About</summary>
+      <p>Each cell is one Old Chinese syllable type in the reconstruction of William H. Baxter and Laurent Sagart, <i>Old Chinese: A New Reconstruction</i> (Oxford, 2014), ch. 5: a rhyme (*-aj, *-ak…), type A (pharyngealized, *Cˤ-) or type B, with or without the medial *-r-, and one of the five onset classes of their Table 5.26 (K velars, uvulars and glottal stop; Kʷ the labialized ones; P labials; T dentals and liquids; Ts sibilants).</p>
+      <p>The Middle Chinese outcome in each cell is the site author’s table of Baxter &amp; Sagart’s “Middle Chinese reflexes” tables, labelled with Guǎngyùn rhymes; the colours are the site author’s too. “A > B” is a later change, “A ~ B” two outcomes, “?” an uncertain or unattested case, “$” the palatalized reflex (Tsy-). For the search, each rhyme is turned back into Baxter’s final for that onset class (acute onsets take the type-B spelling, as in Baxter: Tsye, Trjen…).</p>
+      <p>The examples in a cell’s panel are the characters Baxter &amp; Sagart give in those tables (OC &gt; MC &gt; Mandarin; their glosses are not reproduced), placed by their reconstruction. An example whose MC final is not among the cell’s rhymes is marked.</p>
+    </details>
+  </aside>
+  <main id="view" class="oc-main">
+    <div id="board" class="board"><p class="muted">Loading…</p></div>
+    <aside id="detail" class="detail" hidden></aside>
+  </main>
+</div>
+<script src="oc.js?v=2"></script>
+</body>
+</html>

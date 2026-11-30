@@ -140,3 +140,15 @@ reverse on dark paper with a gold accent; its slip is the 文海 slip mirrored a
 - Data: `c/data/index.json` (form index, lemma list, Lhasa readings) and `c/data/l/NN.json` (64 shards), built by the
   scripts in `c/tools/` (`split_sources.py` → `extract.py`, `cdtd_text.py` → `cdtd_parse.py`, `coblin_parse.py`,
   `merge.py`). Tibetan font: Noto Serif Tibetan (SIL OFL, `c/fonts/`).
+- **Old Chinese rhymes** (`c/oc.html`): the site author's table of the Middle Chinese reflexes of Baxter & Sagart's
+  (2014) Old Chinese rhymes, one cell per rhyme × type A/B × *-r- × onset class (K, Kʷ, P, T, Ts), labelled with
+  Guǎngyùn rhymes and coloured by division as in the author's sheet. Type one or more MC finals in Baxter's notation
+  (`-jo -ju`, a whole syllable such as `kjwon`, `*en` as a wildcard, or a Guǎngyùn rhyme name) to light up every cell
+  that yields them; options ignore chóngniǔ A ~ B or -w-, or hide the rest. Arrange the cells by traditional rhyme
+  group (the sheet), vowel × coda (small charts, after B&S table 5.3), or any two parameters (OC vowel, coda, coda
+  type, rhyme, group, type A/B, *-r-, onset, division, 攝, Guǎngyùn rhyme, 開/合, Baxter final, certainty) with a third
+  grouping inside each cell; colour by division, 攝 or onset class; show Guǎngyùn rhymes or Baxter finals. Click a cell
+  for its rhymes and finals and Baxter & Sagart's examples (OC > MC > Mandarin, without their glosses).
+  Links: `c/oc.html#q=<finals>&lay=groups|vc|pivot&r=<dim>&c=<dim>&s=<dim>&col=div|she|cls|none&sel=<cell>`.
+  Data: `c/data/oc.json`, built by `c/tools/oc_build.py` from `c/tools/oc_sheet_grid.json` (the sheet's first tab
+  with its colours) and the examples collected by `c/tools/oc_bs_examples.py` from a text copy of the book.
