@@ -210,3 +210,39 @@ table.fnd td.n { text-align: left; color: var(--ink-2); font-size: var(--fs-xs);
 table.fnd .tg-s { margin: 0; }
 .w.hl { background: var(--wash); outline: 2px solid var(--accent); outline-offset: 1px; animation: hl 2.4s ease-out 1 forwards; }
 @keyframes hl { 0%, 60% { outline-color: var(--accent); } 100% { outline-color: transparent; background: transparent; } }
+
+/* ---- pitch circles (pitch.js): ● high, ○ low, half and half a rise / fall within the mora ---- */
+.pcw { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; vertical-align: middle; }
+.pcs { display: inline-flex; align-items: center; gap: 2px; }
+.pc { --d: 11px; display: inline-block; width: var(--d); height: var(--d); box-sizing: border-box; border-radius: 50%;
+  border: 1.4px solid var(--ink); background: var(--white); flex: none; font-style: normal; }
+.pc-H { background: var(--ink); }
+.pc-R { background: linear-gradient(90deg, var(--white) 50%, var(--ink) 50%); }
+.pc-F { background: linear-gradient(90deg, var(--ink) 50%, var(--white) 50%); }
+.pc.hv { width: calc(var(--d) * 1.6); border-radius: calc(var(--d) / 2); }
+.pc.pp { --d: 7px; border-width: 1.2px; }
+.pc.pc-x { width: auto; height: auto; border: 0; border-radius: 0; background: none; font: 600 11px/1 var(--serif); color: var(--ink-2); padding: 0 1px; }
+.pj { width: 4px; height: 0; border-top: 1px dotted var(--ink-3); margin: 0 1px; }
+.pcs.g .pc:not(.pc-x) { border-style: dashed; }
+.pcv { color: var(--ink-3); font-size: 11px; margin: 0 1px; }
+.pc-raw { font-family: var(--jp); font-size: var(--fs-xs); color: var(--ink-3); letter-spacing: .06em; }
+.pc-lab { font-family: var(--jp); font-weight: 600; letter-spacing: .06em; white-space: nowrap; }
+.gpat .pc { --d: 17px; border-width: 1.8px; }
+.gpat .pc.pp { --d: 10px; }
+.gpat .pcs { gap: 3px; }
+.gpat .pc-lab { font-size: 22px; }
+.pc-key { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: var(--fs-xs); color: var(--ink-2); }
+.pc-key .pcs { margin-left: 4px; }
+.pc-key .pcs:first-child { margin-left: 0; }
+
+/* overview: 2-syllable correspondences */
+.ov th.c2h { text-align: center; }
+.ov td.c2 { text-align: center; white-space: nowrap; border-left: 1px solid var(--hair-2); }
+.ov td.c2.mg { background: color-mix(in srgb, var(--fill) 70%, transparent); }
+.ov td.c2.na { color: var(--ink-3); }
+.c2l { font-size: 10px; color: var(--ink-3); margin-left: 4px; vertical-align: middle; font-weight: 600; }
+.ov td.c2 .pc-lab { font-size: var(--fs-s); }
+.ov tr.h1 th { border-bottom: 0; padding-bottom: 0; }
+.ov th.c2g { text-align: center; font-weight: 400; border-bottom: 1px solid var(--hair); }
+.ov th.c2h { width: 92px; }
+.ov th.c2h .sl { font-size: 11px; }
