@@ -1,0 +1,22 @@
+[
+{"src":"jacques","page":214,"table":"Table 3","gloss":"to put in","stems":{"pres":[{"f":"'dzud"}],"past":[{"f":"btsud"}],"fut":[{"f":"gzud"}],"imp":[{"f":"tshud"}]},"note":"pre-Tibetan *[ndzut], *[ptsut]; affricate ~ voiced fricative alternation"},
+{"src":"jacques","page":214,"table":"Table 3","gloss":"to close","stems":{"pres":[{"f":"'dzum"},{"f":"'dzums"}],"past":[{"f":"btsums"}],"fut":[{"f":"gzum"},{"f":"btsum"}],"imp":[{"f":"tshum"},{"f":"tshums"}]},"note":"pre-Tibetan *[ndzum], *[ptsums]"},
+{"src":"jacques","page":214,"table":"Table 3","gloss":"to put in","stems":{"pres":[{"f":"'jug"}],"past":[{"f":"bcug"}],"fut":[{"f":"gzhug"}],"imp":[{"f":"chugs"}]},"note":"pre-Tibetan *[nduk], *[ptuk], *[guk], *[thuks]"},
+{"src":"jacques","page":215,"table":"Table 5","gloss":"to be opened","tr":"intr","stems":{"pres":[{"f":"'bye"}],"past":[{"f":"bye"}]},"note":"intransitive counterpart of 'byed 'to open' (voicing alternation)"},
+{"src":"jacques","page":215,"table":"Table 5","gloss":"to open","tr":"tr","stems":{"pres":[{"f":"'byed"}],"past":[{"f":"phyes"}],"fut":[{"f":"dbye"}],"imp":[{"f":"phyes"}]},"note":"transitive counterpart of 'bye 'to be opened'"},
+{"src":"jacques","page":215,"table":"Table 5","gloss":"to die","tr":"intr","stems":{"pres":[{"f":"'gum"}],"past":[{"f":"gum"}]},"note":"intransitive counterpart of 'gums 'to kill'"},
+{"src":"jacques","page":215,"table":"Table 5","gloss":"to kill","tr":"tr","stems":{"pres":[{"f":"'gums"}],"past":[{"f":"bkums"}],"fut":[{"f":"dgum"}],"imp":[{"f":"khums"}]},"note":"transitive counterpart of 'gum 'to die'"},
+{"src":"jacques","page":218,"table":"Table 9","conj":"1","gloss":"to bind","stems":{"pres":[{"f":"'khyigs"}],"past":[{"f":"bkyigs"}],"fut":[{"f":"bkyig"}],"imp":[{"f":"khyigs"}]}},
+{"src":"jacques","page":218,"table":"Table 9","conj":"2","gloss":"to wash","stems":{"pres":[{"f":"'khrud"}],"past":[{"f":"bkrus"}],"fut":[{"f":"bkru"}],"imp":[{"f":"khrus"}]}},
+{"src":"jacques","page":218,"table":"Table 9","conj":"3","gloss":"to think","stems":{"pres":[{"f":"sems"}],"past":[{"f":"bsams"}],"fut":[{"f":"bsam"}],"imp":[{"f":"soms"}]}},
+{"src":"jacques","page":218,"table":"Table 9","conj":"4","gloss":"to put in order","stems":{"pres":[{"f":"gshom"}],"past":[{"f":"bshams"}],"fut":[{"f":"gsham"},{"f":"bsham"}],"imp":[{"f":"shoms"}]}},
+{"src":"jacques","page":218,"table":"Table 9","conj":"5","gloss":"to send","stems":{"pres":[{"f":"gtong"}],"past":[{"f":"btang"}],"fut":[{"f":"gtang"}],"imp":[{"f":"thongs"}]}},
+{"src":"jacques","page":218,"table":"Table 9","conj":"6","gloss":"to cast","stems":{"pres":[{"f":"'debs"}],"past":[{"f":"btab"}],"fut":[{"f":"gdab"}],"imp":[{"f":"thobs"}]}},
+{"src":"jacques","page":218,"table":"Table 9","conj":"7","gloss":"to kill","stems":{"pres":[{"f":"'gum"}],"past":[{"f":"bkums"}],"fut":[{"f":"dgum"}],"imp":[{"f":"khums"}]}},
+{"src":"jacques","page":218,"table":"Table 9","conj":"8","gloss":"to pull","stems":{"pres":[{"f":"'dren"}],"past":[{"f":"drangs"}],"fut":[{"f":"drang"}],"imp":[{"f":"drongs"}]}},
+{"src":"jacques","page":219,"table":"Table 10","conj":"6–8","gloss":"to separate","stems":{"pres":[{"f":"'phral"}],"past":[{"f":"phral"}],"fut":[{"f":"dpral"},{"f":"dbral"}],"imp":[{"f":"phrol"}]},"note":"conjugation 6–8 verb without voicing alternation (paradigm from Coblin 1976)"},
+{"src":"jacques","page":219,"table":"Table 10","conj":"6–8","gloss":"to lessen, to diminish","stems":{"pres":[{"f":"'phri"}],"past":[{"f":"phris"}],"fut":[{"f":"dpri"},{"f":"dbri"}],"imp":[{"f":"phri(s)"}]},"note":"conjugation 6–8 verb without voicing alternation (paradigm from Coblin 1976)"},
+{"src":"jacques","page":219,"table":"Table 10","conj":"6–8","gloss":"to play, to cause to sound","stems":{"pres":[{"f":"'khrol"}],"past":[{"f":"bkrol"},{"f":"dkrol"}],"fut":[{"f":"dkrol"}],"imp":[{"f":"khrol"}]},"note":"conjugation 6–8 verb without voicing alternation (paradigm from Coblin 1976)"},
+{"src":"jacques","page":219,"table":"Table 10","conj":"6–8","gloss":"to be scattered","stems":{"pres":[{"f":"'thor"}],"past":[{"f":"btor"}],"fut":[{"f":"gtor"}],"imp":[{"f":"thor"},{"f":"'thor"}]},"note":"conjugation 6–8 verb without voicing alternation (paradigm from Coblin 1976)"},
+{"src":"jacques","page":219,"table":"Table 10","conj":"6–8","gloss":"to cut to pieces","stems":{"pres":[{"f":"'thub"}],"past":[{"f":"btubs"},{"f":"'thubs"}],"fut":[{"f":"gtub"}],"imp":[{"f":"gtubs"},{"f":"'thub"},{"f":"btubs"}]},"note":"conjugation 6–8 verb without voicing alternation (paradigm from Coblin 1976)"}
+]
