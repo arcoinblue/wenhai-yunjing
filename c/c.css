@@ -24,6 +24,7 @@
 .side-c.home h1 { font-style: normal; }
 .side-c.home h1 .bo { font-family: var(--bo); font-size: .8em; color: var(--accent); margin-left: 12px; }
 .side-c .contents .t .zh { font-family: var(--bo); }
+.side-c .contents .t .zh.cjk { font-family: var(--cjk); }
 
 /* header */
 .side-c .site .brand .zh { font-family: var(--cjk); }
