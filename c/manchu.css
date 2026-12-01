@@ -129,7 +129,7 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 .alts button .s { font-size: var(--fs-xs); color: var(--ink-2); margin-left: 6px; }
 .ko { margin: 6px 0; line-height: 1.6; }
 .ko + .ko { padding-top: 6px; border-top: 1px dashed var(--hair); }
-.qwj { display: grid; grid-template-columns: 150px 1fr; gap: 4px 14px; font-size: var(--fs-s); }
+.qwj { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 14px; font-size: var(--fs-s); }
 .qwj .b { color: var(--ink-2); font-size: var(--fs-xs); padding-top: 2px; }
 .qwj .b small { display: block; color: var(--ink-3); }
 .qwj .cn { font-family: var(--cjk); font-size: var(--fs); }
@@ -137,7 +137,8 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 .qdef { margin: 3px 0 6px; padding: 6px 10px; background: var(--fill); border-left: 2px solid var(--accent); }
 .qdef .mnc { font-size: 21px; line-height: 1.5; display: block; }
 .dir-v .qdef .mnc { writing-mode: vertical-lr; text-orientation: sideways; height: 200px; max-width: 100%; overflow-x: auto; }
-.qdef .r { display: block; margin: 2px 0 4px; }
+.qdef { min-width: 0; overflow: hidden; }
+.qdef .r { display: block; margin: 2px 0 4px; overflow-wrap: anywhere; }
 .gov { display: inline-block; font-size: var(--fs-xs); border: 1px solid var(--hair); border-radius: var(--r); padding: 0 6px; color: var(--ink-2); }
 .dnote { font-size: var(--fs-s); color: var(--ink-2); }
 

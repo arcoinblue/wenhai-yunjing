@@ -32,10 +32,12 @@
 
   // letters of the alphabet, for typing
   (function abc() {
-    const L = [['a'], ['e'], ['i'], ['o'], ['u'], ['ū', 'v'], ['n'], ['ng'], ['k'], ['g'], ['h'], ['b'], ['p'], ['s'], ['š', 'x'], ['t'], ['d'], ['l'], ['m'], ['c'], ['j'], ['y'], ['r'], ['f'], ['w']];
+    const L = [['a'], ['e'], ['i'], ['o'], ['u'], ['ū', 'v'], ['n'], ['ng'], ['k'], ['g'], ['h'], ['b'], ['p'], ['s'], ['š', 'x'], ['t'], ['d'], ['l'], ['m'], ['c'], ['j'], ['y'], ['r'], ['f'], ['w'],
+      ["k'"], ["g'"], ["h'"], ["ts'"], ['dz'], ['ž', 'z'], ['sy'], ["c'y"], ['jy']];
+    const scr = l => M.wordToScript(l).s;
     let h = '';
     for (let i = 0; i < L.length; i += 4) {
-      h += '<tr>' + L.slice(i, i + 4).map(([l, k]) => `<td class="s">${M.L2U[l]}</td><td class="k">${l}${k ? ` <b>${k}</b>` : ''}</td>`).join('') + '</tr>';
+      h += '<tr>' + L.slice(i, i + 4).map(([l, k]) => `<td class="s">${scr(l)}</td><td class="k">${l}${k ? ` <b>${k}</b>` : ''}</td>`).join('') + '</tr>';
     }
     $('#abc').innerHTML = h;
   })();
@@ -80,22 +82,19 @@
   function drawWrite() {
     const text = wt.value;
     let h = '', S = '';
-    const re = /([A-Za-zÀ-žūšŪŠ'̄̌-]+)|([,.;:])|([^A-Za-zÀ-žūšŪŠ'̄̌,.;:-]+)/g;
+    const re = /([A-Za-zÀ-žūšžŪŠŽ'’ʼ῾ʻ\u0304\u030C-]+)|([,.;:])|([^A-Za-zÀ-žūšžŪŠŽ'’ʼ῾ʻ\u0304\u030C,.;:-]+)/g;
     let m, bad = 0, words = 0;
     while ((m = re.exec(text))) {
       if (m[1]) {
         words++;
-        const w = M.norm(m[1]);
         let cur = '';
-        const flush = () => { if (cur) { h += esc(cur); S += cur; cur = ''; } };
-        for (let i = 0; i < w.length; i++) {
-          if (w[i] === 'n' && w[i + 1] === 'g') { cur += M.L2U.ng; i++; continue; }
-          if (M.L2U[w[i]]) { cur += M.L2U[w[i]]; continue; }
-          if (w[i] === '-') { cur += ' '; continue; }
-          flush(); bad++; h += `<span class="bad">${esc(w[i])}</span>`; S += w[i];
+        for (const [u, l, ok] of M.segs(m[1])) {
+          if (ok) { cur += u; continue; }
+          if (cur) { h += esc(cur); S += cur; cur = ''; }
+          bad++; h += `<span class="bad">${esc(l)}</span>`; S += l;
         }
-        flush();
-      } else if (m[2]) { const u = m[2] === ',' || m[2] === ';' ? '᠈' : '᠉'; h += u; S += u; }
+        if (cur) { h += esc(cur); S += cur; }
+      } else if (m[2]) { const u = m[2] === ',' || m[2] === ';' ? '\u1808' : '\u1809'; h += u; S += u; }
       else { h += esc(m[3]); S += m[3]; }
     }
     $('#wout').innerHTML = text.trim() ? h : '<span class="empty">The script appears here.</span>';
@@ -105,18 +104,18 @@
   }
   function romanLine(text) {
     let h = '';
-    const re = /([A-Za-zÀ-žūšŪŠ'̄̌-]+)|([^A-Za-zÀ-žūšŪŠ'̄̌-]+)/g; let m;
+    const re = /([A-Za-zÀ-žūšžŪŠŽ'’ʼ῾ʻ\u0304\u030C-]+)|([^A-Za-zÀ-žūšžŪŠŽ'’ʼ῾ʻ\u0304\u030C-]+)/g; let m;
     while ((m = re.exec(text))) {
       if (m[2]) { h += esc(m[2]); continue; }
-      const w = M.norm(m[1]);
-      h += [...w].map(c => M.L2U[c] || c === '-' ? esc(c) : `<span class="bad">${esc(c)}</span>`).join('');
+      h += M.segs(m[1]).map(([u, l, ok]) => ok ? esc(l) : `<span class="bad">${esc(l)}</span>`).join('');
     }
     return h;
   }
   function curWord() {
     const v = wt.value, c = wt.selectionStart;
-    let a = c; while (a > 0 && /[A-Za-zūšŪŠ'̄]/.test(v[a - 1])) a--;
-    let b = c; while (b < v.length && /[A-Za-zūšŪŠ'̄]/.test(v[b])) b++;
+    const L = /[A-Za-zūšžŪŠŽ'’̄]/;
+    let a = c; while (a > 0 && L.test(v[a - 1])) a--;
+    let b = c; while (b < v.length && L.test(v[b])) b++;
     return { a, b, before: v.slice(a, c), whole: v.slice(a, b) };
   }
   let suggList = [];
