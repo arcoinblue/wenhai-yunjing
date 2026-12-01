@@ -1,0 +1,431 @@
+311	𘮽	b	C
+254	𘰴	d	C
+354	𘱴	dz	C
+334	𘱚	g	C
+283	𘮛	k	C
+261	𘱄	l	C
+133	𘲜	m	C	132	𘲛	m*	U
+251	𘰭	n	C
+264	𘱊	ng	C
+222	𘰕	ñ	C	221	𘰔	ñ*	U
+295	𘮧	p	C
+244	𘰷	s	C
+28	𘬥	sh	C
+247	𘰺	t	C
+31	𘬨	ts	C
+70	𘭘	w	C
+340	𘱥	x	C
+20	𘬜	y	C
+258	𘱁	z	C
+330	𘱖	zh	C
+225	𘰘	bi	CV/VC
+196	𘰂	bu	CV/VC
+176	𘯣	bú	CV/VC
+375	𘲉	ca	CV/VC
+162	𘲽	ci	CV/VC
+298	𘮫	co	CV/VC
+102	𘮊	cu	CV/VC
+171	𘯞	da	CV/VC
+205	𘰍	de	CV/VC
+37	𘬮	di	CV/VC
+217	𘳇	do	CV/VC
+237	𘰦	du	CV/VC
+179	𘯨	dú	CV/VC
+249	𘰻	duˆ	CV/VC
+242	𘰪	fu	CV/VC
+349	𘱯	ge	CV/VC
+146	𘲭	gi	CV/VC
+319	𘯆	go	CV/VC
+165	𘯗	gu	CV/VC
+51	𘭂	ha	CV/VC
+76	𘭞	ho	CV/VC
+309	𘮶	hó	CV/VC
+151	𘲲	hu	CV/VC
+150	𘲱	ja	CV/VC
+152	𘲳	ji	CV/VC
+87	𘭯	jï	CV/VC
+149	𘲰	ju	CV/VC
+163	𘲾	ki	CV/VC
+178	𘯥	ku	CV/VC	427	𘯪	ku'	CV/VC
+233	𘰡	kú	CV/VC
+206	𘰎	li	CV/VC
+313	𘮿	lo	CV/VC
+208	𘰐	lu	CV/VC	209	𘰑	lu'	CV/VC
+228	𘰜	lú	CV/VC
+21	𘬝	mo	CV/VC
+191	𘯽	mó	CV/VC
+224	𘰗	mu	CV/VC	223	𘰖	mu*	U
+220	𘰓	mú	CV/VC
+358	𘰵	muˆ	CV/VC
+139	𘲤	na	CV/VC
+279	𘮗	po	CV/VC
+241	𘰩	pu	CV/VC
+297	𘮪	pú	CV/VC
+53	𘭅	qa	CV/VC
+323	𘯏	qi	CV/VC
+168	𘯛	qo	CV/VC
+169	𘯜	qó	CV/VC
+246	𘰹	qu	CV/VC
+84	𘭪	ra	CV/VC	393	𘭫	ra'	CV/VC
+235	𘰣	ri	CV/VC
+69	𘭗	rí	CV/VC
+83	𘭩	sï	CV/VC
+41	𘬷	su	CV/VC
+315	𘯁	she	CV/VC
+180	𘯩	shï	CV/VC
+229	𘰝	ta	CV/VC
+213	𘳃	to	CV/VC
+202	𘰊	tu	CV/VC
+130	𘲘	xa	CV/VC
+268	𘱏	xe	CV/VC
+57	𘭊	xo	CV/VC
+36	𘬭	xu	CV/VC
+321	𘯍	yo	CV/VC
+89	𘭱	zu	CV/VC
+189	𘯺	a	V
+348	𘱮	e	V
+339	𘱤	i	V
+352	𘱲	í	V
+353	𘱳	ï	V
+186	𘯶	o	V
+90	𘭲	ó	V
+252	𘰼	oˆ	V
+131	𘲚	u	V
+245	𘰫	ú	V
+372	𘲆	uˆ	V
+226	𘰙	ü	V
+99	𘮇	ad	VC
+16	𘬗	od	VC
+344	𘱪	ud	VC
+98	𘮅	al	VC
+302	𘮯	il	VC
+366	𘲀	ul	VC
+184	𘯴	am	VC	185	𘯵	am'	U
+257	𘱀	em	VC
+270	𘱑	ém	VC
+11	𘬐	an	VC
+290	𘮢	án	VC
+140	𘲦	en	VC
+361	𘱸	én	VC
+73	𘭛	eˆn	VC
+18	𘬚	in	VC
+154	𘲵	on	VC
+322	𘯎	ón	VC
+273	𘳕	un	VC
+144	𘲫	ún	VC
+329	𘱕	ün	VC
+199	𘰆	ang	VC
+280	𘮘	áng	VC
+175	𘯢	eng	VC
+303	𘮰	ing	VC
+71	𘭙	ong	VC
+345	𘱫	ung	VC	346	𘱬	ung'	U
+357	𘱶	úng	VC
+123	𘲑	ar	VC
+341	𘱦	er	VC
+137	𘲢	ir	VC
+255	𘰽	or	VC
+236	𘰥	ur	VC
+97	𘮒	úr	VC
+174	𘯡	as	VC
+33	𘬪	is	VC	34	𘬫	is'	VC
+68	𘭖	us	VC
+335	𘱛	ia	VV
+274	𘳍	iá	VV
+327	𘱓	ie	VV	326	𘱒	ie*	U
+82	𘭨	üe	VV
+122	𘲐	ai	VV
+347	𘱭	oi	VV
+262	𘱆	ui	VV	263	𘱇	ui'	U
+80	𘭢	ii	VV
+161	𘲼	au	VV
+210	𘰒	aú	VV
+125	𘲓	auˆ	VV
+67	𘭕	eu	VV
+19	𘬛	iu	VV
+289	𘮡	iú	VV
+138	𘲣	iuˆ	VV
+338	𘱢	ih	VV
+197	𘰄	ah	VV
+377	𘲋	oh	VV
+172	𘯟	uh	VV	173	𘯠	uh'	U
+288	𘮠	bun	S
+183	𘯲	car	S	431	𘯳	car'	S
+75	𘭝	hong	S	381	𘬄	hong*	U
+47	𘬾	hor	S	46	𘬽	hor*	U
+259	𘱂	hur	S
+14	𘬓	húr	S
+207	𘰏	ming	S
+365	𘱿	qid	S
+74	𘭜	tir	S
+312	𘮾	tum	S	406	𘮺	tum*	U
+367	𘲁	zhung	S
+61	𘭎	bai	S
+22	𘬞	cau	S
+119	𘲌	dau	S
+101	𘮉	deu	S
+160	𘲻	giu	S
+250	𘰬	heu	S
+15	𘬕	jau	S
+332	𘱘	nai	S
+331	𘱗	neu	S
+29	𘬦	tau	S	30	𘬧	tau'	S
+374	𘲈	tai	S
+314	𘯀	iang	S
+62	𘭏	iáng	S
+362	𘱹	iau	S
+181	𘯰	iúng	S
+324	𘯐	üen	S
+143	𘲪	xua	S
+355	𘱵	udu	SS
+59	𘭌	uni	SS
+26	𘬣	ONE	M	27	𘬤	ONE'	M
+134	𘲝	TWO	M	135	𘲞	TWO'	M
+166	𘯙	THREE	M	167	𘯚	THREE'	M
+368	𘲂	FOUR	M	369	𘲃	FOUR'	M
+30	𘬧	FIVE	M
+85	𘭬	SIX	M	86	𘭭	SIX'	M
+141	𘲧	SEVEN	M	441	𘲨	SEVEN'	M
+7	𘬌	EIGHT	M	8	𘬍	EIGHT'	M
+34	𘬫	NINE	M
+240	𘰯	TEN	M	422	𘰰	TEN'	M
+2	𘬂	TWENTY	M
+211	𘳀	THIRTY	M	447	𘳌	THIRTY'	M
+145	𘲬	FORTY	M
+155	𘲶	FIFTY	M
+266	𘱌	SIXTY	M	267	𘱎	SIXTY''	M	424	𘱍	SIXTY'	M
+300	𘮭	SEVENTY	M	301	𘮮	SEVENTY'	M
+187	𘯸	MYRIAD	M
+115	𘮀	SOME	M
+1	𘬁	NORTH	M
+72	𘭚	EAST	M
+40	𘬶	WEST	M
+294	𘮦	SOUTH	M
+4	𘬈	WHITE	M	5	𘬉	WHITE'	M
+285	𘮝	GOLD	M	286	𘮞	GOLD'	M
+286	𘮞	YELLOW	M
+159	𘲺	DAY	M
+81	𘭧	MONTH	M
+238	𘰧	BORN	M
+170	𘯝	MR	M
+192	𘯾	MRS	M
+248	𘰳	YOUNG	M
+333	𘱙	QUEEN	M
+52	𘭃	RECORD	M
+142	𘲩	MANAGE	M
+195	𘰁	CHIEF	M
+308	𘮵	COMPOSE	M
+317	𘯃	TEXT	M
+218	𘳈	SEAL	M
+371	𘲅	REGION	M	370	𘲄	REGION*	U
+63	𘭐	ETERNAL	M
+243	𘰲	HEAVEN	M
+277	𘳑	LUCK	M
+373	𘲇	GREAT	M
+6	𘬊	MOUNTAIN	M
+188	𘯹	SMALL	M
+239	𘰨	LI	M
+342	𘱨	WINE	M
+378	𘬀	DITTO	M
+209	𘰑	DRAGON	M
+38	𘬯	zhi3	ALL
+49	𘭀	ai2	ALL
+60	𘭍	bai2	ALL
+64	𘭑	lu2	ALL
+92	𘭴	ud3	ALL
+100	𘮈	én2	ALL
+103	𘮋	us2	ALL
+104	𘮏	dz2	ALL
+105	𘭶	ud2	ALL
+106	𘭷	ung2	ALL
+107	𘭸	oi2	ALL
+109	𘭺	e2	ALL
+112	𘭽	ge2	ALL
+113	𘭾	ï2	ALL
+114	𘭿	iˆ2	ALL
+127	𘲕	an2	ALL
+128	𘲖	zhi2	ALL
+147	𘲮	ju3	ALL
+148	𘲯	ju2	ALL
+153	𘲴	ji2	ALL
+272	𘳔	bú2	ALL
+214	𘳄	da2	ALL
+219	𘳉	én3	ALL
+234	𘰢	ta2	ALL
+253	𘰮	oˆ2	ALL
+256	𘰿	em2	ALL
+260	𘱃	t2	ALL
+265	𘱋	ui2	ALL
+269	𘱐	er2	ALL
+275	𘳏	LUCK2	ALL
+276	𘳐	LUCK3	ALL
+278	𘳒	LUCK4	ALL
+287	𘮟	to2	ALL
+310	𘮷	COMPOSE2	ALL
+328	𘱔	hong2	ALL
+336	𘱝	gi2	ALL
+337	𘱞	ji3	ALL
+350	𘱰	d2	ALL
+9	𘬎	NORTHd	COMP
+360	𘱷	pong	COMP
+3	𘬆		UN
+10	𘬏		UN
+12	𘬑		UN
+13	𘬒		UN
+17	𘬘		UN
+23	𘬠		UN
+24	𘬡		UN
+25	𘬢		UN
+32	𘬩		UN
+35	𘬬		UN
+39	𘬰		UN
+42	𘬸		UN
+43	𘬹		UN
+44	𘮓		UN
+45	𘬼		UN
+48	𘬿		UN
+50	𘭁		UN
+54	𘭆		UN
+55	𘭇		UN
+56	𘭉		UN
+58	𘭋		UN
+65	𘮂		UN
+66	𘭔		UN
+77	𘭟		UN
+78	𘭠		UN
+79	𘭡		UN
+88	𘭰		UN
+91	𘭳		UN
+93	𘭵		UN
+94	𘮆		UN
+95	𘮐		UN
+96	𘮑		UN
+108	𘭹		UN
+110	𘭻		UN
+111	𘭼		UN
+116	𘮁		UN
+117	𘮃		UN
+118	𘮄		UN
+120	𘲎		UN
+121	𘲏		UN
+124	𘲒		UN
+126	𘲔		UN
+129	𘲗		UN
+136	𘲡		UN
+156	𘲷		UN
+157	𘲸		UN
+158	𘲹		UN
+164	𘯖		UN
+177	𘯤		UN
+182	𘯱		UN
+190	𘯻		UN
+193	𘯿		UN
+194	𘰀		UN
+198	𘰅		UN
+200	𘰇		UN
+201	𘰈		UN
+203	𘰋		UN
+204	𘰌		UN
+212	𘳁		UN
+216	𘳆		UN
+227	𘰛		UN
+230	𘰞		UN
+231	𘰟		UN
+232	𘰠		UN
+271	𘳓		UN
+281	𘮙		UN
+282	𘮚		UN
+284	𘮜		UN
+291	𘮣		UN
+292	𘮤		UN
+293	𘮥		UN
+296	𘮨		UN
+299	𘮬		UN
+304	𘮱		UN
+305	𘮲		UN
+306	𘮳		UN
+307	𘮴		UN
+316	𘯂		UN
+318	𘯄		UN
+320	𘯌		UN
+325	𘯑		UN
+343	𘱩		UN
+351	𘱱		UN
+356	𘰱		UN
+359	𘰶		UN
+363	𘱽		UN
+364	𘱾		UN
+376	𘲊		UN
+
+397	𘮌	jïh	S
+438	𘱟	fen	S
+452	𘬱	zhi	CV/VC
+379	𘭦	TENT	M
+449	𘳋	EIGHTY	M
+382	𘬅	iuˆ2	ALT
+395	𘬋	ai3	ALT
+399	𘮎	én4	ALT
+451	𘯘	gu2	ALT
+454	𘬖	in2	ALT
+455	𘬟	ih2	ALT
+389	𘭄	RECORD2	ALT
+405	𘮹	COMPOSE3	ALT
+215	𘳊	da (=171)	ALL
+453	𘬲	(=129)	ALT
+383	𘬃		UN
+384	𘬴		UN
+385	𘬵		UN
+386	𘭓		UN
+387	𘭣		UN
+388	𘭈		UN
+390	𘬙		UN
+391	𘭒		UN
+392	𘬇		UN
+394	𘭮		UN
+396	𘬳		UN
+398	𘮍		UN
+400	𘮔		UN
+401	𘮕		UN
+402	𘮩		UN
+403	𘮖		UN
+404	𘮸		UN
+407	𘮻		UN
+408	𘮼		UN
+409	𘯉		UN
+410	𘯊		UN
+411	𘯇		UN
+412	𘯈		UN
+413	𘯋		UN
+414	𘰃		UN
+415	𘰉		UN
+416	𘯒		UN
+417	𘯓		UN
+418	𘰚		UN
+419	𘯔		UN
+420	𘯕		UN
+421	𘰸		UN
+423	𘰾		UN
+425	𘱅		UN
+426	𘱉		UN
+428	𘯬		UN
+429	𘯭		UN
+430	𘯦		UN
+432	𘯯		UN
+433	𘱺		UN
+434	𘱻		UN
+435	𘱼		UN
+436	𘱧		UN
+437	𘱣		UN
+439	𘱠		UN
+440	𘱡		UN
+442	𘲟		UN
+443	𘲠		UN
+444	𘲥		UN
+445	𘲿		UN
+446	𘳅		UN
+448	𘳎		UN
+450	𘬻		UN
+456	𘳂		UN
+457	𘯼		UN
+458	𘱜		UN
+459	𘬔		UN
