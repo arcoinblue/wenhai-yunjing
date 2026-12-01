@@ -186,3 +186,19 @@ reverse on dark paper with a gold accent; its slip is the 文海 slip mirrored a
   inflection; the Korean entries keep only their glosses, without the explanations in parentheses) and `c/data/mnc/ent/<letter>.json` (full entries), built by `c/tools/manchu_build.py` from a
   Manchu–Korean StarDict dictionary and 淸文鑑合集 (MDict; the Manchu side only: Chinese / Japanese equivalents, page
   references and the 增訂淸文鑑 Manchu definitions). Font: Noto Sans Mongolian (SIL OFL, `c/fonts/`).
+- **Write and parse Khitan** (`c/khitan.html`, provisional). A character-level tool for the Khitan Small Script, with
+  no dictionary behind it. *Write*: the romanization of Wu & Janhunen (2010) becomes Unicode Khitan Small Script as
+  you type: blocks separated by spaces, characters by `.` (or `-`), `:` for a block in one column, `_` for an empty
+  cell; a character can also be typed by its number (`383`) or code point (`U+18B3A`). Shortcuts: `u/` ú, `u^` û,
+  `u"` ü, `n~` ñ, `'` dotted (°), `*` undotted (ˣ), a final digit an allograph (`zhi3` → zhi₃). Run-together syllables
+  (`puisen`) are split into the fewest characters and underlined. Blocks are laid out by the page (pairs left to right,
+  top to bottom, an odd last one centred), in lines or in columns (top to bottom, right to left). *Parse*: Khitan text
+  or romanization; each block with its characters, their numbers, readings and categories, and how much of the block
+  can be read (by sound, by meaning, tentative, unread); click a character for its category, code point, dotted /
+  undotted counterpart and allographs. Example: Epitaph of Xiao Dilu, cover stone, line 1.
+  Links: `c/khitan.html#w=<text>`, `#p=<text>`.
+  Data: `c/data/kss.json`, built by `c/tools/kss_build.py` from `c/tools/kss_sheet.tsv` (the site author's "Khitan"
+  sheet: Wu & Janhunen's numbers 001–459, romanization and categories 1–11, *New Materials on the Khitan Small
+  Script*, 2010, pp. 35–48) and `c/tools/kss_babelstone_wj.json` (code point → Wu & Janhunen number, from BabelStone's
+  *Source Mappings for Khitan Small Script in Unicode*; the twelve code points with no number there are listed by code
+  point only). Font: Noto Serif Khitan Small Script (SIL OFL, `c/fonts/`).

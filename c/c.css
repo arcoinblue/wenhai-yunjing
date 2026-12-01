@@ -65,3 +65,8 @@ html.lights .side-c a.slip:hover { box-shadow: -3px 3px 0 rgba(29, 28, 26, .08);
 .side-c .site .lightswitch { margin-left: auto; }
 .side-c .site .lightswitch + .other-side { margin-left: 0; }
 .side-c.home .lightswitch { position: fixed; top: 18px; right: 20px; }
+
+/* Khitan Small Script (c/khitan.html), for the contents line of the front page */
+@font-face { font-family: "Khitan Local"; font-weight: 400; font-display: swap;
+  src: url("fonts/noto-serif-khitan-small-script-400.woff2") format("woff2"); }
+.side-c .contents .t .zh.kss-t { font-family: "Khitan Local", "Noto Serif Khitan Small Script", serif; }

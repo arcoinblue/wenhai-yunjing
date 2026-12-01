@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khitan Small Script (provisional) · The Back Pile</title>
+<link rel="stylesheet" href="../site.css?v=33">
+<link rel="stylesheet" href="c.css?v=4">
+<script src="light.js?v=1"></script>
+<link rel="stylesheet" href="khitan.css?v=1">
+<link rel="icon" href="data:,">
+</head>
+<body class="shell side-c kss-page dir-h">
+<header class="site">
+  <a class="brand" href="./"><span class="zh"><span class="mir">文海</span></span><span class="en">The Back Pile</span></a>
+  <nav>
+    <a href="verbs.html">Verb stems</a>
+    <a href="oc.html">Old Chinese rhymes</a>
+    <a href="onsets.html">Old Chinese onsets</a>
+    <a href="manchu.html">Manchu</a>
+    <a href="khitan.html" aria-current="page">Khitan</a>
+  </nav>
+  <button class="lightswitch" type="button" aria-pressed="false" aria-label="Light switch"><span class="rocker"></span></button>
+  <a class="other-side" href="../" title="The Tangut Wenhai">文海 ›</a>
+</header>
+<div class="page split">
+  <aside class="controls">
+    <h1><span id="ttl">Write Khitan</span> <span class="prov">provisional</span></h1>
+
+    <fieldset class="opts">
+      <legend>Script</legend>
+      <div class="row">
+        <label><input type="radio" name="dir" value="v"> columns</label>
+        <label><input type="radio" name="dir" value="h" checked> lines</label>
+      </div>
+      <div class="side-note">Columns run top to bottom, right to left, as on the stones; lines run left to right, as in the books.</div>
+      <label class="blk"><input type="checkbox" id="optRom" checked> romanization under each block</label>
+    </fieldset>
+
+    <fieldset class="opts w-only">
+      <legend>Typing</legend>
+      <div class="side-note">Blocks are separated by spaces, characters inside a block by <b>.</b> (or <b>-</b>); <b>:</b> stacks a block in one column. Type the romanization (<i>pu.is.en</i>, <i>RECORD.g.en</i>) or a character's number (<i>383</i>). <b>_</b> leaves a cell empty.</div>
+      <table class="keys" aria-label="Typing shortcuts">
+        <tr><td><span class="kbd">u/</span></td><td>ú</td><td><span class="kbd">u^</span></td><td>û</td></tr>
+        <tr><td><span class="kbd">u"</span></td><td>ü</td><td><span class="kbd">n~</span></td><td>ñ</td></tr>
+        <tr><td><span class="kbd">'</span></td><td>° dotted</td><td><span class="kbd">*</span></td><td>ˣ undotted</td></tr>
+        <tr><td><span class="kbd">3</span></td><td colspan="3">allograph: <i>zhi3</i> → zhi₃</td></tr>
+      </table>
+      <label class="blk"><input type="checkbox" id="optSplit" checked> split run-together syllables</label>
+      <div class="side-note"><i>puisen</i> is read as <i>pu.is.en</i> (fewest characters); such blocks are underlined, as the split is a guess.</div>
+    </fieldset>
+
+    <fieldset class="opts">
+      <legend>Characters</legend>
+      <input type="search" id="find" class="find" placeholder="Find: romanization, number, U+code" aria-label="Find a character" autocomplete="off">
+      <div id="pal" class="pal"></div>
+      <div class="side-note w-only">Click a character to type it at the cursor.</div>
+      <div class="side-note p-only">Click a character for its details.</div>
+    </fieldset>
+
+    <details class="about">
+      <summary>How to use</summary>
+      <p><b>Write</b>: type the romanization and the blocks appear as you type. Suggestions are characters whose romanization begins like the one at the cursor: <span class="kbd">Tab</span> takes the first, a click any. Anything that is not a character is marked in red. <b>Parse this</b> takes the text to the parser.</p>
+      <p><b>Parse</b>: paste Khitan Small Script text (Unicode, blocks separated by spaces), romanization, or both. Each block is shown with its characters, their numbers, romanization and category, and a line telling which part of the block can be read. Click a character for its details: its category, Unicode code point, dotted or undotted counterpart and allographs.</p>
+      <p><b>What this is</b>: a character-level tool. It reads what each character stands for, not what a block means; there is no Khitan dictionary behind it. Readings are labels in the sense of Wu &amp; Janhunen: approximations of the sound, or a meaning (ONE, RECORD) where no sound is known, and some will turn out to be wrong.</p>
+      <p><b>Sources</b>: the character list, romanization and categories follow Wu Yingzhe &amp; Juha Janhunen, <i>New Materials on the Khitan Small Script</i> (Global Oriental, 2010), pp. 35–48 and Chart (numbers 001–459; categories 1–11), via the site author's sheet. Code points were checked against BabelStone's <i>Source Mappings for Khitan Small Script in Unicode</i>; twelve code points in Unicode that are not in Wu &amp; Janhunen's list are shown by code point only. Example: Epitaph of Xiao Dilu, cover stone, line 1 (Wu &amp; Janhunen, pp. 51–55). Font: Noto Serif Khitan Small Script (SIL Open Font License).</p>
+      <p>Texts are kept in this browser only.</p>
+    </details>
+  </aside>
+
+  <main id="pmain">
+    <div class="views" id="views" role="tablist" aria-label="Mode">
+      <button type="button" role="tab" data-v="write" class="on">Write</button><button type="button" role="tab" data-v="parse">Parse</button>
+    </div>
+    <span class="loading muted" id="loading">Loading the characters…</span>
+
+    <div id="vWrite">
+      <textarea id="wtext" class="wtext" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type romanization: pu.is.en m.in RECORD.g.en"></textarea>
+      <div class="sugg" id="sugg" aria-live="polite"></div>
+      <div class="ksheet" id="wout" aria-label="Khitan Small Script"><span class="empty">The blocks appear here.</span></div>
+      <div class="lines">
+        <div class="ln"><span class="lab">Khitan</span><span class="val kss-line" data-k="S"></span><button type="button" class="btn sm" data-copy="S">Copy</button></div>
+        <div class="ln"><span class="lab">Romanization</span><span class="val" data-k="R"></span><button type="button" class="btn sm" data-copy="R">Copy</button></div>
+        <div class="ln"><span class="lab">Numbers</span><span class="val nums" data-k="N"></span><button type="button" class="btn sm" data-copy="N">Copy</button></div>
+        <div class="ln"><span class="lab"></span><span class="val side-note copied"></span><button type="button" class="btn sm" data-copy="all">Copy all</button></div>
+      </div>
+      <div class="pbar">
+        <button type="button" class="btn sm pri" id="wParse">Parse this</button>
+        <button type="button" class="btn sm" id="wEx">Example</button>
+        <button type="button" class="btn sm" id="wLink">Copy link</button>
+        <button type="button" class="btn sm" id="wClear">Clear</button>
+        <span class="hint" id="wcount"></span>
+      </div>
+    </div>
+
+    <div id="vParse" hidden>
+      <textarea id="ptext" class="ptext" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste Khitan Small Script text, or romanization"></textarea>
+      <div class="pbar">
+        <button type="button" class="btn sm" id="pFromW" title="Parse the text of the writer">Use the writer’s text</button>
+        <button type="button" class="btn sm" id="pToW" title="Open this text, romanized, in the writer">Open in the writer</button>
+        <button type="button" class="btn sm" id="pEx" title="Epitaph of Xiao Dilu, cover stone, line 1">Example</button>
+        <button type="button" class="btn sm" id="pLink">Copy link</button>
+        <button type="button" class="btn sm" id="pClear">Clear</button>
+        <span class="hint" id="pcount"></span>
+      </div>
+      <div class="tally" id="tally"></div>
+      <div class="kparsed" id="parsed" aria-label="Parsed text"></div>
+      <div class="lines">
+        <div class="ln"><span class="lab">Khitan</span><span class="val kss-line" data-k="S"></span><button type="button" class="btn sm" data-copy="S">Copy</button></div>
+        <div class="ln"><span class="lab">Romanization</span><span class="val" data-k="R"></span><button type="button" class="btn sm" data-copy="R">Copy</button></div>
+        <div class="ln"><span class="lab">Numbers</span><span class="val nums" data-k="N"></span><button type="button" class="btn sm" data-copy="N">Copy</button></div>
+        <div class="ln"><span class="lab"></span><span class="val side-note copied"></span><button type="button" class="btn sm" data-copy="all">Copy all</button></div>
+      </div>
+      <section class="pdet" id="pdet" aria-live="polite"></section>
+    </div>
+  </main>
+</div>
+<script src="khitan.js?v=1"></script>
+</body>
+</html>
