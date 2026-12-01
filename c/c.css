@@ -25,6 +25,9 @@
 .side-c.home h1 .bo { font-family: var(--bo); font-size: .8em; color: var(--accent); margin-left: 12px; }
 .side-c .contents .t .zh { font-family: var(--bo); }
 .side-c .contents .t .zh.cjk { font-family: var(--cjk); }
+@font-face { font-family: "Manchu Local"; font-weight: 400; font-display: swap;
+  src: url("fonts/noto-sans-mongolian-mongolian-400-normal.woff2") format("woff2"); }
+.side-c .contents .t .zh.mnc-t { font-family: "Manchu Local", "Noto Sans Mongolian", "Mongolian Baiti", serif; }
 
 /* header */
 .side-c .site .brand .zh { font-family: var(--cjk); }

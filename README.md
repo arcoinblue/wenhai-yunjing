@@ -171,3 +171,18 @@ reverse on dark paper with a gold accent; its slip is the 文海 slip mirrored a
   each 字母), or any two parameters; colour by 七音, 清濁 or OC manner; show 字母 or Baxter initials. The cell panel
   gives the book's row with its Proto-Mǐn, Vietnamese and Proto-Hmong-Mien correspondences.
   Data: `c/data/onsets.json`, built by `c/tools/onsets_build.py` (the table rows are transcribed in the script).
+- **Write and parse Manchu** (`c/manchu.html`, logic in `c/mnc.js`). *Write*: Möllendorff romanization (v = ū,
+  x = š; `-i` writes the genitive apart with NNBSP; `,` `.` give ᠈ ᠉) becomes Unicode Manchu as you type, vertical
+  (columns left to right) by default or on its side; dictionary words that begin like the word at the cursor are
+  suggested (Tab takes the first). The loanword letters (k' g' h' ts' dz ž sy c'y jy) are not typed yet; pasted script
+  with them is read back. *Parse*: script or romanization; each word is split into stem and suffixes and glossed
+  (verb endings with harmony, derivational suffixes, plural and case suffixes, clitics written together), after
+  L. M. Gorelova, *Manchu Grammar* (Brill 2002), cited by section and page. Particles, case markers, postpositions
+  (with the case they take), negatives, interrogatives and the conjunctions from bi-/o-/se- are their own class, read
+  from their place in the clause (be ACC / “we”, bi COP / “I”, i GEN / “he”, inu COP / “also”); verb complexes
+  (V-me bi, V-ha bihe, ume V-re, V-ra unde, V-ci ombi, V-ki sembi, V-rakū ofi…) and dictionary phrases are grouped;
+  every reading can be switched. Links: `c/manchu.html#w=<text>`, `#p=<text>`.
+  Data: `c/data/mnc/lex.json` (headwords, short Korean and Chinese glosses, the Korean dictionary's notes on
+  inflection) and `c/data/mnc/ent/<letter>.json` (full entries), built by `c/tools/manchu_build.py` from a
+  Manchu–Korean StarDict dictionary and 淸文鑑合集 (MDict; the Manchu side only: Chinese / Japanese equivalents, page
+  references and the 增訂淸文鑑 Manchu definitions). Font: Noto Sans Mongolian (SIL OFL, `c/fonts/`).
