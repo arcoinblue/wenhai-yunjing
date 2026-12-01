@@ -10,11 +10,13 @@
   const L2U = { a: 'ᠠ', e: 'ᡝ', i: 'ᡳ', o: 'ᠣ', u: 'ᡠ', 'ū': 'ᡡ', n: 'ᠨ', ng: 'ᠩ',
     k: 'ᡴ', g: 'ᡤ', h: 'ᡥ', b: 'ᠪ', p: 'ᡦ', s: 'ᠰ', 'š': 'ᡧ', t: 'ᡨ', d: 'ᡩ',
     l: 'ᠯ', m: 'ᠮ', c: 'ᠴ', j: 'ᠵ', y: 'ᠶ', r: 'ᡵ', f: 'ᡶ', w: 'ᠸ' };
+  // loanword letters (Möllendorff): k' g' h' ts' dz ž, and the vowel y of sy, c'y, jy (SIBE IY, U+185F)
+  const LOAN = { "k'": 'ᠺ', "g'": 'ᡬ', "h'": 'ᡭ', "ts'": 'ᡮ', dz: 'ᡯ', 'ž': 'ᡰ', "c'": 'ᡱ', jy: 'ᡷ', y_: 'ᡟ' };
   const U2L = {};
   for (const k in L2U) U2L[L2U[k]] = k;
   Object.assign(U2L, {            // read back: loanword letters, Mongolian and Sibe look-alikes
     'ᠺ': "k'", 'ᡬ': "g'", 'ᡭ': "h'", 'ᡮ': "ts'", 'ᡯ': 'dz', 'ᡰ': 'ž', 'ᡱ': "c'",
-    'ᡷ': "j'", 'ᡟ': 'y', 'ᡲ': "c'", 'ᠢ': 'i', 'ᠤ': 'u', 'ᠦ': 'u', 'ᠥ': 'o',
+    'ᡷ': 'j', 'ᡟ': 'y', 'ᡲ': 'j', 'ᠢ': 'i', 'ᠤ': 'u', 'ᠦ': 'u', 'ᠥ': 'o',
     'ᠭ': 'g', 'ᠬ': 'h', 'ᠷ': 'r', 'ᠹ': 'f', 'ᠻ': 'h', 'ᠳ': 't', 'ᠱ': 'š',
     'ᡪ': 'j', 'ᡢ': 'k', 'ᡣ': 'k', 'ᡞ': 'i', 'ᠡ': 'e' });
   const PUNCT_U = { ',': '᠈', '.': '᠉', ';': '᠈', ':': '᠉' };
@@ -22,31 +24,44 @@
   const VOW = /[aeiouū]/;
   const MANCHU_RE = /[᠀-᢯]/;
   const IGNORE_U = /[᠋-᠏‌‍]/g;          // FVS, MVS, ZWJ/ZWNJ
+  const APOS = /[’ʼ῾ʻ‘`´]/g;
 
   function norm(s) {
-    return s.normalize('NFC').toLowerCase()
+    return s.normalize('NFC').toLowerCase().replace(APOS, "'")
       .replace(/v/g, 'ū').replace(/x/g, 'š')
-      .replace(/ū/g, 'ū').replace(/š/g, 'š')
+      .replace(/ū/g, 'ū').replace(/š/g, 'š').replace(/ž/g, 'ž')
       .replace(/[ūû]/g, 'ū').replace(/[ŝ]/g, 'š');
   }
-  // one romanized word -> script; letters outside the alphabet come back in `bad`
-  function wordToScript(w) {
-    w = norm(w); let o = '', bad = [];
+  // one romanized word -> letters: [[script, latin, ok]]. Loanword letters: k' g' h' ts' dz ž (z alone = ž),
+  // and y after s, c' or j with no vowel after it (sy, c'y, jy) is the vowel ᡟ; j before that y is ᡷ.
+  function segs(w) {
+    w = norm(w); const out = [];
+    const yv = i => w[i] === 'y' && !VOW.test(w[i + 1] || '');
     for (let i = 0; i < w.length; i++) {
-      const ch = w[i];
-      if (ch === 'n' && w[i + 1] === 'g') { o += L2U.ng; i++; continue; }
-      if (L2U[ch]) { o += L2U[ch]; continue; }
-      if (ch === '-' || ch === ' ') { o += ' '; continue; }
-      bad.push(i); o += ch;
+      const ch = w[i], nx = w[i + 1];
+      if (ch === 'n' && nx === 'g') { out.push([L2U.ng, 'ng', 1]); i++; continue; }
+      if (ch === 't' && nx === 's' && w[i + 2] === "'") { out.push([LOAN["ts'"], "ts'", 1]); i += 2; continue; }
+      if (ch === 'd' && nx === 'z') { out.push([LOAN.dz, 'dz', 1]); i++; continue; }
+      if (/[kghc]/.test(ch) && nx === "'") { out.push([LOAN[ch + "'"], ch + "'", 1]); i++; continue; }
+      if (ch === 'ž' || ch === 'z') { out.push([LOAN['ž'], 'ž', 1]); continue; }
+      if (ch === 'j' && yv(i + 1)) { out.push([LOAN.jy, 'j', 1]); continue; }
+      if (ch === 'y' && yv(i) && i > 0 && (w[i - 1] === 's' || w[i - 1] === 'j' || (w[i - 1] === "'" && w[i - 2] === 'c'))) { out.push([LOAN.y_, 'y', 1]); continue; }
+      if (L2U[ch]) { out.push([L2U[ch], ch, 1]); continue; }
+      if (ch === '-' || ch === ' ') { out.push([' ', '-', 1]); continue; }
+      out.push([ch, ch, 0]);
     }
-    return { s: o, bad };
+    return out;
+  }
+  function wordToScript(w) {
+    const sg = segs(w);
+    return { s: sg.map(x => x[0]).join(''), bad: sg.map((x, i) => x[2] ? -1 : i).filter(i => i >= 0), segs: sg };
   }
   // a whole romanized text -> script (word by word; "-i" after a word becomes NNBSP + i)
   function toScript(text) {
-    return norm(text).replace(/[a-zūš'\-]+|[,.;:]/g, m => PUNCT_U[m] || wordToScript(m).s);
+    return norm(text).replace(/[a-zūšž'\-]+|[,.;:]/g, m => PUNCT_U[m] || wordToScript(m).s);
   }
   function scriptToRoman(text) {
-    text = text.replace(IGNORE_U, '');
+    text = text.replace(/ᡴ᠋/g, 'ᠺ').replace(/ᡤ'/g, 'ᡬ').replace(/ᡥ'/g, 'ᡭ').replace(IGNORE_U, '');
     let o = '';
     for (const ch of text) {
       if (U2L[ch] != null) o += U2L[ch];
@@ -556,8 +571,8 @@
   // text (script or romanization, or both) -> tokens {w (romanized, normalized), raw, sp (script), brk (clause break after), joined}
   function tokenize(text) {
     const toks = [];
-    const t = text.replace(IGNORE_U, '');
-    const re = /([᠀-᢯ ]+)|([A-Za-zÀ-ž'ūšŪŠ̄̌\-]+)|([,.;:!?᠈᠉᠂᠃，。、！？]+)|(\n)/g;
+    const t = text.replace(/ᡴ᠋/g, 'ᠺ').replace(/ᡤ'/g, 'ᡬ').replace(/ᡥ'/g, 'ᡭ').replace(IGNORE_U, '').replace(APOS, "'");
+    const re = /([᠀-᢯ ]+)|([A-Za-zÀ-ž'ūšžŪŠŽ̄̌\-]+)|([,.;:!?᠈᠉᠂᠃，。、！？]+)|(\n)/g;
     let m;
     while ((m = re.exec(t))) {
       if (m[3] || m[4]) { if (toks.length) toks[toks.length - 1].brk = m[3] ? (/[.!?᠉᠃。！？]/.test(m[3]) ? 2 : 1) : 2; if (toks.length && m[3]) toks[toks.length - 1].p = m[3]; continue; }
@@ -732,7 +747,7 @@
     return out;
   }
 
-  const API = { CONS, L2U, U2L, norm, wordToScript, toScript, scriptToRoman, letters, harmony, END, DERIV, IRR, GRAM, GRAMX, init, lex, gloss,
+  const API = { CONS, L2U, LOAN, segs, U2L, norm, wordToScript, toScript, scriptToRoman, letters, harmony, END, DERIV, IRR, GRAM, GRAMX, init, lex, gloss,
     analyseWord, tokenize, parse, MANCHU_RE, FORMOF: () => FORMOF, PHR: () => PHR };
   root.MNC = API;
   if (typeof module !== 'undefined') module.exports = API;

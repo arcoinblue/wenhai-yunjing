@@ -53,6 +53,26 @@ def read_stardict(idx, dct):
         out.append((w, mol_text(t)))
     return out
 
+def glosses_only(t):
+    """the Korean entry without its explanations: every (…) that opens a sense or follows a space goes
+    (encyclopedic notes, usage notes, inflection notes, etymologies); a (…) written onto a word stays: 정과(正果)"""
+    out, i, n = [], 0, len(t)
+    while i < n:
+        ch = t[i]
+        if ch in '(（' and (i == 0 or t[i - 1].isspace() or t[i - 1] in '.,;'):
+            d = 0
+            while i < n:
+                if t[i] in '(（': d += 1
+                elif t[i] in ')）':
+                    d -= 1
+                    if d == 0: break
+                i += 1
+            i += 1
+            continue
+        out.append(ch); i += 1
+    g = re.sub(r'\s+([,.;])', r'\1', re.sub(r'[ \t]+', ' ', ''.join(out))).strip(' ,;')
+    return g if re.search(r'[^\s\d.❶-❿\[\]]', g) else t
+
 def ko_short(t):
     s = re.sub(r'^[❶-❿]\s*', '', t)
     while True:                                  # leading notes: (giyan+akv), (mong. …), [아문] …, 1.
@@ -154,7 +174,7 @@ def main():
     ko = collections.defaultdict(list); notes = {}
     for w, t in read_stardict(a.idx, a.dict):
         hw = mol(w).lower() if not re.search(r'[A-Z]', w.replace('Z', '')) else mol(w)
-        ko[hw].append(t)
+        ko[hw].append(glosses_only(t))
         n = morph_notes(w, t)
         if n:
             old = notes.setdefault(hw, {})
