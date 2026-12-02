@@ -83,7 +83,7 @@ aside.detail{position:sticky;top:12px;background:var(--card);border:1px solid va
 .d-rows dt{margin:0}.d-rows dd{margin:0;color:var(--ink)}
 .d-rows dd.k{font-family:var(--kana)}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 4px}
-.chips button{font:inherit;font-size:12px;background:none;border:1px solid var(--faint);border-radius:10px;padding:1px 8px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:4px}
+.chips button{font:inherit;font-size:12px;background:none;border:1px solid var(--faint);border-radius:var(--r);padding:1px 8px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:4px}
 .chips button i{width:7px;height:7px;border-radius:50%;display:inline-block}
 .chips button span{color:var(--muted)}
 .chips button[aria-pressed="true"]{background:var(--sea-soft);border-color:var(--sea)}

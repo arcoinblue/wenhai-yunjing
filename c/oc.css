@@ -5,9 +5,10 @@
 .cjk { font-family: var(--cjk); }
 .oc-page .controls h1 .sub { display: block; font-size: var(--fs-s); }
 
-/* division colours: the sheet's legend, darkened for the unlit side, the sheet's own colours with the lights on */
-.side-c { --c1: #3d6aa8; --c2: #9c6b3c; --c4: #2256c4; --c3mix: #3f8040; --c3ind: #9a8420; --c3cn: #b03f3f; --ctsb: #a65674;
-  --cA: #d0562c; --cx: #2b8a8c; }
+/* division colours: the sheet's legend; the sheet's own colours with the lights on */
+/* unlit: the same hues sunk into the dark paper, so the cells read as tinted paper and the text stays legible */
+.side-c { --c1: #2b466d; --c2: #62472e; --c4: #1c3b7d; --c3mix: #2d5330; --c3ind: #61551e; --c3cn: #6e2d30; --ctsb: #683b4f;
+  --cA: #813b25; --cx: #21595d; }
 html.lights .side-c { --c1: #c9daf8; --c2: #fce5cd; --c4: #a4c2f4; --c3mix: #b6d7a8; --c3ind: #ffe599; --c3cn: #ea9999; --ctsb: #f4cccc;
   --cA: #dd7e6b; --cx: #a2c4c9; }
 .cat-1 { background: var(--c1); } .cat-2 { background: var(--c2); } .cat-4 { background: var(--c4); }

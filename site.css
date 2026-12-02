@@ -214,3 +214,19 @@ a.slip:hover { transform: rotateY(180deg); text-decoration: none; box-shadow: -3
 .door:hover .door-leaf, .door:focus-visible .door-leaf { transform: rotateY(-72deg); }
 .door:hover { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .door-leaf { transition: none; } }
+
+/* Options fold (shell.js): on narrow screens everything after a page's title and search box folds away */
+.opt-fold { border-top: 1px solid var(--hair); }
+.opt-fold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 0; font-weight: 600; font-size: var(--fs-s); }
+.opt-fold > summary::-webkit-details-marker { display: none; }
+.opt-fold > summary::after { content: "▾"; font-size: 11px; color: var(--ink-2); }
+.opt-fold[open] > summary::after { content: "▴"; }
+.opt-fold.wide { border-top: 0; }
+.opt-fold.wide > summary { display: none; }
+@media (max-width: 900px) {
+  /* the nav scrolls sideways on a phone: fade its right edge so the cut-off links read as more to come */
+  .site nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 20px; }
+  .controls { padding-bottom: 6px; }
+}

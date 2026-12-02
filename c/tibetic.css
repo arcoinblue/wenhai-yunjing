@@ -52,7 +52,7 @@ html.lights .side-c { --tm-nt: #e2e0d5; --tm-void: #ffffff; --tm-sea: #dfe2e2; -
 .tm .panel h3 { font: 600 var(--fs-xs)/1.2 var(--serif); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 6px; }
 .tm .code { font: var(--fs-s) var(--mono); color: var(--ink-2); }
 .tm .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.tm .chip { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px; border: 1px solid var(--hair); border-radius: 999px;
+.tm .chip { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px; border: 1px solid var(--hair); border-radius: var(--r);
   font-size: var(--fs-xs); background: var(--white); color: var(--ink); }
 .tm .sw { width: 10px; height: 10px; border-radius: 2px; border: 1px solid rgba(0, 0, 0, .35); flex: none; }
 .tm .native { font-family: var(--tm-native); font-size: 22px; line-height: 1.7; }
