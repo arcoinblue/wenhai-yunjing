@@ -1,0 +1,55 @@
+# The "有人島 index" tab of the Google sheet "index" (inhabited islands; 離島関係資料, 令和8年3月), for tools/build_villages.py.
+id	name	roma	group
+101	奄美大島	amami oshima	Amami
+102	喜界島	kikaijima	Amami
+103	加計呂麻島	kakeromashima	Amami
+104	与路島	yoroshima	Amami
+105	請島	ukejima	Amami
+106	徳之島	tokunoshima	Amami
+107	沖永良部島	okinoerabushima	Amami
+108	与論島	yoronshima	Amami
+201	沖縄本島		Okinawa
+202	伊平屋島	iheyajima	Okinawa
+203	野甫島	nohojima	Okinawa
+204	伊是名島	izenajima	Okinawa
+205	伊江島	iejima	Okinawa
+206	水納島	minnajima	Okinawa
+207	津堅島	tsukenjima	Okinawa
+208	久高島	kudakajima	Okinawa
+209	粟国島	agunijima	Okinawa
+210	渡名喜島	tonakijima	Okinawa
+211	座間味島	zamamijima	Okinawa
+212	阿嘉島	akajima	Okinawa
+213	慶留間島	gerumajima	Okinawa
+214	渡嘉敷島	tokashikijima	Okinawa
+215	久米島	kumejima	Okinawa
+216	奥武島	ojima	Okinawa
+217	オーハ島	ohajima	Okinawa
+218	屋我地島	yagajishima	Okinawa
+219	古宇利島	kourijima	Okinawa
+220	瀬底島	sesokojima	Okinawa
+221	伊計島	ikeijima	Okinawa
+222	宮城島	miyagijima	Okinawa
+223	平安座島	henzajima	Okinawa
+224	浜比嘉島	hamahigashima	Okinawa
+225	藪地島	yabuchijima	Okinawa
+301	宮古島	miyakojima	Miyako
+302	池間島	ikemajima	Miyako
+303	大神島	ogamijima	Miyako
+304	栗間島	kurimajima	Miyako
+305	伊良部島	irabujima	Miyako
+306	下地島	shimojishima	Miyako
+307	多良間島	taramajima	Miyako
+308	水納島	minnashima	Miyako
+401	石垣島	ishigakijima	Yaeyama
+402	竹富島	taketomijima	Yaeyama
+403	西表島	iriomotejima	Yaeyama
+404	鳩間島	hatomajima	Yaeyama
+405	由布島	yubujima	Yaeyama
+406	小浜島	kohamajima	Yaeyama
+407	黒島	kuroshima	Yaeyama
+408	新城島（上地）	aragusukujima kamiji	Yaeyama
+409	新城島（下地）	aragusukujima shimoji	Yaeyama
+410	波照間島	haterumajima	Yaeyama
+411	嘉弥真島	kayamajima	Yaeyama
+501	与那国島	yonagunijima	Yaeyama

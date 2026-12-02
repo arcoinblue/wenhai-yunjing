@@ -1,0 +1,114 @@
+/* Villages and yadui (b/villages.html) */
+.villages-page { --side: 250px;
+  --k-old: var(--ink); --k-Y: var(--accent); --k-y: #7ea3cf; --k-N: #8390a2; --k-na: #a9b4c2; }
+
+/* ---- sidebar: 間切 list ---- */
+#mlist { padding: 4px 0 10px; border-top: 1px solid var(--hair); }
+.rg-h { font-weight: 600; margin: 10px 0 2px; font-family: var(--jp); }
+.mi { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1px 8px; padding: 3px 6px; margin: 0 -6px;
+  color: var(--ink); border-radius: var(--r); font-family: var(--jp); cursor: pointer; }
+.mi:hover { background: var(--fill); text-decoration: none; }
+.mi.on { background: var(--wash); box-shadow: inset 2px 0 0 var(--accent); }
+.mi .nm small { color: var(--ink-2); font: italic 11px var(--serif); margin-left: 5px; }
+.mi .n { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.bar { grid-column: 1 / -1; display: flex; height: 4px; background: var(--hair-2); overflow: hidden; border-radius: 1px; }
+.bar i { display: block; height: 100%; }
+.b-old { background: var(--k-old); } .b-M { background: #4c5a6d; } .b-Y { background: var(--k-Y); }
+.b-y { background: var(--k-y); } .b-N { background: #c4ccd6; } .b-na { background: var(--k-na); }
+#vq { font-family: var(--jp); }
+
+/* ---- main ---- */
+#vilMain { padding: 16px 24px 60px; }
+.vin { max-width: 1240px; margin: 0 auto; }
+h2.pg { font: 600 var(--fs-xl)/1.25 var(--serif); margin: 0 0 4px; }
+h2.pg .n { font-size: var(--fs-s); color: var(--ink-3); font-weight: 400; margin-left: 8px; }
+.lede { max-width: 50em; margin: 0 0 12px; }
+
+.mapbar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 8px; font-size: var(--fs-s); }
+.mapbar select { width: auto; margin-left: 6px; }
+.mapbar label.ck { display: inline-flex; gap: 5px; align-items: center; }
+.zoom { display: flex; flex-wrap: wrap; gap: 4px; }
+.zoom .btn { font-family: var(--jp); }
+.mapbox { position: relative; border: 1px solid var(--hair); border-top: 2px solid var(--line); background: #e6ecf1; }
+#vmap { display: block; width: 100%; height: min(74vh, 800px); cursor: grab; touch-action: none; user-select: none; }
+#vmap.drag { cursor: grabbing; }
+#vmap .land { fill: var(--paper); stroke: #8d98a6; stroke-width: .7; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+#vmap .ar { fill: none; stroke: #9aabc0; stroke-width: .8; vector-effect: non-scaling-stroke; stroke-linejoin: round; cursor: pointer; }
+#vmap.no-areas .ar { display: none; }
+#vmap .ar.on { stroke: var(--accent); stroke-width: 2.2; }
+#vmap.by-magiri .ar { fill-opacity: .78; }
+#vmap .ar.c0, .c0 { fill: #dbe6f3; } #vmap .ar.c1 { fill: #f1e3cf; } #vmap .ar.c2 { fill: #dcebdc; } #vmap .ar.c3 { fill: #eadcec; }
+#vmap .ar.c4 { fill: #f2dcdc; } #vmap .ar.c5 { fill: #e1e1d3; } #vmap .ar.c6 { fill: #d5ebeb; } #vmap .ar.c7 { fill: #ece9d8; }
+#vmap .ar.s0, .s0 { fill: #f3f6fa; } #vmap .ar.s1, .s1 { fill: #d6e2f0; } #vmap .ar.s2, .s2 { fill: #a9c1df; }
+#vmap .ar.s3, .s3 { fill: #6f97c8; } #vmap .ar.s4, .s4 { fill: #2f5f9c; } #vmap .ar.sx, .sx { fill: url(#nodata); }
+#vmap.by-share .ar { stroke: #7f93ab; }
+#vmap .tether { stroke: var(--k-Y); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 3 2; opacity: .8; }
+#vmap .mk { cursor: pointer; }
+
+.mk path, .mk circle { stroke: var(--ink); stroke-width: 1.3; }
+#vmap .mk.dim { opacity: .14; }
+#vmap .mk.hit path, #vmap .mk.hit circle { stroke: #c0392b; stroke-width: 2.2; }
+#vmap .mk:hover path, #vmap .mk:hover circle { stroke: var(--accent); stroke-width: 2.2; }
+.ring { fill: none !important; }
+/* kind */
+.k-old .f { fill: var(--k-old); } .k-M .f { fill: var(--k-old); } .k-Y .f, .k-y .f { fill: var(--white); }
+.k-Y path.f, .k-y path.f { stroke: var(--k-Y); stroke-width: 1.8; }
+.k-N .f { fill: var(--white); } .k-N path.f { stroke: #59677a; }
+.k-na .f { fill: var(--k-na); } .k-na .f { stroke: #6d7a8c; }
+/* accent of the name */
+.by-acc .mk .f { stroke: var(--ink) !important; stroke-width: 1.3 !important; }
+.by-acc .a-0 .f { fill: var(--white) !important; } .by-acc .a-1 .f { fill: var(--ink) !important; }
+.by-acc .a-var .f { fill: url(#half) !important; } .by-acc .a-cmp .f { fill: #8390a2 !important; }
+.by-acc .a-x .f, .by-acc .a- .f { fill: var(--white) !important; stroke-dasharray: 2 1.6; }
+/* areas coloured: markers step back */
+#vmap.by-magiri .mk .f, #vmap.by-share .mk .f { stroke-width: 1 !important; }
+#vmap text { font-family: var(--jp); fill: var(--ink); paint-order: stroke; stroke: #f3f6fa; stroke-linejoin: round; pointer-events: none; }
+#vmap text.rl { font-weight: 600; fill: var(--ink-2); letter-spacing: .08em; }
+#vmap text.rl tspan.s { font: italic 400 1em var(--serif); letter-spacing: 0; }
+#vmap text.ml { font-weight: 600; }
+#vmap text.vl { fill: var(--ink-2); }
+
+.mapkey { position: absolute; left: 10px; bottom: 10px; display: grid; gap: 2px; padding: 6px 10px; background: rgba(248, 250, 253, .94);
+  border: 1px solid var(--hair); font-size: var(--fs-xs); max-width: 260px; }
+.mapkey span { display: flex; align-items: center; gap: 6px; }
+.mapkey svg { width: 16px; height: 13px; overflow: visible; flex: none; }
+.mapkey .sw { width: 14px; height: 10px; border: 1px solid #9aabc0; flex: none; }
+.mapkey .ttl { font-weight: 600; color: var(--ink-2); margin-bottom: 1px; }
+.maptip { position: absolute; z-index: 4; width: 250px; padding: 7px 10px; background: var(--white); border: 1px solid var(--line);
+  box-shadow: 3px 3px 0 rgba(29, 28, 26, .08); font-size: var(--fs-s); pointer-events: none; font-family: var(--jp); line-height: 1.5; }
+.maptip b { font-size: 16px; }
+.maptip .sh { font: italic var(--fs-s) var(--serif); }
+.maptip .ln { color: var(--ink-2); font-size: var(--fs-xs); }
+.maptip .ps { color: var(--ink-3); font-size: 11px; margin-top: 2px; }
+
+/* ---- table under the map ---- */
+#vt { margin-top: 18px; }
+.mh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+.mh h3 { font: 600 26px/1.2 var(--jp); margin: 0; }
+.mh .sh { font: italic var(--fs-l) var(--serif); }
+.mh .rg { color: var(--ink-2); font-family: var(--jp); font-size: var(--fs-s); }
+.mh .cnt { margin-left: auto; display: flex; gap: 12px; font-size: var(--fs-xs); color: var(--ink-2); align-items: center; }
+.mh .cnt svg { width: 13px; height: 13px; vertical-align: -2px; margin-right: 3px; overflow: visible; }
+table.vt { width: 100%; border-collapse: collapse; border-bottom: 1px solid var(--line); font-size: var(--fs-s); margin-top: 2px; }
+.vt th { font-weight: 600; font-size: var(--fs-xs); color: var(--ink-2); text-align: left; padding: 5px 6px 4px; border-bottom: 1px solid var(--hair); }
+.vt td { padding: 4px 6px; border-top: 1px solid var(--hair-2); vertical-align: middle; }
+.vt td.jp { font-family: var(--jp); }
+.vt td.nm { font: 600 var(--fs) var(--jp); white-space: nowrap; }
+.vt td.sh { font-style: italic; }
+.vt td.no, .vt td.ps { color: var(--ink-3); font-size: var(--fs-xs); }
+.vt td.no { text-align: right; font-variant-numeric: tabular-nums; width: 2.5em; }
+.vt td.kd svg { width: 14px; height: 14px; overflow: visible; vertical-align: -2px; }
+.vt td.kd { white-space: nowrap; color: var(--ink-2); font-size: var(--fs-xs); }
+.vt tbody tr { cursor: pointer; }
+.vt tbody tr:hover td { background: var(--fill); }
+.vt tr.hl td { background: var(--wash); }
+.ac { display: inline-block; width: 9px; height: 9px; border: 1.3px solid var(--ink); border-radius: 50%; vertical-align: 0; margin-left: 4px; box-sizing: border-box; }
+.ac-1 { background: var(--ink); } .ac-0 { background: var(--white); }
+.ac-var { background: linear-gradient(90deg, var(--white) 50%, var(--ink) 50%); }
+.ac-cmp { background: #8390a2; } .ac-x, .ac- { border-style: dashed; }
+.vt .gen { color: var(--ink-2); }
+.foot { margin-top: 10px; }
+.gen-names { margin-top: 22px; font-size: var(--fs-s); color: var(--ink-2); }
+.gen-names b { font-family: var(--jp); color: var(--ink); font-weight: 600; }
+.gen-names i { font-family: var(--serif); }
+@media (max-width: 900px) { #vmap { height: 62vh; } }

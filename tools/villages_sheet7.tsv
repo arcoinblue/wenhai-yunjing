@@ -1,0 +1,860 @@
+# Sheet7 of the Google sheet "index" (Okinawan villages by 間切), exported for tools/build_villages.py.
+# Names and Shuri forms: 沖縄語辞典. Settlement classes (Y yadui, y dependent yadui, N recent village, M old village that took in yadui):
+# The Linguistic Atlas of the Pacific Area. lat/lng/match/check: positions added to the sheet (current 大字 points, GSI place names, or by hand).
+row	間切	no	類	漢字	かな	首里	備考	lat	lng	match	check
+2	*			沖縄	おきなわ	ucinaa	沖縄本土を言う				
+3	*			地下	じげ	zizi 0	沖縄本土を言う				
+4	*			大地	おおじ	uhuzi 0	沖縄本土を言う				
+5	*			離		hanari 0	本土外の島々を言う				
+6	*			山原	やんばる	janbaru 0	国頭方を言う				
+7	*			国頭	くにがみ	kunzan 1	国頭				
+8	国頭	1		浜	はま	hama 0		26.70771	128.18548	exact	
+9	国頭	2	Y	半地	はんじ	hanzi 1		26.72436	128.16741	exact	
+10	国頭	3		比地	ひじ	hwizi 1		26.71357	128.19745	exact	
+11	国頭	4	Y	鏡地	かがんじ	kaganzi 0		26.73225	128.16314	exact	
+12	国頭	5	N	桃原	とうばる	toobaru		26.74151	128.15978	exact	
+13	国頭	6		奥間	おくま	ukuma 0		26.72219	128.2061	exact	
+14	国頭	7		辺土名	へんとな	hwintuna 0		26.73258	128.20074	spelling: 辺土名	checked
+15	国頭	8		宇良	うら	ura 0		26.74397	128.2036	exact	
+16	国頭	9		伊地	いじ	ici 0		26.74838	128.21733	exact	
+17	国頭	10		与那	よな	juna 1		26.75556	128.22538	exact	
+18	国頭	11		謝敷	じゃしき	zazici 0		26.76577	128.23508	exact	
+19	国頭	12		佐手	さて	sadi 1		26.77875	128.23754	exact	
+20	国頭	13		辺野喜	べのき	binuci 0		26.78858	128.26473	exact	
+21	国頭	14		宇嘉	うか	uka 0		26.82039	128.24939	exact	
+22	国頭	15	N	宜名真	ぎなま	ginama 1		26.84545	128.25902	exact	
+23	国頭	16		辺戸	へど	hwidu 1		26.85802	128.26503	exact	
+24	国頭	17		奥	おく	uku 0		26.82762	128.28024	exact	
+25	国頭	18	N	楚洲	そす	suşi 0		26.80385	128.30531	exact	
+26	国頭	19		安田	あだ	ada 0		26.7569	128.28982	exact	
+27	国頭	20		安波	あは	ahwa 0		26.70905	128.26427	spelling: 安波	checked
+28	国頭	21	y	兼久	かねく	kaniku 0	辺士名	26.73258	128.20074	at 備考 village: 辺士名	checked
+29	国頭	22	y	伊江	いえ	ii 0	楚洲	26.80385	128.30531	at 備考 village: 楚洲	checked
+30	国頭	23	y	我地	がち	gazi 1	楚洲	26.80385	128.30531	at 備考 village: 楚洲	checked
+31	国頭	24	y	伊部	いぶ	ibu 0	安田	26.7569	128.28982	at 備考 village: 安田	checked
+32	国頭	25	y		ちゅらさく	curasaku 0	阿波	26.70905	128.26427	at 備考 village: 阿波	checked
+33	*			大宜味	おおぎみ	uzimi 0	国頭				
+34	大宜味	1		津波	つは	çihwa 0		26.63968	128.09757	exact	
+35	大宜味	2	N	宮城	みやぎ	mijagi 0	宮城島	26.66724	128.10144	exact	
+36	大宜味	3		白浜	しらはま	tunuzaa 1		26.64903	128.11548	exact	
+37	大宜味	4	Y	大保	たいほ	teehu 0		26.64926	128.12687	exact	
+38	大宜味	5		田港	たみなと	tanmjatu, tanna(tu) 0		26.65755	128.13812	exact	
+39	大宜味	6		屋古	やこ	jakumeeda 0		26.67272	128.11691	exact	
+40	大宜味	7		塩屋	しおや	sjuja 0		26.67588	128.11241	exact	
+41	大宜味	8	Y	押川	おしかわ	usikaa 0		26.66585	128.14202	exact	
+42	大宜味	9	Y	上原	うえはら	ʔwiibaru 0		26.68413	128.11268	exact	
+43	大宜味	10		根路銘	ねろめ	nirumi 0		26.67646	128.14699	exact	
+44	大宜味	11		大宜味	おおぎみ	uzimi 0		26.68141	128.14247	exact	
+45	大宜味	12	N	大兼久	おおがねく	uhuganiku 0		26.69568	128.12582	exact	
+46	大宜味	13		饒波	ぬうは	nuhwa, nuuhwa, nihwa 0		26.68395	128.15427	exact	
+47	大宜味	14		喜如嘉	きじょか	cizuka 0		26.69062	128.15553	exact	
+48	大宜味	15		謝名城	じゃなぐしく	zanagusiku 0		26.69379	128.16807	exact	
+49	大宜味	16		田嘉里	たかざと	takazatu 0		26.69773	128.18113	exact	
+50	*			久志	くし	kusi 0	国頭				
+51	久志	1		久志	くし	kusi 0		26.52281	127.99781	exact	
+52	久志	2		豊原	とよはら	agaribaru 0		26.52612	128.01729	exact	
+53	久志	3		辺野古	へのこ	hwinuku 0		26.53496	128.02787	exact	
+54	久志	4	Y	二見	ふたみ	şizinda, suuku 0		26.55622	128.02555	exact	
+55	久志	5	Y	大川	おおかわ	ookaa 0		26.57933	128.04226	exact	
+56	久志	6		大浦	おおうら	uhura 0		26.56291	128.04063	exact	
+57	久志	7		瀬嵩	せだけ	şidaki 0		26.56828	128.05689	exact	
+58	久志	8		汀間	ていま	tiima 0		26.5686	128.06365	exact	
+59	久志	9	Y	三原	みはら	mihara 0		26.5697	128.08597	exact	
+60	久志	10		安部	あぶ	abu 0		26.54546	128.0872	exact	
+61	久志	11		嘉陽	かよう	kajoo 0		26.55586	128.11309	exact	
+62	久志	12		天仁屋	てにや	tinnja, tinna 0		26.57797	128.11794	exact	
+63	久志	13	y	底二屋	そこにや	suuna 0	天仁屋	26.57797	128.11794	at 備考 village: 天仁屋	checked
+64	久志	14	y	有津	あっつ	aQçu 0	天仁屋	26.57797	128.11794	at 備考 village: 天仁屋	checked
+65	久志	15	M	有銘	あるめ	arumi 0		26.60356	128.11918	exact	
+66	久志	16		慶佐次	げさし	kisazi 0		26.60338	128.14463	exact	
+67	久志	17		平良	たいら	teera 0/1		26.63094	128.15161	exact	
+68	久志	18		川田	かわた	kaata 0		26.63051	128.16675	exact	
+69	久志	19	N	宮城	みやぎ	mijaguşiku 0		26.62499	128.18414	exact	
+70	久志	20	y	高江	たかえ	takee 1		26.66312	128.25027	exact	
+71	久志	21	y	伊是名	いぜな	izinaa 1	平良	26.63094	128.15161	at 備考 village: 平良	checked
+72	久志	22	y	宇出那覇	うでなは	udinaa 0	平良	26.63094	128.15161	at 備考 village: 平良	checked
+73	久志	23	y		うちふくじ	ucihukuzi 0	?			no kanji	leave out
+74	久志	24	y	魚泊	いゆどまり	ijudumai 1	宮城	26.62499	128.18414	at 備考 village: 宮城	checked
+75	久志	25	y	大泊	おおどまり	uhudumai 0	高江	26.66312	128.25027	at 備考 village: 高江	checked
+76	久志	26	y	車	くるま	kuruma 0	高江	26.66312	128.25027	at 備考 village: 高江	checked
+77	*			羽地	はねじ	hanizi 0	国頭				
+78	羽地	1	Y	山田	やまだ	jamada 0		26.61198	128.01166	guess: GSI place name 山田 in 羽地	check
+79	羽地	2		伊差川	いさがわ	izasica 0		26.60559	128.00537	exact	
+80	羽地	3	N	?	うちばる	ucibaru 0				no kanji	leave out
+81	羽地	4		古我知	こがち	kugaci 0		26.62618	127.98327	exact	
+82	羽地	5		我部祖河	がぶそか	gabusuka 0		26.62629	127.99912	exact	
+83	羽地	6		呉我	ごが	guga 0		26.6345	127.99826	exact	
+84	羽地	7		振慶名	ぶりきな	huikina 0		26.60864	128.01335	exact	
+85	羽地	8		田井等	たいら	teera 1		26.60053	128.02365	exact	
+86	羽地	9		川上	かわかみ	kaagan 0		26.6182	128.02223	exact	
+87	羽地	10	N	親川	おやかわ	ʔweegaa 0		26.60949	128.02421	exact	
+88	羽地	11		仲尾	なかお	nakoo 0		26.62664	128.01132	exact	
+89	羽地	12		仲尾次	なかおし	nakoosi 0		26.60943	128.03878	exact	
+90	羽地	13		真喜屋	まきや	maza, mazaa 0		26.61592	128.0479	exact	
+91	羽地	14	N	稲嶺	いなみね	ʔnnanmi 0		26.62687	128.04816	exact	
+92	羽地	15		源河	げんか	zinka 0		26.61389	128.07682	exact	
+93	羽地	16	y		かいこん	kaikun 1				no kanji	leave out
+94	羽地	17	y		くしばる	kusibaru 0				no kanji	leave out
+95	羽地	18		屋我	やが	jaga 0	屋我地島	26.65175	128.03104	exact	
+96	羽地	19		済井出	すむいで	şimiidi 0	屋我地島	26.66942	128.01509	exact	
+97	羽地	20		饒平名	よへな	nuhwina, juhwina 0	屋我地島	26.65949	128.01659	exact	
+98	羽地	21		我部	がぶ	gabu 0	屋我地島	26.66109	128.0006	exact	
+99	羽地	22	Y	運天原	うんてんばる	untinbaru 0	屋我地島	26.67043	128.00131	exact	
+100	*			今帰仁	なきじん	nacizin 0	国頭				
+101	今帰仁	1		今帰仁	なきじん	nacizin 0	今泊	26.68803	127.92708	at 備考 village: 今泊	checked
+102	今帰仁	2		親泊	おやどまり	ʔweedumai 0	今泊	26.68803	127.92708	at 備考 village: 今泊	checked
+103	今帰仁	3		兼次	かねし	kanisi 0		26.68386	127.93855	exact	
+104	今帰仁	4		諸志	しょし	sukida, sigima 0		26.68895	127.94208	exact	
+105	今帰仁	5		与那嶺	よなみね	junanmi 0		26.68977	127.94701	exact	
+106	今帰仁	6		仲尾次	なかおし	nakoosi 0		26.68721	127.95074	exact	
+107	今帰仁	7		崎山	さきやま	sacijama 0		26.69763	127.96063	exact	
+108	今帰仁	8		平敷	へしき	hwisici 1		26.68985	127.96058	exact	
+109	今帰仁	9	Y	越地	こえち	x		26.69101	127.96961	spelling: 越地	checked
+110	今帰仁	10		謝名	じゃな	zana 0		26.67712	127.96266	exact	
+111	今帰仁	11		仲宗根	なかそね	nakaz̧uni 0		26.68872	127.97554	exact	
+112	今帰仁	12		玉城	たましろ	tamoosi 0		26.67103	127.97025	exact	
+113	今帰仁	13	Y	呉我山	ごがやま	gugajama 0		26.65214	127.96617	exact	
+114	今帰仁	14	N	湧川	わくがわ	wakugaa 1		26.65302	127.98143	exact	
+115	今帰仁	15		天底	あめそこ	amisuku 0		26.6708	127.98201	exact	
+116	今帰仁	16		勢理客	せりきゃく	ziQcaku 0		26.67855	127.98523	exact	
+117	今帰仁	17	Y	渡喜仁	ときじん	tukizin 0		26.68881	127.98438	exact	
+118	今帰仁	18		上運天	かみうんてん	ʔwiiuntin 1		26.67994	127.99479	exact	
+119	今帰仁	19		運天	うんてん	ʔuntin 0		26.68746	127.99925	exact	
+120	今帰仁	20		古宇利	こうり	kui 0	古宇利島	26.70435	128.0181	exact	
+121	今帰仁	21	y		じゃなうえばる	zana 0 ʔwiibaru 1				no kanji	leave out
+122	今帰仁	22	y		わろめ	warumi 0				no kanji	leave out
+123	今帰仁	23	y		うえばる	ʔwiibaru 0				no kanji	leave out
+124	*			本部	もとぶ	mutubu 0	国頭				
+125	本部	1		瀬底	せそこ	sisuku 0	瀬底島	26.6416	127.86407	exact	
+126	本部	2		崎本部	さきもとぶ	sacimutubu 1		26.62473	127.89861	exact	
+127	本部	3		健堅	けんけん	kinkin 0		26.64463	127.88954	exact	
+128	本部	4	Y	大浜	おおはま	uhugumui, nagahama 0		26.6544	127.88509	exact	
+129	本部	5		辺名地	へなち	hwinazi 0		26.6419	127.90604	exact	
+130	本部	6	Y	谷茶	たんちゃ	tanca 0		26.6568	127.88944	exact	
+131	本部	7		渡久地	とぐち	tuguci 1		26.6622	127.89583	exact	
+132	本部	8	Y	東	ひがし	higasi 1		26.6573	127.90086	exact	
+133	本部	9	Y	大嘉陽	おおかよう	uhugajoo 0		26.64486	127.9102	exact	
+134	本部	10	M	伊豆味	いずみ	iz̧umi 0		26.65111	127.94734	spelling: 伊豆味	checked
+135	本部	11	N	並里	なみさと	nanz̧atu 0		26.65417	127.92416	exact	
+136	本部	12		伊野波	いのは	nuhwa 0		26.66371	127.91465	exact	
+137	本部	13	Y	野原	のばる	noobaru 0		26.66744	127.89709	exact	
+138	本部	14	Y	山里	やまざと	jamaz̧atu 0		26.66956	127.90859	exact	
+139	本部	15		浜元	はまもと	hamamutu 0		26.67221	127.89224	spelling: 浜元	checked
+140	本部	16		浦崎	うらさき	urasaci 0		26.67765	127.89274	exact	
+141	本部	17	Y	石川	いしかわ	isikaa 0		26.6924	127.88186	exact	
+142	本部	18	Y	山川	やまかわ	jamugaa 0		26.68419	127.88091	exact	
+143	本部	19	Y	豊原	とよはら	tojohara 0		26.68584	127.8908	exact	
+144	本部	20		備瀬	びせ	biişi 0		26.70169	127.88445	exact	
+145	本部	21	Y	新里	しんざと	sinz̧atu 0		26.69984	127.89571	exact	
+146	本部	22	Y	北里	きたざと	kitaz̧atu 1		26.69104	127.90059	exact	
+147	本部	23		謝花	じゃはな	zahwana 0		26.6831	127.89902	exact	
+148	本部	24		嘉津宇	かつう	kaçuu 1		26.68503	127.90982	exact	
+149	本部	25	Y	大堂	うふどう	uhudoo 0		26.6787	127.91767	exact	
+150	本部	26		具志堅	ぐしけん	gusicin 1		26.69421	127.91245	exact	
+151	本部	27	y		はまさき	hamasaci 0				no kanji	leave out
+152	本部	28	y		きな	kinnaa 0				no kanji	leave out
+153	本部	29	Y	古島	ふるじま	huruzima 0		26.6784	127.90353	exact	
+154	*			伊江島	いえじま	iizima 0	国頭				
+155	伊江島	1		東江上	ひがしえうえ	agarii 0 ʔwii 1		26.72702	127.79742	exact	
+156	伊江島	2	N	東江前	ひがしえまえ	agarii 0 mee 1		26.71919	127.82191	exact	
+157	伊江島	3		西江上	にしえうえ	iri 0 ʔwii 1		26.72672	127.76616	exact	
+158	伊江島	4	N	西江前	にしえまえ	iri 0 mee 1		26.71772	127.76148	exact	
+159	伊江島	5		川平	かびら	kabira 0		26.7099	127.77072	exact	
+160	伊江島	6		阿良	あら	ara 0	東江前	26.71919	127.82191	at 備考 village: 東江前	checked
+161	伊江島	7	Y	真謝	まじゃ	maza 0	西江上	26.72672	127.76616	at 備考 village: 西江上	checked
+162	伊江島	8	Y	西崎	にしざき	nisiz̧aki 0	西江前	26.71772	127.76148	at 備考 village: 西江前	checked
+163	*			名護	なご	nagu 1	国頭				
+164	名護	1		喜瀬	きせ	cisi 0		26.52714	127.94357	exact	
+165	名護	2		幸喜	こうき	kooci 1		26.53235	127.95919	exact	
+166	名護	3		許田	きょだ	cuda 0		26.54075	127.97951	exact	
+167	名護	4		数久田	すくた	şiQta x		26.5562	127.98743	exact	
+168	名護	5		世冨慶	よふけ	jiQkwi 0		26.56674	128.00353	exact	
+169	名護	6		東江	あがりえ	agarii 0		26.5836	127.98701	exact	
+170	名護	7			ぐすく	guşiku 0	재구획된듯			no kanji	leave out
+171	名護	8			おおがねく	uhuganiku 0	재구획된듯			no kanji	leave out
+172	名護	9		宮里	みやざと	mjaaz̧atu 0		26.59887	127.96662	exact	
+173	名護	10	Y	為又	びいまた	biimata 0		26.61482	127.97415	exact	
+174	名護	11	y	湖辺底	こへんそこ	kuhwin 0 z̧uku 1	許田	26.54075	127.97951	at 備考 village: 許田	checked
+175	名護	12	y		ふくちばる	hukuzibaru 0				no kanji	leave out
+176	名護	13		宇茂佐	うむさ	unsa 1		26.60957	127.96529	exact	
+177	名護	14		屋部	やぶ	jabu 0		26.609	127.95023	exact	
+178	名護	15	Y	旭川	あさひかわ	asahikawa 0		26.62164	127.95165	exact	
+179	名護	16	Y	中山	なかやま	nakajama 0		26.62866	127.96748	exact	
+180	名護	17		山入端	やまのは	jamanuhwa 0		26.60831	127.93479	exact	
+181	名護	18		安和	あわ	aa 0		26.61485	127.91685	exact	
+182	名護	19	Y	勝山	かつやま	kaçujama 0		26.62392	127.93661	exact	
+183	名護	20	Y	部間	ぶうま	buuma 0	安和	26.61485	127.91685	at 備考 village: 安和	checked
+184	*			恩納	おんな	unna 0	国頭				
+185	恩納	1	Y	宇加地	うかじ	ukazi 0	真栄田	26.43063	127.76275	at 備考 village: 真栄田	checked
+186	恩納	2	N		しおや	x	真栄田	26.43063	127.76275	at 備考 village: 真栄田	checked
+187	恩納	3		真栄田	まえだ	meeda 0		26.43063	127.76275	exact	
+188	恩納	4	y		びる	biru 0	真栄田	26.43063	127.76275	at 備考 village: 真栄田	checked
+189	恩納	5		山田	やまだ	jamada 0		26.42875	127.78144	exact	
+190	恩納	6		仲泊	なかどまり	nakadumai 0		26.43439	127.79882	exact	
+191	恩納	7		前兼久	まえがにく	meeganiku 0		26.44753	127.8077	exact	
+192	恩納	8		冨着	ふちゃく	huQca 0		26.45407	127.81957	exact	
+193	恩納	9		谷茶	たんちゃ	tanca 1		26.46424	127.83072	exact	
+194	恩納	10		恩納	おんな	unna 0		26.48539	127.85839	exact	
+195	恩納	11	Y	太田	おおた	x	恩納	26.48539	127.85839	at 備考 village: 恩納	checked
+196	恩納	12		瀬良垣	せらがき	sirakaci 0		26.49499	127.8731	exact	
+197	恩納	13		安富祖	あふそ	ahusu 0		26.49774	127.89074	exact	
+198	恩納	14		喜瀬武原	きせんばる	cisinbaru 1		26.49194	127.90959	exact	
+199	恩納	15		名嘉真	なかま	nakama 0		26.51527	127.92451	exact	
+200	恩納	16	y		てらばる	tirabaru 0				no kanji	leave out
+201	恩納	17	y	熱田	あった	aQta 0	安富祖	26.49774	127.89074	at 備考 village: 安富祖	checked
+202	恩納	18	y	伊武部	いんぶ	inbu 0	名嘉真	26.51527	127.92451	at 備考 village: 名嘉真	checked
+203	恩納	19	Y	南恩納	みなみおんな	minumiunna 0	恩納	26.48539	127.85839	at 備考 village: 恩納	checked
+204	*			金武	きん	cin 0	国頭				
+205	金武	1		屋嘉	やか	jaka 0		26.45517	127.84915	exact	
+206	金武	2		伊芸	いげい	ʔnzi 0		26.46459	127.8833	exact	
+207	金武	3		金武	きん	cin 0		26.46773	127.91697	exact	
+208	金武	4	N		なみさと	nanz̧atu 1		26.45518	127.92881	guess: kana → 並里, GSI place name	check
+209	金武	5	y		いしかわばる	isicaabaru 0				no kanji	leave out
+210	金武	6	y		いほばる	iihu 0 baru 1				no kanji	leave out
+211	金武	7	y		きんたばる	kintabaru 0				no kanji	leave out
+212	金武	8	Y	城原	ぐすくばる	gusikubaru 0	漢那	26.48862	127.9442	at 備考 village: 漢那	checked
+213	金武	9		漢那	かんな	kannaa 0		26.48862	127.9442	exact	
+214	金武	10	Y	福山	ふくやま	hukujama 0	惣慶	26.49091	127.9605	at 備考 village: 惣慶	checked
+215	金武	11		惣慶	そけい	suuki 0		26.49091	127.9605	exact	
+216	金武	12	M	宜野座	ぎのざ	zinuz̧a 0		26.49817	127.97164	exact	
+217	金武	13		松田	まつだ	kuca 0		26.5049	127.9844	exact	
+218	金武	14	y	大久保	おおくぼ	ookubo 0				no match	leave out
+219	*			中頭方	なかがみ	nakugamihoo 0					
+220	*			読谷座	よみたんざ	juntanz̧a 0	中頭				
+221	読谷座	1		渡具知	とぐち	tuguci 1		26.36824	127.73875	exact	
+222	読谷座	2		古堅	ふるげん	hurugin 0		26.36746	127.7483	exact	
+223	読谷座	3		比謝	ひじゃ	hwiza 1		26.37877	127.75377	exact	
+224	読谷座	4	Y	比謝矼	ひじゃばし	hwizabasi 0		26.37012	127.75569	exact	
+225	読谷座	5		大湾	おおわん	uuwan 0		26.37469	127.74712	exact	
+226	読谷座	6	Y	牧原	まきばる	makibaru 1		26.3739	127.76398	exact	
+227	読谷座	7	Y	長田	ながた	naata, nagata 0		26.38804	127.76793	kanji from kana: 長田	checked
+228	読谷座	8		伊良皆	いらみな	iranmja, iranna 0		26.38727	127.75445	exact	
+229	読谷座	9	Y	大木	おおき	ooki 0		26.38227	127.74594	exact	
+230	読谷座	10		楚辺	そべ	subi 1		26.38212	127.736	exact	
+231	読谷座	11	Y	都屋	とや	tuja 1		26.39113	127.72596	exact	
+232	読谷座	12		波平	なみひら	hanza 0		26.40114	127.72548	kanji from kana: 波平	checked
+233	読谷座	13		上地	うえち	ʔwiici 1		26.40463	127.73743	kanji from kana: 上地	checked
+234	読谷座	14		座喜味	ざきみ	z̧acimi 0		26.40325	127.74747	exact	
+235	読谷座	15		喜名	きな	cinaa 0		26.40101	127.76689	exact	
+236	読谷座	16	Y	親志	おやし	ʔweezi 0		26.41541	127.77343	kanji from kana: 親志	checked
+237	読谷座	17		高志保	たかしほ	takasiQpu 0	宇座	26.40961	127.72666	exact	
+238	読谷座	18		長浜	ながはま	nagahama 0		26.41629	127.73834	exact	
+239	読谷座	19		瀬名波	せなは	şinahwa 0		26.42577	127.72918	exact	
+240	読谷座	20		儀間	ぎま	ziima 0		26.41743	127.7185	exact	
+241	読谷座	21		宇座	うざ	uz̧a 0		26.43286	127.72175	exact	
+242	読谷座	22		渡慶次	とけし	tukisi 0	宇座	26.41969	127.72595	exact	
+243	読谷座	23	y		かびら	kabira 0				no kanji	leave out
+244	*			北谷	ちゃたん	catan 0	中頭				
+245	北谷	1	Y	北前	きたまえ	kitamae 0		26.29838	127.76895	exact	
+246	北谷	2		北谷	ちゃたん	catan 0		26.30382	127.76837	exact	
+247	北谷	3	Y	玉上	たまがみ	tamagan 0		26.31315	127.77958	exact	
+248	北谷	4	N		でんどう	dindoo x				no kanji	leave out
+249	北谷	5		桑江	くわえ	kwee 0		26.31945	127.76596	exact	
+250	北谷	6			いれい	irii 0		26.32444	127.75881	guess: kana → 伊礼, at 伊礼原遺跡 (GSI); rough	check
+251	北谷	7			へんざん	hjanz̧an 0				no kanji	leave out
+252	北谷	8		砂辺	すなべ	şinabi 0		26.33704	127.74979	exact	
+253	北谷	9	Y	下勢頭	しもせいど	sicasiidu 1		26.33814	127.76407	kanji from kana: 下勢頭	checked
+254	北谷	10	Y	上勢頭	かみせいど	ʔwiisiidu 1		26.3326	127.77108	exact	
+255	北谷	11	y		じゃあがる	zaagaru 0		26.31847	127.77528	guess: kana → 謝苅, at 北谷町吉原 (GSI), next to 謝苅; rough	check
+256	北谷	12	Y	兼久	かねく	kaniku 0		26.35034	127.75069	exact	
+257	北谷	13	Y	水釜	みずがま	mizi 0 gama 1		26.35892	127.74846	exact	
+258	北谷	14		嘉手納	かでな	kadinaa 0		26.3638	127.75441	exact	
+259	北谷	15			のぐに	nugun 0				no kanji	leave out
+260	北谷	16			のざと	nuz̧atu 0				no kanji	leave out
+261	北谷	17		屋良	やら	jara 1		26.36191	127.76587	exact	
+262	北谷	18	Y		くになお	kuninooi 0				no kanji	leave out
+263	北谷	19	Y		ひがし	higasi 0				no kanji	leave out
+264	北谷	20	Y		くどく	kuruku 0		26.38856	127.77959	kanji from kana: 久得	leave out
+265	北谷	21	y		せんばる	sinbaru 1				no kanji	leave out
+266	*			越来	ごえく	gwiiku 0	中頭				
+267	越来	1	Y	山里	やまざと	jamaz̧atu 0		26.31867	127.79107	exact	
+268	越来	2		山内	やまうち	jamaci 0		26.32791	127.78431	exact	
+269	越来	3		諸見里	もろみざと	murunz̧atu 0		26.32948	127.79088	exact	
+270	越来	4		上地	うえち	ʔwiici 0/1		26.33407	127.79481	exact	
+271	越来	5		胡屋	ごや	guja 0		26.32971	127.8046	exact	
+272	越来	6		安慶田	あげだ	agida 0		26.33167	127.81164	exact	
+273	越来	7	Y	嘉間良	かまら	kamaara 1		26.34279	127.80577	exact	
+274	越来	8		照屋	てるや	tiira 0		26.33344	127.81602	exact	
+275	越来	9		越来	ごえく	gwiiku 0		26.34463	127.81025	exact	
+276	越来	10	Y		ごふじ	guhuzi 0				no kanji	leave out
+277	越来	11	Y		なかばる	nakabaru 1				no kanji	leave out
+278	越来	12	Y		からかわ	karakaa 0				no kanji	leave out
+279	越来	13	Y	白川	しらかわ	sirakaa 0		26.3649	127.79824	exact	
+280	越来	14			だくざく	dakuz̧aku 0				no kanji	leave out
+281	越来	15	Y		おおなし	oonazi 0				no kanji	leave out
+282	越来	16			うくだ	ukuda 0				no kanji	leave out
+283	越来	17	Y		おどんしき	udunsici 0				no kanji	leave out
+284	越来	18	Y	倉敷	くらしき	kurasici 0		26.38943	127.79546	exact	
+285	越来	19	y	桃原	とうばる	toobaru 1		26.33111	127.8304	exact	
+286	越来	20	Y		もりね	muinnii 0				no kanji	leave out
+287	*			美里	みさと	nz̧atu 1	中頭				
+288	美里	1		与儀	よぎ	juuzi 0		26.31093	127.8128	exact	
+289	美里	2		比屋根	ひやごん	hjaagun 0		26.31228	127.82788	exact	
+290	美里	3		高原	たかはら	takabaru 0		26.32305	127.82068	exact	
+291	美里	4		大里	おおざと	uhuz̧atu 0		26.3266	127.82707	exact	
+292	美里	5	Y	泡瀬	あわせ	aasi 0		26.31732	127.84291	exact	
+293	美里	6		桃原	とうばる	toobaru 0		26.33111	127.8304	exact	
+294	美里	7		古謝	こじゃ	kuzaa 0		26.33684	127.83384	exact	
+295	美里	8		宮里	みやざと	mjaaz̧atu 0		26.3387	127.82115	exact	
+296	美里	9	N		よしはら	josihara 1				no kanji	leave out
+297	美里	10		美里	みさと	nz̧atu 1		26.35514	127.80332	exact	
+298	美里	11	N	松本	まつもと	maçimutu 0		26.35225	127.82202	exact	
+299	美里	12		知花	ちばな	cibana 0		26.37159	127.80716	exact	
+300	美里	13		登川	のぼりかわ	nubunzaa 0		26.37546	127.8154	exact	
+301	美里	14		池原	いけはら	icibaru 0		26.38709	127.81476	exact	
+302	美里	15	y		うちま	ucima 0/1				no kanji	leave out
+303	美里	16	y		くわえ	kwee 0				no kanji	leave out
+304	美里	17	y		こじゃのまえ	kuzanumee 0				no kanji	leave out
+305	美里	26	Y	赤道	あかみち	akamici 0		26.35851	127.82827	exact	
+306	美里	18		楚南	そなん	sunan 1		26.40054	127.81235	exact	
+307	美里	19		東恩納	ひがしおんな	hwizaunna 0		26.40763	127.83057	exact	
+308	美里	20	Y	美原	みはら	mihara 0		26.34812	127.81973	exact	
+309	美里	21	Y	前原	まえばる	meebaru 0		26.33946	127.84696	exact	
+310	美里	22		山城	やましろ	jamaguşiku 0		26.413	127.80416	exact	
+311	美里	23		伊波	いは	ihwa 0		26.4256	127.81121	exact	
+312	美里	24		嘉手苅	かでかる	kadikaru 0		26.42208	127.80751	exact	
+313	美里	25		石川	いしかわ	isicaa 0/1		26.43455	127.82208	exact	
+314	*			具志川	ぐしかわ	gusicaa 0	中頭				
+315	具志川	1		江洲	えす	iişi 0		26.3474	127.83226	exact	
+316	具志川	2	Y	前原	まえはら	meebaru 0		26.33946	127.84696	exact	
+317	具志川	3	Y	豊原	とよはら	tojohara 0		26.34738	127.85235	exact	
+318	具志川	4	Y	塩屋	しおや	maasujaa 0		26.34764	127.85928	exact	
+319	具志川	5	Y	川田	かわた	kaata 0		26.3465	127.86622	exact	
+320	具志川	6		大田	おおた	uhuta 0		26.3535	127.86578	exact	
+321	具志川	7		具志川	ぐしかわ	gusicaa 0		26.35498	127.87205	exact	
+322	具志川	8		上江洲	うえず	ʔwiizi 0		26.35818	127.85792	exact	
+323	具志川	9		喜屋武	きゃん	can 1		26.36037	127.8481	exact	
+324	具志川	10		高江洲	たかえす	takeeşi 0		26.35285	127.8414	exact	
+325	具志川	11		宮里	みやざと	mjaaz̧atu 0		26.3518	127.83494	exact	
+326	具志川	12	Y	赤道	あかみち	akamici 0		26.35851	127.82827	exact	
+327	具志川	13		仲嶺	なかみね	nakanmi 0		26.35841	127.85264	exact	
+328	具志川	14	Y	米原	よねはら	juriibaru x	兼箇段	26.37019	127.83783	at 備考 village: 兼箇段	checked
+329	具志川	15	Y	上平良川	かみたいらがわ	kamiteeragaa 0	喜屋武	26.36037	127.8481	at 備考 village: 喜屋武	checked
+330	具志川	16	Y	平良川	たいらがわ	teeragaa 0		26.36783	127.84971	exact	
+331	具志川	17	N	金武湾	きんわん	kinwan 1	具志川	26.35498	127.87205	at 備考 village: 具志川	checked
+332	具志川	18		田場	たば	taaba 0		26.36824	127.86422	exact	
+333	具志川	19	Y	赤野	あかの	akanoo x		26.37431	127.86553	exact	
+334	具志川	20		宇堅	うけん	ucin 0		26.3816	127.87068	exact	
+335	具志川	21		天願	てんがん	tingwan 0		26.3901	127.85884	exact	
+336	具志川	22		安慶名	あげな	agina 0		26.38199	127.8517	exact	
+337	具志川	23	Y	西原	いりばる	iribaru 0		26.37526	127.8439	exact	
+338	具志川	24		兼箇段	かねかだん	kanikadan 0		26.37019	127.83783	exact	
+339	具志川	25		川崎	かわさき	kaasaci 0		26.38332	127.84215	exact	
+340	具志川	26		栄野比	えのび	inuhwi 0		26.39272	127.83221	exact	
+341	具志川	27	Y	昆布	こんぶ	kuubu 0		26.39593	127.84606	exact	
+342	具志川	28	y		なかはら	nakabaru 1				no kanji	leave out
+343	*			与那城	よなしろ	junaguşiku 0	島尻				
+344	与那城	1	Y	照間	てるま	tiruma 1		26.3388	127.88664	exact	
+345	与那城	2		西原	にしはら	nisibaru 0		26.33043	127.88667	exact	
+346	与那城	3		与那城	よなしろ	junaguşiku 0		26.32838	127.89463	exact	
+347	与那城	4		屋慶名	やけな	jakina 0		26.32428	127.90566	exact	
+348	与那城	5		饒辺	のへん	nuhwi 0		26.31409	127.9134	exact	
+349	与那城	6		平安座	へんざ	hjanz̧a 0	平安座島	26.3498	127.95429	exact	
+350	*			高離島		takahanari 0	宮城島と同じ				
+351	与那城	7	N	桃原	とうばる	toobaru 1	宮城島	26.35845	127.97622	exact	
+352	与那城	8		宮城	みやぎ	mjaaguşiku 0	宮城島	26.36709	127.98936	exact	
+353	与那城	9		上原	うえはら	ʔwiibaru 0	宮城島	26.37074	127.97772	exact	
+354	与那城	10	N	池味	いけみ	icimi 0	宮城島	26.37865	127.9863	spelling: 与那城池味	checked
+355	与那城	11		伊計	いけい	ici 0	伊計島	26.39147	127.99532	exact	
+356	*			勝連	かつれん	kaQcin 0	中頭				
+357	勝連	1		南風原	はえばる	hweebaru 0		26.333	127.87768	exact	
+358	勝連	2		平安名	へんな	hjanna 1		26.3169	127.89269	exact	
+359	勝連	3		内間	うちま	ucima 0/1		26.31442	127.90081	exact	
+360	勝連	4		平敷屋	へしきや	hwisica 1		26.30439	127.91246	exact	
+361	勝連	5		津堅	つけん	çikin 0	津堅島	26.25211	127.9422	exact	
+362	*			浜比嘉島	はまひが	hamahwiza 0					
+363	勝連	6		浜	はま	hama 0	浜比嘉島	26.32098	127.95365	exact	
+364	勝連	7		比嘉	ひが	hwiza 1	浜比嘉島	26.31833	127.95975	exact	
+365	勝連	8	y		たさばる	tasabaru 0				no kanji	leave out
+366	勝連	9	y		うえてるま	ʔwiitiruma 1				no kanji	leave out
+367	勝連	10	y		はまや	hamajaa 0				no kanji	leave out
+368	*			中城	なかぐすく	nakaguşiku 0	中頭				
+369	中城	1		伊集	いじゅ	ʔnzu 0		26.24067	127.77255	exact	
+370	中城	2		和宇慶	わうけ	ooki 0		26.24012	127.77917	exact	
+371	中城	3	Y	南浜	みなみはま	minamihama 0		26.23469	127.78579	exact	
+372	中城	4	Y	北浜	きたはま	kitahama 0		26.2408	127.78572	exact	
+373	中城	5		津覇	つは	çihwa 0		26.24762	127.78222	exact	
+374	中城	6	Y	浜	はま	hama 1				no match	leave out
+375	中城	7		奥間	おくま	ukuma 0		26.25615	127.78437	exact	
+376	中城	8	Y	南上原	みなみうえばる	minami 0 ʔwiibaru 1		26.251	127.77129	exact	
+377	中城	9	Y	北上原	きたうえばる	kita 0 ʔwiibaru 1		26.26721	127.77938	exact	
+378	中城	10		安里	あさと	asatu 0/1		26.25996	127.78732	exact	
+379	中城	11		當間	とうま	tooma 0		26.26406	127.79022	exact	
+380	中城	12		屋宜	やぎ	jaazi 0		26.27026	127.79315	exact	
+381	中城	13		添石	そえいし	şiisi 0		26.27387	127.79833	exact	
+382	中城	14		新垣	あらかき	arakaci 1/0		26.27415	127.78424	exact	
+383	中城	15		伊舎堂	いしゃどう	isjadoo 0		26.27714	127.8008	exact	
+384	中城	16		泊	とまり	tumai 0		26.27533	127.8093	exact	
+385	中城	17		久場	くば	kuba 0		26.28327	127.81257	exact	
+386	中城	18	Y	登又	のぼりまた	nubuimata 0		26.28221	127.79011	exact	
+387	中城	19	y		たかえす	takeesi 0				no kanji	leave out
+388	中城	20		荻道	おぎどう	unzoo 0		26.29285	127.79694	exact	
+389	中城	21		大城	おおぐすく	uhuguşiku 1		26.29011	127.80012	exact	
+390	中城	22		安谷屋	あだにや	adanna 0		26.29612	127.7876	exact	
+391	中城	23		瑞慶覧	ずけらん	z̧ikiran 0		26.30601	127.78107	exact	
+392	中城	24	Y		いしんだ	isinda 1				no kanji	leave out
+393	中城	25		喜舎場	きしゃば	cisjaba 0		26.30325	127.79209	exact	
+394	中城	26		仲順	ちゅんじゅん	cunzun 0		26.30435	127.79957	exact	
+395	中城	27		和仁屋	わにや	wanja, wana 0		26.29959	127.80631	exact	
+396	中城	28		熱田	あつた	aQta 0		26.29231	127.80725	exact	
+397	中城	29		渡口	とぐち	tuguci 0		26.30745	127.80504	exact	
+398	中城	30	Y	屋宜原	やぎばる	jaazibaru 0		26.31292	127.78952	exact	
+399	中城	31		比嘉	ひが	hwiza 1		26.3143	127.7971	exact	
+400	中城	32		島袋	しまぶく	simabuku 0		26.31999	127.80111	exact	
+401	*			西原	にしばる	nisibaru 0	中頭				
+402	西原	1	Y	兼久	かねく	kaniku 0		26.2171	127.76788	exact	
+403	西原	2		我謝	がじゃ	gaaza 0		26.21547	127.75808	exact	
+404	西原	3		安室	あむろ	amuru 0		26.21983	127.75432	exact	
+405	西原	4		桃原	とうばる	toobaru 0		26.21666	127.74922	kanji from kana: 桃原	checked
+406	西原	5	Y	池田	いけだ	ikeda 0		26.22043	127.74116	exact	
+407	西原	6		小波津	こはつ	kuhwaci 0		26.22451	127.7552	exact	
+408	西原	7		与那城	よなぐすく	junaguşiku 0		26.21971	127.76148	exact	
+409	西原	8	Y		いほのはま	iihunuhama 0				no kanji	leave out
+410	西原	9		小那覇	おなは	unuhwa 0		26.22756	127.77896	exact	
+411	西原	10		小橋川	こばしがわ	kuhwasica 0		26.23143	127.76372	exact	
+412	西原	11		津花波	つはなは	çihwanahwa 0		26.23034	127.76054	exact	
+413	西原	12		翁長	おなが	unaga 0		26.23395	127.75213	exact	
+414	西原	13		幸地	こうち	kooci 0		26.23191	127.74307	exact	
+415	西原	14		呉屋	ごや	guja 0		26.23139	127.75635	exact	
+416	西原	15		内間	うちま	ucima 0/1		26.23367	127.7673	exact	
+417	西原	16		嘉手苅	かでかる	kadikaru 0		26.22582	127.76584	kanji from kana: 嘉手苅	checked
+418	西原	17		掛保久	かけぼく	kakibuku 0		26.23237	127.77221	exact	
+419	西原	18	Y	徳佐田	とくさだ	tukusada 0		26.24366	127.74761	exact	
+420	西原	19		棚原	たなばる	tanabaru x		26.24575	127.75497	exact	
+421	西原	20	Y	千原	せんばる	sinbaru 1		26.25089	127.76266	exact	
+422	西原	21	Y	森川	もりかわ	muigaa 0		26.24928	127.75672	kanji from kana: 森川	checked
+423	西原	22	Y	上原	うえはら	ʔwiibaru 1		26.2397	127.76487	exact	
+424	西原	23	Y		なかいほ	nakaiho 0				no kanji	leave out
+425	西原	24	Y		さきはら	sacibaru 1				no kanji	leave out
+426	*			宜野湾	ぎのわん	zinoon 0	中頭				
+427	宜野湾	1		宇地泊	うちどまり	ucidumai 0		26.27243	127.72989	exact	
+428	宜野湾	2		真志喜	ましき	masici 0		26.27222	127.7358	exact	
+429	宜野湾	3		大謝名	おおじゃな	uhuzana 0		26.2707	127.73501	exact	
+430	宜野湾	4		嘉数	かかず	kakazi 0		26.25854	127.73481	exact	
+431	宜野湾	5	Y	真栄原	まえはら	maehara 0		26.26057	127.74486	exact	
+432	宜野湾	6	Y	佐真下	さました	samasita 0		26.2656	127.74843	exact	
+433	宜野湾	7		我如古	がねこ	ganiku 0		26.26031	127.74676	exact	
+434	宜野湾	8	Y	志真志	しまし	simasi 0		26.25697	127.76305	spelling: 志真志	checked
+435	宜野湾	9	Y	長田	ながた	nagata 1		26.26215	127.76543	exact	
+436	宜野湾	10	Y	愛知	あいち	eeci 0		26.26841	127.76928	exact	
+437	宜野湾	11	Y	中原	なかはら	nakabaru 1		26.27846	127.76577	exact	
+438	宜野湾	12		宜野湾	ぎのわん	zinoon 0		26.27024	127.75407	exact	
+439	宜野湾	13		神山	かみやま	kamijama 0		26.27447	127.76049	exact	
+440	宜野湾	14	Y	赤道	あかみち	akamici 0		26.27543	127.76894	exact	
+441	宜野湾	15	Y	上原	うえはら	ʔwiibaru 0		26.27849	127.77327	exact	
+442	宜野湾	16		野嵩	のだけ	nudaki 0		26.28275	127.77572	exact	
+443	宜野湾	17		新城	あらぐすく	araguşiku 0		26.28206	127.77185	exact	
+444	宜野湾	18		普天間	ふてんま	hutima 0		26.29454	127.77376	exact	
+445	宜野湾	19		安仁屋	あにや	anna 0		26.29366	127.76768	exact	
+446	宜野湾	20		喜友名	きゆな	cunnaa 0		26.29015	127.76285	exact	
+447	宜野湾	21		伊佐	いさ	isa 0		26.28932	127.75875	exact	
+448	宜野湾	22		大山	おおやま	ujama 0		26.27683	127.75139	exact	
+449	宜野湾	23	y		いさはま	isabama 0				no kanji	leave out
+450	*			浦添	うらそえ	uraşii 0	中頭				
+451	浦添	1		仲西	なかにし	nakanisi 0		26.25111	127.69591	exact	
+452	浦添	2		小湾	こわん	kuwan 1		26.2489	127.69255	exact	
+453	浦添	3		勢理客	せりきゃく	ziQcaku 0		26.24262	127.69389	exact	
+454	浦添	4		内間	うちま	ucima 0/1		26.23859	127.70334	exact	
+455	浦添	5		沢岻	たくし	takusi 0		26.23905	127.7142	exact	
+456	浦添	6	Y	経塚	きょうづか	coozika 0		26.2376	127.72267	exact	
+457	浦添	7		前田	まえだ	meeda 0		26.23971	127.7309	exact	
+458	浦添	8		西原	にしはら	nisibaru 0		26.25083	127.74509	exact	
+459	浦添	9	Y	當山	とうやま	toojama 0		26.2505	127.73339	exact	
+460	浦添	10		仲間	なかま	nakama 0		26.24375	127.72929	exact	
+461	浦添	11		安波茶	あはちゃ	ahwaca 0		26.24602	127.72122	exact	
+462	浦添	12	Y	大平	おおひら	oohira 0		26.24355	127.71278	exact	
+463	浦添	13		伊祖	いそ	iiz̧u 0		26.25506	127.72076	exact	
+464	浦添	14		牧港	まきみなと	macinatu 0		26.26744	127.71595	exact	
+465	浦添	15	Y	港川	みなとがわ	nnatugaa 0		26.26903	127.71192	exact	
+466	浦添	16		城間	ぐすくま	guşikuma 0		26.26212	127.70616	exact	
+467	浦添	17		屋富祖	やふそ	jahusu 0		26.25641	127.70017	exact	
+468	浦添	18		宮城	みやぎ	mjaaguşiku 0		26.25353	127.69894	exact	
+469	*			島尻方	しまじり	simazirihoo 0					
+470	*			真和志	まわし	maazi 0	島尻				
+471	真和志	1		古波蔵	こはぐら	kuhwangwa 0		26.19864	127.68849	exact	
+472	真和志	2		与儀	よぎ	juuzi 0		26.20252	127.69463	exact	
+473	真和志	3		国場	こくば	kukuba 0		26.1978	127.69895	exact	
+474	真和志	4		仲井真	なかいま	nakeema 0		26.19421	127.70834	exact	
+475	真和志	5		上間	うえま	ʔwiima 0		26.19767	127.71271	exact	
+476	真和志	6		識名	しきな	sicina x		26.20234	127.71492	exact	
+477	真和志	7	Y	真地	まあじ	maazi 0		26.20326	127.71991	exact	
+478	真和志	8	Y	繫多川	はんたがわ	hantagaa 0		26.21172	127.71087	exact	
+479	真和志	9		松川	まつがわ	maçigaa 0		26.21947	127.70504	exact	
+480	真和志	10		真嘉比	まかび	makabi 0		26.2242	127.70264	exact	
+481	真和志	11	Y	古島	ふるじま	huruzima 0		26.23148	127.70357	exact	
+482	真和志	12		安里	あさと	asatu 0/1		26.21835	127.69725	exact	
+483	真和志	13		天久	あめく	amiku 0		26.23475	127.68429	exact	
+484	真和志	14		安謝	あじゃ	aza 1		26.23894	127.68979	exact	
+485	*			小禄	おろく	uruku 0	島尻				
+486	小禄	1		具志	ぐし	guusi x		26.18248	127.65174	exact	
+487	小禄	2			まつかわ	maçigaa x	宇栄原	26.18401	127.66822	at 備考 village: 宇栄原	checked
+488	小禄	3		宇栄原	うえばる	ʔwiibaru 0		26.18401	127.66822	exact	
+489	小禄	4		宮城	(たか)みやぐすく	gusimjaagusiku 0/1		26.18966	127.65095	exact	
+490	小禄	5		高良	たから	takara 1		26.19081	127.65568	exact	
+491	小禄	6		赤嶺	あかみね	akanmi 1		26.19259	127.65771	exact	
+492	小禄	7		安次嶺	あしみね	asinmi 0		26.20184	127.65761	exact	
+493	小禄	8		金城	かなぐすく	kanaguşiku 0		26.20023	127.66545	exact	
+494	小禄	9		田原	たばる	tabaru 0		26.19544	127.67135	exact	
+495	小禄	10		小禄	おろく	uruku 0		26.19341	127.6714	exact	
+496	小禄	11	Y	鏡水	かがみず	kaganzi 0		26.21071	127.65198	exact	
+497	小禄	12		大嶺	おおみね	uhunmi 0		26.1975	127.64321	exact	
+498	小禄	13		当間	とうま	tooma 0		26.1992	127.65143	exact	
+499	*			豊見城	とみぐすく	timiguşiku 0	島尻				
+500	豊見城	1		豊見城	とみぐすく	tumiguşiku 0		26.18771	127.68302	exact	
+501	豊見城	2		根差部	ねさぶ	nisasibu 0		26.18694	127.69316	exact	
+502	豊見城	3		嘉数	かかず	kakazi 0		26.18805	127.70063	exact	
+503	豊見城	4		長堂	ながどう	nagadoo 1		26.18456	127.70638	exact	
+504	豊見城	5		真玉橋	まだんばし	madanbasi 1		26.19292	127.69293	exact	
+505	豊見城	6		金良	かねら	karara 0		26.1778	127.70696	exact	
+506	豊見城	7		高嶺	たかみね	takanmi 0		26.16768	127.68954	exact	
+507	豊見城	8		平良	たいら	teera 0/1		26.17155	127.69209	exact	
+508	豊見城	9		保栄茂	びん/ほえも	bin 0		26.16158	127.6847	exact	
+509	豊見城	10		翁長	おうなが	unaga 0		26.15819	127.67166	exact	
+510	豊見城	11	Y	与根	よね	juni 1		26.16731	127.65875	exact	
+511	豊見城	12		座安	ざやす	z̧aa 0		26.16735	127.67002	exact	
+512	豊見城	13	N	渡橋名	とはしな	tuhwasina 0		26.16633	127.67557	exact	
+513	豊見城	14		渡嘉敷	とかしき	tukasici 0		26.17	127.68215	exact	
+514	豊見城	15		饒波	のは	nuhwa, nuuhwa, nihwa 0		26.17623	127.696	exact	
+515	豊見城	16		高安	たかやす	takeesi 0		26.18088	127.68823	exact	
+516	豊見城	17		宜保	ぎぼ	ziibu 0		26.18039	127.67802	exact	
+517	豊見城	18		我那覇	がなは	ganahwa 0		26.17963	127.67066	exact	
+518	豊見城	19		伊良波	いらは	irahwa 0		26.17208	127.66658	exact	
+519	豊見城	20		名嘉地	なかち	nakaci 0		26.17775	127.66535	exact	
+520	豊見城	21		田頭	たがみ	taganmi 0		26.17738	127.66041	exact	
+521	豊見城	22		瀬長	せなが	sinaga 1	瀬長島	26.17591	127.64978	exact	
+522	*			南風原	はえばる	hweebaru 0	島尻				
+523	南風原	1	Y	大名	おおな	uhunaa 0		26.20905	127.73461	exact	
+524	南風原	2		宮城	みやぐすく	mjaaguşiku 0		26.20649	127.74178	exact	
+525	南風原	3		与那覇	よなは	junahwa 0		26.20094	127.74336	exact	
+526	南風原	4		新川	あらかわ	arakaa 0		26.20876	127.72645	exact	
+527	南風原	5		宮平	みやひら	mjaadeera 0		26.19765	127.73444	exact	
+528	南風原	6		兼城	かねぐすく	kaniguşiku 0		26.19583	127.72469	exact	
+529	南風原	7		本部	もとぶ	mutubu 0		26.19079	127.72375	exact	
+530	南風原	8		喜屋武	きゃん	can 1		26.184	127.73185	exact	
+531	南風原	9		照屋	てるや	tiira 0		26.18567	127.72531	exact	
+532	南風原	10		津嘉山	つかざん	çikaz̧an 0		26.1876	127.71542	exact	
+533	南風原	11	N	山川	やまかわ	jamagaa 0		26.17916	127.72455	exact	
+534	南風原	12		神里	かみざと	kanz̧atu 0		26.17452	127.73007	exact	
+535	*			大里	おおざと	uhuz̧atu 0	島尻				
+536	大里	1		湧稲国	わくいなぐに	wacinagui 0		26.1571	127.73604	guess: GSI place name 湧稲国	check
+537	大里	2		目取真	めどるま	miduruma 0		26.16216	127.7414	guess: GSI place name 目取真	check
+538	大里	3		稲嶺	いなみね	ʔnnanmi 0		26.16532	127.73765	exact	
+539	大里	4		高宮城	たかみやぎ	takamjaaguşiku, takanaaguşiku 0		26.17392	127.7434	guess: GSI place name 高宮城	check
+540	大里	5		平川	ひらかわ	hwirakaa 0		26.17467	127.73898	guess: GSI place name 平川	check
+541	大里	6	Y	銭又	ぜにまた	z̧enimata 0		26.17942	127.73481	guess: GSI place name 銭又	check
+542	大里	7		当間	とうま	tooma 0		26.18123	127.74393	guess: GSI place name 当間	check
+543	大里	8		平良	たいら	teera 1/0		26.18218	127.75053	guess: GSI place name 平良	check
+544	大里	9		島袋	しまぶくろ	simabuku 0		26.19106	127.74668	guess: GSI place name 島袋	check
+545	大里	10		古堅	ふるげん	hurugin 0		26.19142	127.74398	exact	
+546	大里	11		嶺井	みねい	nmi 1		26.19387	127.75564	exact	
+547	大里	12		南風原	はえばる	hweebaru 0		26.18593	127.75603	guess: GSI place name 南風原	check
+548	大里	13		西原	にしはら	nisibaru 0		26.18451	127.76069	guess: GSI place name 西原	check
+549	大里	14	Y	福原	ふくはら	hukubaru 0		26.19348	127.74098	guess: GSI place name 福原	check
+550	大里	15		仲程	なかほど	nakahudu 0		26.17762	127.74503	guess: GSI place name 仲程	check
+551	大里	16		真境名	まじきな	mazikina 0		26.17655	127.75709	guess: GSI place name 真境名	check
+552	大里	17		稲福	いなふく	inahuku 0		26.16991	127.75667	guess: GSI place name 稲福	check
+553	大里	18		大城	おおしろ	uhuguşiku 1		26.16718	127.7575	exact	
+554	大里	19	Y	当添	とうそえ	toosi 0	板良敷	26.19345	127.76662	at 備考 village: 板良敷	checked
+555	大里	20		板良敷	いたらしき	icarazici 0		26.19345	127.76662	exact	
+556	大里	21		与那原	よなばる	junabaru 0		26.20472	127.75123	exact	
+557	大里	22		上与那原	うえよなばる	ʔwiijunabaru 1		26.19916	127.75131	exact	
+558	大里	23	Y	与原	よばる	juubaru 1	与那原	26.20472	127.75123	at 備考 village: 与那原	checked
+559	大里	24			おおみたけ	uhuncaki 0		26.20948	127.74584	guess: kana → 大見武, GSI place name	check
+560	*			佐敷	さしき	sasici 0	島尻				
+561	佐敷	1		津波古	つはこ	çihwanuku 0		26.18224	127.77082	exact	
+562	佐敷	2		小谷	おこく	ukuku 0		26.1732	127.76561	exact	
+563	佐敷	3		新里	しんざと	sinz̧atu 0		26.16782	127.77316	exact	
+564	佐敷	4	Y	兼久	かねく	kaniku 0		26.16795	127.78127	exact	
+565	佐敷	5		佐敷	さしき	sasici 0		26.16556	127.78984	exact	
+566	佐敷	6	Y	冨祖崎	ふそざき	husuz̧aci 0		26.17484	127.79413	exact	
+567	佐敷	7		手登根	てどこん	tidikun 0		26.1689	127.80412	exact	
+568	佐敷	8	Y	仲伊保	なかいほ	nakaiho 0		26.18154	127.79486	exact	
+569	佐敷	9		屋比久	やびく	jabiku 0		26.17713	127.80206	exact	
+570	佐敷	10	Y	伊原	いばら	ibaru 0		26.17522	127.81044	exact	
+571	*			知念	ちねん	cinin 0	島尻				
+572	知念	1	Y	久原	くはら	kusibaru 0		26.18517	127.80414	exact	
+573	知念	2	Y	海野	うみの	nuQkwasa 0, tanza 0, sinazi 1		26.18781	127.81099	exact	
+574	知念	3		知名	ちな	cina 0		26.18421	127.81617	exact	
+575	知念	4		安座真	あざま	az̧ama 0		26.17731	127.82209	spelling: 安座真	checked
+576	知念	5	Y	吉富	よしとみ	huQciri 0		26.16837	127.81843	exact	
+577	知念	6		久手堅	くでけん	kudikin 0		26.17065	127.82382	exact	
+578	知念	7		知念	ちねん	cinin 0		26.16512	127.81323	exact	
+579	知念	8		山里	やまざと	jamaz̧atu 0, nakaz̧atu 0, hacinmi x, jamaguci 0		26.15614	127.80368	exact	
+580	知念	9		志喜屋	しきや	sica 0		26.15368	127.79936	exact	
+581	知念	10		久高	くだか	kudaka 0	久高島	26.162	127.89397	exact	
+582	知念	11	y		いたんま	icanma 0				no kanji	leave out
+583	*			玉城	たまぐすく	tamaguşiku 0	島尻				
+584	玉城	1	Y	親慶原	おやけばる	ʔweekibaru 0		26.15729	127.77939	exact	
+585	玉城	2	Y	喜良原	きらばる	kirabaru 1		26.15427	127.77529	exact	
+586	玉城	3		垣花	かきのはな	kacinuhana 0		26.15114	127.7926	exact	
+587	玉城	4		仲村渠	なかんだかり	nakandakari 0		26.14791	127.78849	exact	
+588	玉城	5		百名	ひゃくな	hjakuna 0		26.13973	127.78919	exact	
+589	玉城	6	Y	新原	みいばる	ʔmiibaru x	百名	26.13973	127.78919	at 備考 village: 百名	checked
+590	玉城	7		玉城	たまぐすく	tamaguşiku 0		26.14186	127.78221	exact	
+591	玉城	8		中山	なかやま	nakeema 0		26.14181	127.77639	exact	
+592	玉城	9		奥武	おう	oo 0		26.1367	127.75597	exact	
+593	玉城	10		志堅原	しけんばる	sikinbaru 0		26.13312	127.76661	exact	
+594	玉城	11	N	堀川	ほりかわ	huQcaa 0		26.13283	127.76115	exact	
+595	玉城	12		富里	ふさと	husatu 0		26.14353	127.7697	exact	
+596	玉城	13		當山	とうやま	toojama 0		26.14009	127.76212	exact	
+597	玉城	14		屋嘉部	やかぶ	jakabu 0		26.1474	127.76363	exact	
+598	玉城	15		糸数	いとかず	icukaz̧i 0		26.15446	127.7655	exact	
+599	玉城	16		船越	ふなこし	hunakusi 0		26.15432	127.75489	exact	
+600	玉城	17	Y	愛地	あいち	eeci 0		26.15911	127.74532	spelling: 愛地	checked
+601	玉城	18		前川	まえかわ	meegaa 0		26.1447	127.74993	exact	
+602	玉城	19	y		かちゃばる	kacabaru 0				no kanji	leave out
+603	玉城	20	Y		たまき　2丁目					no kanji	leave out
+604	玉城	21	Y		なかんだかり　2丁目					no kanji	leave out
+605	*			具志頭	ぐしちゃん	gusican 0	島尻				
+606	具志頭	1	Y	港川	みなとがわ	nnatugaa 0		26.12652	127.75813	exact	
+607	具志頭	2		具志頭	ぐしちゃん	gusican 0		26.12599	127.74718	exact	
+608	具志頭	3		玻名城	はなぐすく	hanaguşiku 1		26.11868	127.7399	exact	
+609	具志頭	4		安里	あさと	asatu 0/1		26.11194	127.73615	exact	
+610	具志頭	5		与座	よざ	juz̧a 0		26.10903	127.72909	exact	
+611	具志頭	6		仲座	なかざ	nakaz̧a 0		26.11199	127.72453	spelling: 仲座	checked
+612	具志頭	7	Y	大頓	おおとん	uhutun 0		26.12895	127.73549	exact	
+613	具志頭	8		新城	あらぐすく	araguşiku 0		26.13736	127.7419	exact	
+614	具志頭	9	Y		くしばる	kusibaru 1		26.14647	127.73497	guess: kana → 後原 (八重瀬町字後原)	check
+615	具志頭	10	Y		みなとがわ　2丁目					no kanji	leave out
+616	*			東風平	こちんだ	kucinda 0	島尻				
+617	東風平	1		富盛	ともり	tumui 0		26.13236	127.72786	exact	
+618	東風平	2		世名城	よなぐすく	junaguşiku 0		26.13265	127.71715	exact	
+619	東風平	3		高良	たから	takara 1		26.13159	127.70959	exact	
+620	東風平	4		東風平	こちんだ	kucinda 0		26.15209	127.7212	exact	
+621	東風平	5		伊覇	いは	ihwa 0		26.1597	127.72107	exact	
+622	東風平	6	Y	屋宜原	やぎばる	jazibaru 0		26.16309	127.7276	exact	
+623	東風平	7	Y	上田原	うえたばる	ʔwiitabaru 0		26.16076	127.71373	exact	
+624	東風平	8		志多伯	したはく	sitahwaku 0		26.1521	127.70895	exact	
+625	東風平	9		当銘	とうめ	toomi 1		26.14872	127.70178	exact	
+626	東風平	10		小城	こぐすく	kuguşiku 0		26.15784	127.70456	exact	
+627	東風平	11		友寄	ともよせ	tumusi 1		26.16961	127.72061	exact	
+628	東風平	12		宜次	ぎし	ziQsi 0		26.17166	127.71083	exact	
+629	東風平	13		外間	ほかま	hukama 0		26.17774	127.71492	exact	
+630	*			兼城	かねぐすく	kaniguşiku 0	島尻				
+631	兼城	1		照屋	てるや	tiira 0		26.13137	127.681	exact	
+632	兼城	2		兼城	かねぐすく	kaniguşiku 0		26.13725	127.67657	exact	
+633	兼城	3		潮平	しおひら	sjunza 0		26.14676	127.67269	exact	
+634	兼城	4		阿波根	あはごん	ahwagun 0		26.15272	127.68062	exact	
+635	兼城	5		波平	なみひら	hanza 0		26.15778	127.6943	guess: 北波平 (南波平 goes to 摩文仁 row 666)	mark each
+636	兼城	6		武富	たけとみ	dakidun 0		26.16382	127.6946	exact	
+637	兼城	7		座波	ざは	z̧aahwa 0		26.14376	127.69212	exact	
+638	兼城	8		賀数	かかず	kakazi 0		26.1501	127.69209	spelling: 賀数	checked
+639	兼城	9	y	溝原?	みぞばる	nzubaru 1				no match	leave out
+640	糸満? 兼城?	1		糸満	いとまん	icuman 0		26.12882	127.67015	exact	
+641	糸満? 兼城?	2	y		いなみね	inanmi 0				no kanji	leave out
+642	*			高嶺	たかみね	takanmi 0	島尻				
+643	高嶺	1		国吉	くによし	kunisi 0		26.11964	127.68799	exact	
+644	高嶺	2		真栄里	まえざと	meez̧atu 0		26.11592	127.67643	exact	
+645	高嶺	3		大里	おおざと	uhuz̧atu 0		26.12969	127.69192	exact	
+646	高嶺	4		与座	よざ	juz̧a 0		26.13015	127.703	exact	
+647	高嶺	5	Y	豊原	とよはら	tojohara 0		26.14379	127.70821	exact	
+648	*			真壁	まかべ	makabi 0	島尻				
+649	真壁	1		名城	なしろ	naaguşiku 0		26.10368	127.66311	exact	
+650	真壁	2		小波蔵	こはぐら	kuhwangwa 0		26.10148	127.66901	spelling: 小波蔵	checked
+651	真壁	3		糸洲	いとす	icuzi 0		26.10272	127.6769	exact	
+652	真壁	4		伊敷	いしき	isici 1		26.10815	127.67621	exact	
+653	真壁	5		真壁	まかべ	makabi 0		26.1077	127.69135	exact	
+654	真壁	6		新垣	あらかき	arakaci 0/1		26.1181	127.70262	exact	
+655	真壁	7		真栄平	まえひら	meedeera 0		26.11249	127.70728	exact	
+656	真壁	8		宇江城	うえぐすく	ʔwiiguşiku 0		26.10454	127.70852	exact	
+657	*			喜屋武	きゃん	can 1	島尻				
+658	喜屋武	1		喜屋武	きゃん	can 1		26.08778	127.66468	exact	
+659	喜屋武	2		福地	ふくじ	hukuzi 0		26.09414	127.67471	exact	
+660	喜屋武	3		束里	つかざと	çikahwina 0		26.08248	127.67875	exact	
+661	喜屋武	4		山城	やまぐすく	jamaguşiku 0		26.08612	127.68621	exact	
+662	摩文仁	1		伊原	いはら	irii 0, isjaara 0		26.09318	127.68581	exact	
+663	摩文仁	2		米須	こめす	kumişi 0		26.09273	127.69639	exact	
+664	摩文仁	3		大度	おおど	uudu 0		26.09631	127.70893	exact	
+665	摩文仁	4		摩文仁	まぶに	mabui 0		26.09746	127.72155	exact	
+666	摩文仁	5			なみひら	hanza 0		26.10014	127.68293	guess: kana → 南波平	check
+667	*			伊平屋島	いへや	ihja 0, kusizii 0(後地)	島尻				
+668	伊平屋島	1		田名	だな	dana 0		27.06805	127.98759	exact	
+669	伊平屋島	2	Y	前泊	まえどまり	meedumai 0		27.04846	127.97746	exact	
+670	伊平屋島	3		我喜屋	がきや	gaaza 0		27.03622	127.9568	exact	
+671	伊平屋島	4		島尻	しまじり	simaziri 0		27.0143	127.937	exact	
+672	伊平屋島	5		野甫	のほ	nubu 0	野甫島	26.99573	127.91935	exact	
+673	*			伊是名島	いぜな	izina 1, meezii 0(前地)	島尻				
+674	伊是名島	1	N	仲田	なかだ	nakada 0		26.92514	127.94614	exact	
+675	伊是名島	2		諸見	しょみ	sjumi 1		26.93818	127.94933	exact	
+676	伊是名島	3	Y	内花	うちはな	ucibana 0		26.94559	127.94097	exact	
+677	伊是名島	4		勢理客	せりきゃく	ziQcaku 0		26.93812	127.92419	exact	
+678	伊是名島	5		伊是名	いぜな	izina 1		26.92026	127.93243	exact	
+679	*			久米島	くめじま	kumizima 0	島尻				
+680	*			具志川	ぐしかわ	gusicaa 0	島尻				
+681	具志川	1	N	仲村渠	なかんだかり	nakandakari 0	久米島	26.37677	126.75516	exact	
+682	具志川	2		具志川	ぐしかわ	gusicaa 0	久米島	26.37365	126.74094	exact	
+683	具志川	3		仲地	なかち	nakazi 0	久米島	26.36733	126.74377	exact	
+684	具志川	4	N	山里	やまざと	jamaz̧atu 0	久米島	26.36241	126.74158	exact	
+685	具志川	5	N	久間地	くまじ	kumazi 0	久米島, 上江洲	26.36408	126.76051	at 備考 village: 上江洲	checked
+686	具志川	6	N	上江洲	うえず	ʔwiizi 0	久米島	26.36408	126.76051	exact	
+687	具志川	7		西銘	にしめ	nisimi 1	久米島	26.35846	126.7612	exact	
+688	具志川	8	N	北原	きたはら	kitabaru 0	久米島	26.36774	126.72182	exact	
+689	具志川	9	N	大原	おおはら	uhubaru 0	久米島	26.3551	126.72324	exact	
+690	具志川	10	N	仲泊	なかどまり	nakadumai 0	久米島	26.3481	126.74662	exact	
+691	具志川	11	N	鳥島	とりしま	tuisima 0	久米島	26.34752	126.73985	exact	
+692	具志川	12		大田	おおた	uhuta 0	久米島	26.35274	126.75867	exact	
+693	具志川	13		兼城	かねぐすく	kaniguşiku 0	久米島	26.35263	126.76339	exact	
+694	具志川	14		嘉手苅	かでかる	kadikaru 0	久米島	26.34736	126.76973	exact	
+695	*			仲里	なかざと	nakaz̧atu 0, nakaguşiku 0(中城)	島尻				
+696	仲里	1		宇江城	うえぐすく	ʔwiiguşiku 0	久米島	26.37826	126.76943	exact	
+697	仲里	2		比屋定	ひやじょう	hjaazoo 0	久米島	26.37686	126.78441	exact	
+698	仲里	3		阿嘉	あか	aka 0	久米島	26.36687	126.79676	exact	
+699	仲里	4		真謝	まじゃ	maza 0	久米島	26.35616	126.80051	exact	
+700	仲里	5		宇根	うね	uni 0	久米島	26.34751	126.81358	exact	
+701	仲里	6	N	真泊	まどまり	maadumai 0	久米島, 宇根	26.34751	126.81358	at 備考 village: 宇根	checked
+702	仲里	7	N	泊	とまり	tumai 1	久米島, 宇根	26.34751	126.81358	at 備考 village: 宇根	checked
+703	仲里	8	N	奥武	おう	oo 1	奥武島	26.33895	126.8274	exact	
+704	仲里	9	N	オーハ	おおは	ooha 0	オーハ島	26.34029	126.83764	no match	checked
+705	仲里	10		謝名堂	じゃなどう	zanadoo 0	久米島	26.34049	126.80902	exact	
+706	仲里	11		比嘉	ひが	hwiza 1	久米島	26.34032	126.79566	exact	
+707	仲里	12	Y	真我里	まがり	magari 1	久米島	26.3279	126.79159	exact	
+708	仲里	13		山城	やまぐすく	jamaguşiku 0	久米島	26.33049	126.78592	exact	
+709	仲里	14		儀間	ぎま	ziima 0	久米島	26.33162	126.77217	exact	
+710	仲里	15		銭田	ぜんだ	zinda 0	久米島	26.32296	126.79906	exact	
+711	仲里	16	Y	島尻	しまじり	simaziri 0	久米島	26.30469	126.79457	exact	
+712	*			首里	しゅり	sjui 0	現那覇市首里区				
+713	*			真和志之平等		maazinuhwi]ra	首里				
+714	真和志之平等	1		真和志	まわし	maazi 0		26.21937	127.71528	exact	
+715	真和志之平等	2		町端		macibata 0				no match	leave out
+716	真和志之平等	3		山川	やまがわ	jamagaa 0		26.22148	127.71106	exact	
+717	真和志之平等	4		大鈍川		udungaa 0				no match	leave out
+718	真和志之平等	5		与那覇堂		junahwadoo 0	山川	26.22148	127.71106	at 備考 village: 山川	checked
+719	真和志之平等	6		立岸		tacizisi 0	寒(水)川	26.21771	127.71014	at 備考 village: 寒(水)川	checked
+720	真和志之平等	7		寒(水)川	さむかわ	sungaa 0		26.21771	127.71014	exact	
+721	真和志之平等	8		金城	きんじょう	kanaguşiku 0		26.21519	127.71643	exact	
+722	真和志之平等	9		内金城		ucikanaguşiku 0	金城	26.21519	127.71643	at 備考 village: 金城	checked
+723	*			南風之平等		hweenuhwira 0	首里				
+724	南風之平等	1		桃原	とうばる	toobaru 0		26.22398	127.71472	exact	
+725	南風之平等	2		大中	おおなか	uhucun 0		26.22216	127.71566	exact	
+726	南風之平等	3		当蔵	とうのくら	toonukura 1		26.21935	127.71964	exact	
+727	南風之平等	4		鳥(小)掘	とりほり	tunzumui 0		26.21731	127.7265	exact	
+728	南風之平等	5		赤田	あかた	akata 0		26.21572	127.7239	exact	
+729	南風之平等	6		崎山	さきやま	sacijama 0		26.21321	127.7226	exact	
+730	*			西之平等		nisinuhwira 1	首里				
+731	西之平等	1		上義保	~ぎぼ	ʔwiiziibu 1	義保 ziibu 0	26.22485	127.71795	spelling: 首里儀保町	checked
+732	西之平等	2		下義保	~ぎぼ	simuziibu 1	義保 ziibu 0	26.22485	127.71795	spelling: 首里儀保町	checked
+733	西之平等	3		赤平	あかひら	akahwira 0		26.22302	127.72066	exact	
+734	西之平等	4		汀(志)良(次)	てら	tişirazi 0		26.22029	127.72432	exact	
+735	西之平等	5		久場川	くばがわ	kubagaa 0		26.22414	127.72369	exact	
+736	*			那覇	なは	naahwa 0					
+737	那覇	1		若狭(町)	わかさ	wakasamaci 0		26.22166	127.67572	exact	
+738	那覇	2		泉埼	いずみざき	iz̧unz̧aci 0		26.21049	127.67956	exact	
+739	那覇	3		東(町)	みがしまち	hwigasi 1		26.21214	127.674	exact	
+740	那覇	4		西	にし	nisi 1		26.21449	127.66878	exact	
+741	那覇	5		久米(村)	くめ	kuninca 0		26.21616	127.6745	exact	
+742	那覇	6		泊	とまり	tumai 0		26.22477	127.68658	exact	
+743	那覇	7		辻	つじ			26.21823	127.66952	exact	
+744	那覇	8		牧志	まきし	macisi 0		26.2169	127.68807	exact	
+745	那覇	9		壺屋	つぼや	çibuja 0		26.21288	127.69324	exact	
+746	那覇	10		久茂地	くもじ	x		26.21589	127.68073	exact	
+747	那覇	11		渡地						no match	leave out
+748	那覇	12		湧田						no match	leave out
+749	那覇	13		儀間						no match	leave out
+750	那覇	14		湖城						no match	leave out
+751	那覇	15		新						no match	leave out
+752	*			大東島	だいとうじま	uhuagarizima 0	太平洋				
+753	*			慶良間諸島	けらま	kirama 1	島尻				
+754	*			座間味島	ざまみ	z̧amami 0, kusigirama 0(後慶良間)	島尻				
+755	座間味	1		座間味	ざまみ	z̧amami 0	座間味島	26.23056	127.30616	exact	
+756	座間味	2		阿佐	あさ	asa 0	座間味島	26.24046	127.31892	exact	
+757	座間味	3		阿真	あま	ama 0	座間味島	26.23256	127.29179	exact	
+758	座間味	4		阿嘉	あか	aka 0	阿嘉島	26.19993	127.27753	exact	
+759	座間味	5		慶留間	げるま	giruma 0	慶留間島	26.18172	127.28888	exact	
+760	*			渡嘉敷島	とかしき	tukasici 0, meegirama 0(前慶良間)	島尻				
+761	渡嘉敷	1		阿波連	あはれん	ahwari 0	渡嘉敷島	26.16561	127.3546	exact	
+762	渡嘉敷	2		小嶺		kunmi 1	渡嘉敷島			no match	leave out
+763	渡嘉敷	3		渡嘉敷	とかしき	tukasici 0	渡嘉敷島	26.2043	127.36128	exact	
+764	渡嘉敷	4		前島	まえ	mee 0	前島	26.21302	127.44792	spelling: 前島	checked
+765	*			鳥島	とりしま	tuisima 0					
+766	*			渡名喜島	となき	tunaci 0	島尻				
+767	渡名喜島	1		桃原	とうばる	toobaru 0		26.37094	127.14221	no match	checked
+768	*			粟国島	あぐに	aguni 0	島尻				
+769	粟国島	1		東	ひがし	hwigasi 1		26.58986	127.23139	exact	
+770	粟国島	2		西	にし	nisi 1		26.58582	127.21845	exact	
+771	粟国島	3		浜	はま	hama 0		26.58651	127.24313	exact	
+772	*			慶伊瀬島	けいせ	cii 0	那覇の沖				
+773	*			具志川島	ぐしかわ	gusicaa 0	伊是名				
+774	*			屋那覇島	やなは	janahwa 0	伊是名				
+775											
+776											
+777	*			宮古	みやこ	mjaaku 1					
+778	*			平良	ひらら	hwirara 0					
+779	平良			池間	いけま	icima 0	池間島	24.92415	125.24671	exact	
+780	平良			大神	おおがみ	ugan 0	大神島	24.91559	125.30761	no match	checked
+781	平良			狩俣	かりまた	karimata 0		24.88707	125.28154	exact	
+782	平良			島尻	しまじり	simaziri 0		24.85761	125.30443	exact	
+783	平良			大浦	おおうら	uhura 0		24.8445	125.30113	exact	
+784	平良			西原	にしはら	nisibaru 0		24.82928	125.29939	exact	
+785	平良			西仲宗根	にしなかそね	irinakaz̧uni 0		24.81091	125.29375	exact	
+786	平良			荷川取	なかどり	nikaduri 0		24.81792	125.28208	exact	
+787	平良			前里		meez̧atu 0		24.9254	125.24288	exact	
+788	平良			東仲宗根	ひがしなかそね	agarinakaz̧uni 0		24.8023	125.29219	exact	
+789	平良			長間	ながま	nagama 0		24.77714	125.36002	exact	
+790	平良			比嘉	ひが	hwiza 1		24.76955	125.3799	exact	
+791	*			砂川	うるか	urukaa 0					
+792	砂川			下里	しもざと	simuz̧atu 0		24.78617	125.2942	exact	
+793	砂川			西里	みしざと	nisiz̧atu 1		24.77277	125.32853	exact	
+794	砂川			松原	まつばら	maçibaru 0		24.78123	125.28042	exact	
+795	砂川			宮国	みやぐに	mjaagun 0		24.7309	125.31733	exact	
+796	砂川			野原	のざと	nubaru 0		24.75765	125.32513	exact	
+797	砂川			新里	あらざと	sinz̧atu 0		24.73174	125.33826	exact	
+798	砂川			砂川	すながわ	urukaa 0		24.74305	125.34917	exact	
+799	砂川			友利	ともり	tumui 1		24.73259	125.37502	exact	
+800	砂川			福里	ふくざと	hukuz̧atu 0		24.7525	125.39261	exact	
+801	砂川			新城	あらぐすく	araguşiku 0		24.74759	125.41743	exact	
+802	砂川			保良	ぼら	hura 0		24.73299	125.4304	exact	
+803	*			下地	しもじ	simuzi 1					
+804	下地			久貝	くがい	kugee 0		24.79043	125.27173	exact	
+805	下地			川満	かわみつ	kaamiçu 0		24.75832	125.30235	exact	
+806	下地			上地		ʔwiici 0/1		24.74853	125.28457	exact	
+807	下地			嘉手苅	かでかる	kadikaru 0		24.73033	125.3019	exact	
+808	下地			洲鎌	すがま	sugama 0		24.73408	125.28717	exact	
+809	下地			与那覇	よなは	junahwa 0		24.73502	125.27568	exact	
+810	下地			栗間	くりま	kurima 0		24.72407	125.25178	no match	checked
+811	下地			佐和田	さわだ	saata 0		24.84037	125.16367	no match	checked
+812	下時			長浜	ながはま	x		24.83659	125.16547		new
+813	下地			国仲	くになか	kuninaka 1		24.82619	125.16928	no match	checked
+814	下地			仲地	なかち	nakazi 0	1766년 伊良部에서 분촌	24.81982	125.17469	no match	checked
+815	下地			伊良部	いらぶ	irabu 0		24.83527	125.18604	exact	
+816				佐良浜	さらはま			24.84085	125.20969		new
+817	*			多良間	たらま	tarama 0					
+818	多良間島			仲筋	なかすじ	nakaşizi 0		24.65776	124.68543	exact	
+819	多良間島			塩川	しおかわ	sjugaa 0		24.65699	124.714	exact	
+820	多良間島			水納	みんな	minna 0		24.75341	124.69568	exact	
+821											
+822	*			八重山	やえやま	jeema 1					
+823	*			石垣	いしがき	isigaci 0					
+824	石垣			崎枝	さきえだ	saciida 1		24.43573	124.10009	exact	
+825	石垣			川平	かびら	kabira 0		24.45519	124.12874	exact	
+826	石垣			桴海	ふかい	hukai 0		24.46084	124.22893	exact	
+827	石垣			名蔵	なぐら	nagura 0		24.40761	124.15611	exact	
+828	石垣			新川	あらかわ	miigaa 1		24.36475	124.1286	exact	
+829	石垣			石垣	いしがき	isigaci 0		24.36795	124.15283	exact	
+830	石垣			竹富	たけとみ	dakidun 0		24.32613	124.08908	exact	
+831	石垣			新城	あらぐすく	araguşiku 0		24.23403	123.94495	exact	
+832	石垣			黒島	くろしま	kurusima 0		24.23709	124.01192	exact	
+833	石垣			南風見	はえみ	hweemi 0		24.28278	123.84576	exact	
+834	石垣			仲間	なかま	nakama 0		24.27346	123.88682	guess: 仲間港 at mouth of 仲間川, 西表 (GSI); rough	check
+835	*			大浜	おおはま	uhwama 0					
+836	大浜			大川	おおかわ	uukaa 0		24.3618	124.16699	exact	
+837	大浜			登野城	とのしろ	tunuguşiku 1		24.37806	124.17819	exact	
+838	大浜			平得	ひらえ	hwirai 0		24.38155	124.18613	exact	
+839	大浜			真栄里	まえざと	meez̧atu 0		24.38354	124.19805	exact	
+840	大浜			大浜	おおはま	uhwama 0		24.36366	124.20043	exact	
+841	大浜			上原	うえはら	ʔwiibaru 0		24.37508	123.82522	exact	
+842	大浜			西表	いりおもて	iriumuti 0		24.34441	123.78248	exact	
+843	大浜			崎山	さきやま	sacijama 0		24.30523	123.68567	exact	
+844	大浜			波照間	はてるま	hatiruma 0		24.05859	123.78243	exact	
+845	*			宮良	みやら	mjaara 0					
+846	宮良			宮良	みやら	mjaara 0		24.39432	124.22237	exact	
+847	宮良			白保	しらほ	sirahu 0		24.39918	124.23547	exact	
+848	宮良			小浜	こはま	kubama 1		24.33908	123.98016	exact	
+849	宮良			桃里	とうざと	mumusatu 0		24.44968	124.24539	exact	
+850	宮良			野底	のそこ	nuz̧uku 0		24.49459	124.23956	exact	
+851	宮良			伊原間	いばるま	ibaruma 0		24.51384	124.28542	exact	
+852	宮良			平久保	ひらくぼ	hwirakubu 0		24.57876	124.31954	exact	
+853	宮良			盛山		murijama 1		24.38727	124.2431	exact	
+854	宮良			鳩間	はとま	hatuma 0		24.47225	123.82043	exact	
+855	宮良			古見	こみ	kumi 0		24.32205	123.87814	exact	
+856	宮良			高那	たかな	takana 0		24.37213	123.88956	exact	
+857	*			与那国	よなぐに	junaguni 1					

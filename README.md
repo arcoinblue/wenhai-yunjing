@@ -129,6 +129,17 @@ Ryukyuan languages; its own slip (海文) leads back.
   (tabs '1-4 filtered', '1-4 compounds 2+2', '1-4', and 'Class reflexes', whose green and yellow reflex cells mark
   the regular reflexes and the classes whose regular reflex is unknown). Rebuild after changing the sheet, and bump
   `DV` in `b/classes.js`.
+- **Villages and yadui** (`b/villages.html`): the villages (村) of each 間切 of Okinawa, Miyako and Yaeyama on a map,
+  with their Shuri names and accent marks (沖縄語辞典) and, for Okinawa, the kind of settlement (The Linguistic Atlas
+  of the Pacific Area): old villages, yadui (屋取), dependent yadui (joined to their village), recent villages and old
+  villages that took in yadui. Colour by kind, by 間切, by the share of yadui in each 間切, or by the accent of the name;
+  search by kanji, kana or Shuri form; a 間切 opens its villages in a table. The 間切 areas are Voronoi cells of the
+  villages clipped to the coast, not historical boundaries. Links: `b/villages.html#m=<間切>&q=…&by=<kind|magiri|share|acc>`.
+- Data: `b/data/villages.json` built by `tools/build_villages.py` from `tools/villages_sheet7.tsv` (Sheet7 of the Google
+  sheet "index", with the positions added to it: today's 大字/町丁目 points from geolonia japanese-addresses, GSI place
+  names, or set by hand) and `tools/villages_islands.tsv` (its 有人島 index), with the coastline from 国土数値情報 N03
+  (simplified, smartnews-smri/japan-topography). Rows marked "leave out" are not drawn. Rebuild after changing the
+  sheet, and bump `DV` in `b/villages.js`.
 
 ## Side C (`c/`): The Back Pile
 
