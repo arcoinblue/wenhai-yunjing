@@ -89,6 +89,7 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
 ## Files
 - `index.html`: the main page, linking to the rhyme tables and the verb stem pairs
 - `site.css`: shared base for every page (colours, type, header, controls); each page adds its own stylesheet
+- `shell.js`: on pages with a controls column, folds everything after the title and search box into an "Options" fold on phones
 - `tables.html`, `tables.css`, `app.js`: the rhyme tables
 - `data/wenhai.json`: generated data (charts, 小韻, members, rhymes)
 - `pairs.html`, `pairs.css`, `pairs.js`, `data/pairs.json`: the verb stem pairs page and its data

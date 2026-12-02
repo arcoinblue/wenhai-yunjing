@@ -90,7 +90,7 @@ details.src .body { padding: 2px 16px 12px; border-top: 1px solid var(--hair-2);
 .hres .lem b { font-size: 1.05rem; color: var(--ink); }
 .hres .lem .g { display: block; font-size: var(--fs-s); color: var(--ink-2); }
 .hres h2 { font-size: var(--fs); margin: 18px 0 4px; border-bottom: 1px solid var(--line); padding-bottom: 3px; }
-.chip { display: inline-flex; gap: 6px; align-items: baseline; border: 1px solid var(--hair); border-radius: 12px; padding: 1px 10px; margin: 2px 6px 2px 0; background: var(--fill); color: var(--ink); }
+.chip { display: inline-flex; gap: 6px; align-items: baseline; border: 1px solid var(--hair); border-radius: var(--r); padding: 1px 8px; margin: 2px 6px 2px 0; background: var(--fill); color: var(--ink); }
 .chip:hover { border-color: var(--accent); text-decoration: none; }
 .chip .ipa { color: var(--accent); }
 .chip .role { font-size: 11px; color: var(--ink-2); }

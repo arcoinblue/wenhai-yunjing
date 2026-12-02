@@ -115,7 +115,7 @@
   }
 
   /* ------------------------------------------------------------ colours */
-  function hue(h) { return document.documentElement.classList.contains('lights') ? 'hsl(' + h + ' 62% 86%)' : 'hsl(' + h + ' 55% 38%)'; }
+  function hue(h) { return document.documentElement.classList.contains('lights') ? 'hsl(' + h + ' 62% 86%)' : 'hsl(' + h + ' 42% 27%)'; }
   function colourOf(c, m) {
     m = m || refl(c)[0];
     if (st.col === 'manner') return hue(MANNER_HUE[INIT[c.i].manner]);

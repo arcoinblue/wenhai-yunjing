@@ -153,7 +153,7 @@
     if (st.col === 'cls') return 'background:' + hue(CLS_HUE[s.cls]);
     return '';
   }
-  function hue(h) { return document.documentElement.classList.contains('lights') ? 'hsl(' + h + ' 62% 87%)' : 'hsl(' + h + ' 55% 38%)'; }
+  function hue(h) { return document.documentElement.classList.contains('lights') ? 'hsl(' + h + ' 62% 87%)' : 'hsl(' + h + ' 42% 27%)'; }
   function legend() {
     var el = $('#legend'), h = '';
     if (st.col === 'div') {

@@ -13,11 +13,13 @@
 .sys-q { color: var(--ink-3); font-weight: 600; margin-left: 2px; }
 .v { display: inline-block; font-size: var(--fs-xs); line-height: 1.55; padding: 0 6px; border: 1px solid transparent;
   border-radius: var(--r); white-space: nowrap; font-style: italic; }
-.v-d { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.v-m { border-color: var(--ink); color: var(--ink); }
+/* most pairs stay distinct, so "distinct" is quiet and the mergers stand out */
+.v-d { color: var(--ink-2); border-color: var(--hair); }
+.v-m { background: var(--line); color: var(--paper); border-color: var(--line); }
 .v-q { border-style: dashed; }
-.v-d.v-q { background: var(--fill); color: var(--ink); }
-.v-u { color: var(--ink-3); border-color: var(--hair); }
+.v-d.v-q { color: var(--ink); border-color: var(--ink-3); }
+.v-m.v-q { background: var(--wash); color: var(--line); border-color: var(--line); }
+.v-u { color: var(--ink-3); border-color: transparent; }
 .v-n { color: var(--ink-3); }
 .n { font-size: var(--fs-xs); color: var(--ink-3); font-weight: 400; font-variant-numeric: tabular-nums; }
 .isl { font-size: .6em; color: var(--ink-2); margin-left: .55em; font-weight: 400; font-family: var(--jp); }
@@ -185,9 +187,9 @@ h4.ph .n { font-size: var(--fs-s); margin-left: 6px; }
 .m-one { fill: var(--sABC); } .m-unk { fill: var(--white); stroke-dasharray: 1.5 1.5; }
 .q { fill-opacity: .5; }
 .m-unk.q { fill-opacity: 1; }
-.pd { fill: var(--ink); } .pd.q { fill: #8d8982; fill-opacity: 1; }
-.pm { fill: var(--white); } .pm.q { fill: var(--white); stroke-dasharray: 2 1.5; }
-.pu { fill: #d8d5ce; } .pn { fill: none; stroke: #b9b5ad !important; }
+.pd { fill: var(--white); } .pd.q { fill: var(--white); stroke-dasharray: 2 1.5; }
+.pm { fill: var(--line); } .pm.q { fill: var(--ink-3); fill-opacity: 1; }
+.pu { fill: var(--hair); } .pn { fill: none; stroke: var(--empty) !important; }
 .mapkey { position: absolute; left: 10px; bottom: 10px; display: grid; gap: 2px; padding: 6px 10px; background: rgba(248, 250, 253, .92);
   border: 1px solid var(--hair); font-size: var(--fs-xs); }
 .mapkey span { display: flex; align-items: center; gap: 6px; }
