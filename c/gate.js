@@ -6,7 +6,7 @@
    password there, or run in Terminal:   printf '%s' 'mjun-xoj/c:YOUR PASSWORD' | shasum -a 256
    Empty HASH = no lock. Changing HASH locks every browser again. Add ?lock to an address to lock this browser. */
 (function () {
-  var HASH = '';
+  var HASH = 'bad81f1387ea568071984ed39b52502695418849e8a8a482044a724e20eeddeb';
   var SALT = 'mjun-xoj/c:', KEY = 'side-c-key';
   var root = document.documentElement, q = location.search;
 
