@@ -34,9 +34,17 @@
   </div>
 </main>
 <section class="threshold" aria-label="The Back Pile">
-  <a class="door" href="c/" title="The Back Pile: Tibetan verb stems, Old Chinese rhymes and onsets" aria-label="The Back Pile">
+  <a class="door" role="link" tabindex="0" style="cursor: pointer" title="The Back Pile" aria-label="The Back Pile">
     <span class="door-leaf" aria-hidden="true"><span class="knob"></span></span>
   </a>
 </section>
+<script>
+  // The door has no href, so crawlers do not follow it to side C; a click (or Enter) opens it.
+  (function () {
+    var d = document.querySelector('.door'), go = function () { location.href = ['c', ''].join('/'); };
+    d.addEventListener('click', go);
+    d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  })();
+</script>
 </body>
 </html>

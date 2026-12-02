@@ -1,0 +1,5 @@
+# Side C (The Back Pile): its pages carry a noindex tag; keep crawlers out of its data, scripts and fonts.
+User-agent: *
+Disallow: /c/data/
+Disallow: /c/tools/
+Disallow: /c/fonts/
