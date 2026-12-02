@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../site.css?v=34">
 <link rel="stylesheet" href="c.css?v=5">
 <script src="light.js?v=1"></script>
-<link rel="stylesheet" href="tibetic.css?v=2">
+<link rel="stylesheet" href="tibetic.css?v=3">
 <link rel="icon" href="data:,">
 </head>
 <body class="shell side-c tm-page">
@@ -33,7 +33,7 @@
         <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.6" fill="#3d4046" fill-opacity=".7"/><circle cx="19" cy="19" r="2.6" fill="#3d4046" fill-opacity=".7"/></pattern>
         <pattern id="stripes" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="11" height="22" fill="#ffffff" fill-opacity=".38"/></pattern>
       </defs>
-      <g id="layerL"></g><g id="layerA" class="hidden"></g><g id="sel"></g><g id="labels"></g>
+      <g id="layerL"></g><g id="layerA" class="hidden"></g><g id="layerX" class="hidden"></g><g id="sel"></g><g id="labels"></g>
     </svg>
     <div class="zoom">
       <button type="button" id="zin" aria-label="Zoom in">+</button>
@@ -48,7 +48,8 @@
       <h1>Tibetic languages map <span class="sub">Tournadre &amp; Suzuki 2023</span></h1>
       <div class="seg" role="group" aria-label="Map view">
         <button type="button" id="view-languages" aria-pressed="true">Languages</button>
-        <button type="button" id="view-administrative" aria-pressed="false">Administrative units</button>
+        <button type="button" id="view-administrative" aria-pressed="false">Administrative</button>
+        <button type="button" id="view-minorities" aria-pressed="false">Minorities</button>
       </div>
       <div class="search">
         <input id="q" type="search" spellcheck="false" placeholder="Dialect, language, county or code (26.5)" autocomplete="off" aria-label="Search the map" aria-controls="results">
@@ -57,10 +58,10 @@
     </div>
     <div class="panel" id="panel" aria-live="polite"></div>
     <footer>
-      Shapes and data are derived from Maps 4 and 7 and their indexes in N. Tournadre &amp; H. Suzuki, <i>The Tibetic Languages</i> (LACITO, 2023); maps by Xavier Becker, digital production by Alain Brucelle. Outlines are traced from the printed maps and are approximate; rivers, lakes, ranges and towns are left out. Language entries from <a href="https://glottolog.org" target="_blank" rel="noopener">Glottolog 5.4</a> are attached only where a group, dialect or unit matches a Glottolog language.
+      Shapes and data are derived from Maps 4 and 7 and their indexes in N. Tournadre &amp; H. Suzuki, <i>The Tibetic Languages</i> (LACITO, 2023); maps by Xavier Becker, digital production by Alain Brucelle. Outlines are traced from the printed maps and are approximate; rivers, lakes, ranges and towns are left out. The minority-languages view fits Map X.1 of the same book (cartography Chandra Jayasuriya; language data Gerald Roche and Hiroyuki Suzuki) onto the same outlines; its grouping by language family is this site’s own. Language entries from <a href="https://glottolog.org" target="_blank" rel="noopener">Glottolog 5.4</a> are attached only where a group, dialect or unit matches a Glottolog language.
     </footer>
   </aside>
 </div>
-<script src="tibetic.js?v=1"></script>
+<script src="tibetic.js?v=2"></script>
 </body>
 </html>
