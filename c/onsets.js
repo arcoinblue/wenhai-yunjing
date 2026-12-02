@@ -17,7 +17,7 @@
   var ATT = { none: 'no preinitial', tight: 'tight preinitial', loose: 'loose preinitial' };
   var COND = { '': 'regular', F: 'before front vowels', E: 'eastern dialect', W: 'western dialect', alt: 'alternative (~)', pred: 'predicted', '?': 'uncertain' };
 
-  var st = { q: '', lay: 'grid', col: 'cls', lab: 'z', f: true, ew: true, pred: true, hide: false, r: 'place', c: 'pre', s: 'none', sel: '' };
+  var st = { q: '', lay: 'grid', col: 'cls', lab: 'z', f: true, ew: true, pred: true, hide: false, inf: true, r: 'place', c: 'pre', s: 'none', sel: '' };
   var DEF = JSON.parse(JSON.stringify(st));
   function readHash() {
     Object.keys(DEF).forEach(function (k) { st[k] = DEF[k]; });
@@ -126,6 +126,15 @@
   }
   function legend() {
     var el = $('#legend'), items = [];
+    if (st.lay === 'pm') {
+      el.className = 'legend';
+      el.innerHTML = ['I', 'II', 'III', 'IV', 'V', 'VI'].map(function (g) {
+        return '<span class="lg"><i class="sw" style="background:' + hue(GRP_HUE[g]) + '"></i>' + g + ' · ' + { I: 'voiceless', II: 'softened voiceless', III: 'voiced aspirate, voiceless resonant', IV: 'plain voiced', V: 'plain resonant', VI: 'softened voiced' }[g] + '</span>';
+      }).join('') + '<span class="lg"><i class="sw inf"></i>inferred from B&amp;S’s rules</span><div class="quad-key"><span>ˤ</span><span>ˤr</span><span>·</span><span>r</span></div><span class="side-note">Proto-Mǐn tonal class (Norman); type A above, B below; without *-r- left, with *-r- right</span>';
+      $('#colOpts').hidden = true; $('#infOpt').hidden = false;
+      return;
+    }
+    $('#colOpts').hidden = false; $('#infOpt').hidden = true;
     if (st.col === 'cls') items = CLS.map(function (k) { return [hue(CLS_HUE[k]), k, 1]; });
     else if (st.col === 'qz') items = QZ.map(function (k) { return [hue(QZ_HUE[k]), k, 1]; });
     else if (st.col === 'manner') items = MANNER_ORD.map(function (k) { return [hue(MANNER_HUE[k]), MANNER[k]]; });
@@ -156,7 +165,8 @@
 
   /* layout 1: initial × preinitial, each cell split A/B × ±r */
   var INIT = {};
-  function renderGrid() {
+  function renderGrid(sub) {
+    sub = sub || subHTML;
     var pres = D.pres;
     var activePre = pres.filter(function (p) { return CELLS.some(function (c) { return c.pre === p.s && (!st.hide || !HITS || HITS[c.id]); }); });
     var h = '<div class="scroll"><table class="ongrid"><thead><tr><th></th>';
@@ -179,7 +189,7 @@
         var get = function (t, r) { return BYID[x.s + '|' + p.s + '|' + t + '|' + (r ? 'r' : '')]; };
         var any = get('A', false) || get('A', true) || get('B', false) || get('B', true);
         h += '<td class="' + (prevAtt && prevAtt !== p.att ? 'sep' : '') + '">' + (any ? '<div class="quad">' +
-          subHTML(get('A', false)) + subHTML(get('A', true)) + subHTML(get('B', false)) + subHTML(get('B', true)) + '</div>' : '') + '</td>';
+          sub(get('A', false)) + sub(get('A', true)) + sub(get('B', false)) + sub(get('B', true)) + '</div>' : '') + '</td>';
         prevAtt = p.att;
       });
       h += '</tr>';
@@ -283,6 +293,14 @@
   /* ------------------------------------------------------------ detail */
   function showDetail(id) {
     if (/^pm:/.test(id || '')) return showPM(id.slice(3));
+    if (st.lay === 'pm' && BYID[id]) {
+      st.sel = id; $$('.sel').forEach(function (b) { b.classList.remove('sel'); });
+      $$('[data-id="' + id + '"]', $('#board')).forEach(function (b) { b.classList.add('sel'); });
+      return showCellPM(BYID[id]);
+    }
+    return showOC(id);
+  }
+  function showOC(id) {
     var el = $('#detail'), c = BYID[id];
     st.sel = c ? id : '';
     $$('.sel').forEach(function (b) { b.classList.remove('sel'); });
@@ -332,48 +350,69 @@
   }
 
   /* ------------------------------------------------------------ Proto-Mǐn (Norman 1973, 1974) */
-  var PMROWS = [
-    ['I', 'voiceless aspirated', ['ph', 'th', '', 'tsh', 'tšh', 'kh', '']],
-    ['I', 'voiceless unaspirated', ['p', 't', '', 'ts', 'tš', 'k', 'ʔ']],
-    ['I', 'voiceless fricatives', ['', '', '', 's', 'š', 'x', '']],
-    ['II', 'softened voiceless', ['-p', '-t', '', '-ts', '-tš', '-k', '']],
-    ['III', 'voiced aspirated', ['bh', 'dh', '', 'dzh', 'džh', 'gh', '']],
-    ['III', 'voiceless resonants', ['mh', 'nh', 'lh', '', 'ńh', 'ŋh', '']],
-    ['III', 'voiced fricatives', ['', '', '', 'z', '', 'ɣ', '']],
-    ['IV', 'voiced unaspirated', ['b', 'd', '', 'dz', 'dž', 'g', '']],
-    ['IV', 'voiced fricative', ['', '', '', '', 'ž', '', '']],
-    ['V', 'plain resonants, zero', ['m', 'n', 'l', '', 'ń', 'ŋ', '∅']],
-    ['VI', 'softened voiced', ['-b', '-d', '', '-dz', '-dž', '-g', '']],
-    ['VI', 'voiced fricative', ['', '', '', '', '', '', 'ɦ']]
-  ];
-  var PMCOLS = ['labial', 'dental', 'lateral', 'dental sibilant', 'alveopalatal', 'velar', 'laryngeal'];
   var GRP_HUE = { I: 205, II: 175, III: 345, IV: 285, V: 140, VI: 45 };
   var PMDIA = ['fc', 'am', 'cz', 'jy', 'jo', 'sw', 'ya'];
   function pmSources(y) { return CELLS.filter(function (c) { return c.mc.length && pmOf(c).indexOf(y) >= 0; }); }
-  function pmShort(x) {   // the distinct reflexes, for the chart
-    var o = []; PMDIA.forEach(function (d) { (x.r[d] || '').split(/[\/~]/).forEach(function (v) { v = v.trim(); if (v && v !== '—' && v !== '?' && o.indexOf(v) < 0) o.push(v); }); });
-    return o.join(' ');
+  // Proto-Mǐn for an OC cell: the form in Baxter & Sagart's table row, or (if none) one inferred from their rules (§4.2.1)
+  var PL = { p: 'lab', ph: 'lab', b: 'lab', m: 'lab', t: 'den', th: 'den', d: 'den', n: 'den', tr: 'den', trh: 'den', dr: 'den', nr: 'den', l: 'lat',
+    ts: 'sib', tsh: 'sib', dz: 'sib', tsr: 'sib', tsrh: 'sib', dzr: 'sib', tsy: 'pal', tsyh: 'pal', dzy: 'pal', ny: 'pal', k: 'vel', kh: 'vel', g: 'vel', ng: 'vel' };
+  var NASAL_MC = { m: 1, n: 1, nr: 1, ny: 1, ng: 1 };
+  var SYM = {
+    lab: { I: 'p', asp: 'ph', II: '-p', IV: 'b', III: 'bh', VI: '-b', V: 'm', R: 'mh' },
+    den: { I: 't', asp: 'th', II: '-t', IV: 'd', III: 'dh', VI: '-d', V: 'n', R: 'nh' },
+    lat: { V: 'l', R: 'lh' },
+    sib: { I: 'ts', asp: 'tsh', II: '-ts', IV: 'dz', III: 'dzh', VI: '-dz' },
+    pal: { I: 'tš', asp: 'tšh', II: '-tš', IV: 'dž', III: 'džh', VI: '-dž', V: 'ń', R: 'nh' },   // *ńh merged with *nh (Norman 1973 §4.6)
+    vel: { I: 'k', asp: 'kh', II: '-k', IV: 'g', III: 'gh', VI: '-g', V: 'ŋ', R: 'ŋh' }
+  };
+  var RULE = {
+    I: 'a voiceless unaspirated onset, alone or after tight *C.', asp: 'an aspirated onset, alone or after *C. or a loose preinitial (aspirates do not soften)',
+    II: 'a voiceless stop or affricate after a loose preinitial (softening)', IV: 'a voiced obstruent alone, or any stop after tight *N.',
+    III: 'a voiced obstruent after tight *C., or any stop after *m.', VI: 'a voiced stop or affricate after a loose preinitial (softening)',
+    V: 'a voiced resonant with no preinitial', R: 'a voiced resonant after a voiceless preinitial *C.', N: 'an onset that becomes a nasal in Middle Chinese'
+  };
+  function inferPM(c) {
+    var rs = c.mc.filter(function (m) { return !m.c || m.c === 'alt'; }); if (!rs.length) return null;
+    var b = rs[0].b, pl = PL[b]; if (!pl) return null;
+    var man = INIT[c.i].manner, pre = c.pre, loose = /ə$/.test(pre), t;
+    if (NASAL_MC[b] && (man === 'vl' || man === 'asp' || man === 'vd')) { if (pre === 'm' || pre === 'N') t = 'V'; else return null; }
+    else if (man === 'vl' || man === 'asp' || man === 'vd') {
+      if (loose) t = man === 'asp' ? 'asp' : man === 'vl' ? 'II' : 'VI';
+      else if (pre === 'N') t = 'IV';
+      else if (pre === 'm') t = 'III';
+      else if (pre === 'C') t = man === 'vd' ? 'III' : man === 'asp' ? 'asp' : 'I';
+      else if (pre === '') t = man === 'vl' ? 'I' : man === 'asp' ? 'asp' : 'IV';
+      else return null;
+    } else if (man === 'nas' || man === 'res') {
+      if (c.i === 'l') return null;
+      if (pre === '') t = 'V'; else if (pre === 'C') t = 'R'; else return null;
+    } else return null;
+    var y = SYM[pl][t]; return y ? { y: y, why: RULE[t] } : null;
+  }
+  function pmFor(c) {
+    var a = pmOf(c);
+    if (a.length) return { ids: a, how: 'bs' };
+    if (st.inf && c.mc.length) { var r = inferPM(c); if (r) return { ids: [r.y], how: 'rule', why: r.why }; }
+    return { ids: [], how: '' };
+  }
+  function subPM(c) {
+    if (!c) return '<span class="q empty"></span>';
+    if (!c.mc.length) return '<span class="q none" title="' + esc(ocName(c) + ': no clear example (' + c.src + ')') + '"></span>';
+    if (st.hide && HITS && !HITS[c.id]) return '<span class="q empty"></span>';
+    var f = pmFor(c);
+    var cls = ['q', 'c', 'pmq'];
+    if (HITS) cls.push(HITS[c.id] ? 'hit' : 'dim');
+    if (st.sel === c.id) cls.push('sel');
+    if (!f.ids.length) cls.push('nopm');
+    if (f.how === 'rule') cls.push('inf');
+    var g = f.ids.length ? PM[f.ids[0]].grp : null;
+    var tip = ocName(c) + (f.ids.length ? ' → Proto-Mǐn *' + f.ids.join(', *') + (f.how === 'rule' ? ' (inferred from Baxter & Sagart’s rules)' : '  [B&S ' + c.src + ': ' + c.pmin + ']') : ': no Proto-Mǐn form');
+    return '<button type="button" class="' + cls.join(' ') + '" data-id="' + c.id + '" style="' + (g ? 'background:' + hue(GRP_HUE[g]) : '') + '" title="' + esc(tip) + '">' +
+      (f.ids.length ? esc(f.ids.slice(0, 2).join('/')) + (f.ids.length > 2 ? '<sup>⁺</sup>' : '') : '·') + '</button>';
   }
   function renderPM() {
-    var h = '<div class="pmwrap"><p class="pmintro">Norman’s Proto-Mǐn initials, in his six tonal classes (I–VI). Click one for its reflexes in the modern dialects, its tones, examples, and the Old Chinese onsets Baxter &amp; Sagart derive it from. Type <b>*bh</b>, <b>*-dz</b>… in the search box to light up those Old Chinese onsets on the other arrangements.</p>';
-    h += '<div class="scroll"><table class="pmgrid"><thead><tr><th></th><th></th>' + PMCOLS.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
-    var prev = null;
-    PMROWS.forEach(function (row) {
-      var g = row[0], first = g !== prev; prev = g;
-      h += '<tr class="' + (first ? 'gstart' : '') + '"><th class="grp">' + (first ? g : '') + '</th><th class="mn">' + esc(row[1]) + '</th>';
-      row[2].forEach(function (y) {
-        if (!y) { h += '<td></td>'; return; }
-        var x = PM[y], n = pmSources(y).length;
-        var cls = ['pmc'];
-        if (PMHITS) cls.push(PMHITS[y] ? 'hit' : 'dim');
-        else if (HITS) cls.push(CELLS.some(function (c) { return HITS[c.id] && pmOf(c).indexOf(y) >= 0; }) ? 'hit' : 'dim');
-        if (st.sel === 'pm:' + y) cls.push('sel');
-        h += '<td><button type="button" class="' + cls.join(' ') + '" data-pm="' + esc(y) + '" style="background:' + hue(GRP_HUE[g]) + '" title="' + esc('*' + y + ' · ' + x.manner + ' · class ' + g) + '">' +
-          '<span class="sym">*' + esc(y) + '</span><span class="rx">' + esc(pmShort(x)) + '</span>' + (n ? '<span class="n" title="Old Chinese onsets">' + n + ' OC</span>' : '') + '</button></td>';
-      });
-      h += '</tr>';
-    });
-    return h + '</tbody></table></div></div>';
+    var h = '<p class="pmintro">Each Old Chinese onset with its Proto-Mǐn initial (Norman’s system): type A above, B below; without *-r- left, with *-r- right. Solid: the Proto-Mǐn form in Baxter &amp; Sagart’s tables. Dashed: inferred from their rules (§4.2.1). Colour: Norman’s tonal class. Click a cell for the modern Mǐn descendants.</p>';
+    return h + renderGrid(subPM);
   }
   function showPM(y) {
     var el = $('#detail'), x = PM[y];
@@ -383,6 +422,40 @@
     $$('[data-pm="' + y + '"]', $('#board')).forEach(function (b) { b.classList.add('sel'); });
     var h = '<button type="button" class="x" aria-label="Close">×</button>';
     h += '<h2><span class="nm">Proto-Mǐn *' + esc(y) + '</span></h2>';
+    h += pmBlock(y, true);
+    el.innerHTML = h; el.hidden = false;
+    wirePanel(el, y);
+  }
+  function wirePanel(el, y) {
+    $('.x', el).onclick = function () { showDetail(''); };
+    $$('[data-id]', el).forEach(function (b) { b.onclick = function () { showDetail(b.getAttribute('data-id')); }; });
+    $$('[data-pm]', el).forEach(function (b) { b.onclick = function () { showDetail('pm:' + b.getAttribute('data-pm')); }; });
+    $$('[data-oc]', el).forEach(function (b) { b.onclick = function () { showOC(b.getAttribute('data-oc')); }; });
+    var go = $('#pmGo', el); if (go) go.onclick = function () { setQuery('*' + go.getAttribute('data-y')); };
+    writeHash();
+  }
+  function showCellPM(c) {
+    var el = $('#detail'), f = pmFor(c), x = INIT[c.i];
+    var h = '<button type="button" class="x" aria-label="Close">×</button>';
+    h += '<h2><span class="nm">' + esc(ocName(c)) + '</span></h2>';
+    h += '<p class="meta">' + esc(x.place + ', ' + MANNER[x.manner]) + ' · ' + esc(c.pre ? ATT[preAtt(c.pre)] + ' *' + c.pre + '.' : 'no preinitial') + ' · type ' + c.t + (c.r ? ', with *-r-' : '') +
+      ' · MC ' + c.mc.map(function (m) { return '<span class="cjk">' + MC[m.b].z + '</span> ' + esc(m.b) + '-' + (m.c ? ' (' + esc(COND[m.c]) + ')' : ''); }).join(', ') +
+      ' · <button type="button" class="linkish" data-oc="' + esc(c.id) + '">Old Chinese details</button></p>';
+    if (!f.ids.length) {
+      h += '<p class="muted">Baxter &amp; Sagart give no Proto-Mǐn form for this onset' + (st.inf ? ', and their general rules do not decide one (fricatives, glides, and onsets with *s., *p., *t., *k. are left out).' : '.') + '</p>';
+    } else {
+      h += '<div class="pmhead">' + f.ids.map(function (y) {
+        return '<button type="button" class="pmbig" data-pm="' + esc(y) + '" style="background:' + hue(GRP_HUE[PM[y].grp]) + '"><span class="sym">*' + esc(y) + '</span><span class="cd">Proto-Mǐn, class ' + PM[y].grp + '</span></button>';
+      }).join('') + '</div>';
+      h += '<p class="hint">' + (f.how === 'bs' ? 'Baxter &amp; Sagart, ' + (/^§/.test(c.src) ? esc(c.src) : 'Table ' + esc(c.src)) + ': ' + esc(c.oc) + ', Proto-Mǐn ' + esc(c.pmin) + '.' :
+        'Not in Baxter &amp; Sagart’s table; inferred from their rules (§4.2.1): ' + esc(f.why) + ', with the place of articulation of the Middle Chinese initial.') + '</p>';
+      f.ids.forEach(function (y) { h += (f.ids.length > 1 ? '<h3 class="pmsub">*' + esc(y) + '</h3>' : '') + pmBlock(y, false); });
+    }
+    el.innerHTML = h; el.hidden = false;
+    wirePanel(el, f.ids[0]);
+  }
+  function pmBlock(y, full) {
+    var x = PM[y], h = '';
     h += '<p class="meta">' + esc(x.manner) + ', ' + esc(x.place) + ' · tonal class ' + x.grp + '</p>';
     // reflexes
     h += '<h3>In the modern dialects</h3><table class="rh pmr"><tbody>';
@@ -422,15 +495,12 @@
     h += '<h3>Where it comes from</h3><p class="pmnote">' + esc(PD.notes[x.grp] || '') + (x.note ? ' ' + esc(x.note) : '') + '</p>';
     var src = pmSources(y);
     if (src.length) {
-      h += '<p class="hint">' + src.length + ' Old Chinese onset' + (src.length === 1 ? '' : 's') + ' with Proto-Mǐn *' + esc(y) + ' in Baxter &amp; Sagart’s tables:</p><div class="chipset">' +
-        src.map(function (c) { return chip(c, null, false); }).join('') + '</div><p><button type="button" class="btn sm" id="pmGo">Light them up on the grid</button></p>';
-    } else h += '<p class="muted">No Old Chinese onset in Baxter &amp; Sagart’s tables names this Proto-Mǐn initial.</p>';
-    h += '<p class="hint">Baxter &amp; Sagart’s account, paraphrased (§4.2.1); their tables give the Proto-Mǐn reflex only where Mǐn evidence exists.</p>';
-    el.innerHTML = h; el.hidden = false;
-    $('.x', el).onclick = function () { showDetail(''); };
-    $$('[data-id]', el).forEach(function (b) { b.onclick = function () { showDetail(b.getAttribute('data-id')); }; });
-    var go = $('#pmGo', el); if (go) go.onclick = function () { st.lay = 'grid'; syncControls(); setQuery('*' + y); };
-    writeHash();
+      h += '<p class="hint">' + src.length + ' Old Chinese onset' + (src.length === 1 ? '' : 's') + ' with Proto-Mǐn *' + esc(y) + ' in Baxter &amp; Sagart’s tables' + (full ? ':' : '.') + '</p>' +
+        (full ? '<div class="chipset">' + src.map(function (c) { return chip(c, null, false); }).join('') + '</div>' : '') +
+        '<p><button type="button" class="btn sm" id="pmGo" data-y="' + esc(y) + '">Light them up</button></p>';
+    }
+    h += '<p class="hint">Baxter &amp; Sagart’s account, paraphrased (§4.2.1).</p>';
+    return h;
   }
 
   /* ------------------------------------------------------------ render */
@@ -446,7 +516,7 @@
   function setQuery(q) { st.q = q; $('#q').value = q; render(); }
   function syncControls() {
     $('#q').value = st.q;
-    $('#optF').checked = st.f; $('#optEW').checked = st.ew; $('#optPred').checked = st.pred; $('#optHide').checked = st.hide;
+    $('#optF').checked = st.f; $('#optEW').checked = st.ew; $('#optPred').checked = st.pred; $('#optHide').checked = st.hide; $('#optInf').checked = st.inf;
     $$('input[name=lay]').forEach(function (r) { r.checked = r.value === st.lay; });
     $$('input[name=col]').forEach(function (r) { r.checked = r.value === st.col; });
     $$('input[name=lab]').forEach(function (r) { r.checked = r.value === st.lab; });
@@ -470,7 +540,7 @@
     var t;
     $('#q').addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { st.q = $('#q').value; render(); }, 120); });
     $('#sform').addEventListener('submit', function (e) { e.preventDefault(); st.q = $('#q').value; render(); });
-    [['#optF', 'f'], ['#optEW', 'ew'], ['#optPred', 'pred'], ['#optHide', 'hide']].forEach(function (p) { $(p[0]).onchange = function () { st[p[1]] = this.checked; render(); }; });
+    [['#optF', 'f'], ['#optEW', 'ew'], ['#optPred', 'pred'], ['#optHide', 'hide'], ['#optInf', 'inf']].forEach(function (p) { $(p[0]).onchange = function () { st[p[1]] = this.checked; render(); }; });
     $$('input[name=lay]').forEach(function (r) { r.onchange = function () { st.lay = r.value; render(); }; });
     $$('input[name=col]').forEach(function (r) { r.onchange = function () { st.col = r.value; render(); if (st.sel) showDetail(st.sel); }; });
     $$('input[name=lab]').forEach(function (r) { r.onchange = function () { st.lab = r.value; render(); }; });
