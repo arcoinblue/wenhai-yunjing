@@ -35,8 +35,8 @@ html.lights .side-c { --tm-nt: #e2e0d5; --tm-void: #ffffff; --tm-sea: #dfe2e2; -
 .tm-controls { padding: 14px 16px 12px; border-bottom: 1px solid var(--hair); display: flex; flex-direction: column; gap: 10px; }
 .tm-controls h1 { font: 600 var(--fs-l)/1.25 var(--serif); margin: 2px 0 0; }
 .tm-controls h1 .sub { font-weight: 400; color: var(--ink-2); font-size: var(--fs-s); }
-.tm .seg { display: inline-flex; align-self: flex-start; border: 1px solid var(--hair); border-radius: var(--r); overflow: hidden; }
-.tm .seg button { border: 0; background: none; padding: 5px 11px; cursor: pointer; color: var(--ink-2); font-size: var(--fs-s); }
+.tm .seg { display: inline-flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid var(--hair); border-radius: var(--r); overflow: hidden; }
+.tm .seg button { border: 0; background: none; padding: 5px 9px; cursor: pointer; color: var(--ink-2); font-size: var(--fs-s); }
 .tm .seg button[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
 .tm .search { position: relative; }
 .tm .search input { width: 100%; padding: 6px 10px; border: 1px solid var(--hair); border-radius: var(--r); background: var(--white); color: var(--ink); }

@@ -8,12 +8,14 @@ const NS='http://www.w3.org/2000/svg';
 const tc=s=>s&&s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s\-(])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\bAnd\b/g,'and'):s;
 const svg=$('#map'), wrap=$('#mapwrap'), panel=$('#panel'), tip=$('#tip');
 let W=1,H=1, view={x:0,y:0,w:1,h:1}, mode='L', sel=null;
-const L=new Map(), A=new Map(), X=new Map(), ADM=[], DIAL={}, GROUP={}, NT={}, GL={}, XG={};
-const M=k=>k==='L'?L:k==='A'?A:X;   // layer letter (or the first letter of an id) -> its regions
+const L=new Map(), A=new Map(), X=new Map(), N=new Map(), ADM=[], DIAL={}, GROUP={}, NT={}, GL={}, XG={}, NG={};
+const M=k=>k==='L'?L:k==='A'?A:k==='N'?N:X;
+const isOv=k=>k==='X'||k==='N';   // overlay views, drawn over the greyed-out languages map
+const ovFill=r=>r.fill||XG[r.group].colour;   // layer letter (or the first letter of an id) -> its regions
 const SECT=['Central section','South-Eastern section','North-Eastern section','Eastern section','North-Western section','Western section','South-Western section','Southern section'];
 const sectColour={};
 
-fetch('data/tibetic.json?v=2').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(e=>{
+fetch('data/tibetic.json?v=3').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(e=>{
   $('#status').textContent='The map data could not be loaded ('+e.message+'). Reload the page to try again.';
 });
 
@@ -24,6 +26,7 @@ function init(recs){
     else if(r.t==='adm'){r.name=r.name.replace(/\s*\/[^/]+\/\s*$/,'');r.province=tc(r.province);if(r.level!=='county/district'&&r.level!=='prefecture')r.name=tc(r.name);ADM[r.i]=r} else if(r.t==='dial')DIAL[r.code]=r;
     else if(r.t==='group')GROUP[r.no]=r; else if(r.t==='nt')NT[r.code]=r; else if(r.t==='glang')GL[r.code]=r;
     else if(r.t==='X')X.set(r.id,r); else if(r.t==='xgroup')XG[r.name]=r;
+    else if(r.t==='N')N.set(r.id,r); else if(r.t==='ngroup')NG[r.name]=r;
   }
   for(const r of L.values()) r.rings=null;
   // representative colour per section = fill of its largest plain dialect area
@@ -34,7 +37,7 @@ function init(recs){
   $('#status').remove();
   fit(false);
   const start=[...L.values()].find(r=>r.kind==='dialect'&&r.tib[0]==='5.3');
-  route(); if(mode==='X')frameAll(X); if(!sel&&start&&mode==='L') select('L',[start.id],[start.lp[0],start.lp[1]],false); else if(!sel) render();
+  route(); if(isOv(mode))frameAll(M(mode)); if(!sel&&start&&mode==='L') select('L',[start.id],[start.lp[0],start.lp[1]],false); else if(!sel) render();
   addEventListener('hashchange',route); addEventListener('resize',()=>fit(false,true));
 }
 
@@ -71,6 +74,13 @@ function draw(){
   for(const r of [...X.values()].sort((a,b)=>b.area-a.area)){
     el('path',{d:r.d,'fill-rule':'evenodd',fill:XG[r.group].colour,class:'reg xr','data-id':r.id},gX);
     r.lab=el('text',{x:r.lp[0],y:r.lp[1],class:'c','data-layer':'X'},gT); r.lab.textContent=r.no; r.labLen=String(r.no).length;
+  }
+  // Sino-Tibetan languages of Nepal: the most spoken mother tongue per municipality (2021 census)
+  const gN=$('#layerN');
+  for(const r of [...N.values()].sort((a,b)=>b.area-a.area)){
+    el('path',{d:r.d,'fill-rule':'evenodd',fill:r.fill,class:'reg xr','data-id':r.id},gN);
+    if(r.hat) el('path',{d:r.d,'fill-rule':'evenodd',fill:'url(#stripes)',class:'ov'},gN);
+    r.lab=el('text',{x:r.lp[0],y:r.lp[1],class:'c','data-layer':'N'},gT); r.lab.textContent=r.no; r.labLen=String(r.no).length;
   }
 }
 const shortName=n=>n.replace(/\s+((Tibetan|Hui|Tu|Salar|Mongolian|Mongol|Lisu|Naxi|Yughur|Trung|Yi|Qiang|Nung|and)\s+)*(Autonomous\s+)?(County|District|City|Prefecture|Special zone|Town|county)$/,'')||n;
@@ -112,9 +122,9 @@ function queueLabels(){ if(!lq) lq=requestAnimationFrame(()=>{lq=0;updateLabels(
 function updateLabels(){
   const s=scale(), fs=11/s, g=$('#labels');
   g.setAttribute('font-size',fs); g.setAttribute('stroke-width',2.6/s);
-  for(const [k,m] of [['L',L],['A',A],['X',X]]) for(const r of m.values()){
+  for(const [k,m] of [['L',L],['A',A],['X',X],['N',N]]) for(const r of m.values()){
     if(!r.lab)continue;
-    const on=k===mode && (k==='X' ? r.lp[2]*s>4.5 : r.lp[2]*s>Math.max(7.5,r.labLen*3.5));
+    const on=k===mode && (isOv(k) ? r.lp[2]*s>4.5 : r.lp[2]*s>Math.max(7.5,r.labLen*3.5));
     r.lab.style.display=on?'':'none';
   }
 }
@@ -158,7 +168,7 @@ function regionAt(map,pt){ if(!pt)return null; let best=null; for(const r of map
 /* ---------- naming ---------- */
 const dname=c=>DIAL[c]?`${c} ${DIAL[c].name}`:c;
 function title(id){
-  if(id[0]==='X'){const r=X.get(id);return `${r.no} ${r.name}`}
+  if(isOv(id[0])){const r=M(id[0]).get(id);return `${r.no} ${r.name}`}
   if(id[0]==='A'){const r=A.get(id);return r.adm==null?'Outside the administrative index':ADM[r.adm].name}
   const r=L.get(id);
   switch(r.kind){
@@ -174,7 +184,7 @@ function title(id){
   }
 }
 function swatch(id){
-  if(id[0]==='X')return XG[X.get(id).group].colour;
+  if(isOv(id[0]))return ovFill(M(id[0]).get(id));
   if(id[0]==='A'){const r=A.get(id);return r.adm==null?'var(--tm-nt)':r.fill}
   return lingFill(L.get(id));
 }
@@ -187,21 +197,21 @@ function select(layer,ids,pt,zoom){
     if(i===0||ids.length>1){el('path',{d:r.d,class:'casing'},g);el('path',{d:r.d,class:'ring'},g)}});
   // dashed outline of the unit / area from the other layer under the clicked point
   const other=layer==='L'?A:L, o=pt?regionAt(other,pt):null; sel.other=o?o.id:null;
-  if(o&&ids.length===1&&layer!=='X') el('path',{d:o.d,class:'also'},g);
+  if(o&&ids.length===1&&!isOv(layer)) el('path',{d:o.d,class:'also'},g);
   if(zoom){let bb=[1e9,1e9,-1e9,-1e9];ids.forEach(id=>{const b=map.get(id).bb;bb=[Math.min(bb[0],b[0]),Math.min(bb[1],b[1]),Math.max(bb[2],b[2]),Math.max(bb[3],b[3])]});frame(bb)}
   render();
 }
-const HASH={L:'#languages',A:'#administrative',X:'#minorities'};
+const HASH={L:'#languages',A:'#administrative',X:'#minorities',N:'#nepal'};
 function setMode(m,quiet){
-  mode=m; $('#layerL').classList.toggle('hidden',m==='A'); $('#layerL').classList.toggle('faded',m==='X');
-  $('#layerA').classList.toggle('hidden',m!=='A'); $('#layerX').classList.toggle('hidden',m!=='X');
-  $('#view-languages').setAttribute('aria-pressed',m==='L'); $('#view-administrative').setAttribute('aria-pressed',m==='A'); $('#view-minorities').setAttribute('aria-pressed',m==='X');
+  mode=m; $('#layerL').classList.toggle('hidden',m==='A'); $('#layerL').classList.toggle('faded',isOv(m));
+  $('#layerA').classList.toggle('hidden',m!=='A'); $('#layerX').classList.toggle('hidden',m!=='X'); $('#layerN').classList.toggle('hidden',m!=='N');
+  $('#view-languages').setAttribute('aria-pressed',m==='L'); $('#view-administrative').setAttribute('aria-pressed',m==='A'); $('#view-minorities').setAttribute('aria-pressed',m==='X'); $('#view-nepal').setAttribute('aria-pressed',m==='N');
   const h=HASH[m]; if(location.hash!==h){try{history.replaceState(null,'',h)}catch(e){location.hash=h}}
   queueLabels();
-  if(!quiet){ const pt=sel&&sel.pt, r=pt&&regionAt(M(m),pt); if(r){select(m,[r.id],pt,false)} else {sel=null;$('#sel').textContent='';render();if(m==='X')frameAll(X)} }
+  if(!quiet){ const pt=sel&&sel.pt, r=pt&&regionAt(M(m),pt); if(r){select(m,[r.id],pt,false)} else {sel=null;$('#sel').textContent='';render();if(isOv(m))frameAll(M(m))} }
 }
-function route(){const m=location.hash==='#administrative'?'A':location.hash==='#minorities'?'X':'L'; if(m!==mode)setMode(m,false)}
-$('#view-languages').onclick=()=>setMode('L',false); $('#view-administrative').onclick=()=>setMode('A',false); $('#view-minorities').onclick=()=>setMode('X',false);
+function route(){const m=location.hash==='#administrative'?'A':location.hash==='#minorities'?'X':location.hash==='#nepal'?'N':'L'; if(m!==mode)setMode(m,false)}
+$('#view-languages').onclick=()=>setMode('L',false); $('#view-administrative').onclick=()=>setMode('A',false); $('#view-minorities').onclick=()=>setMode('X',false); $('#view-nepal').onclick=()=>setMode('N',false);
 
 const row=(k,v,cls)=>v?`<dt>${esc(k)}</dt><dd${cls?` class="${cls}"`:''}>${v}</dd>`:'';
 function glCard(code,basis){
@@ -260,18 +270,21 @@ function pctList(items){
   return `<ul class="list">${items.map(([id,f])=>`<li><button type="button" data-go="${id}"><span class="sw" style="background:${swatch(id)}"></span><span>${esc(title(id))}</span><span class="pct">${f>=0.995?'100':Math.max(1,Math.round(f*100))}%</span></button></li>`).join('')}</ul>`;
 }
 function xPanel(r){
-  const g=XG[r.group];
+  const nep=r.id[0]==='N', col=ovFill(r);
   const lo=r.over.filter(([id])=>L.has(id)), ao=r.overA.filter(([id])=>A.has(id)&&A.get(id).adm!=null);
-  return `<div><div class="eyebrow">Minority language · Map X.1, no. ${r.no}</div><h2>${esc(r.name)}</h2></div>
-  <div class="chips"><button type="button" class="chip" data-xg="${esc(r.group)}" style="cursor:pointer"><span class="sw" style="background:${g.colour}"></span>${esc(r.group)}</button></div>
-  ${r.note?`<p class="note">${esc(r.note)}</p>`:''}`
+  return `<div><div class="eyebrow">${nep?'Language of Nepal · 2021 census':'Minority language · Map X.1'}, no. ${r.no}</div><h2>${esc(r.name)}</h2></div>
+  <div class="chips"><button type="button" class="chip" data-og="${r.id[0]}" data-xg="${esc(r.group)}" style="cursor:pointer"><span class="sw" style="background:${nep?NG[r.group].colour:col}"></span>${esc(r.group)}</button></div>
+  ${r.note?`<p class="note">${esc(r.note)}</p>`:''}${nep?'<p class="note">Shown where this is the most spoken mother tongue of the municipality, which is not everywhere it is spoken.</p>':''}`
   +(r.gl?glCard(r.gl[0],'name'):'')
   +(lo.length?`<section><h3>On the languages map here</h3>${pctList(lo)}<p class="note">Share of this language's area lying in each area of the languages view.</p></section>`:'')
   +(ao.length?`<section><h3>Administrative units</h3>${pctList(ao)}</section>`:'');
 }
 function homePanel(){
+  if(mode==='N') return `<div><div class="eyebrow">Nepal view</div><h2>Sino-Tibetan languages of Nepal</h2><p class="note">The ${N.size} Sino-Tibetan languages that are the most spoken mother tongue of at least one municipality in the 2021 census, laid over the languages map. Indo-European languages are left out. Striped areas are striped on the source map.</p></div>
+  <section><h3>Branches</h3><div class="legend">${Object.values(NG).map(g=>`<button type="button" data-og="N" data-xg="${esc(g.name)}"><span class="sw" style="background:${g.colour}"></span>${esc(g.name)} <span class="pct">${[...N.values()].filter(r=>r.group===g.name).length}</span></button>`).join('')}</div></section>
+  <p class="note">Click a coloured area, or search for a language name.</p>`;
   if(mode==='X') return `<div><div class="eyebrow">Minority languages view</div><h2>Minority languages of the Eastern Tibetosphere</h2><p class="note">The ${X.size} languages of Map X.1, laid over the languages map and coloured by language group.</p></div>
-  <section><h3>Groups</h3><div class="legend">${Object.values(XG).map(g=>`<button type="button" data-xg="${esc(g.name)}"><span class="sw" style="background:${g.colour}"></span>${esc(g.name)} <span class="pct">${[...X.values()].filter(r=>r.group===g.name).length}</span></button>`).join('')}</div></section>
+  <section><h3>Groups</h3><div class="legend">${Object.values(XG).map(g=>`<button type="button" data-og="X" data-xg="${esc(g.name)}"><span class="sw" style="background:${g.colour}"></span>${esc(g.name)} <span class="pct">${[...X.values()].filter(r=>r.group===g.name).length}</span></button>`).join('')}</div></section>
   <p class="note">Click a coloured area, or search for a language name.</p>`;
   if(mode==='L') return `<div><div class="eyebrow">Languages view</div><h2>308 Tibetic dialects in 76 groups, and their neighbours</h2><p class="note">Colours follow the eight sections of the family. Dotted areas are Tibetospheric languages; grey areas are other language families.</p></div>
   <section><h3>Sections</h3><div class="legend">${SECT.map(s=>`<button type="button" data-sect="${esc(s)}"><span class="sw" style="background:${sectColour[s]}"></span>${esc(s.replace(' section',''))}</button>`).join('')}</div></section>
@@ -282,14 +295,14 @@ function render(){
   if(!sel){panel.innerHTML=homePanel();return}
   if(sel.ids.length>1){
     panel.innerHTML=`<div><div class="eyebrow">${sel.ids.length} areas highlighted</div><h2>${esc(sel.label||'Selection')}</h2></div><ul class="list">${sel.ids.map(id=>`<li><button type="button" data-go="${id}"><span class="sw" style="background:${swatch(id)}"></span><span>${esc(title(id))}</span><span class="pct"></span></button></li>`).join('')}</ul>`;return}
-  const id=sel.ids[0]; panel.innerHTML=(id[0]==='L'?lingPanel(L.get(id)):id[0]==='A'?admPanel(A.get(id)):xPanel(X.get(id)))+`<p class="note"><button type="button" class="chip" data-clear="1" style="cursor:pointer">Clear selection</button></p>`;
+  const id=sel.ids[0]; panel.innerHTML=(id[0]==='L'?lingPanel(L.get(id)):id[0]==='A'?admPanel(A.get(id)):xPanel(M(id[0]).get(id)))+`<p class="note"><button type="button" class="chip" data-clear="1" style="cursor:pointer">Clear selection</button></p>`;
   panel.parentElement.scrollTop=0;
 }
 panel.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return;
   if(b.dataset.go){const id=b.dataset.go;const r=M(id[0]).get(id);select(id[0],[id],[r.lp[0],r.lp[1]],true)}
   else if(b.dataset.sect){const s=b.dataset.sect;const ids=[...L.values()].filter(r=>r.tib&&r.tib.length&&GROUP[DIAL[r.tib[0]].group].section===s).sort((a,b)=>b.area-a.area).map(r=>r.id);sel=null;select('L',ids,null,true);sel.label=s;render()}
-  else if(b.dataset.xg){const n=b.dataset.xg;const ids=[...X.values()].filter(r=>r.group===n).sort((a,b)=>b.area-a.area).map(r=>r.id);sel=null;select('X',ids,null,true);sel.label=n+' languages';render()}
+  else if(b.dataset.xg){const n=b.dataset.xg,k=b.dataset.og||'X';const ids=[...M(k).values()].filter(r=>r.group===n).sort((a,b)=>b.area-a.area).map(r=>r.id);sel=null;select(k,ids,null,true);sel.label=n+' languages';render()}
   else if(b.dataset.clear){sel=null;$('#sel').textContent='';render()}
 });
 
@@ -302,6 +315,7 @@ function buildSearch(){
   for(const d of Object.values(DIAL)) INDEX.push({k:'dialect',label:`${d.code} ${d.name}`,sub:'Group '+GROUP[d.group].name,layer:'L',ids:byCode[d.code]||[],f:fold(d.code+' '+d.name)});
   for(const g of Object.values(GROUP)){const ids=[...L.values()].filter(r=>r.tib&&r.tib.some(c=>DIAL[c].group===g.no)).map(r=>r.id);INDEX.push({k:'group',label:`Group ${g.no} ${g.name}`,sub:g.section,layer:'L',ids,f:fold('group '+g.no+' '+g.name)})}
   for(const n of Object.values(NT)) if(byCode[n.code]) INDEX.push({k:'language',label:n.name,sub:n.phylum,layer:'L',ids:byCode[n.code],f:fold(n.name+' '+n.code)});
+  for(const r of N.values()) INDEX.push({k:'nepal',label:`${r.no} ${r.name}`,sub:r.group,layer:'N',ids:[r.id],f:fold(r.name+' '+r.group)});
   for(const r of X.values()) INDEX.push({k:'minority',label:`${r.no} ${r.name}`,sub:r.group,layer:'X',ids:[r.id],f:fold(r.name+' '+r.group+(r.note||''))});
   for(const r of A.values()) if(r.adm!=null){const a=ADM[r.adm];INDEX.push({k:'unit',label:a.name,sub:a.prefecture||a.province||a.country,layer:'A',ids:[r.id],f:fold([a.name,a.alt,a.roman,a.wylie,a.native,a.tib].join(' '))})}
 }
