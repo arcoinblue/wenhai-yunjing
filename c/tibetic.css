@@ -15,6 +15,7 @@ html.lights .side-c { --tm-nt: #e2e0d5; --tm-void: #ffffff; --tm-sea: #dfe2e2; -
 .tm .hidden { visibility: hidden; }
 .tm #layerL.faded { opacity: .3; filter: grayscale(1); pointer-events: none; }
 .tm .xr { stroke: var(--tm-halo); }
+.tm .reg.dim { fill-opacity: .42; }
 .tm #sel path { fill: none; pointer-events: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .tm #sel .casing { stroke: var(--tm-halo); stroke-width: 5.5; }
 .tm #sel .ring { stroke: var(--ink); stroke-width: 2.2; }
