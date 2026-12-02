@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="c.css?v=3">
 <script src="light.js?v=1"></script>
 <link rel="stylesheet" href="oc.css?v=2">
-<link rel="stylesheet" href="onsets.css?v=3">
+<link rel="stylesheet" href="onsets.css?v=4">
 <link rel="icon" href="data:,">
 </head>
 <body class="shell side-c oc-page on-page">
@@ -49,7 +49,8 @@
       <label><input type="radio" name="lay" value="grid" checked> initial × preinitial</label>
       <label><input type="radio" name="lay" value="mc"> Middle Chinese initial <span class="side-note">where each comes from</span></label>
       <label><input type="radio" name="lay" value="pivot"> two parameters</label>
-      <label><input type="radio" name="lay" value="pm"> Proto-Mǐn initials <span class="side-note">Norman</span></label>
+      <label><input type="radio" name="lay" value="pm"> Old Chinese &gt; Proto-Mǐn <span class="side-note">Norman</span></label>
+      <label id="infOpt" class="sub-opt" hidden><input type="checkbox" id="optInf" checked> fill in from Baxter &amp; Sagart’s rules</label>
       <div id="pivotOpts" class="pivot-opts" hidden>
         <label class="sel">rows <select id="pRow"></select></label>
         <label class="sel">columns <select id="pCol"></select></label>
@@ -59,10 +60,12 @@
     </fieldset>
     <fieldset class="opts">
       <legend>Colour by</legend>
+      <span id="colOpts">
       <label><input type="radio" name="col" value="cls" checked> MC initial class <span class="side-note">七音</span></label>
       <label><input type="radio" name="col" value="qz"> MC voicing <span class="side-note">清濁</span></label>
       <label><input type="radio" name="col" value="manner"> OC manner</label>
       <label><input type="radio" name="col" value="none"> none</label>
+      </span>
       <div class="legend" id="legend"></div>
     </fieldset>
     <fieldset class="opts">
@@ -75,7 +78,7 @@
       <p>The correspondences in the tables of William H. Baxter and Laurent Sagart, <i>Old Chinese: A New Reconstruction</i> (Oxford, 2014), ch. 4 (Tables 4.27–4.83, with a few combinations given only in the text), for every Old Chinese main initial with no preinitial, a tightly attached preinitial (*N. *m. *s. *p. *t. *k. *C.) or a loosely attached one (*Nə. *mə. *sə. *kə. *Cə.).</p>
       <p>In the first arrangement each cell is split four ways: type A (pharyngealized, *Cˤ-) above and type B below, without *-r- on the left and with *-r- on the right. A table row written *C(ˤ)- covers both types; a row with no *-r- covers syllables with *-r- too, unless the same table gives an *-r- row for that initial. A hatched square is a combination the book lists with no clear example; an empty one is not in the tables.</p>
       <p>Reflexes marked F occur before front vowels; E and W are the eastern and western dialect reflexes Baxter &amp; Sagart posit for voiceless resonants and *qʰr-; ~ marks one of two outcomes; [ ] a reflex predicted but not attested. The cell panel adds the Proto-Mǐn, Vietnamese and Proto-Hmong-Mien correspondences of the same table row.</p>
-      <p>The Proto-Mǐn arrangement shows Jerry Norman’s Proto-Mǐn initials (“Tonal development in Min”, 1973, and “The initials of Proto-Min”, 1974) in his six tonal classes. Each initial’s panel gives its reflexes in Fúzhōu, Xiàmén, Cháozhōu, Jiànyáng, Jiàn’ōu, Shàowǔ and Yǒng’ān, its tones, Norman’s examples (transcribed from the articles), Baxter &amp; Sagart’s Old Chinese examples (Tables 4.8–4.17), and every onset in their tables with that Proto-Mǐn reflex.</p>
+      <p>The Old Chinese &gt; Proto-Mǐn arrangement gives each onset its initial in Jerry Norman’s Proto-Mǐn (“Tonal development in Min”, 1973, and “The initials of Proto-Min”, 1974) coloured by his six tonal classes: the form in Baxter &amp; Sagart’s tables where they give one, otherwise (dashed) one inferred from the rules they state in §4.2.1, with the place of articulation of the Middle Chinese initial. Clicking a cell gives that Proto-Mǐn initial’s reflexes in Fúzhōu, Xiàmén, Cháozhōu, Jiànyáng, Jiàn’ōu, Shàowǔ and Yǒng’ān, its tones, Norman’s examples (transcribed from the articles), Baxter &amp; Sagart’s Old Chinese examples (Tables 4.8–4.17), and how many onsets in their tables lead to it.</p>
     </details>
   </aside>
   <main id="view" class="oc-main">
@@ -83,6 +86,6 @@
     <aside id="detail" class="detail" hidden></aside>
   </main>
 </div>
-<script src="onsets.js?v=4"></script>
+<script src="onsets.js?v=5"></script>
 </body>
 </html>

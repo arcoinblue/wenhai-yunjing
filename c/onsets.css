@@ -63,3 +63,15 @@
 .pmlink { font-family: inherit; }
 .pmt td .ct { display: block; font-size: 10px; color: var(--ink-3); }
 .detail .pmx th { white-space: nowrap; }
+.quad .pmq { font: italic 600 12.5px/24px var(--serif); }
+.quad .pmq.inf { background-image: none; outline: 1px dashed var(--ink); outline-offset: -3px; font-weight: 400; opacity: .85; }
+.quad .pmq.nopm { background: transparent; color: var(--ink-3); outline: 1px dotted var(--hair); outline-offset: -1px; }
+.legend .sw.inf { background: transparent; outline: 1px dashed var(--ink); outline-offset: -2px; }
+.sub-opt { margin-left: 22px; font-size: var(--fs-s); }
+.pmhead { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 2px; }
+.pmbig { display: grid; padding: 6px 12px; border: 1px solid var(--hair); color: var(--ink); cursor: pointer; text-align: left; }
+.pmbig .sym { font: italic 600 24px var(--serif); }
+.pmbig .cd { font-size: 11px; color: var(--ink-2); }
+.pmsub { font-style: italic; }
+.on-page #legend { clear: both; }
+.quad .pmq { white-space: nowrap; overflow: hidden; letter-spacing: -.02em; }
