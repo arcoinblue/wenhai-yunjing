@@ -56,10 +56,15 @@
   function condMark(m) { return { F: 'ᶠ', E: 'ᴱ', W: 'ᵂ', alt: '~', pred: '', '?': '?' }[m.c] || ''; }
 
   /* ------------------------------------------------------------ search */
-  var HITS = null, QP = null;
+  var HITS = null, QP = null, PMHITS = null, PD = null, PM = {};
   function parseQuery(q) {
-    var toks = q.split(/[\s,;/、，]+/).filter(Boolean), want = {}, bad = [], shown = [];
+    var toks = q.split(/[\s,;/、，]+/).filter(Boolean), want = {}, bad = [], shown = [], pm = {};
     toks.forEach(function (t) {
+      if (/^(\*|pm:)/i.test(t)) {   // a Proto-Mǐn initial: *bh, *-dz, pm:tšh
+        var y = normPM(t.replace(/^(\*|pm:)/i, ''));
+        if (PM[y]) { pm[y] = 1; shown.push('*' + y); } else bad.push(t);
+        return;
+      }
       var x = t.replace(/[’‘ʼ]/g, "'").replace(/-+$/, '').replace(/^-+/, '');
       if (CLS.indexOf(x) >= 0 || QZ.indexOf(x) >= 0) {
         D.mc.forEach(function (m) { if (m.cls === x || m.qz === x) want[m.b] = 1; }); shown.push(x); return;
@@ -73,25 +78,37 @@
       if (x === 'xw') x = 'x'; if (x === 'khw') x = 'kh';
       if (MC[x]) { want[x] = 1; shown.push(x + '-'); } else bad.push(t);
     });
-    return { want: want, bad: bad, shown: shown };
+    return { want: want, bad: bad, shown: shown, pm: pm };
+  }
+  function normPM(x) {
+    return x.replace(/ʰ/g, 'h').replace(/['’]/g, 'h').replace(/γ/g, 'ɣ').replace(/^(0|ø|Ø)$/, '∅');
+  }
+  var PMRE = /\*-?(?:džh|dzh|tšh|tsh|dž|dz|tš|ts|ph|th|kh|bh|dh|gh|mh|nh|ŋh|lh|ńh|[pbtdkgmnŋńlszšžxɣɦʔ∅])/g;
+  function pmOf(c) {   // Proto-Mǐn initials named in the B&S table row of an OC cell
+    var o = []; (c.pmin || '').replace(PMRE, function (m) { m = m.slice(1); if (PM[m] && o.indexOf(m) < 0) o.push(m); return m; });
+    return o;
   }
   function runQuery() {
     QP = st.q.trim() ? parseQuery(st.q) : null;
-    if (!QP || !Object.keys(QP.want).length) { HITS = null; showQinfo(); return; }
+    PMHITS = null;
+    if (!QP || (!Object.keys(QP.want).length && !Object.keys(QP.pm).length)) { HITS = null; showQinfo(); return; }
     HITS = {};
     CELLS.forEach(function (c) {
       var why = refl(c).filter(function (m) { return QP.want[m.b]; });
+      pmOf(c).forEach(function (y) { if (QP.pm[y]) why.push({ pm: y }); });
       if (why.length) HITS[c.id] = why;
     });
+    if (Object.keys(QP.pm).length) PMHITS = QP.pm;
     showQinfo();
   }
   function showQinfo() {
     var el = $('#qinfo');
     if (!QP) { el.hidden = true; return; }
     var n = HITS ? Object.keys(HITS).length : 0, h = ['<b>' + n + '</b> onset' + (n === 1 ? '' : 's')];
-    var ws = Object.keys(QP.want).map(function (b) { return '<span class="fin">' + esc(b) + '-</span> <span class="gy">' + MC[b].z + '</span>'; });
+    var ws = Object.keys(QP.want).map(function (b) { return '<span class="fin">' + esc(b) + '-</span> <span class="gy">' + MC[b].z + '</span>'; })
+      .concat(Object.keys(QP.pm).map(function (y) { return '<span class="fin">Proto-Mǐn *' + esc(y) + '</span>'; }));
     if (ws.length) h.push(ws.join(', '));
-    if (QP.bad.length) h.push('<span class="bad">not an MC initial: ' + QP.bad.map(esc).join(', ') + '</span>');
+    if (QP.bad.length) h.push('<span class="bad">not an MC or Proto-Mǐn initial: ' + QP.bad.map(esc).join(', ') + '</span>');
     if (n) h.push('<button type="button" class="linkish" id="showHits">list them</button>');
     el.innerHTML = h.join(' · '); el.hidden = false;
     var b = $('#showHits'); if (b) b.onclick = showHitList;
@@ -265,6 +282,7 @@
 
   /* ------------------------------------------------------------ detail */
   function showDetail(id) {
+    if (/^pm:/.test(id || '')) return showPM(id.slice(3));
     var el = $('#detail'), c = BYID[id];
     st.sel = c ? id : '';
     $$('.sel').forEach(function (b) { b.classList.remove('sel'); });
@@ -285,7 +303,7 @@
     }
     h += '<table class="rh"><tbody>' +
       '<tr><th>In the book</th><td class="nm">' + esc(c.oc) + ' <span class="muted">(' + (/^§/.test(c.src) ? esc(c.src) : 'Table ' + esc(c.src)) + ')</span></td></tr>' +
-      '<tr><th>Proto-Mǐn</th><td>' + esc(c.pmin) + '</td></tr><tr><th>Vietnamese</th><td>' + esc(c.vn) + '</td></tr><tr><th>Proto-Hmong-Mien</th><td>' + esc(c.phm) + '</td></tr></tbody></table>';
+      '<tr><th>Proto-Mǐn</th><td>' + pmLinks(c.pmin) + '</td></tr><tr><th>Vietnamese</th><td>' + esc(c.vn) + '</td></tr><tr><th>Proto-Hmong-Mien</th><td>' + esc(c.phm) + '</td></tr></tbody></table>';
     if (c.implied) h += '<p class="note">The table row has no *-r-; it is taken to cover *-r- too, since the table gives no separate *-r- row for this initial.</p>';
     var sib = CELLS.filter(function (o) { return o.i === c.i && o.pre === c.pre && o.id !== c.id && o.mc.length; });
     if (sib.length) h += '<h3>Same initial and preinitial</h3><div class="chipset">' + sib.map(function (o) { return chip(o, null, false); }).join('') + '</div>';
@@ -293,7 +311,11 @@
     $('.x', el).onclick = function () { showDetail(''); };
     $$('[data-q]', el).forEach(function (b) { b.onclick = function () { setQuery(b.getAttribute('data-q')); }; });
     $$('[data-id]', el).forEach(function (b) { b.onclick = function () { showDetail(b.getAttribute('data-id')); }; });
+    $$('[data-pm]', el).forEach(function (b) { b.onclick = function () { showDetail('pm:' + b.getAttribute('data-pm')); }; });
     writeHash();
+  }
+  function pmLinks(s) {
+    return esc(s).replace(PMRE, function (m) { var y = m.slice(1); return PM[y] ? '<button type="button" class="linkish pmlink" data-pm="' + esc(y) + '">' + m + '</button>' : m; });
   }
   function showHitList() {
     var el = $('#detail'), ids = Object.keys(HITS || {});
@@ -302,11 +324,106 @@
     ids.forEach(function (id) {
       var c = BYID[id];
       h += '<li><button type="button" class="linkish" data-id="' + id + '"><span class="nm">' + esc(ocName(c)) + '</span></button> → ' +
-        HITS[id].map(function (m) { return '<span class="cjk">' + MC[m.b].z + '</span> ' + esc(m.b) + '-' + (m.c ? ' <span class="muted">(' + esc(COND[m.c]) + ')</span>' : ''); }).join(', ') + ' <span class="muted">T' + esc(c.src) + '</span></li>';
+        HITS[id].map(function (m) { return m.pm ? 'Proto-Mǐn *' + esc(m.pm) : '<span class="cjk">' + MC[m.b].z + '</span> ' + esc(m.b) + '-' + (m.c ? ' <span class="muted">(' + esc(COND[m.c]) + ')</span>' : ''); }).join(', ') + ' <span class="muted">T' + esc(c.src) + '</span></li>';
     });
     el.innerHTML = h + '</ul>'; el.hidden = false;
     $('.x', el).onclick = function () { el.hidden = true; };
     $$('[data-id]', el).forEach(function (b) { b.onclick = function () { showDetail(b.getAttribute('data-id')); }; });
+  }
+
+  /* ------------------------------------------------------------ Proto-Mǐn (Norman 1973, 1974) */
+  var PMROWS = [
+    ['I', 'voiceless aspirated', ['ph', 'th', '', 'tsh', 'tšh', 'kh', '']],
+    ['I', 'voiceless unaspirated', ['p', 't', '', 'ts', 'tš', 'k', 'ʔ']],
+    ['I', 'voiceless fricatives', ['', '', '', 's', 'š', 'x', '']],
+    ['II', 'softened voiceless', ['-p', '-t', '', '-ts', '-tš', '-k', '']],
+    ['III', 'voiced aspirated', ['bh', 'dh', '', 'dzh', 'džh', 'gh', '']],
+    ['III', 'voiceless resonants', ['mh', 'nh', 'lh', '', 'ńh', 'ŋh', '']],
+    ['III', 'voiced fricatives', ['', '', '', 'z', '', 'ɣ', '']],
+    ['IV', 'voiced unaspirated', ['b', 'd', '', 'dz', 'dž', 'g', '']],
+    ['IV', 'voiced fricative', ['', '', '', '', 'ž', '', '']],
+    ['V', 'plain resonants, zero', ['m', 'n', 'l', '', 'ń', 'ŋ', '∅']],
+    ['VI', 'softened voiced', ['-b', '-d', '', '-dz', '-dž', '-g', '']],
+    ['VI', 'voiced fricative', ['', '', '', '', '', '', 'ɦ']]
+  ];
+  var PMCOLS = ['labial', 'dental', 'lateral', 'dental sibilant', 'alveopalatal', 'velar', 'laryngeal'];
+  var GRP_HUE = { I: 205, II: 175, III: 345, IV: 285, V: 140, VI: 45 };
+  var PMDIA = ['fc', 'am', 'cz', 'jy', 'jo', 'sw', 'ya'];
+  function pmSources(y) { return CELLS.filter(function (c) { return c.mc.length && pmOf(c).indexOf(y) >= 0; }); }
+  function pmShort(x) {   // the distinct reflexes, for the chart
+    var o = []; PMDIA.forEach(function (d) { (x.r[d] || '').split(/[\/~]/).forEach(function (v) { v = v.trim(); if (v && v !== '—' && v !== '?' && o.indexOf(v) < 0) o.push(v); }); });
+    return o.join(' ');
+  }
+  function renderPM() {
+    var h = '<div class="pmwrap"><p class="pmintro">Norman’s Proto-Mǐn initials, in his six tonal classes (I–VI). Click one for its reflexes in the modern dialects, its tones, examples, and the Old Chinese onsets Baxter &amp; Sagart derive it from. Type <b>*bh</b>, <b>*-dz</b>… in the search box to light up those Old Chinese onsets on the other arrangements.</p>';
+    h += '<div class="scroll"><table class="pmgrid"><thead><tr><th></th><th></th>' + PMCOLS.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>';
+    var prev = null;
+    PMROWS.forEach(function (row) {
+      var g = row[0], first = g !== prev; prev = g;
+      h += '<tr class="' + (first ? 'gstart' : '') + '"><th class="grp">' + (first ? g : '') + '</th><th class="mn">' + esc(row[1]) + '</th>';
+      row[2].forEach(function (y) {
+        if (!y) { h += '<td></td>'; return; }
+        var x = PM[y], n = pmSources(y).length;
+        var cls = ['pmc'];
+        if (PMHITS) cls.push(PMHITS[y] ? 'hit' : 'dim');
+        else if (HITS) cls.push(CELLS.some(function (c) { return HITS[c.id] && pmOf(c).indexOf(y) >= 0; }) ? 'hit' : 'dim');
+        if (st.sel === 'pm:' + y) cls.push('sel');
+        h += '<td><button type="button" class="' + cls.join(' ') + '" data-pm="' + esc(y) + '" style="background:' + hue(GRP_HUE[g]) + '" title="' + esc('*' + y + ' · ' + x.manner + ' · class ' + g) + '">' +
+          '<span class="sym">*' + esc(y) + '</span><span class="rx">' + esc(pmShort(x)) + '</span>' + (n ? '<span class="n" title="Old Chinese onsets">' + n + ' OC</span>' : '') + '</button></td>';
+      });
+      h += '</tr>';
+    });
+    return h + '</tbody></table></div></div>';
+  }
+  function showPM(y) {
+    var el = $('#detail'), x = PM[y];
+    st.sel = x ? 'pm:' + y : '';
+    $$('.sel').forEach(function (b) { b.classList.remove('sel'); });
+    if (!x) { el.hidden = true; writeHash(); return; }
+    $$('[data-pm="' + y + '"]', $('#board')).forEach(function (b) { b.classList.add('sel'); });
+    var h = '<button type="button" class="x" aria-label="Close">×</button>';
+    h += '<h2><span class="nm">Proto-Mǐn *' + esc(y) + '</span></h2>';
+    h += '<p class="meta">' + esc(x.manner) + ', ' + esc(x.place) + ' · tonal class ' + x.grp + '</p>';
+    // reflexes
+    h += '<h3>In the modern dialects</h3><table class="rh pmr"><tbody>';
+    PD.dialects.forEach(function (d) {
+      var v = x.r[d.k];
+      h += '<tr><th>' + esc(d.en) + ' <span class="cjk muted">' + d.zh + '</span></th><td class="rx">' + (v ? esc(v) : '<span class="muted">—</span>') + '</td></tr>';
+    });
+    h += '</tbody></table><p class="hint">' + (x.src === 'N74' ? 'Norman 1974, §7 (Jiànyáng = his Kienyang, Yǒng’ān = Yungan); not given there for Cháozhōu, Jiàn’ōu, Shàowǔ.' :
+      'After Norman 1973 (the site author’s sheet); no Yǒng’ān data.') + ' “~” predictable variants, “/” unconditioned ones.</p>';
+    // tones
+    var T = PD.tones;
+    h += '<h3>Tones of class ' + x.grp + '</h3><table class="rh pmt"><thead><tr><th></th><th>*1 平</th><th>*2 上</th><th>*3 去</th><th>*4 入</th></tr></thead><tbody>';
+    PD.dialects.forEach(function (d) {
+      var row = T[d.k] && T[d.k][x.grp]; if (!row) return;
+      h += '<tr><th>' + esc(d.en) + '</th>' + row.split(' ').map(function (t) {
+        return '<td title="' + esc(t.split('/').map(function (u) { return PD.tone_names[+u] || ''; }).join(' / ')) + '">' + esc(t) + '</td>';
+      }).join('') + '</tr>';
+    });
+    h += '</tbody></table><p class="hint">Modern tone categories numbered as in Norman 1973 (1 yīnpíng, 2 yángpíng, 3 yīnshǎng, 4 yángshǎng, 5 yīnqù, 6 yángqù, 7 yīnrù, 8 yángrù, 9 the extra Northern Mǐn tone). Fúzhōu, Xiàmén, Jiànyáng, Yǒng’ān: Norman 1974 §8; Cháozhōu, Jiàn’ōu, Shàowǔ: the site author’s sheet.</p>';
+    // examples
+    if (x.ex.length) {
+      h += '<h3>Examples (Norman 1974)</h3><table class="rh pmx"><thead><tr><th></th><th>Fúzhōu</th><th>Xiàmén</th><th>Jiànyáng</th><th>Yǒng’ān</th></tr></thead><tbody>' +
+        x.ex.map(function (e) { return '<tr><th><span class="cjk ch">' + esc(e.ch || '') + '</span> <span class="muted">' + esc(e.gl) + '</span></th><td>' + esc(e.fc) + '</td><td>' + esc(e.am) + '</td><td>' + esc(e.jy) + '</td><td>' + esc(e.ya) + '</td></tr>'; }).join('') + '</tbody></table>';
+    } else if (x.chars) h += '<h3>Example words</h3><p class="cjk chars">' + esc(x.chars) + '</p>';
+    if (x.bs.length) {
+      h += '<h3>Old Chinese examples (Baxter &amp; Sagart)</h3><ul class="ex">' + x.bs.map(function (e) {
+        return '<li><span class="ch cjk">' + esc(e.ch) + '</span> <span class="oc">' + esc(e.oc) + '</span> &gt; <span class="mc">' + esc(e.mc) + '</span> <span class="tb">T' + esc(e.t) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    h += '<h3>Where it comes from</h3><p class="pmnote">' + esc(PD.notes[x.grp] || '') + (x.note ? ' ' + esc(x.note) : '') + '</p>';
+    var src = pmSources(y);
+    if (src.length) {
+      h += '<p class="hint">' + src.length + ' Old Chinese onset' + (src.length === 1 ? '' : 's') + ' with Proto-Mǐn *' + esc(y) + ' in Baxter &amp; Sagart’s tables:</p><div class="chipset">' +
+        src.map(function (c) { return chip(c, null, false); }).join('') + '</div><p><button type="button" class="btn sm" id="pmGo">Light them up on the grid</button></p>';
+    } else h += '<p class="muted">No Old Chinese onset in Baxter &amp; Sagart’s tables names this Proto-Mǐn initial.</p>';
+    h += '<p class="hint">Baxter &amp; Sagart’s account, paraphrased (§4.2.1); their tables give the Proto-Mǐn reflex only where Mǐn evidence exists.</p>';
+    el.innerHTML = h; el.hidden = false;
+    $('.x', el).onclick = function () { showDetail(''); };
+    $$('[data-id]', el).forEach(function (b) { b.onclick = function () { showDetail(b.getAttribute('data-id')); }; });
+    var go = $('#pmGo', el); if (go) go.onclick = function () { st.lay = 'grid'; syncControls(); setQuery('*' + y); };
+    writeHash();
   }
 
   /* ------------------------------------------------------------ render */
@@ -314,7 +431,7 @@
     runQuery(); legend();
     var b = $('#board');
     b.className = 'board lay-' + st.lay + ' lab-' + st.lab + (HITS ? ' searching' : '');
-    b.innerHTML = st.lay === 'mc' ? renderMC() : st.lay === 'pivot' ? renderPivot() : renderGrid();
+    b.innerHTML = st.lay === 'mc' ? renderMC() : st.lay === 'pivot' ? renderPivot() : st.lay === 'pm' ? renderPM() : renderGrid();
     $('#pivotOpts').hidden = st.lay !== 'pivot';
     if (st.sel) $$('[data-id="' + st.sel + '"]', b).forEach(function (x) { x.classList.add('sel'); });
     writeHash();
@@ -354,12 +471,16 @@
     $('#pCol').onchange = function () { st.c = this.value; render(); };
     $('#pSub').onchange = function () { st.s = this.value; render(); };
     $('#pSwap').onclick = function () { var x = st.r; st.r = st.c; st.c = x; $('#pRow').value = st.r; $('#pCol').value = st.c; render(); };
-    $('#board').addEventListener('click', function (e) { var b = e.target.closest('[data-id]'); if (b) showDetail(b.getAttribute('data-id')); });
+    $('#board').addEventListener('click', function (e) {
+      var p = e.target.closest('[data-pm]'); if (p) return showDetail('pm:' + p.getAttribute('data-pm'));
+      var b = e.target.closest('[data-id]'); if (b) showDetail(b.getAttribute('data-id'));
+    });
     $$('.lightswitch').forEach(function (b) { b.addEventListener('click', function () { setTimeout(function () { render(); if (st.sel) showDetail(st.sel); }, 0); }); });
     window.addEventListener('hashchange', function () { readHash(); syncControls(); render(); if (st.sel) showDetail(st.sel); });
     render();
     if (st.sel) showDetail(st.sel);
   }
-  fetch('data/onsets.json?v=1').then(function (r) { return r.json(); }).then(function (d) { D = d; init(); })
+  Promise.all([fetch('data/onsets.json?v=2').then(function (r) { return r.json(); }), fetch('data/pmin.json?v=1').then(function (r) { return r.json(); })])
+    .then(function (a) { D = a[0]; PD = a[1]; PD.inits.forEach(function (x) { PM[x.i] = x; }); init(); })
     .catch(function () { $('#board').innerHTML = '<p class="muted">Could not load the data.</p>'; });
 })();
