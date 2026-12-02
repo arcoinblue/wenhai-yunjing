@@ -391,22 +391,29 @@
       h += '<tr><th>' + esc(d.en) + ' <span class="cjk muted">' + d.zh + '</span></th><td class="rx">' + (v ? esc(v) : '<span class="muted">—</span>') + '</td></tr>';
     });
     h += '</tbody></table><p class="hint">' + (x.src === 'N74' ? 'Norman 1974, §7 (Jiànyáng = his Kienyang, Yǒng’ān = Yungan); not given there for Cháozhōu, Jiàn’ōu, Shàowǔ.' :
-      'After Norman 1973 (the site author’s sheet); no Yǒng’ān data.') + ' “~” predictable variants, “/” unconditioned ones.</p>';
+      'Norman 1973, §§2–4 (his Kienyang, Kienow = Jiànyáng, Jiàn’ōu); no Yǒng’ān data.') + ' “~” predictable variants, “/” unconditioned ones.</p>';
     // tones
     var T = PD.tones;
     h += '<h3>Tones of class ' + x.grp + '</h3><table class="rh pmt"><thead><tr><th></th><th>*1 平</th><th>*2 上</th><th>*3 去</th><th>*4 入</th></tr></thead><tbody>';
     PD.dialects.forEach(function (d) {
       var row = T[d.k] && T[d.k][x.grp]; if (!row) return;
+      var ct = (PD.contours || {})[d.k] || {};
       h += '<tr><th>' + esc(d.en) + '</th>' + row.split(' ').map(function (t) {
-        return '<td title="' + esc(t.split('/').map(function (u) { return PD.tone_names[+u] || ''; }).join(' / ')) + '">' + esc(t) + '</td>';
+        var parts = t.split('/');
+        return '<td title="' + esc(parts.map(function (u) { return (PD.tone_names[+u] || '') + (ct[u] ? ' [' + ct[u] + ']' : ''); }).join(' / ')) + '">' + esc(t) +
+          (parts.some(function (u) { return ct[u]; }) ? '<span class="ct">' + esc(parts.map(function (u) { return ct[u] || '–'; }).join('/')) + '</span>' : '') + '</td>';
       }).join('') + '</tr>';
     });
-    h += '</tbody></table><p class="hint">Modern tone categories numbered as in Norman 1973 (1 yīnpíng, 2 yángpíng, 3 yīnshǎng, 4 yángshǎng, 5 yīnqù, 6 yángqù, 7 yīnrù, 8 yángrù, 9 the extra Northern Mǐn tone). Fúzhōu, Xiàmén, Jiànyáng, Yǒng’ān: Norman 1974 §8; Cháozhōu, Jiàn’ōu, Shàowǔ: the site author’s sheet.</p>';
+    h += '</tbody></table><p class="hint">Modern tone categories numbered as in Norman 1973 (1 yīnpíng, 2 yángpíng, 3 yīnshǎng, 4 yángshǎng, 5 yīnqù, 6 yángqù, 7 yīnrù, 8 yángrù, 9 the extra Northern Mǐn tone). Small numbers: tone values (Chao). Fúzhōu, Xiàmén, Jiànyáng, Yǒng’ān: Norman 1974 §8; Cháozhōu, Jiàn’ōu, Shàowǔ: Norman 1973. In class V, Norman 1974’s 3/6 (Jiànyáng 3/5) for *2 includes the sonorant words with upper-register tones listed in Norman 1973 §4.2.</p>';
     // examples
+    if (x.ex73 && x.ex73.length) {
+      h += '<h3>Examples (Norman 1973)</h3><div class="scroll"><table class="rh pmx"><thead><tr><th></th><th>Fúzhōu</th><th>Xiàmén</th><th>Cháozhōu</th><th>Jiànyáng</th><th>Jiàn’ōu</th><th>Shàowǔ</th></tr></thead><tbody>' +
+        x.ex73.map(function (e) { return '<tr><th><span class="cjk ch">' + esc(e.ch || '') + '</span> <span class="muted">' + esc(e.gl) + '</span></th>' + ['fc', 'am', 'cz', 'jy', 'jo', 'sw'].map(function (k) { return '<td>' + esc(e[k]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+    }
     if (x.ex.length) {
       h += '<h3>Examples (Norman 1974)</h3><table class="rh pmx"><thead><tr><th></th><th>Fúzhōu</th><th>Xiàmén</th><th>Jiànyáng</th><th>Yǒng’ān</th></tr></thead><tbody>' +
         x.ex.map(function (e) { return '<tr><th><span class="cjk ch">' + esc(e.ch || '') + '</span> <span class="muted">' + esc(e.gl) + '</span></th><td>' + esc(e.fc) + '</td><td>' + esc(e.am) + '</td><td>' + esc(e.jy) + '</td><td>' + esc(e.ya) + '</td></tr>'; }).join('') + '</tbody></table>';
-    } else if (x.chars) h += '<h3>Example words</h3><p class="cjk chars">' + esc(x.chars) + '</p>';
+    } else if (x.chars && !(x.ex73 && x.ex73.length)) h += '<h3>Example words</h3><p class="cjk chars">' + esc(x.chars) + '</p>';
     if (x.bs.length) {
       h += '<h3>Old Chinese examples (Baxter &amp; Sagart)</h3><ul class="ex">' + x.bs.map(function (e) {
         return '<li><span class="ch cjk">' + esc(e.ch) + '</span> <span class="oc">' + esc(e.oc) + '</span> &gt; <span class="mc">' + esc(e.mc) + '</span> <span class="tb">T' + esc(e.t) + '</span></li>';
@@ -480,7 +487,7 @@
     render();
     if (st.sel) showDetail(st.sel);
   }
-  Promise.all([fetch('data/onsets.json?v=2').then(function (r) { return r.json(); }), fetch('data/pmin.json?v=1').then(function (r) { return r.json(); })])
+  Promise.all([fetch('data/onsets.json?v=2').then(function (r) { return r.json(); }), fetch('data/pmin.json?v=2').then(function (r) { return r.json(); })])
     .then(function (a) { D = a[0]; PD = a[1]; PD.inits.forEach(function (x) { PM[x.i] = x; }); init(); })
     .catch(function () { $('#board').innerHTML = '<p class="muted">Could not load the data.</p>'; });
 })();
