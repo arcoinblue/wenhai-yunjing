@@ -106,7 +106,7 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
 - `fonts/NotoSerifTangut.woff2`: Noto Serif Tangut, all Tangut characters (SIL Open Font License 1.1)
 - `fonts/BabelStoneTangutWenhai.ttf`: BabelStone Tangut Wenhai v1.002 by Andrew West, unmodified (SIL Open Font License 1.1, see `fonts/BabelStoneTangutWenhai-OFL.txt`)
 
-## xoj mjun (`b/`): the Ryukyuan side
+## xoj mjun (`b/`): the Ryukyuan side, and the dialects of Japan
 
 The 文海 slip on the home page turns over on hover and opens **xoj mjun** (`b/`), the site's other side for the
 Ryukyuan languages; its own slip (海文) leads back.
@@ -141,6 +141,24 @@ Ryukyuan languages; its own slip (海文) leads back.
   names, or set by hand) and `tools/villages_islands.tsv` (its 有人島 index), with the coastline from 国土数値情報 N03
   (simplified, smartnews-smri/japan-topography). Rows marked "leave out" are not drawn. Rebuild after changing the
   sheet, and bump `DV` in `b/villages.js`.
+
+- **Dialect areas of Japan** (`b/dialects.html`): the sub-dialect areas of 方言文法研究会『日本列島方言区画図』 (four
+  sheets) redrawn on present-day municipal boundaries, without Ryūkyū and Amami. Dialect lines are the ink, heavier for
+  higher ranks (East / West / Kyūshū, dialect group, sub-group, groups inside a prefecture, areas; the ranks above the
+  areas follow 東條操's scheme); prefecture boundaries are a pale band underneath. Click an area for its place in the
+  scheme, its municipalities and its **sources**: the works of the site author's 方言文献目録 sheets whose 都道府県
+  column places them in that prefecture, put on the area when the place columns or the title name one of its
+  municipalities, 郡, old provinces or regions, and otherwise listed for the whole prefecture (filter by placement,
+  dictionaries, accent, field or text). Colour by sub-group, group, East / West / Kyūshū or number of sources; find a
+  municipality. Links: `b/dialects.html#a=<prefecture>:<area>&by=<L2|L1|L0|src>`.
+- Data: `b/data/dialects/` (`areas.topo.json`, `meta.json`, `sources.json`). The areas were built with
+  `tools/dialects/` (`georef.py`, `field.py`: fit each source sheet to N03 2021 municipalities; `pipeline.py`,
+  `assign.py`, `build.py`: segment the sheet, label areas from `cfg/seeds_*.json`, assign municipalities by majority and
+  trace lines that cut a municipality; overrides in `cfg/buildcfg.json`; ranks in `hier.py`). The scripts expect the
+  source sheets as page images and are kept for reference, not as a one-command build. `sources.py` rebuilds
+  `sources.json` from the sheet exported as xlsx: `python3 tools/dialects/sources.py <xlsx> b/data/dialects/meta.json
+  <N03 municipalities geojson> b/data/dialects/sources.json`; its alias table (old provinces and regions per prefecture)
+  is where to correct a placement. Bump `DV` in `b/dialects.js` after a rebuild.
 
 ## Side C (`c/`)
 
