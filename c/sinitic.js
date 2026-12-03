@@ -117,10 +117,11 @@ function scaleBits(){svg.selectAll('pattern.pt').attr('patternTransform',functio
 /* ---- Minority languages (少数民族语言卷). The atlas draws most of them as scattered areas or point symbols.
    Each language is one object: its areas and symbols highlight and select together, inside a dotted
    envelope (this site's, not the atlas's) that carries the language when zoomed out. ---- */
-const MFAM={'Tibeto-Burman':[326,.74,.62,'M0,-.55A.55,.55 0 1,0 0,.55A.55,.55 0 1,0 0,-.55Z'],Turkic:[208,.78,.60,'M0,-.68L.68,0L0,.68L-.68,0Z'],
- Mongolic:[100,.52,.52,'M-.5,-.5H.5V.5H-.5Z'],Mixed:[40,.10,.90,'M0,-.66L.62,.48H-.62Z']};
-const MDH=[0,-26,30,-14,44,16],MDL=[0,.10,-.07,.13,-.11,.05];
-function mcol(l){if(l.fam==='Mixed')return 'var(--ink)';const [h,s,L]=MFAM[l.fam];return d3.hsl(h+MDH[l.fi%6],s,Math.min(.9,L+MDL[l.fi%6]))+''}
+const SH={circle:'M0,-.55A.55,.55 0 1,0 0,.55A.55,.55 0 1,0 0,-.55Z',diamond:'M0,-.68L.68,0L0,.68L-.68,0Z',square:'M-.5,-.5H.5V.5H-.5Z',up:'M0,-.66L.62,.48H-.62Z',down:'M0,.66L.62,-.48H-.62Z',hex:'M0,-.6L.52,-.3V.3L0,.6L-.52,.3V-.3Z'};
+const MFAM={Bodish:[326,.74,.62,SH.circle],Qiangic:[268,.58,.68,SH.down],Loloish:[14,.78,.60,SH.hex],Jingpho:[48,.80,.58,SH.up],Burmish:[28,.50,.44,SH.diamond],Bai:[160,.30,.72,SH.circle],'Kam-Tai':[150,.60,.42,SH.square],Austroasiatic:[232,.50,.66,SH.hex],'Hmong-Mien':[176,.62,.48,SH.circle],Turkic:[208,.78,.60,SH.diamond],
+ Mongolic:[100,.52,.52,SH.square],Tungusic:[188,.55,.50,SH.down],Korean:[300,.40,.74,SH.circle],'Indo-European':[130,.45,.40,SH.diamond],Austronesian:[60,.85,.50,SH.square],Tujia:[84,.45,.45,SH.circle],Mixed:[40,.10,.90,SH.diamond]};
+const MDH=[0,-26,30,-14,44,16,-38,8,-20,36,-8,22],MDL=[0,.10,-.07,.13,-.11,.05,.02,-.14,.16,-.04,.08,-.09];
+function mcol(l){if(l.fam==='Mixed')return 'var(--ink)';const [h,s,L]=MFAM[l.fam];return d3.hsl(h+MDH[l.fi%12],s,Math.min(.9,L+MDL[l.fi%12]))+''}
 const ringD=r=>'M'+r.map(p=>{const q=proj(p);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join('L')+'Z';
 function drawMn(){if(!mn)return;
  const L=gz.append('g').attr('id','mn').selectAll('g').data(mn.langs).join('g').attr('class','ml').style('--c',mcol);
@@ -130,14 +131,14 @@ function drawMn(){if(!mn)return;
  L.selectAll('g.mp').data(l=>l.pts.map(c=>({l,xy:proj(c)}))).join('g').attr('class','mp')
   .html(d=>`<circle class="hit" r="1.3"/><path d="${MFAM[d.l.fam][3]}"/>`);
  L.filter(l=>l.patches.length).append('path').attr('class','hit').attr('d',l=>l.patches.map(ringD).join(''));
- L.on('pointermove',(e,l)=>showTip(e,null,`<b>${esc(l.zh)}</b> ${esc(l.en)}<br>${esc(l.fam)} · plate ${esc(mn.sheet)}<br><span style="color:var(--ink-3)">${mnCount(l)}</span>`))
+ L.on('pointermove',(e,l)=>showTip(e,null,`<b>${esc(l.zh)}</b> ${esc(l.en)}<br>${esc(l.fam)} · plate ${esc(l.plates.join(', '))}<br><span style="color:var(--ink-3)">${mnCount(l)}</span>`))
   .on('pointerleave',()=>tip.hidden=true).on('click',(e,l)=>selectLang(l))}
 const mnCount=l=>[l.patches.length?l.patches.length+(l.patches.length>1?' separate areas':' area'):'',l.pts.length?l.pts.length+(l.pts.length>1?' point symbols':' point symbol'):''].filter(Boolean).join(' + ');
 // which counties a language is drawn in (centre of each area or symbol), worked out once
 function mnIndex(){if(!mn||cbox)return;cbox=feats.map(f=>d3.geoBounds(f));const byC=new Map();
  const find=p=>{for(let i=0;i<feats.length;i++){const b=cbox[i];if(p[0]>=b[0][0]&&p[0]<=b[1][0]&&p[1]>=b[0][1]&&p[1]<=b[1][1]&&d3.geoContains(feats[i],p))return feats[i]}};
- for(const l of mn.langs){l.cty=new Map();const cs=[...l.patches.map(r=>[d3.mean(r,p=>p[0]),d3.mean(r,p=>p[1])]),...l.pts];
-  for(const c of cs){const f=find(c);if(!f)continue;l.cty.set(f,(l.cty.get(f)||0)+1);const id=f.properties.id;if(!byC.has(id))byC.set(id,new Set());byC.get(id).add(l)}}
+ for(const l of mn.langs){l.cty=new Map();const cs=[...l.patches.flatMap(r=>[[d3.mean(r,p=>p[0]),d3.mean(r,p=>p[1])],...(r.length>24?r.filter((p,i)=>i%6===0):[])]),...l.pts];
+  for(const c of cs){const f=find(c);if(!f)continue;l.cty.set(f,1);const id=f.properties.id;if(!byC.has(id))byC.set(id,new Set());byC.get(id).add(l)}}
  mn.byC=byC}
 function mnLegend(){const B=$('mnl');if(!B||!mn)return;
  B.innerHTML=d3.groups(mn.langs,l=>l.fam).map(([fam,ls])=>`<div class="mnf">${esc(fam)}</div>`+ls.map(l=>`<button class="lg p" data-l="${l.id}" aria-pressed="${mnSel===l}"><svg viewBox="-9 -5 18 10" style="border:0;background:none">${l.patches.length?`<rect x="-9" y="-5" width="18" height="10" rx="3" fill="${mcol(l)}"/>`:`<path d="${MFAM[l.fam][3]}" transform="scale(8.5)" fill="${mcol(l)}" stroke="var(--sn-halo)" stroke-width=".12"/>`}</svg>${esc(l.zh)} <span class="en">${esc(l.en)}</span><span class="ct">${l.patches.length||''}${l.patches.length&&l.pts.length?'+':''}${l.pts.length?l.pts.length+'◆':''}</span></button>`).join('')).join('');
@@ -147,7 +148,7 @@ function clearLang(){mnSel=null;gz.select('#mn').classed('pick',false).selectAll
 function selectLang(l,quiet){mnIndex();mnSel=l;sel=null;gz.select('#selp').attr('d',null);
  gz.select('#mn').classed('pick',true).selectAll('g.ml').classed('on',d=>d===l);mnLegend();
  const cs=[...l.cty].sort((a,b)=>b[1]-a[1]);
- $('panel').innerHTML=`<div><div class="eyebrow">Minority language · plate ${esc(mn.sheet)}</div><h2 lang="zh">${esc(l.zh)}</h2><p class="ad">${esc(l.en)} · ${esc(l.fam)}</p></div>`+
+ $('panel').innerHTML=`<div><div class="eyebrow">Minority language · plate ${esc(l.plates.join(', '))}</div><h2 lang="zh">${esc(l.zh)}</h2><p class="ad">${esc(l.en)} · ${esc(l.fam)}</p></div>`+
   `<div><span class="badge">${l.patches.length>1?'Dispersed':l.patches.length?'One area':'Point symbols'}</span> <span class="note">Drawn on the plate as ${mnCount(l)}${l.km2>40?` (about ${d3.format(',')(Math.round(l.km2/100)*100)} km² of colour)`:''}. They are one object here; the dotted outline is this site’s envelope, not the atlas’s.</span></div>`+
   (l.id==='zang'?`<div class="lect" style="--c:${mcol(l)}">Tibetan is shown here as the atlas draws it. For its 76 groups and 308 dialects, <a href="tibetic.html">open The Tibetosphere →</a><small>The 卫藏 / 康 / 安多 division of plate C1-25 is not in this preview.</small></div>`:'')+
   `<div><h3>Drawn in ${cs.length} ${cs.length===1?'county':'counties'}</h3><div class="chips">${cs.slice(0,60).map(([f,n])=>`<button class="chipbtn" data-id="${esc(f.properties.id)}">${esc(f.properties.n)}${n>1?` <small>${n}</small>`:''}</button>`).join('')}</div></div>`;
@@ -188,7 +189,7 @@ $('q').addEventListener('change',e=>{const [n,pf]=e.target.value.split(' · ').m
 const reTheme=()=>{if(!feats)return;const d=isDark();if(d!==dark){dark=d;draw();legend();statusLegend();mnLegend()}};
 new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 
-Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=2').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
+Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=6').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
  topo=a;ctx=b;meta=c;mn=m;for(const [,ls] of d3.groups(mn.langs,l=>l.fam))ls.forEach((l,i)=>l.fi=i);feats=topojson.feature(topo,topo.objects.c).features;dark=isDark();
  for(const x of meta.pian)PK.set(x.r+'|'+x.p,x.k);
  const pv=[...new Set(feats.map(f=>f.properties.pv))];

@@ -1,0 +1,60 @@
+"""Merge the per-plate files into data/sinitic/minority.json; envelopes on one common grid (600 m)."""
+import sys, json, numpy as np, cv2
+sys.path.insert(0,'.'); import geo
+REG=[('zang','藏语','Tibetan','Bodish'),('baima','白马语','Baima','Bodish'),
+ ('menba','门巴语','Monpa (Menba)','Bodish'),('cangluo','仓洛语','Tshangla (Cangluo)','Bodish'),
+ ('qiang','羌语','Qiang','Qiangic'),('pumi','普米语','Pumi (Prinmi)','Qiangic'),('jiarong','嘉戎语','rGyalrong','Qiangic'),('lawurong','拉坞戎语','Lavrung (Khroskyabs)','Qiangic'),
+ ('ersu','尔苏语','Ersu','Qiangic'),('muya','木雅语','Muya (Minyag)','Qiangic'),('namuyi','纳木依语','Namuyi','Qiangic'),('queyu','却域语','Queyu (Choyu)','Qiangic'),
+ ('shixing','史兴语','Shixing','Qiangic'),('zhaba','扎坝语','Zhaba (nDrapa)','Qiangic'),
+ ('yi','彝语','Yi','Loloish'),('lisu','傈僳语','Lisu','Loloish'),('naxi','纳西语','Naxi','Loloish'),
+ ('bogaer','博嘎尔语','Bokar','Jingpho'),('sulong','苏龙语','Sulung (Puroik)','Jingpho'),('yidu','义都语','Idu','Jingpho'),('bengru','崩如语','Bangru','Jingpho'),
+ ('darang','达让语','Darang (Taraon)','Jingpho'),('geman','格曼语','Geman (Kaman)','Jingpho'),('dulong','独龙语','Dulong (Trung)','Jingpho'),('zha','扎语','Zha (Zakhring)','Jingpho'),
+ ('hani','哈尼语','Hani','Loloish'),('lahu','拉祜语','Lahu','Loloish'),('nusu','怒苏语','Nusu','Loloish'),('rouruo','柔若语','Rouruo (Zauzou)','Loloish'),('tanglang','堂郎语','Tanglang','Loloish'),
+ ('bisu','毕苏语','Bisu','Loloish'),('jino','基诺语','Jino','Loloish'),('kazhuo','卡卓语','Kazhuo (Katso)','Loloish'),('sangkong','桑孔语','Sangkong','Loloish'),('moang','末昂语','Mo’ang','Loloish'),
+ ('bai','白语','Bai','Bai'),
+ ('jingpo','景颇语','Jingpho','Jingpho'),('anong','阿侬语','Anong','Jingpho'),
+ ('zaiwa','载瓦语','Zaiwa','Burmish'),('achang','阿昌语','Achang','Burmish'),('bola','波拉语','Bola','Burmish'),('langsu','浪速语','Langsu (Maru)','Burmish'),('leqi','勒期语','Leqi (Lashi)','Burmish'),('xiandao','仙岛语','Xiandao','Burmish'),
+ ('zhuang','壮语','Zhuang','Kam-Tai'),('buyi','布依语','Bouyei','Kam-Tai'),('dai','傣语','Dai','Kam-Tai'),('buyang','布央语','Buyang','Kam-Tai'),
+ ('dong','侗语','Kam (Dong)','Kam-Tai'),('shui','水语','Sui','Kam-Tai'),('maonan','毛南语','Maonan','Kam-Tai'),('mulao','仫佬语','Mulam','Kam-Tai'),('lajia','拉珈语','Lakkia','Kam-Tai'),('chadong','茶洞语','Chadong','Kam-Tai'),
+ ('lingao','临高语','Lingao (Be)','Kam-Tai'),('biao','标话','Biao','Kam-Tai'),('li','黎语','Hlai (Li)','Kam-Tai'),('cun','村语','Cun','Kam-Tai'),('yanghuang','佯僙语','Then (Yanghuang)','Kam-Tai'),('mo','莫语','Mak (Mo)','Kam-Tai'),
+ ('gelao','仡佬语','Gelao','Kam-Tai'),('mulao9','木佬语','Mulao','Kam-Tai'),
+ ('baheng','巴哼语','Pa-Hng','Hmong-Mien'),('younuo','优诺语','Younuo','Hmong-Mien'),('jiongnai','炯奈语','Kiong Nai','Hmong-Mien'),('she','畲语','She','Hmong-Mien'),('wunai','唔奈语','Wunai','Hmong-Mien'),('bana','坝那语','Bana','Hmong-Mien'),
+ ('jing','京语','Jing (Vietnamese)','Austroasiatic'),
+ ('miao','苗语','Miao','Hmong-Mien'),('yao','瑶(勉)语','Mien (Yao)','Hmong-Mien'),('bunu','布努语','Bunu','Hmong-Mien'),
+ ('wa','佤语','Wa','Austroasiatic'),('bulang','布朗语','Blang','Austroasiatic'),('deang','德昂语','De’ang (Palaung)','Austroasiatic'),('mang','莽语','Mang','Austroasiatic'),('buxing','布兴语','Buxing','Austroasiatic'),
+ ('hu','户语','Hu','Austroasiatic'),('kemu','克木语','Khmu','Austroasiatic'),('lai','俫语','Lai (Bolyu)','Austroasiatic'),('bugeng','布赓语','Bugan','Austroasiatic'),
+ ('uygur','维吾尔语','Uyghur','Turkic'),('kirgiz','柯尔克孜语','Kyrgyz','Turkic'),('tuwa','图佤语','Tuvan','Turkic'),('uzbek','乌孜别克语','Uzbek','Turkic'),('tatar','塔塔尔语','Tatar','Turkic'),
+ ('kazak','哈萨克语','Kazakh','Turkic'),('salar','撒拉语','Salar','Turkic'),('wyugur','西部裕固语','Western Yugur','Turkic'),
+ ('mongol','蒙古语','Mongolian','Mongolic'),('tu','土族语','Monguor (Tu)','Mongolic'),('eyugur','东部裕固语','Eastern Yugur','Mongolic'),('dongxiang','东乡语','Dongxiang','Mongolic'),
+ ('baoan','保安语','Bonan','Mongolic'),('kangjia','康家语','Kangjia','Mongolic'),
+ ('dawoer','达斡尔语','Daur','Mongolic'),
+ ('man','满语','Manchu','Tungusic'),('xibo','锡伯语','Xibe','Tungusic'),('ewenke','鄂温克语','Evenki','Tungusic'),('elunchun','鄂伦春语','Oroqen','Tungusic'),('hezhe','赫哲语','Hezhen (Nanai)','Tungusic'),
+ ('chaoxian','朝鲜语','Korean','Korean'),('tajik','塔吉克语','Tajik','Indo-European'),('russian','俄罗斯语','Russian','Indo-European'),
+ ('huihui','回辉话','Tsat (Huihui)','Austronesian'),('tujia','土家语','Tujia','Tujia'),
+ ('wutun','五屯话','Wutun','Mixed'),('tangwang','唐汪话','Tangwang','Mixed'),('daohua','倒话','Daohua','Mixed')]
+L={r[0]:dict(id=r[0],zh=r[1],en=r[2],fam=r[3],plates=[],patches=[],pts=[]) for r in REG}
+plates=[]
+for f in sys.argv[2:]:
+    d=json.load(open(f)); pl=d.get('plate') or d['sheet']; plates.append(pl)
+    items=d['langs'].items() if isinstance(d['langs'],dict) else [(l['id'],l) for l in d['langs']]
+    for k,v in items:
+        if not v['patches'] and not v['pts']: continue
+        l=L[k]; l['plates'].append(pl); l['patches']+=v['patches']; l['pts']+=v['pts']
+M=600.; S=geo.__dict__.get('R',6371000.)/M
+allp=np.array([p for l in L.values() for r in l['patches'] for p in r]+[p for l in L.values() for p in l['pts']])
+A=geo.albers(allp)*S; o=A.min(0)-150; W,H=(A.max(0)-o+150).astype(int)
+def px(ll): return geo.albers(np.asarray(ll,float))*S-o
+def ll(q): return geo.inv_albers((np.asarray(q,float)+o)/S)
+K=lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n))
+out=[]
+for l in L.values():
+    if not l['plates']: continue
+    m=np.zeros((H,W),np.uint8)
+    for r in l['patches']: cv2.fillPoly(m,[px(r).astype(np.int32)],1)
+    km2=int(m.sum()*(M/1000)**2)
+    for p in l['pts']: q=px([p])[0]; cv2.circle(m,(int(q[0]),int(q[1])),5,1,-1)
+    R=45; e=cv2.erode(cv2.dilate(m,K(2*R+1)),K(2*28+1))
+    cs,_=cv2.findContours(e,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+    l['env']=[[[round(float(x),3),round(float(y),3)] for x,y in ll(cv2.approxPolyDP(c,2.0,True)[:,0,:])] for c in cs if cv2.contourArea(c)>30]
+    l['km2']=km2; out.append(l); print(l['zh'],l['plates'],len(l['patches']),len(l['pts']),len(l['env']),km2)
+json.dump(dict(plates=plates,langs=out),open(sys.argv[1],'w'),ensure_ascii=False,separators=(',',':'))
