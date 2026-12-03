@@ -219,7 +219,7 @@ $('q').addEventListener('change',e=>{const [n,pf]=e.target.value.split(' · ').m
 const reTheme=()=>{if(!feats)return;const d=isDark();if(d!==dark){dark=d;draw();legend();statusLegend();mnLegend()}};
 new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 
-Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=9').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
+Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=10').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
  topo=a;ctx=b;meta=c;mn=m;for(const [,ls] of d3.groups(mn.langs,l=>l.fam))ls.forEach((l,i)=>l.fi=i);feats=topojson.feature(topo,topo.objects.c).features;dark=isDark();
  for(const x of meta.pian)PK.set(x.r+'|'+x.p,x.k);
  const pv=[...new Set(feats.map(f=>f.properties.pv))];
