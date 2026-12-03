@@ -108,6 +108,12 @@
     [['ha', 'he', 'ho'], 'PFV', 'part', { p: 'h', d: 'perfect participle; also a past finite form', ref: 'IV.5.6.1, pp. 254–7' }],
     [['ka', 'ke', 'ko'], 'PFV', 'part', { p: 'k', d: 'perfect participle (-ka class)', ref: 'IV.5.6.1, p. 256' }],
     [['ngka', 'ngke', 'ngko'], 'PFV', 'part', { p: 'ngk', d: 'perfect participle (-ngka class)', ref: 'IV.5.6.1, pp. 255–6' }],
+    [['habihe', 'hebihe', 'hobihe'], 'PLUP', 'part', { p: 'h', d: 'pluperfect: had done (perfect participle + bihe, written together)', ref: 'IV.5.8.1, p. 292; Roth Li pp. 266, 358' }],
+    [['kabihe', 'kebihe', 'kobihe'], 'PLUP', 'part', { p: 'k', d: 'pluperfect, written together', ref: 'IV.5.8.1, p. 292' }],
+    [['ngkabihe', 'ngkebihe', 'ngkobihe'], 'PLUP', 'part', { p: 'ngk', d: 'pluperfect, written together', ref: 'IV.5.8.1, p. 292' }],
+    [['habihebi', 'hebihebi', 'hobihebi'], 'PLUP', 'fin', { p: 'h', d: 'pluperfect with the copula bi (V-ha bihebi), written together', ref: 'IV.5.8.1, p. 292' }],
+    [['hakūbihe', 'hekūbihe', 'hokūbihe'], 'NEG.PLUP', 'part', { d: 'negative pluperfect: had not done (V-hakū bihe), written together', ref: 'IV.5.8.1, pp. 291–2; Roth Li p. 359' }],
+    [['rakūbihe'], 'NEG.IMPF.PST', 'part', { r: 1, d: 'negative past imperfect: was not doing, used not to (V-rakū bihe), written together', ref: 'Roth Li p. 359' }],
     [['hakū', 'hekū', 'hokū'], 'NEG.PFV', 'part', { d: 'negative perfect participle: did not', ref: 'IV.5.6.4, p. 261' }],
     [['kakū', 'kekū', 'kokū'], 'NEG.PFV', 'part', { p: 'k', d: 'negative perfect participle', ref: 'IV.5.6.4, p. 261' }],
     [['hakūbi', 'hekūbi', 'hokūbi'], 'NEG.PST', 'fin', { d: 'negative past finite', ref: 'IV.5.8.1, p. 291' }],
@@ -339,7 +345,10 @@
 
   const CONS = {
     PROG: ['progressive / durative', 'V-me bi, V-me bihe: an action going on, or habitual (bi- as auxiliary)', 'IV.5.9, pp. 309–13'],
-    PERF: ['perfect', 'V-ha bi, V-ha bihe: a completed action with its result, or the pluperfect', 'IV.5.8.1, pp. 290–1; IV.5.9'],
+    PERF: ['perfect', 'V-ha bi: a completed action with its result', 'IV.5.8.1, pp. 290–1; IV.5.9'],
+    PLUP: ['pluperfect', 'V-ha bihe, V-habi bihe: had done; bihe may take the copula again (V-ha bihebi, V-ha bihe kai)', 'IV.5.8.1, p. 292; Roth Li p. 358'],
+    NEGPST: ['negative past', 'V-hakū bihe: had not done; V-rakū bihe: was not doing, did not use to; V-hakū bi, V-rakū bi: the negative with the copula', 'Roth Li p. 359; IV.5.6.4'],
+    PSTPROG: ['past progressive', 'V-me bihe, V-me bihebi: was doing, used to do; the source of V-mbihe', 'IV.5.8.1, p. 292; Roth Li p. 358'],
     NEG: ['negation', 'V-ha akū: did not; V-ra akū: does not; V-ra unde: not yet', 'IV.9, pp. 372–4; IV.5.6.4'],
     MOD: ['modal', 'V-ci ombi: may, can; V-ci acambi: should; V-ci ojorakū: must not; V-rakū oci ojorakū: must', 'IV.5.9, pp. 309–22'],
     AUX: ['auxiliary', 'V-me mutembi: can; V-me jabdumbi: manage, have time to; V-me wajimbi: finish; V-me bahanambi: know how to', 'IV.5.9, pp. 310–2'],
@@ -421,7 +430,7 @@
     const jong = it => { const c = it[it.length - 1]; return c >= '가' && c <= '힣' ? (c.charCodeAt(0) - 0xAC00) % 28 : -1; };
     let test;
     if (q) test = it => /[?？]$/.test(it) || /(냐|까|가|나|니|지)$/.test(it.replace(/[?？!.\s]+$/, ''));
-    else if (a.m.length === 1 && a.m[0].lab === 'IMP' || /^IMP/.test(lab)) test = it => /(라|오|요|렴|려므나)$/.test(it);
+    else if (a.m.length === 1 && a.m[0].lab === 'IMP' || /^IMP(\.|$)/.test(lab)) test = it => /(라|오|요|렴|려므나)$/.test(it);
     else if (lab === 'OPT') test = it => /(자|라|요|다)$/.test(it);
     else if (/CVB|COND|CONC|CONV/.test(lab)) test = it => /(며|면|서|고|여|게|도록|지만|려고|니|도|까지)$/.test(it) || /[하되]어$/.test(it);
     else if (/^NEG/.test(lab)) test = it => /(않|못|없|말|아니|안 |모르)/.test(it) && (/다$/.test(it) || /(는|던)$/.test(it) || jong(it) === 4 || jong(it) === 8);
@@ -508,6 +517,7 @@
     ['ni', 'Q', /fin|part/, 'interrogative / exclamatory particle written together (biheni)', 'IV.9, pp. 377–8'],
     ['na', 'Q', /fin|part/, 'interrogative particle written together (jihena)', 'IV.9, pp. 375–6'],
     ['n', 'Q', /neg/, 'ni reduced to -n after a negative (generakūn)', 'IV.9, p. 378'],
+    ['kai', 'EMPH', /fin|part/, 'particle of certainty written together with the verb (ombikai, henduhebihekai)', 'IV.9, p. 369; Roth Li p. 266'],
     ['de', 'DAT', /part|ng/, 'participle + dative: when, as, if (bisirede, ohode)', 'IV.5.6.2, pp. 257–8'],
     ['be', 'ACC', /part|ng/, 'participle + accusative: the clause as object', 'IV.5.6.2, pp. 257–8'],
     ['i', 'GEN', /part|ng/, 'participle + genitive / instrumental', 'IV.5.6.2, pp. 257–8'],
@@ -768,6 +778,7 @@
       if (i + ws.length > T.length) continue;
       if (ws.some((x, k) => (GRAMX.get(x) || []).some(g => /CASE|PTL|Q|EXCL|NEG/.test(g.c)) && !(k === 0 && ws.length > 2))) continue;
       if (/^(bi|bihe|bimbi|bihebi|ombi|oho)$/.test(ws[ws.length - 1])) continue;
+      if (ws.every(x => /^(bihe|bici|bicibe|bime|bifi|bisire|oci|ocibe|ofi|ohode|seme|sere|sehe|seci)$/.test(x))) continue;      // bihe bici: left to the verb complex
       let ok = true;
       for (let k = 0; k < ws.length; k++) {
         const t = T[i + k];
@@ -812,7 +823,11 @@
           let join = false, why = '';
           const lab = prevA.lab || '';
           const auxBi = (nt.w === 'bi' && na.pos === 'PTL') || (nt.w !== 'bi' && na.lemma === 'bimbi');
-          if (lab === 'IPFV.CVB' && auxBi) { join = true; why = 'PROG'; }
+          const biPast = /^bihe(bi|ni|o|kai)?$/.test(nt.w) || (na.lemma === 'bimbi' && /^(PFV|PST)$/.test(na.lab || ''));
+          if (lab === 'IPFV.CVB' && auxBi) { join = true; why = biPast ? 'PSTPROG' : 'PROG'; }
+          else if (/^(PFV|PST)$/.test(lab) && biPast && prevA.lemma !== 'bimbi') { join = true; why = 'PLUP'; }
+          else if (/^NEG\.(PFV|IPFV)$/.test(lab) && auxBi) { join = true; why = 'NEGPST'; }
+          else if (u.kind === 'v' && /^(akū|unde)$/.test(T[u.b - 1].w) && biPast) { join = true; why = 'NEGPST'; }
           else if (lab === 'PFV.CVB' && ((nt.w === 'bi' && na.pos === 'PTL') || nt.w === 'bihe')) { join = true; why = 'RES'; }
           else if (lab === 'DUR.CVB' && ((nt.w === 'bi' && na.pos === 'PTL') || nt.w === 'bihe')) { join = true; why = 'CONT'; }
           else if (lab === 'COND' && nt.w === 'acame') { join = true; why = 'MOD'; }
