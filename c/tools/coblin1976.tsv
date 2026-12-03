@@ -1,0 +1,269 @@
+# Coblin 1976, "Notes on Tibetan Verbal Morphology", T'oung Pao 62: 62–70 (appendix). Keyed from the printed table.
+# paradigm	status	present	perfect	future	imperative	stem	gloss	exceptional features
+# variants are separated by | ; the first is the form Coblin takes as regular. Source sigla (S, G, D, d, T, C) are left out.
+I	regular	rkam	brkams	brkam	rkoms	rkam	desire, long for	
+I	regular	skya	bskyas	bskya	skyos	skya	move, convey	
+I	regular	'khal	bkal	bkal	khol	*khal	spin	
+I	regular	'khyig	bkyigs	bkyig	khyigs	*khyig	bind	
+I	regular	rgal	brgal	brgal	rgol	rgal	step over, pass	
+I	regular	sgab	bsgabs	bsgab	sgobs	sgab	cover	
+I	regular	rnga	brngas	brnga	rngos	rnga	mow, cut, reap	
+I	regular	rngan	brngan	brngan	rngon	rngan	reward, repay	
+I	regular	'chag|'chog	bcags	bcag	chogs	*chag	tread, walk	
+I	regular	'chang	bcangs	bcang	chong|chongs	*chang	hold, keep	
+I	regular	'chad	bshad	bshad	shod	*shad	explain, relate	
+I	regular	'chab	bcabs	bcab	chobs|chob	*chab	conceal	
+I	regular	'cha'	bcas	bca'	chos	*cha'	make, prepare	
+I	regular	'ching	bcings	bcing	ching|chings	*ching	bind, fetter	
+I	regular	'chib	bcibs	bcib	chibs	*chib	mount, ascend	
+I	regular	'chu	bcus	bcu	chus	*chu	ladle, scoop	
+I	regular	'che	bces	bce	ches	*che	assure, promise	
+I	regular	'cho|'chos	bcos	bco	chos	*cho	make, build	
+I	regular	'jib|'jibs	bzhibs	bzhib	jibs	*jib	suck	
+I	regular	nyan	mnyan	mnyan	nyon	nyan	listen, hear	
+I	regular	snyad	bsnyad	bsnyad	snyod	snyad	relate, report	
+I	regular	lta	bltas	blta	ltos	lta	look, view	
+I	regular	stad	bstad	bstad	stod	stad	put on, lay on	
+I	regular	'thu	btus	btu	thus	*thu	gather, pick up	
+I	regular	'thung	btungs	btung	thungs|thung	thung	drink	
+I	regular	'thum	btums	btum	thums|'thum|btum	*thum	cover	
+I	regular	'thog	btogs	btog	thogs	*thog	pluck, pull	
+I	regular	'dud	btud	bdud	thud|dud	*dud/thud	bend, bow down	
+I	regular	rdal	brdal	brdal	rdol	rdal	spread, extend	
+I	regular	ldag	bldags	bldag	ldogs|ldog	ldag	lick	
+I	regular	ldab	bldabs	bldab	ldobs|ldob	ldab	repeat, do again	
+I	regular	ldad	bldad	bldad	ldod	ldad	chew	
+I	regular	snad	bsnad	bsnad	snod	snad	harm, injure	
+I	regular	'phyag	phyags|'phyags	phyag	phyogs	phyag	sweep, clean	
+I	regular	'byug	byugs	byug	byugs	*byug	smear, anoint	
+I	regular	'brab	brabs	brab	brobs	brab	catch; beat	
+I	regular	'bral	bral	bral	brol	bral	be separated from	
+I	regular	'bri	bris	bri	bris	bri	draw, write	
+I	regular	'brim	brim|brims	brim	brim|brims	brim	distribute	
+I	regular	'bru	brus	bru	brus	bru	dig, chisel	
+I	regular	'brub	brubs	brub	brubs	brub	overflow	
+I	regular	'breg	breg|bregs	breg	bregs|brog|brogs	breg	cut off, mow	
+I	regular	'tshag	btsags|tshags	btsag	tshogs|tshog	*tshag	strain, filter	
+I	regular	'tshog	btsogs	btsog	tshogs|tshog	tshog	hew, chop	
+I	regular	'tshong	btsongs	btsong	tshongs	*tshong	sell	
+I	regular	zla	bzlas	bzla	zlos	zla	traverse	
+I	regular	sran	bsran	bsran	sron	sran	suffer, endure	
+I	regular	slan	bslan	bslan	slon	slan	mend, repair	
+I	irregular	skyag	bskyags	bskyag	skyog	skyag	spend, expend	Lacks Imp. -s.
+I	irregular	skrab	bskrabs	bskrab	skrabs	skrab	trample	Lacks Imp. -o-.
+I	irregular	'khyal	bkyal	bkyal	kyal	?	talk nonsense	Lacks Imp. -o-. Pres. and Per. initials do not agree.
+I	irregular	'gom	bgoms	bgom	'goms|goms	*gom	tread, pass	'- prefix of Imp.
+I	irregular	sngag	bsngags	bsngag	sngog	sngag	praise	Lacks Imp. -s.
+I	irregular	'jo	bzhos	bzho	gzhos|'jos	*zho	to milk	Imp. g- prefix.
+I	irregular	ltab	bltabs	bltab	ltob	ltab	fold, put together	Imp. lacks -s.
+II	regular	'khrud	bkrus	bkru	khrus	*khru	bathe, wash off	
+II	regular	'tshod	btsos	btso	tshos	*tsho	cook, boil	
+II	regular	rdeb|rdebs	brdabs	brdab	rdobs	*rdab	fling down	
+II	irregular	'khrid	bkris	bkri	khrid	*khri	lead, conduct	Imp. final -d.
+II	irregular	'cheg	bshags	bshag	shog	*shag	cleave, split	Lacks -s in Pres. and Imp.
+I/II		'khol	bkol	bkol	khol	khol	use as a servant	
+I/II		'bor	bor	bor	bor	bor	throw, cast	
+I/II		'byon	byon	byon	byon	byon	go, travel	
+I/II		'brul	brul	brul	brul	brul	fall, drop; be ruined	
+I/II		'tshol	btsol|btsal	btsol|btsal	tshol	tshol	seek, try to get	
+I/II		zlug|zlugs	bzlugs	bzlug	zlugs	zlug	give notice	
+III	regular	byed	byas	bya	byos	bya	make, do	
+III	regular	len	blangs	blang	long|longs	*lang	get, receive; catch	
+III	regular	shum	bshums	bshum	shum|shums	shum	weep	
+III	regular	sem|sems	bsams	bsam	soms|som	*sam	think, ponder	
+III	regular	sel	bsal	bsal	sol	*sal	remove	
+III	irregular	bgyid	bgyis	bgyi	gyis	*gyi	make	b- of Pres.
+III	irregular	lteb	bltabs	bltab	ltebs	*ltab	double, turn down	Lack of -s in Pres. and presence of -e- in Imp.
+III	irregular	sub	bsubs	bsub	subs	sub	plug up; erase	Lack of Pres. -s.
+III	irregular	sums|sum	bsums|btsums	bsum|btsum	tshums	?	bind, tie	Disagreement of initials in Pres. and Imp.
+II/III	regular	skud	bskus	bsku	skus	*sku	smear, besmear	
+II/III	regular	skem	bskams	bskam	skoms|skom	*skam	make dry	
+II/III	regular	skyel	bskyal|bskyel	bskyal|bskyel	skyol	*skyal	conduct, accompany	
+II/III	regular	ltem	bltams	bltam	ltoms	*ltam	full	
+II/III	regular	sdud	bsdus	bsdu	sdus	*sdu	collect, amass	
+II/III	regular	sbed	sbas	sba	sbos	sba	hide, conceal	
+II/III	regular	sbrud	sbrus	sbru	sbrus	sbru	stir, knead	
+II/III	irregular	sngangs	bsngangs	bsngang	sngongs	*sngang	frighten	Presence of -a- in Pres.
+I/II/III		snyeg|snyegs	bsnyegs	bsnyeg	snyogs	*snyeg	hasten; overtake	
+IV	regular	rkyong	brkyangs|brkyang	brkyang	rkyongs	*rkyang	extend, stretch	
+IV	regular	skong	bskangs	bskang	skongs|skong	*skang	fulfill	
+IV	regular	skyong	bskyangs	bskyang	skyongs	*skyang	guard, defend	
+IV	regular	skyob	bskyabs	bskyab	skyobs|skyob	*skyab	protect, defend	
+IV	regular	skyom	bskyams	bskyam	skyoms	*skyam	shake, agitate	
+IV	regular	sgog	bsgags	bsgag	sgogs	*sgag	make one swear	
+IV	regular	sgrog	bsgrags	bsgrag	sgrogs	*sgrag	call out, proclaim	
+IV	regular	sgrong	bsgrangs	bsgrang	sgrongs	*sgrang	count, reckon	
+IV	regular	snyob	bsnyabs	bsnyab	snyobs	*snyab	stretch out	
+IV	regular	stob	bstabs	bstab	stobs|stob	*stab	feed	
+IV	regular	snom	bsnams	bsnam	snom|snoms	*snam	smell	
+IV	regular	dpog	dpags	dpag	dpogs	dpag	measure; fix	
+IV	regular	spog	spags	spag	spogs	spag	move, remove, shift	
+IV	regular	sbong	sbangs	sbang	sbongs	sbang	steep, soak	
+IV	regular	sbyong	sbyangs	sbyang	sbyongs|sbyung	sbyang	clean, purge	
+IV	regular	myong	myangs	myang	myongs	myang	taste, experience	
+IV	regular	rtsom	brtsams	brtsam	rtsom|rtsoms	*rtsam	begin, set about	
+IV	regular	rdzong	brdzangs	brdzang	rdzongs	*rdzang	send, dispatch	
+IV	regular	zlo	bzlas	bzla	zlos	*zla	say, tell	
+IV	regular	rlob	brlabs	brlab	rlobs	*rlab	bless	
+IV	regular	rlom	brlams	brlam	rloms	*rlam	adhere to, strive for	
+IV	regular	srong	bsrangs	bsrang	srong|srongs	*srang	make straight	
+IV	regular	slong	bslangs	bslang	slong|slongs	*slang	cause to rise	
+IV	regular	slob	bslabs	bslab	slob|slobs	*slab	learn; teach	
+IV	regular	gsed	bsed	bsed	sed	sed	sort, select	
+IV	regular	gsob	bsabs	bsab	sobs	*sab	complete, fill up	
+IV	regular	gshom|shom	bshams	bsham	shom|shoms	*sham	prepare, put in order	
+IV	irregular	klog	bklags	bklag	klog	*klag	read	Imp. lacks -s.
+IV	irregular	gshog|shog	bshags	bshag	gshog	*shag	cleave, split	Imp. prefix g-.
+I/IV		rku	brkus	brku	rkus	rku	steal, rob	
+I/IV		rko	brkos	brko	rkos	rko	dig, hoe	
+I/IV		skug	bskugs	bskug	skugs	skug	gamble	
+I/IV		skung	bskungs	bskung	skungs	skung	bury, hide	
+I/IV		skum|skums	bskums	bskum	skums	skum	contract, draw in	
+I/IV		sko	bskos|skos	bsko	skos	sko	appoint, charge	
+I/IV		skyi	bskyis	bskyi	skyis	skyi	borrow	
+I/IV		skyung|skyungs	bskyungs	bskyung	skyungs	skyung	leave behind, lay aside	
+I/IV		skyog	bskyogs	bskyog	skyogs	skyog	put, place	
+I/IV		skru	bskrus	bskru	skrus	skru	wait, cut	
+I/IV		sgug|sgugs	bsgugs	bsgug	sgugs	sgug	wait, expect	
+I/IV		sgo	bsgos	bsgo	sgos	sgo	say, bid, order	
+I/IV		sgong|sgongs	bsgongs	bsgong	sgongs	sgong	make round	
+I/IV		sgying	bsgyings	bsgying	sgyings	sgying	yawn, gape	
+I/IV		sgrig	bsgrigs	bsgrig	sgrig|sgrigs	sgrig	put in order	
+I/IV		sgrib	bsgribs	bsgrib	sgrib|sgribs	sgrib	darken, obscure	
+I/IV		sgrim	bsgrims	bsgrim	sgrim|sgrims	sgrim	hold fast, endeavor	
+I/IV		sgrug	bsgrugs	bsgrug	sgrug|sgrugs	sgrug	collect, gather	
+I/IV		sgrub	bsgrubs	bsgrub	sgrub|sgrubs	sgrub	make, finish	
+I/IV		sgreng	bsgrengs	bsgreng	sgreng|sgrengs	sgreng	raise, erect	
+I/IV		rngub	brngubs	brngub	rngubs	rngub	draw in, inhale	
+I/IV		sngo	bsngos	bsngo	sngos	sngo	bless, dedicate	
+I/IV		sngog	bsngogs	bsngog	sngogs	sngog	vex, annoy	
+I/IV		rje	brjes	brje	rjes|brjes	rje	barter; change	
+I/IV		rnyong	brnyongs	brnyong	rnyongs	rnyong	ensnare; stretch out	
+I/IV		snyug	bsnyugs	bsnyug	snyugs	snyug	dip in	
+I/IV		snyung	bsnyungs	bsnyung	snyungs	snyung	make less; reduce	
+I/IV		snyeng|snyengs	bsnyengs	bsnyeng	snyengs	snyeng	fear	
+I/IV		snyob	bsnyobs	bsnyob	snyobs	snyob	stretch out	
+I/IV		rtob|rtab	brtabs	brtab	rtobs	rtab	confused, in a hurry	
+I/IV		sti	bstis	bsti	stis	sti	rest; honor, esteem	
+I/IV		sting	bstings	bsting	stings	sting	scold, abuse	
+I/IV		stim	bstims	bstim	stims	stim	enter, penetrate	
+I/IV		stung	bstungs	bstung	stungs	stung	make shorter	
+I/IV		rdib	brdibs	brdib	rdibs	rdib	fall apart; give way	
+I/IV		rdung	brdungs	brdung	rdung|rdungs	rdung	beat, strike	
+I/IV		rdeg	brdegs	brdeg	rdeg|rdegs	rdeg	beat, strike	
+I/IV		sdum	bsdums	bsdum	sdum|sdums	sdum	make agree	
+I/IV		sdeb	bsdebs	bsdeb	sdebs	sdeb	mix, blend	
+I/IV		sdo	bsdos	bsdo	sdos	sdo	risk, venture	
+I/IV		sdog	bsdogs	bsdog	sdogs	sdog	prepare, make ready	
+I/IV		sdong	bsdongs	bsdong	sdongs	sdong	unite, join	
+I/IV		sdom	bsdams|bsdoms	bsdam|bsdom	sdom|sdoms	sdom/*sdam	bind, tie	
+I/IV		rnog	brnogs	brnog	rnogs	rnog	hide	
+I/IV		snub	bsnubs	bsnub	snub|snubs	snub	suppress, destroy	
+I/IV		snum	bsnums	bsnum	snum|snums	snum	smell	
+I/IV		snem	bsnems	bsnem	snems	snem	shake, cause to move	
+I/IV		sno	bsnos	bsno	snos	sno	mix together	
+I/IV		spong|spang	spangs	spang	spongs	spong/*spang	give up	
+I/IV		rtsi	brtsis	brtsi	rtsi|rtsis	rtsi	count, calculate	
+I/IV		rtsig	brtsigs	brtsig	rtsig|rtsigs	rtsig	build up, wall up	
+I/IV		rtseg	brtsegs	brtseg	rtsegs|rtsog	rtseg	stack up, build up	
+I/IV		rtseng	brtsengs	brtseng	rtsengs|rtsong|rtsongs	rtseng	tuck up, truss up	
+I/IV		rdzi	brdzis	brdzi	rdzi|rdzis	rdzi	press, beat, oppress	
+I/IV		rdzu	brdzus	brdzu	rdzu|rdzus	rdzu	disguise	
+I/IV		rdze	brdzes	brdze	rdze|rdzes	rdze	tuck up, turn up	
+I/IV		zlum	bzlums	bzlum	zlums	zlum	collect, gather together	
+I/IV		zlo	bzlos	bzlo	zlos	zlo	call, invite	
+I/IV		sri	bsris	bsri	sris	sri	retain	
+I/IV		sring	bsrings	bsring	srings	sring	stretch; reach	
+I/IV		srung	bsrungs	bsrung	srung|srungs	srung	guard, watch	
+I/IV		srub	bsrubs	bsrub	srubs	srub	stir up	
+I/IV		sro	bsros	bsro	sro|sros	sro	to warm	
+I/IV		slu	bslus	bslu	slu|slus	slu	entice, seduce	
+I/IV		sle	bsles	bsle	sles	sle	braid, plait	
+I/IV		sleb	bslebs	bsleb	slebs	sleb	reach, extend	
+I/IV		slog	bslogs	bslog	slogs	slog	turn	
+V		gcod	bcad	gcad	chod	*chad	cut	
+V		gtong	btang	gtang	thongs|thong|tong	*thang	give	
+V		gtod	btad	gtad	thod|gtod|btod	*thad	deliver up; lean on	
+V		gnon	mnan	gnan	non	*nan	press, overcome	
+IV/V		gsod	bsad	bsad|gsad	sod	*sad	kill	
+VI	regular	'gug|'gugs	bkug|bgug	dgug	khugs	*gug/*khug	call, summon	
+VI	regular	'gegs	bkag	dgag	khogs|khog	*gag/*khag	hinder, lock up	
+VI	regular	'gengs	bkang	dgang	khongs|'khongs|khong	*gang/*khang	fill; soil, smear	
+VI	regular	'gel	bkal	dgal	khol	*gal/*khal	load; charge with a task	
+VI	regular	'grem|'grems	bkram	dgram	khroms	*gram/*khram	put down	
+VI	regular	'joms	bcom	gzhom	choms	*jom/*chom	conquer; suppress	
+VI	regular	'degs|'deg	bteg	gdeg	thegs|theg	*deg/theg	raise, hold up	
+VI	regular	'debs	btab	gdab	thobs|thob	*dab/*thab	cast, throw	
+VI	regular	'byin	phyung	dbyung	phyungs|phyung	*byung/phyung	cause to come forth	
+VI	regular	'dzin	bzung	gzung	zung|zungs	zung	seize, take hold of	
+VI	irregular	'gebs	bkab	dgab	khob	*gab/*khab	cover, protect	Imp. lacks -s.
+VI	irregular	'jums|'jum	bcum	gzhum	chum	*jum/chum	shudder, shrink	Imp. lacks -s.
+VI	irregular	'bebs	phab	dbab	phob	*bab/*phab	cast down	Imp. lacks -s.
+VI	irregular	'bogs	phog	dbog	phog	*bog/phog	give, impart	Imp. lacks -s.
+VII	regular	'gum	bkums	dgum|dkum	khums|khum	*gum/khum	kill	
+VII	regular	'jig	bshigs|bshig|bzhig	gzhig	shigs	*zhig/shig	destroy	
+VII	regular	'ding	btings	gding	thing|things	*ding/thing	spread, strew, scatter	
+VII	regular	'dri	dris	dri	dris|'dris	dri	ask	
+VII	regular	'drub	drubs	drub	drub|drubs	drub	sew, embroider	
+VII	regular	'dreg	dregs	dreg	dregs	dreg	cut, shave	
+VII	regular	'phral	phral	dpral|dbral	phrol	phral	separate, part	
+VII	regular	'phri	phris	dpri|dbri	phri|phris	*phri	lessen, diminish	
+VII	regular	'bab	bab|babs	dbab	bobs	*bab	descend, fall	
+VII	regular	'byi	phyis|byis	dbyi	phyis	*byi/phyi	wipe off	
+VII	regular	'brad	brad	dbrad	brod	brad	scratch, scrape	
+VII	regular	'dzum	btsums|btsum	gzum	tshums|tshum	*dzum/tshum	close, shut	
+VII	irregular	'gog	bkog	dgog	khog	*gog/khog	take away, pull out	Per. and Imp. lack -s.
+VII	irregular	'jug	bcugs|bcug	gzhug	chug	*jug/chug	put in	Imp. lacks -s.
+VII	irregular	'jog	bzhogs	gzhog	zhog	*zhog	cut, hew	Imp. lacks -s.
+VII	irregular	'thub	btubs|'thubs	gtub	gtubs|'thub|btub	*thub	cut to pieces	Presence of g- in Imp.
+I/VII		'thag	btags	btag|gtag	thogs|thog	*thag	grind	
+I/VII		'dral	dral	dral	dral	dral	tear apart	
+I/VII		'tsho	bsos	bso|gso	sos	*so	nourish, feed	
+VIII		'dren	drangs|drang	drang	drongs	drang	pull, drag	
+VIII		'bud	phus|phu	dbu	phus	*bu/phu	blow, inflate	
+VIII		'dzugs	btsugs	gzug|gzugs	tshugs|zug|zugs	*dzug/*tshug	stick into, plant	
+VI/VIII		'bugs	phug|phugs	dbug	phugs	*bug/phug	hollow out, pierce	
+VI/VIII		'bubs	phub|phubs	dbub	phubs	*bub/phub	put on a roof	
+VI/VIII		'byed	phye|phyes	dbye	phyes|phye	*bye/phye	open	
+VII/VIII		'big|'bigs	phigs	dbig	phig|phigs	*big/phig	pierce, bore	
+VI/VII/VIII	regular	'khrol	bkrol|dkrol	dkrol	khrol	khrol	play, cause to sound	
+VI/VII/VIII	regular	'god	bkod|bgod	dgod	khod	*god/khod	plan; establish	
+VI/VII/VIII	regular	'grol	bkrol	dgrol	khrol	*grol/khrol	loose; release	
+VI/VII/VIII	regular	'jil	bcil	gzhil	cil	*jil/*cil	expel, eject	
+VI/VII/VIII	regular	'jun	bcun	gzhun	chun	*jun/chun	subdue, punish	
+VI/VII/VIII	regular	'thor	btor	gtor	thor|'thor	thor	be scattered, fly asunder	
+VI/VII/VIII	regular	'dul	btul	gdul	thul	*dul/thul	subdue; till	
+VI/VII/VIII	regular	'don	bton	gdon	thon	*don/thon	expel; cause to go out	
+VI/VII/VIII	regular	'drid	drid	drid	drid	drid	cheat, deceive	
+VI/VII/VIII	regular	'dril	dril	dril	dril	dril	be turned, rolled together	
+VI/VII/VIII	regular	'drud	drud	drud	drud	drud	rub, file, rasp	
+VI/VII/VIII	regular	'bud	phud	dbud	phud	*bud/phud	take or pull off	
+VI/VII/VIII	regular	'byol	byol	dbyol	byol	byol	make way, step aside	
+VI/VII/VIII	regular	'dzud	btsud	gzud	tshud	*dzud/tshud	put, lay	
+VI/VII/VIII	regular	'dzur	bzur	gzur	zur	zur	give way; keep aloof	
+VI/VII/VIII	irregular	'jal	bcal	gzhal	'jol	*jal/*cal(?)	weigh, measure	'- and initial of Imp.
+irregular		'grog	'grogs	grog	grogs	*grog	be friendly with	
+irregular		rngod	brngos	brngod	rngos	*rngo ?	parch, roast	-d in Fut.
+irregular		gcom|'chom	bcam	bcom	com	*cam ?	destroy, overcome	-o- of Fut.
+irregular		'chog	bcags	bcag	chogs	*chag	strike, beat	-o- of Pres.
+irregular		'jur	bcur	bcur	cur|chur	*jur/?	entangled	Stems irregular.
+irregular		'jog	bzhag	gzhag	zhogs|zhog	*zhag	put, place	-o- of Pres.
+irregular		gnyog	gnyags	gnyag	gnyogs	?	desire	
+irregular		theg	gteg	gteg	thegs	theg	support, maintain	
+irregular		'dem	'dams	gdam	'doms	*dam	investigate, examine	
+irregular		'dogs	btags	gdag|gdags	thogs	*dag/*thag	bind, fasten	-o- of Pres.
+irregular		'dom	gdams	gdam	gdoms	*dam	persuade, convince	
+irregular		'phen	'phangs	'phang	phong|phangs	*phang	throw, cast	
+irregular		'phrog	phrogs	dbrog	phrogs	*phrog/*brog	rob	Stems irregular.
+irregular		'bag	dbags|'bags	dbag	dbogs	*bag	soil, pollute	
+irregular		'bod	bos	bod	bos	?	call, exclaim	-d of Fut.
+irregular		'byong	byang	'byang	byongs	byang	be cleansed; skilled	'- of Fut.
+irregular		'bral	phrul	dbral	phrol	?	strip, tear	-u- of Perf.
+irregular		'bros	bros	'bros	bros	*bro	flee	'- of Fut.
+irregular		'ju	bzhus	bzhu|zhu	gzhus|zhus	zhu	melt, thaw	Presence of prefixes and lack of -s in Imp. forms.
+irregular		za	bzas	bza	zos|zo	za	eat	Lack of affixes in Pres.
+irregular		g.yob|g.yab	g.yabs	g.yab	yobs|g.yobs	*yab	move about, brandish	
+irregular		shu	bshus	bshu	shu|shus|shud	shu	take off, strip	Lack of affixes in Pres.
+irregular		shong	bshangs	bshang	shong|shongs	*shang	empty, remove	Lack of g- in Pres.
+irregular		sang	bsangs	bsang	sangs	sang	do away with, cleanse	Lack of affix in Pres.
+irregular		gsang	gsangs	gsang	songs|gsangs|gsongs	?	conceal	
