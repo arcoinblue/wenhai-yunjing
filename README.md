@@ -133,6 +133,9 @@ Ryukyuan languages; its own slip (海文) leads back.
   3.7b LHL-L). Each reflex has a state: regular, regular for the shape, variants with one regular, not regular, or
   another length than the class (left out of the counts). The view also screens other shapes for effects not
   accounted for.
+- Kyōto: HHL counts as the older form of regular HLL; cells where Umegaki [U] and Hirayama [H] differ are shown
+  per source, with the regular share according to each. Classes defined by the reflex they are scored on (3.5a/b and
+  3.7a/b in Tōkyō, 2.5 in Kyōto) are marked *by def.*
 - Data: `b/data/classes/` built by `tools/build_classes.py` from an .xlsx download of the MartinCorrected_final sheet
   (tabs '1-4 filtered', '1-4 compounds 2+2', '1-4', and 'Class reflexes', whose green and yellow reflex cells mark
   the regular reflexes and the classes whose regular reflex is unknown). Rebuild after changing the sheet, and bump

@@ -6,7 +6,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = n => Number(n).toLocaleString('en');
   const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
-  const DV = '3';   // data version: bump when b/data/classes is rebuilt
+  const DV = '4';   // data version: bump when b/data/classes is rebuilt
   const MARKED = ['Tk', 'Kt', 'Kg'];
   let IDX, W, CL, LECT;
   let st = { view: 'grid', len: '2', c: '', l: '', a: '', b: '', q: '', only: '' };
@@ -54,13 +54,13 @@
   // allows it) / var (variants, one of them regular) / irr / unk (no regular reflex set) / odd (another length
   // than the class) / '' (no data)
   const wstate = (w, l) => w[l + '_s'] || (w[l + '_n'] ? 'unk' : '');
-  const STATE = { reg: 'regular', cond: 'regular for the shape of the word', var: 'variants, one of them regular', irr: 'not the regular reflex',
+  const STATE = { reg: 'regular', cond: 'regular by a rule', var: 'variants, one of them regular', irr: 'not the regular reflex',
     odd: 'another length than the class' };
   const singles = (c, l) => (CL.get(c)?.cells[l].reg || []).filter(p => !p.includes(' / '));
   function why(w, l) {
     const s = wstate(w, l), r = RULE[w._why[l]];
     if (s === 'odd') return ' (the reflex has another length than the class: left out of the counts)';
-    if (r) return ` (${s === 'var' ? 'one variant is ' : ''}expected for the shape of the word: ${r.title.toLowerCase()}; regular reflex of ${w.class}: ${singles(w.class, l).join(', ')})`;
+    if (r) return ` (${s === 'var' ? 'one variant is ' : ''}expected by a rule: ${r.title}; regular reflex of ${w.class}: ${singles(w.class, l).join(', ')})`;
     return s === 'var' ? ' (variants, one of them regular)' : s === 'irr' ? ' (not the regular reflex)' : '';
   }
   const mu = raw => /_[^_]+_/.test(raw);   // Martin's underline: irregular
@@ -86,12 +86,12 @@
     const words = L => IDX.classes.filter(k => k.len === L).reduce((n, k) => n + k.n, 0);
     $('#views').innerHTML = `<div class="vh">Classes</div>${lens.map(L => `<a href="#len=${L}" data-v="grid" data-len="${L}">${L} mora${L > 1 ? 'e' : ''}<span class="n">${num(words(L))}</span></a>`).join('')}
       <div class="vh">Analysis</div>
-      <a href="#view=shape" data-v="shape">Shape of the word<span class="n">${num(IDX.shape.reduce((n, r) => n + r.ids.length, 0))}</span></a>
+      <a href="#view=shape" data-v="shape">Shape and older forms<span class="n">${num(IDX.shape.reduce((n, r) => n + r.ids.length, 0))}</span></a>
       <div class="vh">Words</div>
       <a href="#view=cmp" data-v="cmp">Compounds 2+2<span class="n">${num(IDX.cmp.n)}</span></a>
       <a href="#view=find" data-v="find">Find a word<span class="n">${num(W.length)}</span></a>`;
     $('#legend').innerHTML = `
-      <div class="lr"><span class="gc"><span class="meter" style="flex:0 0 34px"><i style="width:60%"></i><i class="cond" style="width:15%"></i></span></span>regular · regular for the shape</div>
+      <div class="lr"><span class="gc"><span class="meter" style="flex:0 0 34px"><i style="width:60%"></i><i class="cond" style="width:15%"></i></span></span>regular · regular by a rule</div>
       <div class="lr"><span class="chip var"></span>variants, one of them regular</div>
       <div class="lr"><span class="chip irr"></span>not the regular reflex</div>
       <div class="lr"><span class="gc unk">${glyph('LH-L')}</span>regular reflex unknown</div>
@@ -104,6 +104,14 @@
       a.dataset.v === st.view ? (st.view !== 'grid' || a.dataset.len === st.len) : (st.view === 'class' && a.dataset.v === 'grid' && a.dataset.len === String(CL.get(st.c)?.len))));
   }
 
+  // Kyōto by source: the share of regular words according to each, and where they differ
+  function srcNote(cell, plain) {
+    const x = cell.src; if (!x) return '';
+    const [d, u, h] = x.d, S = IDX.sources;
+    const t = `${S.U} and ${S.H} differ in ${d} word${d === 1 ? '' : 's'} (regular only in ${S.U} ${u}, only in ${S.H} ${h}); regular by source: ${S.U} ${pct(x.U, cell.n)}%, ${S.H} ${pct(x.H, cell.n)}%`;
+    return plain ? '\n' + t : t;
+  }
+
   // ---------- class grid ----------
   function cellHTML(k, l) {
     const cell = k.cells[l];
@@ -112,10 +120,10 @@
     if (cell.reg) {
       const cnt = Object.fromEntries(cell.pats), [r, cd, vr, ir] = cell.s;
       const reg = [...cell.reg].sort((a, b) => (cnt[b] || 0) - (cnt[a] || 0));
-      const sum = `regular ${r}${cd ? ` · regular for the shape of the word ${cd}` : ''} · variants ${vr} · not regular ${ir}`;
+      const sum = `regular ${r}${cd ? ` · regular by a rule ${cd}` : ''} · variants ${vr} · not regular ${ir}${srcNote(cell, true)}${cell.bydef ? '\n' + cell.bydef : ''}`;
       const shown = reg.filter(p => !p.includes(' / ')).slice(0, 2);
       const g = (shown.length ? shown : reg.slice(0, 1)).map(p => glyph(p, `regular: ${reg.join(', ')}\n${sum}\n${distTitle(cell)}`)).join(' ');
-      return `<div class="gc" title="${esc(sum)}">${g}<span class="meter"><i style="width:${100 * r / cell.n}%"></i><i class="cond" style="width:${100 * cd / cell.n}%"></i></span><span class="pct">${pct(r + cd, cell.n)}%</span><span class="of">${num(cell.n)}</span></div>`;
+      return `<div class="gc" title="${esc(sum)}">${g}<span class="meter"><i style="width:${100 * r / cell.n}%"></i><i class="cond" style="width:${100 * cd / cell.n}%"></i></span><span class="pct">${pct(r + cd, cell.n)}%</span><span class="of">${num(cell.n)}</span>${cell.bydef ? '<span class="bd">by def.</span>' : ''}</div>`;
     }
     const cls = cell.unk ? 'unk' : 'plain';
     return `<div class="gc ${cls}">${glyph(top[0], distTitle(cell))}${cell.unk ? '<span class="q">?</span>' : ''}<span class="pct">${pct(top[1], cell.n)}%</span><span class="of">${num(cell.n)}</span></div>`;
@@ -126,7 +134,7 @@
     const counts = L === 4;
     const lede = counts
       ? 'Counts only: no regular reflex is set for 4-mora classes. Each cell shows the most common pattern and its share; hover for the others, click for the words.'
-      : 'Each cell shows the regular reflex of the class and the share of its words that have it. The lighter part of the bar is the words whose shape does not allow the regular reflex and that have the pattern expected instead (see <a href="#view=shape">Shape of the word</a>); words with variants are not counted as regular. A dashed frame marks a class whose regular reflex is not known yet. Myōgi-shō shows its most common reading. Hover for all patterns, click for the words.';
+      : 'Each cell shows the regular reflex of the class and the share of its words that have it. The lighter part of the bar is the words that have the pattern a rule expects instead of the regular reflex (see <a href="#view=shape">Shape and older forms</a>); words with variants are not counted as regular. <i>by def.</i> marks a class that is defined by the reflex shown, so that its share is partly true by construction. A dashed frame marks a class whose regular reflex is not known yet. Myōgi-shō shows its most common reading. Hover for all patterns, click for the words.';
     $('#clsMain').innerHTML = `<div class="cl-in">
       <h2 class="pg">${L}-mora classes <span class="n">${num(total)} words · ${ks.length} classes</span></h2>
       <p class="muted lede">${lede}</p>
@@ -151,10 +159,10 @@
     const cell = k.cells[l], rs = new Set(cell.reg || []), max = cell.pats[0]?.[1] || 1;
     const rows = cell.pats.slice(0, 7), cp = cell.cp || {};
     const rest = cell.pats.slice(7).reduce((n, x) => n + x[1], 0);
-    const notes = [cell.s && cell.s[1] ? `<a href="#view=shape">${cell.s[1]} regular for the shape of the word</a>` : '', cell.s && cell.s[2] ? `${cell.s[2]} with variants, one of them regular` : '',
-      cell.odd ? `${cell.odd} of another length left out` : ''].filter(Boolean);
+    const notes = [cell.s && cell.s[1] ? `<a href="#view=shape">${cell.s[1]} regular by a rule</a>` : '', cell.s && cell.s[2] ? `${cell.s[2]} with variants, one of them regular` : '',
+      cell.odd ? `${cell.odd} of another length left out` : '', esc(srcNote(cell)), cell.bydef ? esc(cell.bydef) : ''].filter(Boolean);
     return `<div class="dist${cell.unk ? ' unk' : ''}"><h4><a href="#c=${esc(k.c)}&l=${l}"${st.l === l ? ' class="on"' : ''}>${esc(lect(l).name)}</a><span class="jp">${esc(lect(l).jp)}</span> <span class="n">${num(cell.n)}</span></h4>
-      ${cell.n ? rows.map(([p, c]) => `<div class="dr${rs.has(p) ? ' reg' : ''}"${cp[p] ? ` title="${cp[p]} of ${c}: regular for the shape of the word"` : ''}>${glyph(p)}<span class="b"><i style="width:${100 * (c - (cp[p] || 0)) / max}%"></i><i class="cond" style="width:${100 * (cp[p] || 0) / max}%"></i></span><span class="k">${c}</span><span class="p">${pct(c, cell.n)}%</span></div>`).join('')
+      ${cell.n ? rows.map(([p, c]) => `<div class="dr${rs.has(p) ? ' reg' : ''}"${cp[p] ? ` title="${cp[p]} of ${c}: regular by a rule"` : ''}>${glyph(p)}<span class="b"><i style="width:${100 * (c - (cp[p] || 0)) / max}%"></i><i class="cond" style="width:${100 * (cp[p] || 0) / max}%"></i></span><span class="k">${c}</span><span class="p">${pct(c, cell.n)}%</span></div>`).join('')
         + (rest ? `<div class="tail">${cell.pats.length - 7} more patterns, ${rest} words</div>` : '') : '<div class="tail">no data</div>'}
       ${notes.length ? `<div class="tail">${notes.join(' · ')}</div>` : ''}</div>`;
   }
@@ -169,7 +177,7 @@
         <span style="margin-left:auto;display:flex;gap:6px">${nav(same[i - 1], '‹')}<a class="btn sm" href="#len=${L}">${L}-mora grid</a>${nav(same[i + 1], '›')}</span></div>
       <div class="dists">${IDX.lects.map(x => distHTML(k, x.k)).join('')}</div>
       <div class="wbar"><label>Sort by <select id="wSort"><option value="">kana</option>${MARKED.map(l => `<option value="${l}"${st.l === l ? ' selected' : ''}>${esc(lect(l).name)}: regular first</option>`).join('')}</select></label>
-        <label>Show <select id="wOnly">${[['', 'all words'], ['irr', 'not regular there'], ['cond', 'regular for the shape of the word'], ['var', 'variants, one of them regular'], ['odd', 'another length than the class']]
+        <label>Show <select id="wOnly">${[['', 'all words'], ['irr', 'not regular there'], ['cond', 'regular by a rule'], ['var', 'variants, one of them regular'], ['odd', 'another length than the class']]
           .map(([v, t]) => `<option value="${v}"${st.only === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>
       <div id="wOut"></div></div>`;
     const draw = () => {
@@ -192,6 +200,11 @@
     const s = wstate(w, l), raw = w[l];
     const cls = ['wr', ['irr', 'cond', 'var', 'odd'].includes(s) ? s : '', mu(raw) ? 'mu' : ''].filter(Boolean).join(' ');
     const t = `${lect(l).name}: ${raw || '—'}${why(w, l)}${mu(raw) ? ' (underlined by Martin: irregular)' : ''}`;
+    if (l === 'Kt' && w.Kt_src) {      // the two sources apart: pattern, source letter, and whether that source is regular
+      const ps = w.Kt_src.split(' ').map(x => x.split(':'));
+      const tt = `${t} · ${ps.map(([k, p, st]) => `${IDX.sources[k]}: ${p} (${STATE[st] || st})`).join(' · ')}`;
+      return `<td class="${cls} bysrc" title="${esc(tt)}">${ps.map(([k, p, st]) => `<span class="sp ${st}">${glyph(p, tt)}<sup>${k}</sup></span>`).join('')}</td>`;
+    }
     return `<td class="${cls}">${w[l + '_n'] ? glyph(w[l + '_n'], t) : raw && raw !== 'x' ? `<span class="pg-t" title="${esc(t)}">${esc(raw)}</span>` : ''}</td>`;
   }
   function wordTable(rows, o = {}) {
@@ -209,7 +222,7 @@
         ${o.parts && p ? pc(p[0], p[1], p[2], 0) + pc(p[3], p[4], p[5], p[6]) : o.parts ? '<td></td><td></td>' : ''}
         ${IDX.lects.map(x => rx(w, x.k)).join('')}</tr>`;
     }).join('');
-    return `<p class="muted wcap">${num(rows.length)} word${rows.length === 1 ? '' : 's'}${rows.length > MAX ? `; the first ${MAX} shown` : ''}. <span class="chip irr"></span> not the regular reflex of its class · <span class="chip cond"></span> regular for the shape of the word · <span class="chip var"></span> variants, one of them regular · <span class="chip odd"></span> another length than the class · underlined: underlined by Martin.</p>
+    return `<p class="muted wcap">${num(rows.length)} word${rows.length === 1 ? '' : 's'}${rows.length > MAX ? `; the first ${MAX} shown` : ''}. <span class="chip irr"></span> not the regular reflex of its class · <span class="chip cond"></span> regular by a rule · <span class="chip var"></span> variants, one of them regular · <span class="chip odd"></span> another length than the class · underlined: underlined by Martin · <sup>U</sup> <sup>H</sup> Kyōto according to Umegaki, Hirayama.</p>
       <div class="wscroll"><table class="wt"><thead><tr><th>#</th><th>Kanji</th><th>Kana</th><th>Martin</th><th>Gloss</th>${o.cls ? '<th>Class</th>' : ''}${parts}${IDX.lects.map(x => `<th>${esc(x.name)}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
 
@@ -221,6 +234,11 @@
     const PLAIN = [['reg', 'regular'], ['cond', ''], ['var', 'variants, one of them regular'], ['irr', 'not regular']].filter(x => x[1] !== '');
     const plain = a => a && [a[0], a[2], a[3], 0, a[4]];
     const rules = IDX.shape.map(r => {
+      if (r.plain) {
+        const ids = new Set(r.ids), ws = W.filter(w => w.tab === 'f' && ids.has(w.id) && w._why[r.lect] === r.id);
+        return `<section class="rule" id="r-${r.id}"><h3 class="sec">${esc(lect(r.lect).name)}: ${esc(r.title)} <span class="n">${ws.length} words</span></h3>
+          <p class="lede">${esc(r.text)}</p><p class="muted src">${esc(r.src)}</p>${wordTable(ws, { cls: true })}</section>`;
+      }
       const hasCtrl = r.rows.some(x => x.ctrl);
       const tot = r.rows.reduce((t, x) => t.map((v, i) => v + x.env[i]), [0, 0, 0, 0, 0]);
       const row = x => {
@@ -242,15 +260,15 @@
         ${wordTable(ws, { cls: true })}</section>`;
     }).join('');
     const sc = IDX.screen;
-    const cellS = a => `<td class="n">${a[0]}</td><td class="n${a[3] !== a[1] ? ' was' : ''}"${a[3] !== a[1] ? ` title="${a[3]} before the two rules above"` : ''}>${a[1]}</td><td class="n ex">${a[2].toFixed(1)}</td>`;
+    const cellS = a => `<td class="n">${a[0]}</td><td class="n${a[3] !== a[1] ? ' was' : ''}"${a[3] !== a[1] ? ` title="${a[3]} before the rules above"` : ''}>${a[1]}</td><td class="n ex">${a[2].toFixed(1)}</td>`;
     const odd = W.filter(w => w.tab === 'f' && IDX.lects.some(x => wstate(w, x.k) === 'odd'));
     odd.sort((a, b) => a.class.localeCompare(b.class, 'en', { numeric: true }) || a.kana.localeCompare(b.kana, 'ja'));
     $('#clsMain').innerHTML = `<div class="cl-in">
-      <h2 class="pg">Shape of the word</h2>
-      <p class="muted lede">A class is defined by the old shape of its words (kafi, two syllables); the reflex is the accent of the word as it is now (kai, one long syllable). Where the present shape does not allow the regular reflex, the word is not an exception. Two such cases are set apart in Tōkyō; they are counted as regular for the shape of the word in the class grids. No case was found in Kyōto, where the second half of a long syllable still carries the accent, or in Kagoshima, where A and B belong to the word as a whole.</p>
+      <h2 class="pg">Shape and older forms</h2>
+      <p class="muted lede">A class is defined by the old shape of its words (kafi, two syllables); the reflex is the accent of the word as it is now (kai, one long syllable). Where the present shape does not allow the regular reflex, the word is not an exception. Two such cases are set apart in Tōkyō. No shape effect was found in Kyōto, where the second half of a long syllable still carries the accent, or in Kagoshima, where A and B belong to the word as a whole; in Kyōto the older form of a regular reflex is set apart instead. All three count as regular by a rule in the class grids.</p>
       ${rules}
       <section class="rule"><h3 class="sec">Other shapes checked</h3>
-        <p class="lede">For each shape, the words that are not regular (variants included) against the number expected if the shape made no difference: the share of the other words of the same classes. A count well above the expected one would point to a shape effect that is not accounted for; a bold count was higher before the two rules above (hover for the earlier figure).</p>
+        <p class="lede">For each shape, the words that are not regular (variants included) against the number expected if the shape made no difference: the share of the other words of the same classes. A count well above the expected one would point to a shape effect that is not accounted for; a bold count was higher before the rules above (hover for the earlier figure).</p>
         <table class="sb sh scr"><thead><tr><th rowspan="2">Shape</th>${MARKED.map(l => `<th colspan="3" class="lg">${esc(lect(l).name)}</th>`).join('')}</tr>
           <tr>${MARKED.map(() => '<th class="n">words</th><th class="n">not regular</th><th class="n">expected</th>').join('')}</tr></thead>
           <tbody>${sc.map(e => `<tr><td>${esc(e.t)}</td>${MARKED.map(l => cellS(e.l[l])).join('')}</tr>`).join('')}</tbody></table></section>

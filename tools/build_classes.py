@@ -230,7 +230,18 @@ RULES = [
               'HL-L, hitotu (3.7b) is LHL-L, not HLL-L. The shift is not obligatory, so both patterns count as expected.',
          src='De Boer 2010, 0.6.1.5 (p. 28); Martin 1952: 14.'),
 ]
+def rule_hhl(ms, p): return ['HHL'] if p == 'HLL' else []
+RULES.append(dict(id='hhl', lect='Kt', fn=rule_hhl, plain=True, title='Older HHL for HLL',
+     text='After the 17th century Kyōto moved the accent of three-mora words with a high beginning from the second mora to '
+          'the first: HHL became HLL, and 3.3, 3.4 and 3.5 fell together. HHL is the older form of the regular HLL, still '
+          'given for some words, often by one of the two sources only. This rule does not depend on the shape of the word.',
+     src='De Boer 2010, 1.3 (pp. 41-42) and 4.5 (pp. 118-119); Bumō-ki (1687) has the older stage.'))
 RULE = {r['id']: r for r in RULES}
+
+# Classes that are defined by the reflex they are scored on: the share of regular words is partly true by construction.
+BYDEF = {'Tk': {c: 'The a / b subclasses are set up from the Tōkyō reflex itself (unaccented or accented), so this share is partly true by construction (de Boer 2010, 1.3.3 and 8.1).'
+                for c in ('3.5a', '3.5b', '3.7a', '3.7b')},
+         'Kt': {'2.5': 'Most words are put in 2.5 because of their Kyōto reflex, so this share is partly true by construction (de Boer 2010, 1.3.2).'}}
 
 def plen(p, l):
     """Morae of a pattern; None for Kagoshima A / B."""
@@ -238,10 +249,10 @@ def plen(p, l):
     if l == 'Kt' and p == 'HL-HL': return 4
     return len(p.split('-')[0])
 def singles(reg): return [p for p in reg if ' / ' not in p]
-def judge(w, l):
-    """-> (state, rule id). States: reg, cond (the regular reflex as the shape of the word allows it), var (variants,
+def judge(w, l, v=None):
+    """-> (state, rule id). v: judge this pattern instead of the cell (one source of a Kyōto cell). States: reg, cond (the regular reflex as the shape of the word allows it), var (variants,
     one of them regular or cond), irr, unk (no regular reflex set), odd (the reflex has another length than the class)."""
-    v, c = w['n'][l], w['cls']
+    v, c = v or w['n'][l], w['cls']
     if not v or not c: return ('', '')
     L = ckey(c)[0]
     vs = v.split(' / ')
@@ -262,10 +273,23 @@ def judge(w, l):
     if hit: return ('var', cond[hit[0]])
     if any(p in r1 for p in vs): return ('var', '')
     return ('irr', '')
+# Kyōto cells where the two sources are given apart: [U] Umegaki (NKD), [H] Hirayama 1960
+SRCN = {'U': 'Umegaki', 'H': 'Hirayama'}
+def kt_sources(raw):
+    """'_HHH_[H]\\/HLL[U]' -> {'H': 'HHH', 'U': 'HLL'}; None unless every variant has one of the two tags and both occur."""
+    out = {}
+    for part in re.split(r'\\/', raw):
+        m = re.findall(r'\[(U|H)\]', part)
+        v = norm_reflex(part, 'Kt')
+        if len(m) != 1 or not v or ' / ' in v or m[0] in out: return None
+        out[m[0]] = v
+    return out if len(out) == 2 else None
 for w in words:
     w['ms'] = morae(g(w['r'], COL['kana']))
     w['st'] = {}; w['why'] = {}
     for l in LECTS: w['st'][l], w['why'][l] = judge(w, l)
+    w['src'] = kt_sources(g(w['r'], COL['Kt'])) if w['cls'] else None
+    if w['src']: w['srcst'] = {k: judge(w, 'Kt', v)[0] for k, v in w['src'].items()}
 
 # ---------- class grid ----------
 by = collections.defaultdict(lambda: {l: collections.Counter() for l in LECTS})
@@ -296,6 +320,16 @@ for c in sorted(ncls, key=ckey):
                 if condp[c][l]: cell['cp'] = dict(condp[c][l])
             elif mk and mk['unk']: cell['unk'] = True
         if tally[c][l]['odd']: cell['odd'] = tally[c][l]['odd']
+        if l == 'Kt' and cell.get('reg'):
+            # by source: a cell without tags counts for both; d = [cells where they differ, U regular only, H regular only]
+            ok = lambda s: s in ('reg', 'cond')
+            ws_ = [w for w in words if w['cls'] == c and w['st'][l] not in ('', 'odd')]
+            both = [w for w in ws_ if w.get('src') and w['src']['U'] != w['src']['H']]
+            if both:
+                cell['src'] = {k: sum(ok(w['srcst'][k]) if w in both else ok(w['st'][l]) for w in ws_) for k in 'UH'}
+                cell['src']['d'] = [len(both), sum(ok(w['srcst']['U']) and not ok(w['srcst']['H']) for w in both),
+                                    sum(ok(w['srcst']['H']) and not ok(w['srcst']['U']) for w in both)]
+        if c in BYDEF.get(l, {}) and cell.get('reg'): cell['bydef'] = BYDEF[l][c]
         cells[l] = cell
     classes.append({'c': c, 'len': ckey(c)[0], 'n': ncls[c], 'cells': cells})
 
@@ -320,6 +354,10 @@ def share(cnt): n = sum(cnt.values()); return [cnt['reg'], cnt['cond'], cnt['var
 shape = []
 for r in RULES:
     l = r['lect']; rows = []; ids = []
+    if r.get('plain'):
+        ids = [g(w['r'], COL['id']) for w in words if w['tab'] == 'f' and w['why'][l] == r['id']]
+        shape.append({'id': r['id'], 'lect': l, 'title': r['title'], 'text': r['text'], 'src': r['src'], 'rows': [], 'ids': ids, 'plain': 1})
+        continue
     for k in classes:
         c = k['c']; reg = k['cells'][l].get('reg')
         if not reg: continue
@@ -408,16 +446,17 @@ index = {'built': datetime.date.today().isoformat(),
          'lects': [{'k': 'Mg', 'name': 'Myōgi-shō', 'jp': '名義抄'}, {'k': 'Tk', 'name': 'Tōkyō', 'jp': '東京'},
                    {'k': 'Kt', 'name': 'Kyōto', 'jp': '京都'}, {'k': 'Kg', 'name': 'Kagoshima', 'jp': '鹿児島'}],
          'counts': {'filtered': len(F), 'compounds': len(C), 'classified': sum(ncls.values()), 'left': excl},
-         'classes': classes, 'merge': merge, 'shape': shape, 'screen': screen, 'cmp': cmp}
+         'classes': classes, 'merge': merge, 'shape': shape, 'screen': screen, 'sources': SRCN, 'cmp': cmp}
 WCOLS = ['id', 'kanji', 'kana', 'martin', 'gloss', 'class_raw', 'class', 'tab', 'Mg', 'Tk', 'Kt', 'Kg',
-         'Mg_n', 'Tk_n', 'Kt_n', 'Kg_n', 'parts', 'Mg_s', 'Tk_s', 'Kt_s', 'Kg_s', 'why']
+         'Mg_n', 'Tk_n', 'Kt_n', 'Kg_n', 'parts', 'Mg_s', 'Tk_s', 'Kt_s', 'Kg_s', 'why', 'Kt_src']
 W = []
 for w in words:
     r = w['r']
     W.append([g(r, COL['id']), g(r, COL['kanji']), g(r, COL['kana']), g(r, COL['w']), g(r, COL['gloss']),
               g(r, COL['cls']), w['cls'] or '', w['tab']] + [g(r, COL[l]) for l in LECTS]
              + [w['n'][l] or '' for l in LECTS] + [w.get('parts', 0)] + [w['st'][l] for l in LECTS]
-             + [' '.join(f'{l}:{w["why"][l]}' for l in LECTS if w['why'][l])])
+             + [' '.join(f'{l}:{w["why"][l]}' for l in LECTS if w['why'][l]),
+                ' '.join(f'{k}:{w["src"][k]}:{w["srcst"][k]}' for k in 'UH') if w.get('src') else ''])
 os.makedirs(a.out, exist_ok=True)
 json.dump(index, open(os.path.join(a.out, 'index.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'cols': WCOLS, 'w': W}, open(os.path.join(a.out, 'words.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
