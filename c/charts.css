@@ -1,0 +1,29 @@
+/* Random charts (c/charts.html): the tabs of the sheet "Charts" as tables. */
+.ch-list { display: flex; flex-direction: column; gap: 1px; margin: 0 0 10px; }
+.ch-list a { display: block; padding: 4px 8px; border-radius: var(--r); color: var(--ink-2); font-size: var(--fs-s);
+  border-left: 2px solid transparent; }
+.ch-list a:hover { color: var(--ink); text-decoration: none; background: var(--fill); }
+.ch-list a[aria-current] { color: var(--ink); font-weight: 600; border-left-color: var(--accent); background: var(--fill); }
+
+.ch-main h2 { font: 600 var(--fs-l)/1.25 var(--serif); margin: 0 0 12px; }
+.ch-empty { color: var(--ink-2); max-width: 46em; }
+.ch-wrap { overflow: auto; max-width: 100%; }
+@media (min-width: 901px) { .ch-wrap { max-height: calc(100vh - 150px); } }
+
+table.ch { border-collapse: separate; border-spacing: 0; font-size: var(--fs-s); line-height: 1.35;
+  border-top: 1px solid var(--hair); border-left: 1px solid var(--hair); }
+table.ch td { border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); padding: 3px 7px;
+  vertical-align: bottom; white-space: nowrap; background: var(--paper); min-width: 1.6em; height: 1.9em; }
+table.ch td.w { white-space: pre-wrap; overflow-wrap: anywhere; }
+table.ch td.nl { white-space: pre; }
+table.ch td.w.nl { white-space: pre-wrap; }
+table.ch td.hc { text-align: center; } table.ch td.hr { text-align: right; } table.ch td.hl { text-align: left; }
+table.ch td.vc { vertical-align: middle; } table.ch td.vt { vertical-align: top; }
+table.ch td.rot { writing-mode: vertical-rl; white-space: nowrap; }
+/* a filled cell keeps the sheet's colour, and dark ink on it unless the sheet says otherwise */
+table.ch td.bg { color: #1d1c1a; }
+table.ch td.bg.dk { color: #f2efe6; }
+table.ch td a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); }
+table.ch tr.fz td { position: sticky; z-index: 2; }
+table.ch td.fzc { position: sticky; z-index: 1; }
+table.ch tr.fz td.fzc { z-index: 3; }

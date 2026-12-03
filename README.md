@@ -170,3 +170,7 @@ Ryukyuan languages; its own slip (海文) leads back.
 ## Side C (`c/`)
 
 Work in progress, kept out of search engines (`noindex`, `robots.txt`); not documented here.
+
+`c/charts.html` (Random charts) shows `c/data/charts.json`, which `.github/workflows/charts-sync.yml` rewrites every hour
+from a Google Sheet with `c/tools/charts_sync.py` (the sheet must be shared “anyone with the link”; run the workflow by
+hand from the Actions tab to sync at once).

@@ -1,0 +1,39 @@
+# Random charts (c/charts.html): copy the Google Sheet "Charts" into c/data/charts.json.
+# Runs every hour and on demand (Actions > Sync random charts > Run workflow); commits only when the sheet changed.
+# The sheet must be shared "Anyone with the link: Viewer".
+name: Sync random charts
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: charts-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet openpyxl==3.1.5
+      - run: python3 c/tools/charts_sync.py
+      - name: Commit if the sheet changed
+        run: |
+          if git diff --quiet -- c/data/charts.json; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add c/data/charts.json
+          git commit -m "Random charts: sync from the sheet"
+          git pull --rebase --quiet
+          git push
