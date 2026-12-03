@@ -102,7 +102,7 @@
 > bisirele jaka
   bisirele | jaka
 > genehe bihe
-  {v:PERF gene-he[PFV]<genembi> bi-he[PFV]<bimbi>}
+  {v:PLUP gene-he[PFV]<genembi> bi-he[PFV]<bimbi>}
 > genehe bici sain bihe
   {v:SUB gene-he[PFV]<genembi> bici[if]} | sain | {v1 bi-he[PFV]<bimbi>}
 > aga agame ilihabi
@@ -409,3 +409,87 @@
   {v1 gene[IMP]<genembi>}
 > jefu
   {v1 jefu[IMP]<jembi>}
+
+# Compound tenses with bihe (Gorelova IV.5.8.1, p. 292; Roth Li pp. 358–9)
+> genehebihe
+  {v1 gene-hebihe[PLUP]<genembi>}
+> arahabihe
+  {v1 ara-habihe[PLUP]<arambi>}
+> wajihabihe
+  {v1 waji-habihe[PLUP]<wajimbi>}
+> genehe bihe
+  {v:PLUP gene-he[PFV]<genembi> bi-he[PFV]<bimbi>}
+> arahabi bihe
+  {v:PLUP ara-habi[PST]<arambi> bi-he[PFV]<bimbi>}
+> arambihebi
+  {v1 ara-mbihebi[IMPF.PST]<arambi>}
+> arambihe
+  {v1 ara-mbihe[IMPF.PST]<arambi>}
+> araha bihebi
+  {v:PLUP ara-ha[PFV]<arambi> bi-hebi[PST]<bimbi>}
+> arahakū bihe
+  {v:NEGPST ara-hakū[NEG.PFV]<arambi> bi-he[PFV]<bimbi>}
+> ararakū bihe
+  {v:NEGPST ara-rakū[NEG.IPFV]<arambi> bi-he[PFV]<bimbi>}
+> arame bihe
+  {v:PSTPROG ara-me[IPFV.CVB]<arambi> bi-he[PFV]<bimbi>}
+> arame bihebi
+  {v:PSTPROG ara-me[IPFV.CVB]<arambi> bi-hebi[PST]<bimbi>}
+> arafi bihe
+  {v:RES ara-fi[PFV.CVB]<arambi> bi-he[PFV]<bimbi>}
+> arahai bihe
+  {v:CONT ara-hai[DUR.CVB]<arambi> bi-he[PFV]<bimbi>}
+> araha bici
+  {v:SUB ara-ha[PFV]<arambi> bici[if]}
+> araha bihe bici
+  {v:PLUP+SUB ara-ha[PFV]<arambi> bi-he[PFV]<bimbi> bici[if]}
+> genehebiheo
+  {v1 gene-hebihe[PLUP]-o[Q]<genembi>}
+> genehe biheo
+  {v:PLUP gene-he[PFV]<genembi> bi-he[PFV]-o[Q]<bimbi>}
+> arahabihebi
+  {v1 ara-habihebi[PLUP]<arambi>}
+> bihebihe
+  {v1 bi-hebihe[PLUP]<bimbi>}
+> tehebihe
+  {v1 te-hebihe[PLUP]<tembi>}
+> wesimbuhebihe
+  {v1 wesimbu-hebihe[PLUP]<wesimbumbi>}
+> unggihebihe
+  {v1 unggi-hebihe[PLUP]<unggimbi>}
+> tucikebihe
+  {v1 tuci-kebihe[PLUP]<tucimbi>}
+> jekebihe
+  {v1 je-kebihe[PLUP]<jembi>}
+> sangkabihe
+  {v1 sa-ngkabihe[PLUP]<sambi>}
+> ombihe
+  {v1 o-mbihe[IMPF.PST]<ombi>}
+> sembihe
+  {v1 se-mbihe[IMPF.PST]<sembi>}
+> bihebi
+  {v1 bi-hebi[PST]<bimbi>}
+> genembihebi
+  {v1 gene-mbihebi[IMPF.PST]<genembi>}
+> isinjihabihe
+  {v1 isinji-habihe[PLUP]<isinjimbi>}
+> si genehe bihe
+  si[2SG] | {v:PLUP gene-he[PFV]<genembi> bi-he[PFV]<bimbi>}
+> tere fonde bi boode bihe
+  {phr tere[that] fon-de[DAT]} | bi[1SG] | boo-de[DAT] | {v1 bi-he[PFV]<bimbi>}
+> henduhebihe
+  {v1 hendu-hebihe[PLUP]<hendumbi>}
+> kamcibuhabihekai
+  {v1 kamcibu-habihe[PLUP]-kai[EMPH]<kamcibumbi>}
+> alaha bihe kai
+  {v:PLUP ala-ha[PFV]<alambi> bi-he[PFV]<bimbi> kai[EMPH]}
+> jongko bihe
+  {v:PLUP jo-ngko[PFV]<jombi> bi-he[PFV]<bimbi>}
+> bi genere unde bihe
+  bi[1SG] | {v:NEG+NEGPST gene-re[IPFV]<genembi> unde[not.yet] bi-he[PFV]<bimbi>}
+> tere niyalma boode akū bihe
+  tere[that] | niyalma | boo-de[DAT] | akū[NEG.EXIST] | {v1 bi-he[PFV]<bimbi>}
+> dulembikai
+  {v1 dule-mbi[IMPF]-kai[EMPH]<dulembi>}
+> genehe akū bihe
+  {v:NEG+NEGPST gene-he[PFV]<genembi> akū[NEG.EXIST] bi-he[PFV]<bimbi>}
