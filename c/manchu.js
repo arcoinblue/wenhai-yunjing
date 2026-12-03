@@ -13,6 +13,7 @@
   const CAT = { CASE: 'case marker', PTL: 'particle', NEG: 'negative', Q: 'interrogative particle', EXCL: 'exclamatory particle',
     POST: 'postposition', CNJ: 'conjunction', PRON: 'pronoun', ADV: 'adverb', IDEO: 'ideophone', V: 'verb', N: 'noun / nominal', UNK: 'not found' };
   const GOV = { GEN: 'takes the genitive i before it', ABL: 'takes the ablative ci before it', DAT: 'takes the dative de before it', ACC: 'takes the accusative be before it' };
+  const refOf = r => !r ? '' : /^Roth Li/.test(r) ? r : 'Gorelova ' + r;
   let ROWS = null, KEYS = null, P = null, picks = {}, sel = null;
 
   // ---------------------------------------------------------------- settings ----------
@@ -267,12 +268,12 @@
           if (a.gram && !['V', 'N'].includes(a.pos)) { what = lab(a.gram.g); d = a.gram.d; ref = a.gram.ref; }
           else { what = esc(M.gloss(a.variant || a.lemma, ST.lang) || ''); d = a.pos === 'V' ? 'stem of ' + a.lemma : (a.pos === 'N' ? (a.lemma !== m.f ? a.lemma : '') : ''); if (m.lab) { what += '.' + lab(m.lab); d = (m.d || (a.via === 'dict' ? 'form given as a headword in the dictionary' : '')) + (d ? '; ' + d : ''); ref = m.ref || ''; } }
         } else what = lab(m.lab || '');
-        return `<tr><td class="f">${esc(m.f)}</td><td class="l">${what}</td><td>${esc(d)}</td><td class="ref">${esc(ref ? 'Gorelova ' + ref : '')}</td></tr>`;
+        return `<tr><td class="f">${esc(m.f)}</td><td class="l">${what}</td><td>${esc(d)}</td><td class="ref">${esc(refOf(ref))}</td></tr>`;
       }).join('');
       h += `<table class="dtab"><tr><th>part</th><th>gloss</th><th>what it does</th><th>where</th></tr>${rows}</table>`;
       if (a.gram && a.gram.gov) h += `<p><span class="gov">${esc(GOV[a.gram.gov] || a.gram.gov)}</span></p>`;
       if (u && u.kind === 'v') h += consHtml(u);
-      if (t.proh != null) h += `<p class="dnote">Read as an imperfect participle because of <i>ume</i> before it: ${esc(M.CONS.PROH[1])} (Gorelova ${esc(M.CONS.PROH[2])}).</p>`;
+      if (t.proh != null) h += `<p class="dnote">Read as an imperfect participle because of <i>ume</i> before it: ${esc(M.CONS.PROH[1])} (${esc(refOf(M.CONS.PROH[2]))}).</p>`;
       // other readings
       if (t.an.length > 1) {
         h += '<h3>Readings<span class="sub">click one to use it</span></h3><div class="alts">' + t.an.map((x, k) =>
@@ -302,7 +303,7 @@
   function consHtml(u) {
     return (u.why || '').split('+').filter(Boolean).map(w => {
       const c = M.CONS[w]; if (!c) return '';
-      return `<p class="dnote"><b>${esc(c[0])}</b>: ${esc(c[1])} <span class="ref">(Gorelova ${esc(c[2])})</span></p>`;
+      return `<p class="dnote"><b>${esc(c[0])}</b>: ${esc(c[1])} <span class="ref">(${esc(refOf(c[2]))})</span></p>`;
     }).join('');
   }
   async function showDict(list, mySel) {

@@ -1,0 +1,411 @@
+# Short constructions (Gorelova)
+> bi sinde emu baita be fonjiki sembi
+  bi[1SG] | sinde[2SG.DAT] | emu | baita be[ACC] | {v:DES fonji-ki[OPT]<fonjimbi> sembi<sembi>}
+> si aibici jihe
+  si[2SG] | aibici[from.where] | {v1 ji-he[PFV]<jimbi>}
+> ere bithe be hūlaci ojorakū
+  ere[this] | bithe be[ACC] | {v:MOD hūla-ci[COND]<hūlambi> ojo-rakū[NEG.IPFV]<ombi>}
+> tere niyalma morin yalufi genehe
+  tere[that] | niyalma | {phr morin yalu-fi[PFV.CVB]<yalumbi>} | {v1 gene-he[PFV]<genembi>}
+> han i hese be dahame icihiyaha
+  han i[GEN] | hese be[ACC] | dahame[since] | {v1 icihiya-ha[PFV]<icihiyambi>}
+> amban be gingguleme wesimbuhe
+  amban | be[1PL.EXCL] | {phr ginggule-me[IPFV.CVB]<ginggulembi> wesimbu-he[PFV]<wesimbumbi>}
+> erei jalin gingguleme donjibume wesimbuhe hese be baimbi
+  {phr erei[this.GEN] jalin[for]} | {v1 ginggule-me[IPFV.CVB]<ginggulembi>} | {phr donjibu-me[IPFV.CVB]<donjibumbi> wesimbu-he[PFV]<wesimbumbi>} | hese be[ACC] | {v1 baimbi<baimbi>}
+> saha
+  {v1 sa-ha[PFV]<sambi>}
+> hese wasimbuhangge
+  {phr hese wasimbu-ha[PFV]-ngge[NR]<wasimbumbi>}
+> ainu jiderakū
+  ainu[why] | {v1 jide-rakū[NEG.IPFV]<jimbi>}
+> si genembio
+  si[2SG] | {v1 gene-mbi[IMPF]-o[Q]<genembi>}
+> ere ai jaka
+  ere[this] | {phr ai[what] jaka}
+> bi sarkū
+  bi[1SG] | {v1 sa-rkū[NEG.IPFV]<sambi>}
+> isinjiha manggi uthai genehe
+  {v1 isinji-ha[PFV]<isinjimbi>} | manggi[after] | uthai[then] | {v1 gene-he[PFV]<genembi>}
+> isinjire jakade
+  {v1 isinji-re[IPFV]<isinjimbi>} | jakade[when]
+> tuttu ofi
+  {phr tuttu[so] ofi[because]}
+> bithe arara de amuran
+  {phr bithe ara-ra[IPFV]<arambi> de[DAT]} | amuran
+> hūlame wajiha
+  {v:AUX hūla-me[IPFV.CVB]<hūlambi> waji-ha[PFV]<wajimbi>}
+> geneki seme gūnimbi
+  {phr gene-ki[OPT]<genembi> se-me[IPFV.CVB]<sembi>} | {v1 gūnimbi<gūnimbi>}
+> bederenjihe
+  {v1 bedere-nji[VEN]-he[PFV]<bederembi>}
+> gaijarakū
+  {v1 gaija-rakū[NEG.IPFV]<gaimbi>}
+> yabuhakū
+  {v1 yabu-hakū[NEG.PFV]<yabumbi>}
+> ilaci inenggi
+  ilaci | inenggi
+> niyalma tome emte bumbi
+  {phr niyalma tome[every]} | emte | {v1 bumbi<bumbi>}
+> juwenggeri genehe
+  juwenggeri | {v1 gene-he[PFV]<genembi>}
+> bithesi
+  bithesi
+> ambasa hafasa
+  ambasa[PL] | hafasa[PL]
+> ahūta deote
+  ahūta[PL] | deo-te[PL]
+> sain ningge
+  sain ningge[NR]
+> sini henduhe be bi donjiha
+  sini[2SG.GEN] | {v1 hendu-he[PFV]<hendumbi> be[ACC]} | bi[1SG] | {v1 donji-ha[PFV]<donjimbi>}
+> yabuha be tuwaci
+  {v1 yabu-ha[PFV]<yabumbi> be[ACC]} | {v1 tuwa-ci[COND]<tuwambi>}
+> gisun i songkoi obu
+  gisun i[GEN] | songkoi[according.to] | {v1 obu[IMP]<obumbi>}
+> jurgan de afabufi gisurebuki
+  jurgan de[DAT] | {v1 afabu-fi[PFV.CVB]<afabumbi>} | {v1 gisurebu-ki[OPT]<gisurebumbi>}
+> gisurehe songkoi obu
+  {phr gisure-he[PFV]<gisurembi> songkoi[according.to] obu[IMP]<obumbi>}
+> coohai jurgan
+  {phr cooha-i[GEN] jurgan}
+> dzungdu siyūn fu
+  dzungdu | {phr siyūn fu}
+> jiyanggiyūn
+  jiyanggiyūn
+> bi tuwaci
+  bi[1SG] | {v1 tuwa-ci[COND]<tuwambi>}
+> genere onggolo
+  {phr gene-re[IPFV]<genembi> onggolo[before]}
+> uttu ohode
+  {phr uttu[so] ohode[if/when]}
+> sain kai
+  sain kai[EMPH]
+> emu niyalma bihe
+  emu | niyalma | {v1 bi-he[PFV]<bimbi>}
+> emu inenggi
+  {phr emu inenggi}
+> ere gisun be ume onggoro
+  ere[this] | gisun be[ACC] | {v:PROH ume[PROH] onggo-ro[IPFV]<onggombi>}
+> alime gaiha
+  {phr ali-me[IPFV.CVB]<alimbi> gai-ha[PFV]<gaimbi>}
+> tere dade
+  {phr tere[that] dade[besides]}
+> hūdun gene
+  hūdun | {v1 gene[IMP]<genembi>}
+> amban be baicaci
+  amban | be[1PL.EXCL] | {v1 baica-ci[COND]<baicambi>}
+> amban meni gisurehengge
+  amban | meni[1PL.EXCL.GEN] | {v1 gisure-he[PFV]-ngge[NR]<gisurembi>}
+> donjihala niyalma
+  donjihala | niyalma
+> bisirele jaka
+  bisirele | jaka
+> genehe bihe
+  {v:PERF gene-he[PFV]<genembi> bi-he[PFV]<bimbi>}
+> genehe bici sain bihe
+  {v:SUB gene-he[PFV]<genembi> bici[if]} | sain | {v1 bi-he[PFV]<bimbi>}
+> aga agame ilihabi
+  {phr aga aga-me[IPFV.CVB]<agambi>} | {v1 ili-habi[PST]<ilimbi>}
+> tehei bi
+  {v:CONT te-hei[DUR.CVB]<tembi> bi[COP]}
+> jing bithe arame bi
+  jing | {v:PROG bithe ara-me[IPFV.CVB]<arambi> bi[COP]}
+> tere jihe aise
+  tere[that] | {v1 ji-he[PFV]<jimbi> aise[perhaps]}
+> tuheke ayoo
+  {v1 tuhe-ke[PFV]<tuhembi> ayoo[I.fear]}
+> si generakū semeo
+  si[2SG] | {v1 gene-rakū[NEG.IPFV]<genembi>} | seme[QUOT]-o[Q]
+> ere sain nikai
+  ere[this] | sain ni[Q]-kai[EMPH]
+> bi geneci antaka
+  bi[1SG] | {v1 gene-ci[COND]<genembi>} | antaka
+> hūwangdi hese wasimbuhangge jurgan gisurefi wesimbu sehe
+  hūwangdi | {phr hese wasimbu-ha[PFV]-ngge[NR]<wasimbumbi>} | jurgan | {phr gisure-fi[PFV.CVB]<gisurembi> wesimbu[IMP]<wesimbumbi>} | {v1 se-he[PFV]<sembi>}
+> hese saha sehe
+  hese | {v1 sa-ha[PFV]<sambi>} | {v1 se-he[PFV]<sembi>}
+> sehebe gingguleme dahafi
+  {v1 se-he[PFV]-be[ACC]<sembi>} | {v1 ginggule-me[IPFV.CVB]<ginggulembi>} | {v1 daha-fi[PFV.CVB]<dahambi>}
+> abkai wehiyehe i juwan ilaci aniya ilan biyai orin de
+  {phr abka-i[GEN] wehiye-he[PFV]<wehiyembi> i[GEN]} | juwan | ilaci | aniya | ilan | biya-i[GEN] | orin de[DAT]
+> elhe taifin i susai ningguci aniya
+  {phr elhe taifin i[GEN]} | susai | ningguci | aniya
+> ice ninggun de isinjiha
+  ice | ninggun de[DAT] | {v1 isinji-ha[PFV]<isinjimbi>}
+> juwan ci wesihun
+  juwan ci[ABL] | wesihun
+> tereci ebsi
+  {phr tereci[that.ABL] ebsi}
+> ilan niyalma be takūrafi unggihe
+  ilan | niyalma be[ACC] | {v1 takūra-fi[PFV.CVB]<takūrambi>} | {v1 unggi-he[PFV]<unggimbi>}
+> niyalma de wabuha
+  niyalma de[DAT] | {v1 wabu-ha[PFV]<wabumbi>}
+> bata de gidabuha
+  bata de[DAT] | {v1 gidabu-ha[PFV]<gidabumbi>}
+> wang halangga niyalma
+  wang | halangga | niyalma
+> hafan i jergi
+  hafan i[GEN] | jergi
+> morin ulha jergi jaka
+  {phr morin ulha} | jergi | jaka
+> yaya niyalma ocibe
+  {phr yaya[every] niyalma} | ocibe[although]
+> hono uttu bade
+  hono[still] | {phr uttu[so] ba-de[DAT]}
+> ai hendure
+  {phr ai[what] hendu-re[IPFV]<hendumbi>}
+> gisurere ba akū
+  {v1 gisure-re[IPFV]<gisurembi>} | ba akū[NEG.EXIST]
+> ainaha seme ojorakū
+  {phr aina-ha[PFV]<ainambi> seme[QUOT]} | {v1 ojo-rakū[NEG.IPFV]<ombi>}
+> urunakū genembi
+  urunakū | {v1 genembi<genembi>}
+> emgeri wajiha
+  emgeri wajiha[that.is.all]
+> aifini saha
+  aifini | {v1 sa-ha[PFV]<sambi>}
+> ishunde aisilambi
+  {phr ishun-de[DAT] aisilambi<aisilambi>}
+> gemu sain
+  gemu | sain
+> ama eme de hiyoošulambi
+  {phr ama eme de[DAT]} | {v1 hiyoošulambi<hiyoošulambi>}
+> juse sargan
+  juse[PL] | sargan
+> tacikūi juse
+  {phr tacikū-i[GEN] juse[PL]}
+> ilan tanggū susai sunja
+  ilan | tanggū | susai | sunja
+> juwe minggan yan menggun
+  juwe | minggan | yan | menggun
+> juwenofi genehe
+  juwenofi | {v1 gene-he[PFV]<genembi>}
+> emu tanggū ninju ba
+  emu | tanggū | ninju | ba
+> mederi dorgi
+  {phr mederi dorgi[inside]}
+> dergi hese
+  {phr dergi[above] hese}
+> bi inu genembi
+  bi[1SG] | inu[also] | {v1 genembi<genembi>}
+> tere inu
+  tere[that] inu[COP.AFF]
+> gisun gisureme bahanarakū
+  gisun | {phr gisure-me[IPFV.CVB]<gisurembi> bahana-rakū[NEG.IPFV]<bahanambi>}
+> bi sinci den
+  bi[1SG] | sinci[2SG.ABL] | den
+> ere tereci sain
+  ere[this] | tereci[that.ABL] | sain
+> alin ci wasifi bira be doome genehe
+  alin ci[ABL] | {v1 wasi-fi[PFV.CVB]<wasimbi>} | bira be[ACC] | {v1 doo-me[IPFV.CVB]<doombi>} | {v1 gene-he[PFV]<genembi>}
+> duka be neifi dosika
+  duka be[ACC] | {v1 nei-fi[PFV.CVB]<neimbi>} | {v1 dosi-ka[PFV]<dosimbi>}
+> minde bithe akū
+  minde[1SG.DAT] | bithe akū[NEG.EXIST]
+> sinde bio
+  sinde[2SG.DAT] bi[COP]-o[Q]
+> si ya ba i niyalma
+  si[2SG] | ya[which] | ba i[GEN] | niyalma
+> wesimburengge
+  {v1 wesimbu-re[IPFV]-ngge[NR]<wesimbumbi>}
+> dorolon i jurgan i aliha amban
+  dorolon i[GEN] | jurgan i[GEN] | {phr aliha amban}
+> gingguleme wesimburengge hese be baire jalin
+  {phr ginggule-me[IPFV.CVB]<ginggulembi> wesimbu-re[IPFV]-ngge[NR]<wesimbumbi>} | hese be[ACC] | {v1 bai-re[IPFV]<baimbi>} | jalin[for]
+> baita akū
+  baita akū[NEG.EXIST]
+> erebe wesimbuhe
+  erebe[this.ACC] | {v1 wesimbu-he[PFV]<wesimbumbi>}
+
+# Grammatical points (Roth Li pp. 348–69)
+> arame ilihabi
+  {v1 ara-me[IPFV.CVB]<arambi>} | {v1 ili-habi[PST]<ilimbi>}
+> baita be ejefi bi
+  baita be[ACC] | {v:RES eje-fi[PFV.CVB]<ejembi> bi[COP]}
+> kemuni erehei bi
+  kemuni[still] | {v:CONT ere-hei[DUR.CVB]<erembi> bi[COP]}
+> bi yaburelame tuwambi
+  bi[1SG] | {phr yaburela-me[IPFV.CVB]<yaburelambi> tuwambi<tuwambi>}
+> si ubade tembini
+  si[2SG] | uba-de[DAT] | {v1 te-mbi[IMPF]-ni[Q]<tembi>}
+> jimbinio
+  {v1 ji-mbi[IMPF]-nio[Q]<jimbi>}
+> tuwahao akūn
+  {v1 tuwa-ha[PFV]-o[Q]<tuwambi>} | akūn[NEG.EXIST.Q]
+> sefu nio
+  sefu nio[Q]
+> isinjihala ba
+  isinjihala?? | ba
+> bahafi sarkū
+  bahafi | {v1 sa-rkū[NEG.IPFV]<sambi>}
+> baicaci
+  {v1 baica-ci[COND]<baicambi>}
+> donjici jihe sembi
+  {v1 donji-ci[COND]<donjimbi>} | {v1 ji-he[PFV]<jimbi>} | {v1 sembi<sembi>}
+> tuwaci alin den
+  {v1 tuwa-ci[COND]<tuwambi>} | alin | den
+> gelhun akū generakū
+  gelhun | akū[NEG.EXIST] | {v1 gene-rakū[NEG.IPFV]<genembi>}
+> bi simbe marikini sembi
+  bi[1SG] | simbe[2SG.ACC] | {v1 mari-kini[IMP.3]<marimbi>} | {v1 sembi<sembi>}
+> ume ara
+  {v:PROH ume[PROH] ara[IMP]<arambi>}
+> ambakan
+  ambakan
+> ambaliyan
+  ambaliyan??
+> ambalinggū
+  ambalinggū
+> jobocuka
+  jobocuka
+> doronggo
+  doronggo
+> tanggūte
+  tanggūte
+> ilanggeri
+  ilanggeri
+> jursu
+  jursu
+> duin ubu de emu ubu
+  duin | ubu de[DAT] | {phr emu ubu}
+> niowanggiyan singgeri aniya
+  niowanggiyan | singgeri | aniya
+> omšon biyai ice nadan de
+  omšon?? | biya-i[GEN] | ice | nadan de[DAT]
+> aniya biyai juwan uyun de
+  aniya | biya-i[GEN] | juwan | uyun de[DAT]
+> ini ama be dahame tehe
+  ini[3SG.GEN] | ama be[ACC] | dahame[since] | {v1 te-he[PFV]<tembi>}
+> udu aniya ci ebsi
+  {phr udu[how.many] aniya ci[ABL]} | ebsi
+> fujiyang ci fusihūn
+  fujiyang ci[ABL] | fusihūn
+> isiname saka
+  {v1 isina-me[IPFV.CVB]<isinambi> saka[just]}
+> jai inenggi erde urebure siden
+  {phr jai[and] inenggi} | erde | {v1 urebu-re[IPFV]<urebumbi>} | siden
+> morin amba bime akdun
+  morin | amba | bime[and] | akdun
+> same ofi
+  {v:SUB sa-me[IPFV.CVB]<sambi> ofi[because]}
+> araci arakini
+  {v1 ara-ci[COND]<arambi>} | {v1 ara-kini[IMP.3]<arambi>}
+> tere oci we
+  tere[that] | oci[TOP] | we[who]
+> bajen serengge latufi jetere umiyaha inu
+  bajen | serengge[TOP] | {v1 latu-fi[PFV.CVB]<latumbi>} | {v1 jete-re[IPFV]<jembi>} | umiyaha inu[COP.AFF]
+> ere bithe ningge manju bithe inu
+  ere[this] | bithe ningge[NR] | {phr manju bithe inu[COP.AFF]}
+> tere jime muterakū ba
+  tere[that] | {v:AUX ji-me[IPFV.CVB]<jimbi> mute-rakū[NEG.IPFV]<mutembi>} | ba
+> amasi bedereki bai
+  {phr amasi[back] bedere-ki[OPT]<bederembi>} | bai[but]
+> banin serengge uthai giyan be
+  banin | serengge[TOP] | uthai[then] | giyan be[ACC]
+> nikan i doro dosirahū seme olhorongge kai
+  nikan i[GEN] | doro | {v1 dosi-rahū[APPR]<dosimbi>} | seme[QUOT] | {v1 olho-ro[IPFV]-ngge[NR]<olhombi> kai[EMPH]}
+> sain i arambi
+  sain i[GEN] | {v1 arambi<arambi>}
+> yargiyan i ujen
+  yargiyan i[GEN] | ujen
+> teng seme
+  {phr teng se-me[IPFV.CVB]<sembi>}
+> kung cang seme
+  {phr kung cang seme[QUOT]}
+> hing sere mujilen i
+  {phr hing sere[called] mujilen i[GEN]}
+> abkai wehiyehe i nadaci aniya juwan biyai orin emu inenggi
+  {phr abka-i[GEN] wehiye-he[PFV]<wehiyembi> i[GEN]} | nadaci | aniya | juwan | biya-i[GEN] | orin | {phr emu inenggi}
+
+# Memorials (Roth Li B-1, B-2, B-5)
+> aha ke niyakūrafi gingguleme wesimburengge. enduringge ejen kesi isibufi, šolo šangnara be baire jalin.
+  aha | ke | {v1 niyakūra-fi[PFV.CVB]<niyakūrambi>} | {phr ginggule-me[IPFV.CVB]<ginggulembi> wesimbu-re[IPFV]-ngge[NR]<wesimbumbi>} | {phr enduringge ejen} | {phr kesi isibu-fi[PFV.CVB]<isibumbi>} | šolo | {v1 šangna-ra[IPFV]<šangnambi> be[ACC]} | {v1 bai-re[IPFV]<baimbi>} | jalin[for]
+> aha ke ne bethe de nišargan banjifi yargiyan i katunjame alban kame muterakū.
+  aha | ke | ne | bethe de[DAT] | nišargan | {v1 banji-fi[PFV.CVB]<banjimbi>} | yargiyan i[GEN] | {v1 katunja-me[IPFV.CVB]<katunjambi>} | {v:AUX alban ka-me[IPFV.CVB]<kambi> mute-rakū[NEG.IPFV]<mutembi>}
+> bairengge enduringge ejen kesi isibume aha ke de sunja inenggi šolo šangnafi, aha hacihiyame dasabume majige yebe ome, uthai tucifi alban kame yabuki. erei jalin gingguleme wesimbuhe.
+  {v1 bai-re[IPFV]-ngge[NR]<baimbi>} | {phr enduringge ejen} | {phr kesi isibu-me[IPFV.CVB]<isibumbi>} | aha | ke de[DAT] | sunja | inenggi | šolo | {v1 šangna-fi[PFV.CVB]<šangnambi>} | aha | {v1 hacihiya-me[IPFV.CVB]<hacihiyambi>} | {v1 dasabu-me[IPFV.CVB]<dasabumbi>} | {phr majige yebe} | {v1 o-me[IPFV.CVB]<ombi>} | uthai[then] | {v1 tuci-fi[PFV.CVB]<tucimbi>} | {phr alban ka-me[IPFV.CVB]<kambi> yabu-ki[OPT]<yabumbi>} | {phr erei[this.GEN] jalin[for]} | {phr ginggule-me[IPFV.CVB]<ginggulembi> wesimbu-he[PFV]<wesimbumbi>}
+> hese be baimbi seme yooningga dasan i juwan ilaci aniya jakūn biyai juwan jakūn de wesimbuhede, hese sunja inenggi šolo šangna sehe.
+  hese be[ACC] | {v1 baimbi<baimbi>} | seme[QUOT] | {phr yooningga dasan i[GEN]} | juwan | ilaci | aniya | jakūn | biya-i[GEN] | juwan | jakūn de[DAT] | {v1 wesimbu-he[PFV]-de[DAT]<wesimbumbi>} | hese | sunja | inenggi | šolo | {v1 šangna[IMP]<šangnambi>} | {v1 se-he[PFV]<sembi>}
+> aha fuk'anggan sei gingguleme wesimburengge. geren harangga bade erin de acabure aga baha babe gingguleme donjibume wesimbure jalin.
+  aha | fuk'anggan?? | se-i[GEN] | {phr ginggule-me[IPFV.CVB]<ginggulembi> wesimbu-re[IPFV]-ngge[NR]<wesimbumbi>} | geren | harangga | ba-de[DAT] | erin de[DAT] | {v1 acabu-re[IPFV]<acabumbi>} | aga | {v1 baha[PFV]<bahambi>} | ba-be[ACC] | {v1 ginggule-me[IPFV.CVB]<ginggulembi>} | {phr donjibu-me[IPFV.CVB]<donjibumbi> wesimbu-re[IPFV]<wesimbumbi>} | jalin[for]
+> baicaci mukden i harangga bade duleke aniya juwan biyai orin uyun de majige nimanggi baha.
+  {v1 baica-ci[COND]<baicambi>} | mukden i[GEN] | harangga | ba-de[DAT] | {phr dule-ke[PFV]<dulembi> aniya} | juwan | biya-i[GEN] | orin | uyun de[DAT] | majige | nimanggi | {v1 baha[PFV]<bahambi>}
+> amala tuweri forgon i nimanggi hibcan bime, niyengniyeri dosika ci ebsi inu asuru aga bahakū.
+  amala[after] | tuweri | forgon i[GEN] | nimanggi | hibcan | bime[and] | {phr niyengniyeri dosi-ka[PFV]<dosimbi> ci[ABL]} | ebsi | inu[also] | asuru | aga | {v1 ba-hakū[NEG.PFV]<bahambi>}
+> te abkai wehiyehe i dehi duici aniya juwe biyai ice juwe i honin erin ci ice ilan i tasha erinde isibume sunja jurhun funceme agafi gubci ba i usin gemu simebufi, jing maise muji tarire erin de usin tarire urse niyengniyeri tariha maise elgiyen tumin i bargiyara be erehunjeci ombi seme geren gemu urgunjendumbi.
+  te | {phr abka-i[GEN] wehiye-he[PFV]<wehiyembi> i[GEN]} | dehi | duici | aniya | {phr juwe biya-i[GEN] ice juwe i[GEN]} | {phr honin erin ci[ABL]} | ice | ilan i[GEN] | tasha | erin-de[DAT] | {v1 isibu-me[IPFV.CVB]<isibumbi>} | sunja | jurhun | {v1 funce-me[IPFV.CVB]<funcembi>} | {v1 aga-fi[PFV.CVB]<agambi>} | gubci | ba i[GEN] | usin | gemu | {v1 simebu-fi[PFV.CVB]<simebumbi>} | jing | maise | muji | {v1 tari-re[IPFV]<tarimbi>} | erin de[DAT] | {phr usin tari-re[IPFV]<tarimbi>} | urse[PL] | niyengniyeri | {v1 tari-ha[PFV]<tarimbi>} | maise | {phr elgiyen tumin i[GEN]} | bargiyara be[ACC] | {v:MOD erehunje-ci[COND]<erehunjembi> ombi<ombi>} | seme[QUOT] | geren | gemu | {v1 urgunjendumbi<urgunjendumbi>}
+> ne hacingga jekui hūda inu umesi necin. erin de acabure aga baha babe giyan i gingguleme donjibume wesimbuci acame ofi, erei jalin gingguleme donjibume wesimbuhe.
+  ne | hacingga | jeku-i[GEN] | hūda | inu[also] | umesi[very] | necin | erin de[DAT] | {v1 acabu-re[IPFV]<acabumbi>} | aga | {v1 baha[PFV]<bahambi>} | ba-be[ACC] | giyan i[GEN] | {v1 ginggule-me[IPFV.CVB]<ginggulembi>} | {v:MOD+SUB donjibu-me[IPFV.CVB]<donjibumbi> wesimbu-ci[COND]<wesimbumbi> aca-me[IPFV.CVB]<acambi> ofi[because]} | {phr erei[this.GEN] jalin[for]} | {v1 ginggule-me[IPFV.CVB]<ginggulembi>} | {phr donjibu-me[IPFV.CVB]<donjibumbi> wesimbu-he[PFV]<wesimbumbi>}
+> elhe taifin i gūsin ningguci aniya ilan biyai orin ilan i coko erinde isinjiha hebei ashan i amban mampi i benjihe bithede, ere biyai orin juwe de g'aldan de takūraha aisilakū hafan bosihi, bithesi cangšeo, g'aldan i elcin lamacab se, jai gelei guyeng dural i beye hehe juse be dabume juwan ilan anggala gajime sasa isinjihabi seme, bosihi sei wesimbure jedz be suwaliyame neneme benjihebi.
+  {phr elhe taifin i[GEN]} | gūsin | ningguci | aniya | ilan | biya-i[GEN] | orin | ilan i[GEN] | coko | erin-de[DAT] | {v1 isinji-ha[PFV]<isinjimbi>} | hebe-i[GEN] | ashan i[GEN] | amban | mampi i[GEN] | benjihe | bithe-de[DAT] | ere[this] | biya-i[GEN] | orin | juwe de[DAT] | g'aldan de[DAT] | {v1 takūra-ha[PFV]<takūrambi>} | {phr aisilakū hafan} | bosihi?? | bithesi | cangšeo?? | g'aldan i[GEN] | elcin | lamacab?? | se | jai[and] | gelei?? | guyeng?? | dural?? i[GEN] | beye[self] | hehe | juse[PL] be[ACC] | {v1 dabu-me[IPFV.CVB]<dabumbi>} | juwan | ilan | anggala | {v1 gaji-me[IPFV.CVB]<gajimbi>} | sasa[with] | {v1 isinji-habi[PST]<isinjimbi>} | seme[QUOT] | bosihi?? | se-i[GEN] | {v1 wesimbu-re[IPFV]<wesimbumbi>} | jedz?? be[ACC] | {v1 suwaliya-me[IPFV.CVB]<suwaliyambi>} | neneme | {v1 benji-hebi[PST]<benjimbi>}
+> bosihi se amban meni ubade isinjiha manggi, kemuni sasa ejen i jakade unggire oci, niyalma largin jugūn de feksire de tookanjara de isinambime, gelei guyeng dural i beye de, feye bisire be dahame, hūdun isiname muterakū.
+  bosihi?? | se | amban | meni[1PL.EXCL.GEN] | uba-de[DAT] | {v1 isinji-ha[PFV]<isinjimbi>} | manggi[after] | kemuni[still] | sasa[with] | ejen i[GEN] | jakade[before] | {v:SUB unggi-re[IPFV]<unggimbi> oci[TOP]} | niyalma | largin | jugūn de[DAT] | {v1 feksi-re[IPFV]<feksimbi> de[DAT]} | {v1 tookanja-ra[IPFV]<tookanjambi> de[DAT]} | {v1 isina-mbime[CONV]<isinambi>} | gelei?? | guyeng?? | dural?? i[GEN] | beye[self] de[DAT] | feye | {v1 bisi-re[IPFV]<bimbi> be[ACC]} | dahame[since] | hūdun | {v:AUX isina-me[IPFV.CVB]<isinambi> mute-rakū[NEG.IPFV]<mutembi>}
+> uttu ofi amban be okdome niyalma takūrafi, bosihi, gelei guyeng dural i jui ubasi, cahadai ere ilan niyalma be neneme hahilame ejen i jakade feksibumbi.
+  {phr uttu[so] ofi[because]} | amban | be[1PL.EXCL] | {v1 okdo-me[IPFV.CVB]<okdombi>} | niyalma | {v1 takūra-fi[PFV.CVB]<takūrambi>} | bosihi?? | gelei?? | guyeng?? | dural?? i[GEN] | jui | ubasi | cahadai?? | ere[this] | ilan | niyalma be[ACC] | neneme | {v1 hahila-me[IPFV.CVB]<hahilambi>} | ejen i[GEN] | jakade[before] | {v1 feksibumbi<feksibumbi>}
+> jai lamacab i sasa jihe funcehe juwan emu niyalma be karun i bade bibufi tuwakiyabure ci tulgiyen, erei jalin gingguleme wesimbuhe.
+  jai[and] | lamacab?? i[GEN] | sasa[with] | {v1 ji-he[PFV]<jimbi>} | {v1 funce-he[PFV]<funcembi>} | {phr juwan emu} | niyalma be[ACC] | karun i[GEN] | {phr ba-de[DAT] bibu-fi[PFV.CVB]<bibumbi>} | {v1 tuwakiyabu-re[IPFV]<tuwakiyabumbi> ci[ABL]} | tulgiyen[besides] | {phr erei[this.GEN] jalin[for]} | {phr ginggule-me[IPFV.CVB]<ginggulembi> wesimbu-he[PFV]<wesimbumbi>}
+
+# Single words: headword against form, irregular verbs, neutral-vowel stems
+> isinjiha
+  {v1 isinji-ha[PFV]<isinjimbi>}
+> isibuha
+  {v1 isibu-ha[PFV]<isibumbi>}
+> iliha
+  {v1 ili-ha[PFV]<ilimbi>}
+> jihe
+  {v1 ji-he[PFV]<jimbi>}
+> buhe
+  {v1 bu-he[PFV]<bumbi>}
+> bahakū
+  {v1 ba-hakū[NEG.PFV]<bahambi>}
+> bahabi
+  {v1 ba-habi[PST]<bahambi>}
+> baha
+  {v1 baha[PFV]<bahambi>}
+> gaijarakū
+  {v1 gaija-rakū[NEG.IPFV]<gaimbi>}
+> jekekū
+  {v1 je-kekū[NEG.PFV]<jembi>}
+> okini
+  {v1 o-kini[IMP.3]<ombi>}
+> biheni
+  {v1 bi-he[PFV]-ni[Q]<bimbi>}
+> genembio
+  {v1 gene-mbi[IMPF]-o[Q]<genembi>}
+> wakao
+  waka[NEG.COP]-o[Q]
+> bidere
+  bi[COP]-dere[PROB]
+> babe
+  ba-be[ACC]
+> boode
+  boo-de[DAT]
+> julgei
+  julge-i[GEN]
+> doroi
+  doro-i[GEN]
+> šolo
+  šolo
+> sure
+  sure
+> duha
+  duha
+> bayara
+  bayara
+> dasame
+  dasame
+> funggala
+  funggala
+> banjire
+  {v1 banji-re[IPFV]<banjimbi>}
+> sarkū
+  {v1 sa-rkū[NEG.IPFV]<sambi>}
+> hūlara
+  {v1 hūla-ra[IPFV]<hūlambi>}
+> tehe
+  {v1 te-he[PFV]<tembi>}
+> gene
+  {v1 gene[IMP]<genembi>}
+> jefu
+  {v1 jefu[IMP]<jembi>}
