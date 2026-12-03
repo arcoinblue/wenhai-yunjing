@@ -125,12 +125,18 @@ Ryukyuan languages; its own slip (海文) leads back.
   and Kagoshima, drawn as pitch contours. Views: a **class grid** per word length (the regular reflex of each class
   and the share of its words that have it; 4-mora classes as counts only) with the **mergers** it implies; a **class
   page** (every pattern per lect and every word, exceptions shaded); **Compounds 2+2** (by the classes of the two
-  nouns); **Find a word**. Links: `b/classes.html#len=<n>`, `#c=<class>&l=<Tk|Kt|Kg>`, `#view=cmp&a=<class>&b=<class>`,
-  `#view=find&q=…`.
+  nouns); **Find a word**; **Shape of the word** (`#view=shape`). Links: `b/classes.html#len=<n>`,
+  `#c=<class>&l=<Tk|Kt|Kg>`, `#view=cmp&a=<class>&b=<class>`, `#view=find&q=…`.
+- Shape of the word: a word whose present shape does not allow the regular reflex is not an exception when it has the
+  pattern expected instead. Two Tōkyō rules (`RULES` in `tools/build_classes.py`, after de Boer 2010, 0.6.1): the
+  accent leaves the second half of a long syllable (kai 2.3 HL-L, sakai 3.4 LHL-L) and a devoiced first mora (hitotu
+  3.7b LHL-L). Each reflex has a state: regular, regular for the shape, variants with one regular, not regular, or
+  another length than the class (left out of the counts). The view also screens other shapes for effects not
+  accounted for.
 - Data: `b/data/classes/` built by `tools/build_classes.py` from an .xlsx download of the MartinCorrected_final sheet
   (tabs '1-4 filtered', '1-4 compounds 2+2', '1-4', and 'Class reflexes', whose green and yellow reflex cells mark
   the regular reflexes and the classes whose regular reflex is unknown). Rebuild after changing the sheet, and bump
-  `DV` in `b/classes.js`.
+  `DV` in `b/classes.js`. `--from-json b/data/classes` redoes the analysis from the built data without the sheet.
 - **Villages and yadui** (`b/villages.html`): the villages (村) of each 間切 of Okinawa, Miyako and Yaeyama on a map,
   with their Shuri names and accent marks (沖縄語辞典) and, for Okinawa, the kind of settlement (The Linguistic Atlas
   of the Pacific Area): old villages, yadui (屋取), dependent yadui (joined to their village), recent villages and old
