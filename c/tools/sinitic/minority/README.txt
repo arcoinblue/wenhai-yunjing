@@ -14,10 +14,16 @@ place_tibet.py, c2_11_c1_18.py
           plate C2-11 西藏自治区东南部 (placed with a rough centre hint) and plate C1-18, used only for
           Tibetan in the part of Tibet that C2-11 does not reach (placed from hand-read control points,
           because the automatic search failed on it) -> C2-11.json, C1-18.json
-merge.py  python3 merge.py ../../../data/sinitic/minority.json c2-3.json C2-10.json C2-11.json C1-18.json
+c2_7_c2_8.py
+          plates C2-7 and C2-8 云南省 A/B: A is used north of 25°N and B south of it (they overlap and use
+          different colours for the same language); point symbols are told apart by colour, outline shape
+          and a box around where each language is found -> C2-7.json, C2-8.json
+merge.py  python3 merge.py ../../../data/sinitic/minority.json c2-3.json C2-10.json C2-11.json C1-18.json C2-7.json C2-8.json
           joins the plates by language and draws the dotted envelopes (a closing of ~27 km on a 600 m grid)
 
 The plate scripts are the working scripts as run, with paths and colour ranges written in.
 Known gaps: C2-3 哈萨克语 (in the legend, no area found), inset A not used; C2-10 尔龚语 (its fill cannot be
 told from the paper), 贵琼语 (not found), 羌语 only roughly (pale stripes), 嘉戎语 west of 壤塘 missing;
 C2-11 义都语 (pale fill, left out), 门巴语 at 错那 and 墨脱 only in part, some point symbols missed (独龙语, 扎语).
+C2-7/C2-8: pale fills are caught only in part (彝语 and 佤语 south of 25°N, 苗语, 壮语 as one rough block); not found: 布央语 areas,
+拉基语, 普标语, 克蔑语, 布芒语, 仙岛语 (pale symbols); symbols of other languages may be miscounted.

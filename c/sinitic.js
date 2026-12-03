@@ -118,7 +118,7 @@ function scaleBits(){svg.selectAll('pattern.pt').attr('patternTransform',functio
    Each language is one object: its areas and symbols highlight and select together, inside a dotted
    envelope (this site's, not the atlas's) that carries the language when zoomed out. ---- */
 const SH={circle:'M0,-.55A.55,.55 0 1,0 0,.55A.55,.55 0 1,0 0,-.55Z',diamond:'M0,-.68L.68,0L0,.68L-.68,0Z',square:'M-.5,-.5H.5V.5H-.5Z',up:'M0,-.66L.62,.48H-.62Z',down:'M0,.66L.62,-.48H-.62Z',hex:'M0,-.6L.52,-.3V.3L0,.6L-.52,.3V-.3Z'};
-const MFAM={Bodish:[326,.74,.62,SH.circle],Qiangic:[268,.58,.68,SH.down],Loloish:[14,.78,.60,SH.hex],Jingpho:[48,.80,.58,SH.up],'Hmong-Mien':[176,.62,.48,SH.circle],Turkic:[208,.78,.60,SH.diamond],
+const MFAM={Bodish:[326,.74,.62,SH.circle],Qiangic:[268,.58,.68,SH.down],Loloish:[14,.78,.60,SH.hex],Jingpho:[48,.80,.58,SH.up],Burmish:[28,.50,.44,SH.diamond],Bai:[160,.30,.72,SH.circle],'Kam-Tai':[150,.60,.42,SH.square],Austroasiatic:[232,.50,.66,SH.hex],'Hmong-Mien':[176,.62,.48,SH.circle],Turkic:[208,.78,.60,SH.diamond],
  Mongolic:[100,.52,.52,SH.square],Mixed:[40,.10,.90,SH.diamond]};
 const MDH=[0,-26,30,-14,44,16,-38,8,-20,36,-8,22],MDL=[0,.10,-.07,.13,-.11,.05,.02,-.14,.16,-.04,.08,-.09];
 function mcol(l){if(l.fam==='Mixed')return 'var(--ink)';const [h,s,L]=MFAM[l.fam];return d3.hsl(h+MDH[l.fi%12],s,Math.min(.9,L+MDL[l.fi%12]))+''}
@@ -189,7 +189,7 @@ $('q').addEventListener('change',e=>{const [n,pf]=e.target.value.split(' · ').m
 const reTheme=()=>{if(!feats)return;const d=isDark();if(d!==dark){dark=d;draw();legend();statusLegend();mnLegend()}};
 new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 
-Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=4').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
+Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=5').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
  topo=a;ctx=b;meta=c;mn=m;for(const [,ls] of d3.groups(mn.langs,l=>l.fam))ls.forEach((l,i)=>l.fi=i);feats=topojson.feature(topo,topo.objects.c).features;dark=isDark();
  for(const x of meta.pian)PK.set(x.r+'|'+x.p,x.k);
  const pv=[...new Set(feats.map(f=>f.properties.pv))];
