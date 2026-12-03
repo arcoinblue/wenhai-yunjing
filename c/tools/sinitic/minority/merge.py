@@ -78,5 +78,42 @@ for l in L.values():
     R=45; e=cv2.erode(cv2.dilate(m,K(2*R+1)),K(2*28+1))
     cs,_=cv2.findContours(e,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
     l['env']=[[[round(float(x),3),round(float(y),3)] for x,y in ll(cv2.approxPolyDP(c,2.0,True)[:,0,:])] for c in cs if cv2.contourArea(c)>30]
+    l['_s']=cv2.dilate(cv2.resize(m,(W//5,H//5),interpolation=cv2.INTER_AREA),K(41))   # reach of about 60 km, for the colours
     l['km2']=km2; out.append(l); print(l['zh'],l['plates'],len(l['patches']),len(l['pts']),len(l['env']),km2)
+# ---- colours. A family keeps to a band of hues; within it each language takes the hue and lightness that
+# sets it furthest (in Lab) from the languages drawn within ~60 km of it and from the rest of its family.
+import math
+BAND={'Bodish':(346,14),'Qiangic':(268,314),'Loloish':(22,62),'Burmish':(64,86),'Jingpho':(90,114),'Bai':(172,172),'Kam-Tai':(122,174),'Hmong-Mien':(182,216),'Austroasiatic':(228,264),
+      'Turkic':(214,268),'Mongolic':(120,156),'Tungusic':(186,208),'Korean':(322,322),'Indo-European':(98,58),'Austronesian':(56,56),'Tujia':(80,80)}
+LEV=[(66,58),(52,60),(78,46),(60,38),(45,50),(72,66),(84,34)]
+def lab(h,c,L): return np.array([L,c*math.cos(math.radians(h)),c*math.sin(math.radians(h))])
+def hexof(v):
+    L,a,b=v
+    for s in np.linspace(1,0,21):     # pull the chroma in until the colour fits sRGB
+        fy=(L+16)/116; fx=fy+a*s/500; fz=fy-b*s/200
+        f=lambda t: t**3 if t>6/29 else 3*(6/29)**2*(t-4/29)
+        X,Y,Z=0.95047*f(fx),f(fy),1.08883*f(fz)
+        rgb=np.array([3.2406*X-1.5372*Y-0.4986*Z,-0.9689*X+1.8758*Y+0.0415*Z,0.0557*X-0.2040*Y+1.0570*Z])
+        if rgb.min()>=-1e-3 and rgb.max()<=1+1e-3: break
+    rgb=np.clip(rgb,0,1); rgb=np.where(rgb<=0.0031308,12.92*rgb,1.055*rgb**(1/2.4)-0.055)
+    return '#'+''.join('%02x'%int(round(v*255)) for v in rgb)
+def slots(fam,n):
+    lo,hi=BAND[fam]; span=(hi-lo)%360
+    return [(lo+span*(i+.5)/n)%360 if n>1 and span else lo for i in range(n)]
+byfam={}
+for l in out: byfam.setdefault(l['fam'],[]).append(l)
+done={}; used=set()
+for l in sorted(out,key=lambda l:-(l['km2']+30*len(l['pts']))):
+    if l['fam']=='Mixed': continue
+    fam=byfam[l['fam']]; hs=slots(l['fam'],len(fam)); nb=[o for o in done if (l['_s']&done[o][1]).any()]; kin=[o for o in done if done[o][2]==l['fam']]
+    best=None
+    for si,h in enumerate(hs):
+        for li,(L_,c_) in enumerate(LEV):
+            if (l['fam'],si,li) in used: continue
+            v=lab(h,c_,L_); d=min([np.linalg.norm(v-done[o][0]) for o in nb]+[1.4*np.linalg.norm(v-done[o][0]) for o in kin]+[200.])-li*1.5
+            if any(done[o][2]==l['fam'] and done[o][3]==si for o in done): d-=6     # a hue of one's own where possible
+            if best is None or d>best[0]: best=(d,v,si,li)
+    d,v,si,li=best; used.add((l['fam'],si,li)); done[l['id']]=(v,l['_s'],l['fam'],si); l['col']=hexof(v)
+for l in out: l.pop('_s',None)
+print('colours:',' '.join(l['zh']+l.get('col','') for l in out[:14]))
 json.dump(dict(plates=plates,langs=out),open(sys.argv[1],'w'),ensure_ascii=False,separators=(',',':'))

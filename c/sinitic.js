@@ -157,9 +157,9 @@ function hover(e){if(fig.classList.contains('moving')||e.target.closest&&e.targe
 const SH={circle:'M0,-.55A.55,.55 0 1,0 0,.55A.55,.55 0 1,0 0,-.55Z',diamond:'M0,-.68L.68,0L0,.68L-.68,0Z',square:'M-.5,-.5H.5V.5H-.5Z',up:'M0,-.66L.62,.48H-.62Z',down:'M0,.66L.62,-.48H-.62Z',hex:'M0,-.6L.52,-.3V.3L0,.6L-.52,.3V-.3Z'};
 const MFAM={Bodish:[326,.74,.62,SH.circle],Qiangic:[268,.58,.68,SH.down],Loloish:[14,.78,.60,SH.hex],Jingpho:[48,.80,.58,SH.up],Burmish:[28,.50,.44,SH.diamond],Bai:[160,.30,.72,SH.circle],'Kam-Tai':[150,.60,.42,SH.square],Austroasiatic:[232,.50,.66,SH.hex],'Hmong-Mien':[176,.62,.48,SH.circle],Turkic:[208,.78,.60,SH.diamond],
  Mongolic:[100,.52,.52,SH.square],Tungusic:[188,.55,.50,SH.down],Korean:[300,.40,.74,SH.circle],'Indo-European':[130,.45,.40,SH.diamond],Austronesian:[60,.85,.50,SH.square],Tujia:[84,.45,.45,SH.circle],Mixed:[40,.10,.90,SH.diamond]};
-const MDH=[0,-26,30,-14,44,16,-38,8,-20,36,-8,22],MDL=[0,.10,-.07,.13,-.11,.05,.02,-.14,.16,-.04,.08,-.09];
-function mcol(l){if(l.fam==='Mixed')return 'var(--ink)';const [h,s,L]=MFAM[l.fam];return d3.hsl(h+MDH[l.fi%12],s,Math.min(.9,L+MDL[l.fi%12]))+''}
-function dcol(l,i){const c=d3.hsl(mcol(l)),n=l.dia.length;c.l=Math.max(.3,Math.min(.86,c.l+(n>1?(i/(n-1)-.5):0)*.36));c.h+=(i%2?12:-12)*(n>2?1:.4);return c+''}
+// colours are worked out when the data is built (tools/sinitic/minority/merge.py); on the light page they are darkened a little
+function mcol(l){if(!l.col)return 'var(--ink)';if(dark)return l.col;const c=d3.hcl(l.col);c.l-=12;c.c+=6;return c+''}
+function dcol(l,i){const c=d3.hcl(mcol(l)),n=l.dia.length,t=n>1?i/(n-1)-.5:0;c.l=Math.max(34,Math.min(88,c.l+t*30));c.h+=(i%2?9:-9)*(n>2?1:.5);return c+''}
 const ringD=r=>'M'+r.map(p=>{const q=proj(p);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join('L')+'Z';
 function prepMn(){if(!mn)return;for(const l of mn.langs){l.pe=new Path2D(l.env.map(ringD).join(''));l.pp=l.patches.length?new Path2D(l.patches.map(ringD).join('')):null;l.pxy=l.pts.map(c=>proj(c));l.dp=l.dia?l.dia.map((_,i)=>new Path2D(l.patches.filter((r,j)=>l.pd[j]===i).map(ringD).join(''))):null;l.sh=new Path2D(MFAM[l.fam][3]);
   const box=rs=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const r of rs)for(const p of r){const q=proj(p);if(q[0]<x0)x0=q[0];if(q[0]>x1)x1=q[0];if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1]}return [x0,y0,x1,y1]};l.bb=box(l.patches);l.eb=box(l.env)}}
@@ -219,7 +219,7 @@ $('q').addEventListener('change',e=>{const [n,pf]=e.target.value.split(' · ').m
 const reTheme=()=>{if(!feats)return;const d=isDark();if(d!==dark){dark=d;draw();legend();statusLegend();mnLegend()}};
 new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 
-Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=8').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
+Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=9').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
  topo=a;ctx=b;meta=c;mn=m;for(const [,ls] of d3.groups(mn.langs,l=>l.fam))ls.forEach((l,i)=>l.fi=i);feats=topojson.feature(topo,topo.objects.c).features;dark=isDark();
  for(const x of meta.pian)PK.set(x.r+'|'+x.p,x.k);
  const pv=[...new Set(feats.map(f=>f.properties.pv))];
