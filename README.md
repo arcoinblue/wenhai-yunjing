@@ -90,6 +90,7 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
 - `index.html`: the main page, linking to the rhyme tables and the verb stem pairs
 - `site.css`: shared base for every page (colours, type, header, controls); each page adds its own stylesheet
 - `shell.js`: on pages with a controls column, folds everything after the title and search box into an "Options" fold on phones
+- `maps.css`, `mapsearch.js`: the frame shared by the three area maps (Japanese dialects, the Tibetosphere, the Sinosphere*): controls | map | details, the zoom buttons, tooltip, search results list and the details panel's title, path line and sections
 - `tables.html`, `tables.css`, `app.js`: the rhyme tables
 - `data/wenhai.json`: generated data (charts, 小韻, members, rhymes)
 - `pairs.html`, `pairs.css`, `pairs.js`, `data/pairs.json`: the verb stem pairs page and its data

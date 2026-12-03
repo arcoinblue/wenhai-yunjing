@@ -41,8 +41,7 @@ function init(recs){
   draw(); buildSearch();
   $('#status').remove();
   fit(false);
-  const start=[...L.values()].find(r=>r.kind==='dialect'&&r.tib[0]==='5.3');
-  route(); if(!sel&&start&&mode==='L') select('L',[start.id],[start.lp[0],start.lp[1]],false); else if(!sel) render();
+  route(); renderLegend(); if(!sel) render();
   addEventListener('hashchange',route); addEventListener('resize',()=>fit(false,true));
 }
 
@@ -123,7 +122,8 @@ function fit(_,keepCentre){
 function zoomAt(f,cx,cy){
   const r=wrap.getBoundingClientRect(); cx=cx??r.left+r.width/2; cy=cy??r.top+r.height/2;
   const px=view.x+(cx-r.left)/r.width*view.w, py=view.y+(cy-r.top)/r.height*view.h;
-  const w=view.w*f; const k=w/view.w;
+  const asp=wrap.clientHeight/wrap.clientWidth, full=Math.max(W,H/asp)*1.02;   // the fitted width: zoom from 1× to 40×, as on the other maps
+  const w=Math.min(full,Math.max(full/40,view.w*f)); const k=w/view.w;
   setView({x:px-(px-view.x)*k,y:py-(py-view.y)*k,w});
 }
 function frame(bb){
@@ -161,7 +161,8 @@ function endPtr(e){
 svg.addEventListener('pointerup',endPtr); svg.addEventListener('pointercancel',endPtr);
 svg.addEventListener('pointerleave',()=>{tip.hidden=true});
 svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(e.deltaY*0.0016),e.clientX,e.clientY)},{passive:false});
-$('#zin').onclick=()=>zoomAt(1/1.5); $('#zout').onclick=()=>zoomAt(1.5); $('#zfit').onclick=()=>fit(false);
+$('#zin').onclick=()=>zoomAt(1/1.6); $('#zout').onclick=()=>zoomAt(1.6);
+svg.addEventListener('dblclick',e=>{e.preventDefault();zoomAt(1/1.6,e.clientX,e.clientY)}); $('#zfit').onclick=()=>fit(false);
 function toMap(cx,cy){const r=wrap.getBoundingClientRect();return [view.x+(cx-r.left)/r.width*view.w, view.y+(cy-r.top)/r.height*view.h]}
 function hover(e){
   const id=e.target.dataset&&e.target.dataset.id; if(!id||e.pointerType==='touch'){tip.hidden=true;return}
@@ -224,7 +225,7 @@ function select(layer,ids,pt,zoom){
 const HASH={L:'#languages',A:'#administrative'};
 function setMode(m,quiet){
   mode=m; $('#layerL').classList.toggle('hidden',m!=='L'); $('#layerA').classList.toggle('hidden',m!=='A');
-  $('#view-languages').setAttribute('aria-pressed',m==='L'); $('#view-administrative').setAttribute('aria-pressed',m==='A');
+  $('#view-languages').checked=m==='L'; $('#view-administrative').checked=m==='A'; renderLegend();
   const h=HASH[m]; if(location.hash!==h){try{history.replaceState(null,'',h)}catch(e){location.hash=h}}
   queueLabels();
   if(!quiet){ const pt=sel&&sel.pt, r=pt&&(m==='A'?regionAt(A,pt):langAt(pt)); if(r){select(r.id[0],[r.id],pt,false)} else {sel=null;$('#sel').textContent='';render()} }
@@ -235,8 +236,8 @@ $('#view-languages').onclick=()=>setMode('L',false); $('#view-administrative').o
 const row=(k,v,cls)=>v?`<dt>${esc(k)}</dt><dd${cls?` class="${cls}"`:''}>${v}</dd>`:'';
 function glCard(code,basis){
   const g=GL[code]; if(!g)return '';
-  return `<div class="card gl"><div class="eyebrow">Glottolog · language</div><b><a href="https://glottolog.org/resource/languoid/id/${esc(code)}" target="_blank" rel="noopener">${esc(g.name)}</a></b> <span class="code">${esc(code)}${g.iso?' · '+esc(g.iso):''}</span>
-  <dl>${row('Classification',esc(g.cls.slice(1).join(' › ')))}${row('Status',esc(g.aes))}${row('Described by',esc(g.med))}${row('Countries',esc(g.countries))}${row('Also called',esc(g.alt.join(', ')))}${row('Matched by',basis?esc(basis):'')}</dl></div>`;
+  return `<section class="gl"><h3>Glottolog</h3><b><a href="https://glottolog.org/resource/languoid/id/${esc(code)}" target="_blank" rel="noopener">${esc(g.name)}</a></b> <span class="code">${esc(code)}${g.iso?' · '+esc(g.iso):''}</span>
+  <dl>${row('Classification',esc(g.cls.slice(1).join(' › ')))}${row('Status',esc(g.aes))}${row('Described by',esc(g.med))}${row('Countries',esc(g.countries))}${row('Also called',esc(g.alt.join(', ')))}${row('Matched by',basis?esc(basis):'')}</dl></section>`;
 }
 const dialGl=d=>d.gl||GROUP[d.group].gl;
 function ntCard(c){const n=NT[c];return `<div class="card"><div class="code">${esc(c)}</div><b>${esc(n.name)}</b><dl>${row('Branch',esc(n.branch))}${row('Phylum',esc(n.phylum))}${row('Status',n.sphere==='enclave'?'Tibetospheric enclave inside the Tibetic area':n.sphere==='adjacent'?'Tibetospheric, adjacent to the Tibetic area':'Outside the Tibetosphere')}</dl></div>`+(n.gl||[]).map(c=>glCard(c,'name')).join('')}
@@ -251,6 +252,8 @@ function overlapList(r,label,note){
   if(!items.length)return '';
   return `<section><h3>${label}</h3><ul class="list">${items.map(x=>`<li><button type="button" data-go="${x.id}"><span class="sw" style="background:${swatch(x.id)}"></span><span>${esc(title(x.id))}</span><span class="pct">${x.f>=0.995?'100':Math.max(1,Math.round(x.f*100))}%</span></button></li>`).join('')}</ul><p class="note">${note}</p></section>`;
 }
+// the panel's title block: the title, then what kind of thing it is
+const head=(h,kind)=>h.replace('</h2>',`</h2><div class="path">${kind}</div>`);
 function lingPanel(r){
   let h='', eyebrow='Language area';
   if(r.kind==='dialect'){eyebrow='Tibetic dialect'; h=`<h2>${esc(DIAL[r.tib[0]].name)}</h2>`+dialCard(r.tib[0])}
@@ -263,7 +266,7 @@ function lingPanel(r){
   else {eyebrow='Non-Tibetic area'; h=`<h2>${esc(title(r.id))}</h2><p class="note">This area carries no code on the source map.</p>`}
   const at=sel.other&&A.get(sel.other); let here='';
   if(at&&at.adm!=null) here=`<section><h3>Where you clicked</h3>${admCard(ADM[at.adm],at.id)}</section>`;
-  return `<div><div class="eyebrow">${eyebrow}</div>${h}</div>`+here+overlapList(r,'Administrative units in this area','Share of this language area that lies in each unit, measured on the map.');
+  return `<div>${head(h,eyebrow)}</div>`+here+overlapList(r,'Administrative units in this area','Share of this language area that lies in each unit, measured on the map.');
 }
 function path(a){return [a.country,a.province&&a.province!==a.name?a.province:'',a.prefecture&&a.prefecture!==a.name?a.prefecture:''].filter(Boolean).map(esc).join(' › ')}
 function admCard(a,id){
@@ -271,7 +274,7 @@ function admCard(a,id){
 }
 function admPanel(r){
   if(r.adm==null){
-    return `<div><div class="eyebrow">Administrative unit</div><h2>Outside the index</h2><p class="note">The source lists only units where Tibetic languages are spoken. This area is not one of them.</p></div>`+overlapList(r,'Languages in this area','Share of this area covered by each language area, measured on the map.');
+    return `<div><h2>Outside the index</h2><div class="path">Administrative unit</div><p class="note">The source lists only units where Tibetic languages are spoken. This area is not one of them.</p></div>`+overlapList(r,'Languages in this area','Share of this area covered by each language area, measured on the map.');
   }
   const a=ADM[r.adm];
   const chips=[`<span class="chip">${esc(a.level==='county/district'?(a.country==='China'?'County level':'District'):a.level)}</span>`];
@@ -280,7 +283,7 @@ function admPanel(r){
   if(a.letter)chips.push(`<span class="chip">Map letter ${esc(a.letter)}</span>`);
   const at=sel.other&&R(sel.other); let here='';
   if(at) here=`<section><h3>Where you clicked</h3><ul class="list"><li><button type="button" data-go="${at.id}"><span class="sw" style="background:${swatch(at.id)}"></span><span>${esc(title(at.id))}</span><span class="pct">open</span></button></li></ul></section>`;
-  return `<div><div class="eyebrow">Administrative unit</div>${a.tib?`<div class="native">${esc(a.tib)}</div>`:''}<h2>${esc(a.name)}</h2><p class="note">${path(a)}</p></div>
+  return `<div>${a.tib?`<div class="native">${esc(a.tib)}</div>`:''}<h2>${esc(a.name)}</h2><div class="path">Administrative unit · ${path(a)}</div></div>
   <div class="chips">${chips.join('')}</div>
   <dl>${row('Wylie',esc(a.wylie),'code')}${row(a.country==='China'?'Chinese':'Local script',a.native?`<span class="native sm">${esc(a.native)}</span>`:'')}${row('Romanised',esc(a.roman))}${row('Also',esc(a.alt))}${row('Index square',esc(a.grid))}${row('Source','Map 7 index, p. '+a.page)}</dl>`
   +here+overlapList(r,'Languages and dialects in this unit','Share of the unit covered by each language area, measured on the map.');
@@ -293,7 +296,7 @@ function xPanel(r){
   const k=r.id[0], f=FAM[r.fam];
   const lo=r.over.filter(([id])=>L.has(id)), ao=r.overA.filter(([id])=>A.has(id)&&A.get(id).adm!=null);
   const at=sel.other&&A.get(sel.other);
-  return `<div><div class="eyebrow">${r.fam==='Tibetic'?'Tibetic language':r.ts?'Tibetospheric language':'Surrounding language'}</div><h2>${esc(r.name)}</h2></div>
+  return `<div><h2>${esc(r.name)}</h2><div class="path">${r.fam==='Tibetic'?'Tibetic language':r.ts?'Tibetospheric language':'Surrounding language'}</div></div>
   <div class="chips"><button type="button" class="chip" data-fam="${esc(r.fam)}" style="cursor:pointer"><span class="sw" style="background:${f.colour}"></span>${esc(r.fam)}</button></div>
   <dl>${row('Source',esc(SRC[k])+(k==='X'?', no. '+r.no:''))}${row('Atlas name',r.atlas&&r.atlas!==r.name?esc(r.atlas):'')}${row('Note',esc(r.note))}</dl>
   ${k==='N'?'<p class="note">Shown where this is the most spoken mother tongue of the municipality, which is not everywhere it is spoken.</p>':''}`
@@ -306,28 +309,36 @@ const famIds=n=>OV.flatMap(m=>[...m.values()]).filter(r=>r.fam===n).sort((a,b)=>
 function famLegend(ts){
   return `<div class="legend">${Object.values(FAM).filter(f=>f.name!=='Tibetic').map(f=>({f,n:OV.flatMap(m=>[...m.values()]).filter(r=>r.fam===f.name&&r.ts===ts).length})).filter(x=>x.n).map(({f,n})=>`<button type="button" data-fam="${esc(f.name)}"><span class="sw" style="background:${f.colour}${ts?'':';opacity:.5'}"></span>${esc(f.name)} <span class="pct">${n}</span></button>`).join('')}</div>`;
 }
+function renderLegend(){
+  const box=$('#legend'); if(!box||!Object.keys(sectColour).length)return;
+  box.innerHTML=mode==='L'
+    ?`<div class="legend-box"><h2>Tibetic sections</h2><div class="legend">${SECT.map(s=>`<button type="button" data-sect="${esc(s)}"><span class="sw" style="background:${sectColour[s]}"></span>${esc(s.replace(' section',''))}</button>`).join('')}</div></div>
+      <div class="legend-box"><h2>Tibetospheric languages <span class="n">dotted</span></h2>${famLegend(true)}</div>
+      <div class="legend-box"><h2>Surrounding languages <span class="n">dim</span></h2>${famLegend(false)}</div>`
+    :`<div class="legend-box"><p class="hint">Coloured by prefecture-level unit, as on the source map. Grey areas are outside the index.</p></div>`;
+}
 function homePanel(){
-  if(mode==='L') return `<div><div class="eyebrow">Languages view</div><h2>The Tibetic languages and their neighbours</h2><p class="note">Solid colours are the 308 Tibetic dialects, coloured by the eight sections of the family. Dotted areas are Tibetospheric languages and dim areas are the languages around the Tibetosphere, both coloured by family.</p></div>
-  <section><h3>Tibetic sections</h3><div class="legend">${SECT.map(s=>`<button type="button" data-sect="${esc(s)}"><span class="sw" style="background:${sectColour[s]}"></span>${esc(s.replace(' section',''))}</button>`).join('')}</div></section>
-  <section><h3>Tibetospheric languages</h3>${famLegend(true)}</section>
-  <section><h3>Surrounding languages</h3>${famLegend(false)}</section>
-  <p class="note">Click an area on the map, or search for a name or a code such as 26.5.</p>`;
-  return `<div><div class="eyebrow">Administrative view</div><h2>Counties and districts where Tibetic languages are spoken</h2><p class="note">Six countries, coloured by prefecture-level unit as on the source map. Grey areas are outside the index.</p></div><p class="note">Click a unit to see its names in Tibetan and the local language, and the dialects mapped inside it.</p>`;
+  return mode==='L'
+    ?`<div class="empty">Click an area for its dialect or language, its Glottolog entry and the administrative units it lies in. Solid colours are the 308 Tibetic dialects by section; dotted areas are Tibetospheric languages and dim ones the languages around them, by family. Click a legend entry to highlight it all.</div>`
+    :`<div class="empty">Click a county or district for its names in Tibetan and the local language, and the dialects mapped inside it.</div>`;
 }
 function render(){
   if(!sel){panel.innerHTML=homePanel();return}
   if(sel.ids.length>1){
-    panel.innerHTML=`<div><div class="eyebrow">${sel.ids.length} areas highlighted</div><h2>${esc(sel.label||'Selection')}</h2></div><ul class="list">${sel.ids.map(id=>`<li><button type="button" data-go="${id}"><span class="sw" style="background:${swatch(id)}"></span><span>${esc(title(id))}</span><span class="pct"></span></button></li>`).join('')}</ul>`;return}
-  const id=sel.ids[0]; panel.innerHTML=(id[0]==='L'?lingPanel(L.get(id)):id[0]==='A'?admPanel(A.get(id)):xPanel(R(id)))+`<p class="note"><button type="button" class="chip" data-clear="1" style="cursor:pointer">Clear selection</button></p>`;
-  panel.parentElement.scrollTop=0;
+    panel.innerHTML=`<div><h2>${esc(sel.label||'Selection')}</h2><div class="path">${sel.ids.length} areas highlighted</div></div><ul class="list">${sel.ids.map(id=>`<li><button type="button" data-go="${id}"><span class="sw" style="background:${swatch(id)}"></span><span>${esc(title(id))}</span><span class="pct"></span></button></li>`).join('')}</ul>`;return}
+  const id=sel.ids[0]; panel.innerHTML=(id[0]==='L'?lingPanel(L.get(id)):id[0]==='A'?admPanel(A.get(id)):xPanel(R(id)))+`<p class="clear"><button type="button" data-clear="1">Clear selection</button> · or press Esc</p>`;
+  panel.scrollTop=0;
 }
-panel.addEventListener('click',e=>{
+const onPick=e=>{
   const b=e.target.closest('button'); if(!b)return;
   if(b.dataset.go){const id=b.dataset.go;const r=R(id);select(id[0],[id],[r.lp[0],r.lp[1]],true)}
   else if(b.dataset.sect){const s=b.dataset.sect;const ids=[...L.values()].filter(r=>r.tib&&r.tib.length&&GROUP[DIAL[r.tib[0]].group].section===s).sort((a,b)=>b.area-a.area).map(r=>r.id);sel=null;select('L',ids,null,true);sel.label=s;render()}
   else if(b.dataset.fam){const n=b.dataset.fam,ids=famIds(n);if(ids.length){sel=null;select('L',ids,null,true);sel.label=n;render()}}
-  else if(b.dataset.clear){sel=null;$('#sel').textContent='';render()}
-});
+  else if(b.dataset.clear)clearSel();
+};
+function clearSel(){sel=null;$('#sel').textContent='';render()}
+panel.addEventListener('click',onPick); $('#legend').addEventListener('click',onPick);
+mapEscape(()=>{if(sel)clearSel()});
 
 /* ---------- search ---------- */
 let INDEX=[];
@@ -341,19 +352,6 @@ function buildSearch(){
   for(const m of OV) for(const r of m.values()) INDEX.push({k:'language',label:r.name,sub:r.fam,layer:'L',ids:[r.id],f:fold([r.name,r.atlas||'',r.fam,r.note||''].join(' '))});
   for(const r of A.values()) if(r.adm!=null){const a=ADM[r.adm];INDEX.push({k:'unit',label:a.name,sub:a.prefecture||a.province||a.country,layer:'A',ids:[r.id],f:fold([a.name,a.alt,a.roman,a.wylie,a.native,a.tib].join(' '))})}
 }
-const q=$('#q'), res=$('#results'); let hits=[], cur=-1;
-q.addEventListener('input',()=>{
-  const s=fold(q.value.trim()); cur=-1;
-  if(!s){res.hidden=true;return}
-  hits=INDEX.filter(x=>x.ids.length&&x.f.includes(s)).sort((a,b)=>(a.f.startsWith(s)?0:1)-(b.f.startsWith(s)?0:1)||a.label.length-b.label.length).slice(0,12);
-  res.innerHTML=hits.length?hits.map((x,i)=>`<li><button type="button" data-i="${i}"><span class="k">${x.k}</span><span>${esc(x.label)} <span class="note">${esc(x.sub||'')}</span></span></button></li>`).join(''):'<li><span class="note" style="padding:6px 8px;display:block">Nothing on the map matches that.</span></li>';
-  res.hidden=false;
-});
-function choose(i){const x=hits[i]; if(!x)return; res.hidden=true; q.value=x.label; const ids=[...x.ids].sort((a,b)=>R(b).area-R(a).area); sel=null; select(x.layer,ids,null,true); if(ids.length>1){sel.label=x.label;render()} }
-res.addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.i)});
-q.addEventListener('keydown',e=>{
-  if(res.hidden)return; const n=res.querySelectorAll('button');
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cur=(cur+(e.key==='ArrowDown'?1:-1)+n.length)%n.length;n.forEach((b,i)=>b.classList.toggle('on',i===cur));n[cur]&&n[cur].scrollIntoView({block:'nearest'})}
-  else if(e.key==='Enter'){e.preventDefault();choose(cur<0?0:cur)} else if(e.key==='Escape'){res.hidden=true}
-});
-document.addEventListener('click',e=>{if(!e.target.closest('.search'))res.hidden=true});
+mapSearch($('#q'),$('#results'),
+  s=>INDEX.filter(x=>x.ids.length&&x.f.includes(s)).sort((a,b)=>(a.f.startsWith(s)?0:1)-(b.f.startsWith(s)?0:1)||a.label.length-b.label.length).slice(0,12),
+  x=>{const ids=[...x.ids].sort((a,b)=>R(b).area-R(a).area); sel=null; select(x.layer,ids,null,true); if(ids.length>1){sel.label=x.label;render()}});

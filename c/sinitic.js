@@ -100,16 +100,16 @@ function setT(c,T){c.setTransform(dpr*T.k,0,0,dpr*T.k,dpr*T.x,dpr*T.y)}
 function paintSoon(ms){clearTimeout(idle);idle=setTimeout(()=>{paint();overlay()},ms)}
 // one animation frame of a gesture: sharp if painting is fast enough, otherwise the last paint moved and stretched
 function frame(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
- if(paintMs<22||!snapT){paint()}else{const s=T.k/snapT.k;cx.setTransform(1,0,0,1,0,0);cx.fillStyle=V('--tm-sea');cx.fillRect(0,0,cv.width,cv.height);
+ if(paintMs<22||!snapT){paint()}else{const s=T.k/snapT.k;cx.setTransform(1,0,0,1,0,0);cx.fillStyle=V('--sn-sea');cx.fillRect(0,0,cv.width,cv.height);
   cx.imageSmoothingQuality='low';cx.drawImage(snap,(T.x-s*snapT.x)*dpr,(T.y-s*snapT.y)*dpr,cv.width*s,cv.height*s);paintSoon(130)}
  overlay()})}
 function requestPaint(){if(!cv)return;clearTimeout(idle);if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint();overlay()})}
 
 function paint(){const t0=performance.now(),c=cx,on=mn&&$('oMn').checked,L=(w,col,dash,a)=>{c.lineWidth=w/k;c.strokeStyle=C_(col);c.setLineDash(dash?dash.map(v=>v/k):[]);c.globalAlpha=a??1};
- c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle=V('--tm-sea');c.fillRect(0,0,cv.width,cv.height);setT(c,T);c.lineJoin='round';
- c.fillStyle=V('--sn-land');c.fill(G.land);L(.5,'var(--sn-pv)');c.stroke(G.land);c.fillStyle=V('--tm-sea');c.fill(G.sea);
+ c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle=V('--sn-sea');c.fillRect(0,0,cv.width,cv.height);setT(c,T);c.lineJoin='round';
+ c.fillStyle=V('--sn-land');c.fill(G.land);L(.5,'var(--sn-pv)');c.stroke(G.land);c.fillStyle=V('--sn-sea');c.fill(G.sea);
  const ca=+$('oOp').value/100;for(const g of groups){c.globalAlpha=ca*(g.dim?.16:1);c.fillStyle=styleOf(g.d,k);c.fill(g.p)}
- L(.4,'var(--sn-cty)',null,ca);c.stroke(G.cty);c.globalAlpha=1;c.fillStyle=V('--tm-sea');c.fill(G.lakes);
+ L(.4,'var(--sn-cty)',null,ca);c.stroke(G.cty);c.globalAlpha=1;c.fillStyle=V('--sn-sea');c.fill(G.lakes);
  if($('oRv').checked){L(.8,'var(--sn-river)');c.stroke(G.rivers)}
  L(.8,'var(--sn-pv)',[4,3],mode==='adm'?1:.55);c.stroke(G.mv);
  if(mode==='pian'){if($('oSub').checked){L(.7,'var(--sn-pian)',[3,2],.85);c.stroke(G.ms)}L(1.1,'var(--sn-pian)');c.stroke(G.mp)}
@@ -136,7 +136,7 @@ function paint(){const t0=performance.now(),c=cx,on=mn&&$('oMn').checked,L=(w,co
 function overlay(){if(!ov)return;ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,ov.width,ov.height);setT(ox,T);ox.lineJoin='round';
  if(hov&&hovKind==='c'){ox.lineWidth=1.4/k;ox.strokeStyle=V('--sn-sel');ox.stroke(hov.p2)}
  if(hov&&hovKind==='l'&&hov!==mnSel){ox.lineWidth=1.6/k;ox.strokeStyle=C_(mcol(hov));ox.stroke(hov.pe);if(hov.pp){ox.lineWidth=1.2/k;ox.strokeStyle=V('--sn-sel');ox.stroke(hov.pp)}}
- if(sel){ox.lineWidth=2.6/k;ox.strokeStyle=V('--sn-sel');ox.stroke(sel.p2)}}
+ if(sel){ox.lineWidth=5.5/k;ox.strokeStyle=V('--sn-halo');ox.stroke(sel.p2);ox.lineWidth=2.2/k;ox.strokeStyle=V('--ink');ox.stroke(sel.p2)}}   // halo casing under an ink ring, as on the other maps
 // what is under the pointer: a pocket marker, a minority language (its areas, with a few pixels of slack, or a symbol), or a county
 function hit(e){const r=fig.getBoundingClientRect(),x=(e.clientX-r.left-T.x)/k,y=(e.clientY-r.top-T.y)/k,sc=1/Math.sqrt(k)/Math.max(1,Math.sqrt(k)/2);
  if($('oPt').checked&&mode!=='adm')for(const d of meta.pts){const s=(d.kind==='plate'?7:5)*bf*sc;if(Math.abs(x-d.xy[0])<s/2+1/k&&Math.abs(y-d.xy[1])<s/2+1/k)return {k:'p',o:d}}
@@ -171,17 +171,17 @@ function mnIndex(){if(!mn||cbox)return;cbox=feats.map(f=>d3.geoBounds(f));const 
   for(const c of cs){const f=find(c);if(!f)continue;l.cty.set(f,1);const id=f.properties.id;if(!byC.has(id))byC.set(id,new Set());byC.get(id).add(l)}}
  mn.byC=byC}
 function mnLegend(){const B=$('mnl');if(!B||!mn)return;
- B.innerHTML=d3.groups(mn.langs,l=>l.fam).map(([fam,ls])=>`<div class="mnf">${esc(fam)}</div>`+ls.map(l=>`<button class="lg p" data-l="${l.id}" aria-pressed="${mnSel===l}"><svg viewBox="-9 -5 18 10" style="border:0;background:none">${l.patches.length?`<rect x="-9" y="-5" width="18" height="10" rx="3" fill="${mcol(l)}"/>`:`<path d="${MFAM[l.fam][3]}" transform="scale(8.5)" fill="${mcol(l)}" stroke="var(--sn-halo)" stroke-width=".12"/>`}</svg>${esc(l.zh)} <span class="en">${esc(l.en)}</span><span class="ct">${l.patches.length||''}${l.patches.length&&l.pts.length?'+':''}${l.pts.length?l.pts.length+'◆':''}</span></button>`).join('')).join('');
+ B.innerHTML=d3.groups(mn.langs,l=>l.fam).map(([fam,ls])=>`<div class="lgh">${esc(fam)}</div>`+ls.map(l=>`<button class="lg p" data-l="${l.id}" aria-pressed="${mnSel===l}"><svg viewBox="-9 -5 18 10" style="border:0;background:none">${l.patches.length?`<rect x="-9" y="-5" width="18" height="10" rx="3" fill="${mcol(l)}"/>`:`<path d="${MFAM[l.fam][3]}" transform="scale(8.5)" fill="${mcol(l)}" stroke="var(--sn-halo)" stroke-width=".12"/>`}</svg>${esc(l.zh)} <span class="en">${esc(l.en)}</span><span class="ct">${l.patches.length||''}${l.patches.length&&l.pts.length?'+':''}${l.pts.length?l.pts.length+'◆':''}</span></button>`).join('')).join('');
  B.querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=mn.langs.find(x=>x.id===b.dataset.l);if(mnSel===l){clearLang();return}if(!$('oMn').checked){$('oMn').checked=true;restyle()}selectLang(l);
   const pts=l.env.flat().map(p=>proj(p));zoomTo([[d3.min(pts,q=>q[0]),d3.min(pts,q=>q[1])],[d3.max(pts,q=>q[0]),d3.max(pts,q=>q[1])]],9)})}
 function clearLang(){mnSel=null;mnLegend();requestPaint()}
 function selectLang(l,quiet){mnIndex();mnSel=l;sel=null;mnLegend();requestPaint();
  const cs=[...l.cty].sort((a,b)=>b[1]-a[1]);
- $('panel').innerHTML=`<div><div class="eyebrow">Minority language · plate ${esc(l.plates.join(', '))}</div><h2 lang="zh">${esc(l.zh)}</h2><p class="ad">${esc(l.en)} · ${esc(l.fam)}</p></div>`+
+ $('panel').innerHTML=`<div><h2 lang="zh">${esc(l.zh)}</h2><div class="path">Minority language · ${esc(l.en)} · ${esc(l.fam)} · plate ${esc(l.plates.join(', '))}</div></div>`+
   `<div><span class="badge">${l.patches.length>1?'Dispersed':l.patches.length?'One area':'Point symbols'}</span> <span class="note">Drawn on the plate as ${mnCount(l)}${l.km2>40?` (about ${d3.format(',')(Math.round(l.km2/100)*100)} km² of colour)`:''}. They are one object here; the dotted outline is this site’s envelope, not the atlas’s.</span></div>`+
   (l.dia?`<div><h3>Dialects</h3>${l.dia.map((d,i)=>`<div class="lect" style="--c:${dcol(l,i)}">${esc(d)}<small>${l.pd.filter(x=>x===i).length} areas</small></div>`).join('')}</div>`:'')+
   (l.id==='zang'?`<div class="lect" style="--c:${mcol(l)}">For Tibetan’s 76 groups and 308 dialects, <a href="tibetic.html">open The Tibetosphere →</a><small>卫藏 / 康 / 安多 here follow plate C1-25.</small></div>`:'')+
-  `<div><h3>Drawn in ${cs.length} ${cs.length===1?'county':'counties'}</h3><div class="chips">${cs.slice(0,60).map(([f,n])=>`<button class="chipbtn" data-id="${esc(f.properties.id)}">${esc(f.properties.n)}${n>1?` <small>${n}</small>`:''}</button>`).join('')}</div></div>`;
+  `<div><h3>Drawn in ${cs.length} ${cs.length===1?'county':'counties'}</h3><div class="chips">${cs.slice(0,60).map(([f,n])=>`<button class="chipbtn" data-id="${esc(f.properties.id)}">${esc(f.properties.n)}${n>1?` <small>${n}</small>`:''}</button>`).join('')}</div></div>`+CLEAR;
  $('panel').querySelectorAll('.chipbtn').forEach(b=>b.onclick=()=>{const g=feats.find(x=>x.properties.id===b.dataset.id);select(g);zoomTo(path.bounds(g),7)});
  if(!quiet&&window.innerWidth<900)$('panel').scrollIntoView({behavior:'smooth',block:'nearest'})}
 
@@ -190,17 +190,20 @@ function restyle(){if(!cv)return;const by=new Map();
  for(const f of feats){const d=fill(f),dim=!matches(f.properties),key=JSON.stringify(d)+dim;let g=by.get(key);if(!g)by.set(key,g={d,dim,p:new Path2D()});g.p.addPath(f.p2)}
  groups=[...by.values()];$('mnbox').classList.toggle('off',!(mn&&$('oMn').checked));requestPaint()}
 
+const CLEAR='<p class="clear"><button type="button" data-clear="1">Clear selection</button> · or press Esc</p>';
+const EMPTY='<div class="empty">Click a county for every lect the atlas lists for it, with the plate and its wording, or a minority language’s area or symbol. Click a legend entry to isolate a group, 片, 小片 or language.</div>';
+function clearSel(){if(mnSel)clearLang();sel=null;overlay();$('panel').innerHTML=EMPTY}
 function lectLine(e){return `${esc(e[0])} › <b style="display:inline">${esc(e[1])}</b>${e[2]?' › '+esc(e[2]):''}`}
 function showTip(ev,f,html){if(fig.classList.contains('moving'))return;const r=fig.getBoundingClientRect();
  if(!html){const p=f.properties,st=stOf(p);html=`<b>${esc(p.n)}</b><br>${esc(p.pf)} · ${esc(p.pv)}<br>`+(p.m?lectLine(p.m)+(p.o.length?`<br>+ ${p.o.slice(0,4).map(e=>esc(e[0]==p.m[0]?e[1]+(e[2]?' '+e[2]:''):e[0]+' '+e[1])).join(', ')}${p.o.length>4?' …':''}`:''):'<span style="color:var(--ink-2)">no Chinese dialect listed</span>')+(st!=='whole'&&st!=='none'?`<br><span class="badge">${STX[st][0]}</span>`:'')}
- tip.innerHTML=html;let x=ev.clientX-r.left+14,y=ev.clientY-r.top+14;if(x+270>r.width)x-=290;if(y+130>r.height)y-=140;tip.style.left=(x-12)+'px';tip.style.top=(y-12)+'px';tip.hidden=false}
+ tip.innerHTML=html;let x=ev.clientX-r.left+14,y=ev.clientY-r.top+14;if(x+270>r.width)x-=290;if(y+130>r.height)y-=140;x=Math.max(16,x);y=Math.max(16,y);tip.style.left=(x-12)+'px';tip.style.top=(y-12)+'px';tip.hidden=false}
 
 function select(f,quiet){if(mnSel)clearLang();mnIndex();sel=f;const p=f.properties,st=stOf(p);overlay();
  const ml=mn&&mn.byC.get(p.id)?[...mn.byC.get(p.id)]:[];
  const es=[p.m,...p.o].filter(Boolean);
- $('panel').innerHTML=`<div><div class="eyebrow">County</div><h2 lang="zh">${esc(p.n)}</h2><p class="ad">${esc(p.pf)} · ${esc(p.pv)} · <span class="code">${esc(p.id)}</span></p></div><div><span class="badge">${STX[st][0]}</span> <span class="note">${STX[st][1]}</span>`+
+ $('panel').innerHTML=`<div><h2 lang="zh">${esc(p.n)}</h2><div class="path">County · ${esc(p.pf)} · ${esc(p.pv)} · <span class="code">${esc(p.id)}</span></div></div><div><span class="badge">${STX[st][0]}</span> <span class="note">${STX[st][1]}</span>`+
   es.map((e,i)=>`<div class="lect" style="--c:${colE(e)}">${i===0&&(st==='split'||st==='partial')?'<span class="main">main</span>':''}${i===0&&st==='tie'?'<span class="main">listed equally</span>':''}${lectLine(e)}<small>${esc(e[3])}${e[4]?' · “'+esc(e[4])+'”':''}</small>${NOTE[e[1]]&&!(e[1]==='粤北片')?`<small>${esc(NOTE[e[1]])}</small>`:''}${SUBN[e[2]]?`<small>${esc(SUBN[e[2]])}</small>`:''}</div>`).join('')+
-  '</div>'+(ml.length?`<div><h3>Minority languages drawn here</h3><div class="chips">${ml.map(l=>`<button class="chipbtn ml" data-l="${l.id}" style="--c:${mcol(l)}">${esc(l.zh)} <small>${esc(l.en)}</small></button>`).join('')}</div></div>`:'')+(p.m&&p.m[2]?`<div><h3>Same 小片</h3><div class="chips">${feats.filter(g=>g!==f&&g.properties.m&&g.properties.m[0]===p.m[0]&&g.properties.m[1]===p.m[1]&&g.properties.m[2]===p.m[2]).slice(0,40).map(g=>`<button class="chipbtn" data-id="${esc(g.properties.id)}">${esc(g.properties.n)}</button>`).join('')}</div></div>`:'');
+  '</div>'+(ml.length?`<div><h3>Minority languages drawn here</h3><div class="chips">${ml.map(l=>`<button class="chipbtn ml" data-l="${l.id}" style="--c:${mcol(l)}">${esc(l.zh)} <small>${esc(l.en)}</small></button>`).join('')}</div></div>`:'')+(p.m&&p.m[2]?`<div><h3>Same 小片</h3><div class="chips">${feats.filter(g=>g!==f&&g.properties.m&&g.properties.m[0]===p.m[0]&&g.properties.m[1]===p.m[1]&&g.properties.m[2]===p.m[2]).slice(0,40).map(g=>`<button class="chipbtn" data-id="${esc(g.properties.id)}">${esc(g.properties.n)}</button>`).join('')}</div></div>`:'')+CLEAR;
  $('panel').querySelectorAll('.chipbtn').forEach(b=>b.onclick=()=>{if(b.dataset.l){selectLang(mn.langs.find(x=>x.id===b.dataset.l));return}const g=feats.find(x=>x.properties.id===b.dataset.id);select(g);zoomTo(path.bounds(g),6)});
  if(!quiet&&window.innerWidth<900)$('panel').scrollIntoView({behavior:'smooth',block:'nearest'})}
 
@@ -211,15 +214,22 @@ function zoomPlate(){const P=meta.plates.find(x=>x.id===plate);if(!P){zs().trans
 function plates(){$('plates').innerHTML=`<button type="button" data-p="" aria-pressed="${!plate}"><b>All</b></button>`+meta.plates.map(x=>`<button type="button" data-p="${x.id}" aria-pressed="${plate===x.id}" title="${esc(x.t)}"><b>${x.id.replace('B1-','')}</b>${esc(x.t)}</button>`).join('');
  $('plates').querySelectorAll('button').forEach(b=>b.onclick=()=>{plate=b.dataset.p||null;plates();restyle();zoomPlate()})}
 
-document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;focus=null;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));legend();restyle();if(sel)select(sel,true)});
+document.querySelectorAll('input[name=by]').forEach(b=>b.onchange=()=>{mode=b.value;focus=null;legend();restyle();if(sel)select(sel,true)});
 ['oSub','oMix','oPt','oRv','oLb','oMn'].forEach(id=>$(id).onchange=restyle);
 // opacity of the Chinese dialect layer: half while the minority layer is over it, full without it, until the slider is moved by hand
 let opSet=false;const opShow=()=>{$('oOpV').textContent=$('oOp').value+'%'};
 $('oOp').oninput=()=>{opSet=true;opShow();requestPaint()};
 $('oMn').addEventListener('change',()=>{if(!opSet){$('oOp').value=$('oMn').checked?50:100;opShow();requestPaint()}});
-$('zin').onclick=()=>zs().transition().call(zoom.scaleBy,1.7);$('zout').onclick=()=>zs().transition().call(zoom.scaleBy,1/1.7);$('zfit').onclick=()=>{plate=null;plates();restyle();zs().transition().call(zoom.transform,d3.zoomIdentity)};
-$('q').addEventListener('change',e=>{const [n,pf]=e.target.value.split(' · ').map(s=>s.trim());if(!n)return;
- const f=feats.find(f=>f.properties.n===n&&(!pf||f.properties.pf===pf))||feats.find(f=>f.properties.n.startsWith(n))||feats.find(f=>f.properties.n.includes(n));if(f){select(f);zoomTo(path.bounds(f),7)}});
+$('zin').onclick=()=>zs().transition().call(zoom.scaleBy,1.6);$('zout').onclick=()=>zs().transition().call(zoom.scaleBy,1/1.6);$('zfit').onclick=()=>{plate=null;plates();restyle();zs().transition().call(zoom.transform,d3.zoomIdentity)};
+$('panel').addEventListener('click',e=>{if(e.target.closest('[data-clear]'))clearSel()});
+mapEscape(()=>{if(sel||mnSel)clearSel()});
+// search: counties and minority languages, in one results list (mapsearch.js)
+let INDEX=[];
+function buildSearch(){INDEX=feats.map(f=>({k:'county',label:f.properties.n,sub:f.properties.pf+' · '+f.properties.pv,f:mapFold(f.properties.n+' '+f.properties.pf),feat:f}))
+  .concat(mn?mn.langs.map(l=>({k:'language',label:l.zh,sub:l.en,f:mapFold(l.zh+' '+l.en+' '+l.fam),lang:l})):[])}
+mapSearch($('q'),$('results'),
+ s=>INDEX.filter(x=>x.f.includes(s)).sort((a,b)=>(a.f.startsWith(s)?0:1)-(b.f.startsWith(s)?0:1)||(a.k==='language'?0:1)-(b.k==='language'?0:1)||a.label.length-b.label.length).slice(0,12),
+ h=>{if(h.lang){if(!$('oMn').checked){$('oMn').checked=true;restyle()}selectLang(h.lang);return}select(h.feat);zoomTo(path.bounds(h.feat),7)});
 const reTheme=()=>{if(!feats)return;const d=isDark();if(d!==dark){dark=d;draw();legend();statusLegend();mnLegend()}};
 new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 
@@ -228,8 +238,8 @@ Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>
  for(const x of meta.pian)PK.set(x.r+'|'+x.p,x.k);
  const pv=[...new Set(feats.map(f=>f.properties.pv))];
  for(const [p,fs] of d3.groups(feats,f=>f.properties.pv)){const hue=(pv.indexOf(p)*47)%360;[...new Set(fs.map(f=>f.properties.pfc))].forEach((c,i)=>admCol.set(c,d3.hsl(hue,.35+.15*(i%3)/2,.74+.1*((i*7)%4)/3)+''))}
- $('names').innerHTML=feats.map(f=>`<option value="${esc(f.properties.n)} · ${esc(f.properties.pf)}">`).join('');
- $('status').remove();$('panel').innerHTML='<p class="note">Click a county to see every lect the atlas lists for it, with the plate and its wording. Click the legend to isolate a group, 片 or 小片.</p>';plates();legend();statusLegend();draw();mnLegend();
+ buildSearch();
+ $('status').remove();$('panel').innerHTML=EMPTY;plates();legend();statusLegend();draw();mnLegend();
  const ro=new ResizeObserver(()=>{clearTimeout(ro.t);ro.t=setTimeout(draw,150)});ro.observe(fig);
 }).catch(err=>{const l=$('status');if(l)l.textContent='Could not load map data: '+err.message;console.error(err)});
 }
