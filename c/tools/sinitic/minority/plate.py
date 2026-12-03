@@ -12,7 +12,13 @@ def dens(p,step=0.02):
         n=max(1,int(np.hypot(*(p[i]-p[i-1]))/step))
         for t in range(1,n+1): out.append(p[i-1]+(p[i]-p[i-1])*t/n)
     return np.array(out)
-_pa,_=geo.prov_arcs(); BPTS=np.concatenate([dens(geo.ARCS[i]) for i in _pa]); BP=geo.albers(BPTS)
+def _edge_arcs():   # province borders plus the outer edge (national border, coast)
+    use={}
+    for g in geo.GEOMS:
+        for ring in geo.rings(g):
+            for i in ring: use.setdefault(i if i>=0 else ~i,[]).append(g['properties']['pv'])
+    return [k for k,v in use.items() if len(v)==1 or len(set(v))>1]
+_pa=_edge_arcs(); BPTS=np.concatenate([dens(geo.ARCS[i]) for i in _pa]); BP=geo.albers(BPTS)
 def border_mask(a):
     r,g,b=a[...,0],a[...,1],a[...,2]
     m=(r>90)&(r<205)&(g<85)&(b>50)&(b<160)&(r-g>70)
@@ -22,10 +28,16 @@ class Plate:
         s.a=cv2.cvtColor(cv2.imread(img),cv2.COLOR_BGR2RGB).astype(np.int16); s.H,s.W=s.a.shape[:2]
         s.ppu=R_EARTH/(scale*0.0254/dpi)            # pixels per projection unit
         s.mpp=scale*0.0254/dpi
-    def place(s,exclude=()):
+    def place(s,exclude=(),center=None,win=350e3,cps=None):
         m=border_mask(s.a)
         for x0,y0,x1,y1 in exclude: m[y0:y1,x0:x1]=False
         s.bm=m; f=6
+        if cps:   # hand-read control points ((lon,lat),(x,y)) instead of the automatic search
+            Pc=geo.albers(np.array([c[0] for c in cps],float)); Q=np.array([c[1] for c in cps],float); A=[];Bv=[]
+            for (x,y),(u,v) in zip(Pc,Q): A+=[[x,-y,1,0],[y,x,0,1]]; Bv+=[u,v]
+            sol=np.linalg.lstsq(np.array(A),np.array(Bv),rcond=None)[0]
+            print('control points, residual px',np.hypot(*(np.stack([sol[0]*Pc[:,0]-sol[1]*Pc[:,1]+sol[2],sol[1]*Pc[:,0]+sol[0]*Pc[:,1]+sol[3]],1)-Q).T).round(1))
+            return s._refine(m,sol)
         small=cv2.resize(cv2.GaussianBlur(m.astype(np.float32),(0,0),6),(s.W//f,s.H//f),interpolation=cv2.INTER_AREA)
         best=None
         for rot in np.arange(-10,10.01,1.0):
@@ -35,10 +47,16 @@ class Plate:
             can=np.zeros((ch,cw),np.float32); can[q[:,1].astype(int),q[:,0].astype(int)]=1
             can=cv2.GaussianBlur(can,(0,0),1.2)
             res=cv2.matchTemplate(can,small,cv2.TM_CCORR)
+            if center is not None:   # keep only positions that put the plate's middle near the hint
+                h=geo.albers(np.array([center],float))[0]; hq=np.array([k*(c*h[0]-sn*h[1]),k*(sn*h[0]+c*h[1])])-o
+                tx,ty=hq[0]-small.shape[1]/2,hq[1]-small.shape[0]/2; w=win/s.mpp/f
+                yy,xx=np.ogrid[:res.shape[0],:res.shape[1]]; res=np.where((xx-tx)**2+(yy-ty)**2<w*w,res,0).astype(np.float32)
             _,v,_,loc=cv2.minMaxLoc(res)
             if best is None or v>best[0]: best=(v,rot,loc,o)
         v,rot,loc,o=best; th=math.radians(rot); c,sn=math.cos(th),math.sin(th); k=s.ppu
         sol=np.array([k*c,k*sn,-(o[0]+loc[0])*f,-(o[1]+loc[1])*f]); print('coarse: rot',rot,'score',round(float(v),1))
+        return s._refine(m,sol)
+    def _refine(s,m,sol):
         dt=ndimage.distance_transform_edt(~m)
         c0=BP.mean(0); sc=np.abs(BP-c0).max(); s.c0,s.sc=c0,sc
         def basis(p,order=3):

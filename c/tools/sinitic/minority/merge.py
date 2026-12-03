@@ -2,10 +2,13 @@
 import sys, json, numpy as np, cv2
 sys.path.insert(0,'.'); import geo
 REG=[('zang','藏语','Tibetan','Bodish'),('baima','白马语','Baima','Bodish'),
+ ('menba','门巴语','Monpa (Menba)','Bodish'),('cangluo','仓洛语','Tshangla (Cangluo)','Bodish'),
  ('qiang','羌语','Qiang','Qiangic'),('pumi','普米语','Pumi (Prinmi)','Qiangic'),('jiarong','嘉戎语','rGyalrong','Qiangic'),('lawurong','拉坞戎语','Lavrung (Khroskyabs)','Qiangic'),
  ('ersu','尔苏语','Ersu','Qiangic'),('muya','木雅语','Muya (Minyag)','Qiangic'),('namuyi','纳木依语','Namuyi','Qiangic'),('queyu','却域语','Queyu (Choyu)','Qiangic'),
  ('shixing','史兴语','Shixing','Qiangic'),('zhaba','扎坝语','Zhaba (nDrapa)','Qiangic'),
  ('yi','彝语','Yi','Loloish'),('lisu','傈僳语','Lisu','Loloish'),('naxi','纳西语','Naxi','Loloish'),
+ ('bogaer','博嘎尔语','Bokar','Jingpho'),('sulong','苏龙语','Sulung (Puroik)','Jingpho'),('yidu','义都语','Idu','Jingpho'),('bengru','崩如语','Bangru','Jingpho'),
+ ('darang','达让语','Darang (Taraon)','Jingpho'),('geman','格曼语','Geman (Kaman)','Jingpho'),('dulong','独龙语','Dulong (Trung)','Jingpho'),('zha','扎语','Zha (Zakhring)','Jingpho'),
  ('miao','苗语','Miao','Hmong-Mien'),
  ('kazak','哈萨克语','Kazakh','Turkic'),('salar','撒拉语','Salar','Turkic'),('wyugur','西部裕固语','Western Yugur','Turkic'),
  ('mongol','蒙古语','Mongolian','Mongolic'),('tu','土族语','Monguor (Tu)','Mongolic'),('eyugur','东部裕固语','Eastern Yugur','Mongolic'),('dongxiang','东乡语','Dongxiang','Mongolic'),
