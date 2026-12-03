@@ -7,21 +7,10 @@ html.lights .side-c { --sn-nm: #e1e4e8; --sn-land: #f6f5f1; --sn-river: #4b93cf;
   --sn-cty: rgba(120, 100, 70, .35); --sn-sel: #111; --sn-halo: rgba(255, 255, 255, .85); }
 
 .sn svg#map text { fill: var(--ink); paint-order: stroke; stroke: var(--sn-halo); stroke-linejoin: round; pointer-events: none; font-family: var(--cjk); }
-.sn .mapwrap { touch-action: none; cursor: grab; }
-.sn .mapwrap.moving { cursor: grabbing; }
-/* the whole map is one composited layer: panning moves it, zooming stretches it until the redraw */
-.sn svg#map { inset: auto; left: 0; top: 0; width: auto; height: auto; overflow: visible; transform-origin: 0 0; will-change: transform; cursor: inherit; }
-.sn .cty { stroke: var(--sn-cty); stroke-width: .4; vector-effect: non-scaling-stroke; cursor: pointer; }
-.sn .cty.dim { opacity: .16; }
-.sn .cty:hover { stroke: var(--sn-sel); stroke-width: 1.4; }
-.sn .selp { fill: none; stroke: var(--sn-sel); stroke-width: 2.6; vector-effect: non-scaling-stroke; pointer-events: none; }
-.sn .ms { fill: none; stroke: var(--sn-pian); stroke-width: .7; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; pointer-events: none; opacity: .85; }
-.sn .mp { fill: none; stroke: var(--sn-pian); stroke-width: 1.1; vector-effect: non-scaling-stroke; pointer-events: none; }
-.sn .mr { fill: none; stroke: var(--sn-reg); stroke-width: 1.8; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; }
-.sn .mg { fill: none; stroke: var(--ink); stroke-width: 2.4; vector-effect: non-scaling-stroke; pointer-events: none; stroke-linejoin: round; opacity: .8; }
-.sn .mv { fill: none; stroke: var(--sn-pv); stroke-width: .8; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; pointer-events: none; }
-.sn .nat { fill: none; stroke: var(--sn-reg); stroke-width: 2.6; vector-effect: non-scaling-stroke; pointer-events: none; opacity: .75; }
-.sn .rv { fill: none; stroke: var(--sn-river); stroke-width: .8; vector-effect: non-scaling-stroke; pointer-events: none; }
+.sn .mapwrap { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.sn .mapwrap.moving { cursor: grabbing !important; }
+.sn canvas#map, .sn canvas#ovl { position: absolute; left: 0; top: 0; display: block; }
+.sn canvas#ovl { pointer-events: none; }
 .sn .tip b { font-size: var(--fs-s); }
 
 .sn-plates { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -65,14 +54,6 @@ html.lights .side-c { --sn-nm: #e1e4e8; --sn-land: #f6f5f1; --sn-river: #4b93cf;
 .sn-st b { color: var(--ink); }
 
 /* minority languages */
-.sn #mn .env { stroke: var(--c); stroke-width: .9; stroke-dasharray: 1.5 3; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: none; opacity: .45; }
-.sn #mn.far .env { opacity: 1; }
-.sn #mn .pa { fill: var(--c); stroke: var(--sn-halo); stroke-width: .6; vector-effect: non-scaling-stroke; pointer-events: none; }
-.sn #mn .hit { fill: transparent; stroke: transparent; stroke-width: 9; vector-effect: non-scaling-stroke; cursor: pointer; }
-.sn #mn .mp path { fill: var(--c); stroke: var(--sn-halo); stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
-.sn #mn .ml:hover .env, .sn #mn .ml.on .env { opacity: 1; stroke-dasharray: none; stroke-width: 1.6; }
-.sn #mn .ml:hover .pa, .sn #mn .ml.on .pa, .sn #mn .ml:hover .mp path, .sn #mn .ml.on .mp path { stroke: var(--sn-sel); stroke-width: 1.3; }
-.sn #mn.pick .ml:not(.on) { opacity: .28; }
 .sn-tog label.mn { flex-basis: 100%; color: var(--ink); font-weight: 600; }
 #mnbox.off { opacity: .45; }
 #mnbox h3 .sub { font-weight: 400; color: var(--ink-3); margin-left: 6px; }
