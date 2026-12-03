@@ -1,68 +1,52 @@
-/* Side C: Chinese dialects map (c/sinitic.html). Layout and controls come from tibetic.css (.tm);
-   this file adds the map's own lines, the plate chips, the legend tree and the inspector.
+/* Side C: the Sinosphere* (c/sinitic.html). The frame (controls | map | details) is maps.css;
+   this file adds the map's own colours, the plate chips, the legend tree and the county panel.
    Dialect colours are computed in sinitic.js (darker under the side C dark theme). */
 .side-c { --sn-nm: #2c2f36; --sn-land: #1c1f26; --sn-river: #3f6f99; --sn-pv: #5b5f68; --sn-reg: #d77d97; --sn-pian: #c5a06a;
-  --sn-cty: rgba(220, 210, 190, .16); --sn-sel: #fff; --sn-halo: rgba(12, 14, 19, .8); }
+  --sn-cty: rgba(220, 210, 190, .16); --sn-sel: #fff; --sn-halo: rgba(12, 14, 19, .8); --sn-sea: #0d0f14; }
 html.lights .side-c { --sn-nm: #e1e4e8; --sn-land: #f6f5f1; --sn-river: #4b93cf; --sn-pv: #8d8f96; --sn-reg: #6b1a2f; --sn-pian: #8a5a1c;
-  --sn-cty: rgba(120, 100, 70, .35); --sn-sel: #111; --sn-halo: rgba(255, 255, 255, .85); }
+  --sn-cty: rgba(120, 100, 70, .35); --sn-sel: #111; --sn-halo: rgba(255, 255, 255, .85); --sn-sea: #dfe2e2; }
 
-.sn svg#map text { fill: var(--ink); paint-order: stroke; stroke: var(--sn-halo); stroke-linejoin: round; pointer-events: none; font-family: var(--cjk); }
-.sn .mapwrap { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
-.sn .mapwrap.moving { cursor: grabbing !important; }
-.sn canvas#map, .sn canvas#ovl { position: absolute; left: 0; top: 0; display: block; }
+/* ---- map ---- */
+.sn .mapwrap { background: var(--sn-sea); cursor: grab; }
 .sn canvas#ovl { pointer-events: none; }
-.sn .tip b { font-size: var(--fs-s); }
 
-.sn-plates { display: flex; flex-wrap: wrap; gap: 4px; }
-.sn-plates button { border: 1px solid var(--hair); background: var(--white); color: var(--ink-2); border-radius: var(--r);
-  padding: 2px 7px; font: var(--fs-xs)/1.5 var(--cjk); cursor: pointer; }
-.sn-plates button b { font: 600 var(--fs-xs) var(--mono); margin-right: 4px; color: var(--ink); }
-.sn-plates button:hover { border-color: var(--ink-3); }
-.sn-plates button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }
-.sn-plates button[aria-pressed="true"] b { color: var(--paper); }
-.sn-tog { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: var(--fs-s); color: var(--ink-2); }
-.sn-tog label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
-.sn-tog input { accent-color: var(--accent); }
+/* ---- controls column ---- */
+#plates button b { font: 600 var(--fs-xs) var(--serif); margin-right: 4px; color: var(--ink); font-variant-numeric: tabular-nums; }
+#plates button { font-family: var(--cjk); }
+#plates button[aria-pressed="true"] b { color: var(--paper); }
+#mnbox.off { opacity: .45; }
 
-.sn .panel .ad { color: var(--ink-2); font-size: var(--fs-s); margin: 2px 0 0; }
-.sn .badge { display: inline-block; font: 600 var(--fs-xs)/1.4 var(--mono); padding: 1px 7px; border-radius: var(--r);
-  background: var(--wash); color: var(--accent-2); }
-.sn .lect { border-left: 4px solid var(--c); padding: 5px 10px; margin: 6px 0; background: var(--fill); font-family: var(--cjk); }
-.sn .lect small { display: block; color: var(--ink-2); font-family: var(--sans, inherit); font-size: var(--fs-xs); }
-.sn .lect .main { margin-right: 6px; color: var(--accent); font: var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+/* legend tree: groups, 片, 小片; minority languages by family */
+.sn-lg details > summary { list-style: none; cursor: pointer; }
+.sn-lg details > summary::-webkit-details-marker { display: none; }
+.sn-lg .lg { display: flex; align-items: center; gap: 8px; width: calc(100% + 8px); margin: 0 -4px; background: none; border: 0; color: inherit;
+  font: var(--fs-s)/1.3 var(--cjk); padding: 2px 4px; border-radius: var(--r); cursor: pointer; text-align: left; }
+.sn-lg .lg:hover { background: var(--fill); }
+.sn-lg .lg[aria-pressed="true"] { background: var(--wash); }
+.sn-lg .lg:focus-visible, #plates button:focus-visible, .sn .chipbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sn-lg .lg.r { font-weight: 600; margin-top: 3px; }
+.sn-lg .lg.p { padding-left: 12px; }
+.sn-lg .lg.s { padding-left: 24px; font-size: var(--fs-xs); }
+.sn-lg .lg svg { flex: none; width: 26px; height: 12px; border: 1px solid rgba(0, 0, 0, .35); }
+.sn-lg .lg .ct { margin-left: auto; color: var(--ink-3); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.sn-lg .lg .en { color: var(--ink-2); font-family: var(--serif); font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sn-lg .sub2 { margin-left: 10px; }
+.sn-st { display: grid; grid-template-columns: 26px 1fr; gap: 6px 10px; align-items: start; font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.4; }
+.sn-st svg { width: 26px; height: 12px; margin-top: 2px; border: 1px solid rgba(0, 0, 0, .35); }
+.sn-st b { color: var(--ink); font-weight: 600; }
+
+/* ---- county and language panel ---- */
+.sn .badge { font-weight: 600; color: var(--ink); }
+.sn .badge::after { content: " ·"; font-weight: 400; color: var(--ink-3); }
+.sn .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+/* each lect the atlas lists for the county: a colour edge, the lect, then the plate and its wording */
+.sn .lect { border-left: 4px solid var(--c); padding: 4px 0 4px 10px; margin: 8px 0; font-family: var(--cjk); }
+.sn .lect small { display: block; color: var(--ink-2); font-family: var(--serif); font-size: var(--fs-xs); }
+.sn .lect .main { margin-right: 6px; color: var(--accent); font: italic var(--fs-xs) var(--serif); }
 .sn .chipbtn { font: var(--fs-xs) var(--cjk); border: 1px solid var(--hair); background: var(--white); color: var(--ink);
   border-radius: var(--r); padding: 1px 8px; cursor: pointer; }
 .sn .chipbtn:hover { border-color: var(--accent); }
-.sn .note { color: var(--ink-2); font-size: var(--fs-s); }
-
-.sn-legend { border-top: 1px solid var(--hair); }
-.sn-lg details > summary { list-style: none; cursor: pointer; }
-.sn-lg details > summary::-webkit-details-marker { display: none; }
-.sn-lg .lg { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: 0; color: inherit;
-  font: var(--fs-s)/1.3 var(--cjk); padding: 3px 4px; border-radius: var(--r); cursor: pointer; text-align: left; }
-.sn-lg .lg:hover { background: var(--fill); }
-.sn-lg .lg[aria-pressed="true"] { background: var(--wash); }
-.sn-lg .lg:focus-visible, .sn-plates button:focus-visible, .sn .chipbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.sn-lg .lg.r { font-weight: 600; margin-top: 3px; }
-.sn-lg .lg.p { padding-left: 14px; }
-.sn-lg .lg.s { padding-left: 30px; font-size: var(--fs-xs); }
-.sn-lg .lg svg { flex: none; width: 30px; height: 14px; border: 1px solid rgba(0, 0, 0, .35); }
-.sn-lg .lg .ct { margin-left: auto; color: var(--ink-3); font: var(--fs-xs) var(--mono); }
-.sn-lg .sub2 { margin-left: 12px; }
-.sn-st { display: grid; grid-template-columns: 30px 1fr; gap: 6px 10px; align-items: center; font-size: var(--fs-xs); color: var(--ink-2); }
-.sn-st svg { width: 30px; height: 14px; border: 1px solid rgba(0, 0, 0, .35); }
-.sn-st b { color: var(--ink); }
-
-/* minority languages */
-.sn-tog label.mn { flex-basis: 100%; color: var(--ink); font-weight: 600; }
-#mnbox.off { opacity: .45; }
-#mnbox h3 .sub { font-weight: 400; color: var(--ink-3); margin-left: 6px; }
-.sn-lg .mnf { font: 600 var(--fs-xs) var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); margin: 8px 0 2px; }
-.sn-lg .lg .en { color: var(--ink-2); font-family: var(--sans, inherit); font-size: var(--fs-xs); }
 .sn .chipbtn.ml { border-left: 4px solid var(--c); }
 .sn .chipbtn small { color: var(--ink-3); }
-.sn footer .ast { display: block; margin-top: 8px; }
-
-.sn-tog label.op { flex-basis: 100%; cursor: default; gap: 8px; }
-.sn-tog label.op input[type=range] { flex: 1 1 90px; min-width: 70px; max-width: 170px; margin: 0; accent-color: var(--ink-2, currentColor); }
-.sn-tog label.op output { min-width: 3.2ch; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.sn .tip .badge { color: inherit; }
+.sn .tip .badge::after { content: none; }

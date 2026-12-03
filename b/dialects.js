@@ -53,7 +53,7 @@ Promise.all([fetch('data/dialects/areas.topo.json?v=' + DV).then(r => r.json()),
     L2: (a, b) => a !== b && a.properties.L2 !== b.properties.L2, L1: (a, b) => a !== b && a.properties.L1 !== b.properties.L1, L0: (a, b) => a !== b && a.properties.L0 !== b.properties.L0 };
   for (const l of LV) gL.append('path').datum(topojson.mesh(topo, dObj, tests[l[0]])).attr('class', 'lv').attr('stroke-width', l[2]).attr('opacity', l[3]);
   const splitP = gS.selectAll('path').data(splits).join('path').attr('class', 'lv split');
-  const hi = gH.append('path').attr('class', 'lv sel');
+  const hi = gH.selectAll('path').data(['sel-casing', 'sel']).join('path').attr('class', d => 'lv ' + d);   // a paper casing under an ink ring, as on the other maps
   const ann = gA.selectAll('g').data(meta.ann).join('g').attr('class', 'pt');
   ann.append('circle'); const annT = ann.append('text').attr('class', 'lab').text(d => d[0]);
   const subT = gT.append('g').selectAll('text').data(feats).join('text').attr('class', 'lab').text(d => short(d.properties.name));
@@ -81,8 +81,8 @@ Promise.all([fetch('data/dialects/areas.topo.json?v=' + DV).then(r => r.json()),
   }
   const zoom = d3.zoom().scaleExtent([1, 60]).on('zoom', e => { g.attr('transform', e.transform); if (Math.abs(e.transform.k - K) > 1e-6) { K = e.transform.k; relabel(); } });
   svg.call(zoom);
-  $('#zin').onclick = () => svg.transition().call(zoom.scaleBy, 1.8);
-  $('#zout').onclick = () => svg.transition().call(zoom.scaleBy, 1 / 1.8);
+  $('#zin').onclick = () => svg.transition().call(zoom.scaleBy, 1.6);
+  $('#zout').onclick = () => svg.transition().call(zoom.scaleBy, 1 / 1.6);
   $('#zfit').onclick = () => svg.transition().call(zoom.transform, d3.zoomIdentity);
   const zoomTo = (lon, lat, k) => { const [x, y] = proj([lon, lat]); svg.transition().duration(700).call(zoom.transform, d3.zoomIdentity.translate(W() / 2, H() / 2).scale(k).translate(-x, -y)); };
   const zoomFeat = f => { const [[x0, y0], [x1, y1]] = path.bounds(f); const k = Math.min(40, .8 / Math.max((x1 - x0) / W(), (y1 - y0) / H()));
@@ -103,7 +103,7 @@ Promise.all([fetch('data/dialects/areas.topo.json?v=' + DV).then(r => r.json()),
   function select(key, quiet) {
     st.a = key; writeHash(); sf.n = 150;
     const f = byKey.get(key); cur = f || null; hi.attr('d', f ? path(f) : null);
-    if (!f) { side.innerHTML = '<div class="dl-empty">Click an area for its place in the scheme, its municipalities and the literature on it.</div>'; return; }
+    if (!f) { side.innerHTML = '<div class="empty">Click an area for its place in the scheme, its municipalities and the literature on it.</div>'; return; }
     panel(); if (!quiet) side.scrollTop = 0;
   }
   function panel() {
@@ -160,12 +160,20 @@ Promise.all([fetch('data/dialects/areas.topo.json?v=' + DV).then(r => r.json()),
     `<svg viewBox="0 0 40 12"><line x1="1" x2="39" y1="6" y2="6" stroke="#b3361f" stroke-width="7" opacity=".26"/><line x1="1" x2="39" y1="6" y2="6" stroke="currentColor" stroke-width=".7"/></svg><span>prefecture boundary, under the dialect line</span>` +
     `<svg viewBox="0 0 40 12"><line x1="1" x2="39" y1="6" y2="6" stroke="#c8780a" stroke-width="1.6" stroke-dasharray="2 3"/></svg><span>municipality split by a traced line</span>` +
     `<span class="sw" id="srcsw">${SRC.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>sources on the area: 0, 1–9, 10–29, 30–79, 80+</span>`;
-  $('#mlist').innerHTML = munis.map(f => `<option value="${esc(f.properties.n)}">`).join('');
-  const q = $('#q');
-  function find() { const v = q.value.trim(); if (!v) return; const f = munis.find(m => m.properties.n === v) || munis.find(m => m.properties.n.endsWith(v)) || munis.find(m => m.properties.n.includes(v)); if (!f) return;
-    const as = meta.muni2[f.properties.n] || []; zoomFeat(f);
-    if (as.length) select(as[0][0]); cur = f; hi.attr('d', path(f)); }
-  q.addEventListener('change', find); q.addEventListener('keydown', e => { if (e.key === 'Enter') find(); });
+  // search: dialect areas and present-day municipalities, in one results list (mapsearch.js)
+  const areaName = k => { const f = k && byKey.get(k); return f ? f.properties.name : ''; };
+  const INDEX = [
+    ...[...byKey.values()].map(f => ({ k: 'area', label: f.properties.name, sub: f.properties.pref, f: mapFold(f.properties.name + ' ' + f.properties.pref), area: f.properties.key })),
+    ...munis.map(f => ({ k: 'municipality', label: f.properties.n, sub: areaName(((meta.muni2[f.properties.n] || [])[0] || [])[0]), f: mapFold(f.properties.n), muni: f })),
+  ];
+  mapSearch($('#q'), $('#results'),
+    s => INDEX.filter(x => x.f.includes(s)).sort((a, b) => (a.f.startsWith(s) ? 0 : 1) - (b.f.startsWith(s) ? 0 : 1) || a.label.length - b.label.length).slice(0, 12),
+    h => {
+      if (h.area) { select(h.area); zoomFeat(byKey.get(h.area)); return; }
+      const f = h.muni, as = meta.muni2[f.properties.n] || []; zoomFeat(f);
+      if (as.length) select(as[0][0]); cur = f; hi.attr('d', path(f));
+    });
+  mapEscape(() => { if (st.a) select(''); });
   document.querySelectorAll('input[name=by]').forEach(r => r.addEventListener('change', () => { st.by = r.value; writeHash(); paint(); relabel(); }));
   ['cPref', 'cMuni', 'cSplit', 'cLab', 'cAnn'].forEach(id => $('#' + id).addEventListener('change', relabel));
   $('#flags').innerHTML = meta.flags.map((f, i) => `<button type="button" class="flag" data-i="${i}">${esc(f[0])}</button>`).join('') + `<p>${splits.length} present-day municipalities are split along traced lines.</p>`;

@@ -1,14 +1,13 @@
-/* Side C: Tibetic languages map (c/tibetic.html). The map keeps the source's section colours;
-   everything around it uses the side C palette (dark by default, light with the switch). */
+/* Side C: the Tibetosphere (c/tibetic.html). The frame (controls | map | details) is maps.css;
+   this file keeps the map's own drawing and the pieces of its details panel. The map keeps the source's
+   section colours; everything around it uses the side C palette (dark by default, light with the switch). */
 .side-c { --tm-nt: #3b3e46; --tm-void: #565a63; --tm-sea: #0d0f14; --tm-edge: rgba(12, 14, 19, .8); --tm-halo: rgba(12, 14, 19, .75);
   --tm-native: var(--bo), "Noto Sans Devanagari", "Kohinoor Devanagari", "Noto Sans Bengali", "Noto Sans Myanmar",
     "Noto Nastaliq Urdu", var(--cjk); }
 html.lights .side-c { --tm-nt: #e2e0d5; --tm-void: #ffffff; --tm-sea: #dfe2e2; --tm-edge: rgba(255, 255, 255, .85); --tm-halo: rgba(255, 255, 255, .8); }
 
-.page.tm { display: grid; grid-template-columns: minmax(0, 1fr) 372px; }
-.tm .mapwrap { position: relative; min-width: 0; min-height: 0; background: var(--tm-sea); overflow: hidden; }
-.tm svg#map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; }
-.tm svg#map.drag { cursor: grabbing; }
+/* ---- map ---- */
+.tm .mapwrap { background: var(--tm-sea); }
 .tm .reg { stroke: var(--tm-edge); stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; }
 .tm .reg:hover { filter: brightness(.93); }
 .tm .ov { pointer-events: none; }
@@ -19,67 +18,34 @@ html.lights .side-c { --tm-nt: #e2e0d5; --tm-void: #ffffff; --tm-sea: #dfe2e2; -
 .tm #sel .casing { stroke: var(--tm-halo); stroke-width: 5.5; }
 .tm #sel .ring { stroke: var(--ink); stroke-width: 2.2; }
 .tm #sel .also { stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 5 4; }
-.tm #labels text { font-family: var(--mono); font-weight: 500; text-anchor: middle; dominant-baseline: central;
-  pointer-events: none; paint-order: stroke; stroke-linejoin: round; }
+/* names in the text face, as on the other maps; the source's dialect codes (26.1) stay in figures */
+.tm #labels text { font-family: var(--serif); font-weight: 600; text-anchor: middle; dominant-baseline: central;
+  pointer-events: none; paint-order: stroke; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
 .tm #labels text.c { fill: #1b2230; stroke: rgba(255, 255, 255, .7); }
-.tm #labels text.n { fill: var(--ink); stroke: var(--tm-halo); }
-.tm .zoom { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 4px; }
-.tm .zoom button { width: 32px; height: 32px; border: 1px solid var(--hair); background: var(--white); border-radius: var(--r);
-  cursor: pointer; font-size: 17px; line-height: 1; }
-.tm .zoom button:hover { border-color: var(--ink-3); }
-.tm .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); padding: 3px 8px;
-  border-radius: var(--r); font-size: var(--fs-xs); max-width: 260px; transform: translate(12px, 12px); z-index: 5; }
-.tm .status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); }
+.tm #labels text.n { fill: var(--ink); stroke: var(--tm-halo); font-weight: 400; font-style: italic; }
 
-.tm-side { border-left: 1px solid var(--hair); background: var(--paper); overflow: auto; min-height: 0; display: flex; flex-direction: column; }
-.tm-controls { padding: 14px 16px 12px; border-bottom: 1px solid var(--hair); display: flex; flex-direction: column; gap: 10px; }
-.tm-controls h1 { font: 600 var(--fs-l)/1.25 var(--serif); margin: 2px 0 0; }
-.tm-controls h1 .sub { font-weight: 400; color: var(--ink-2); font-size: var(--fs-s); }
-.tm .seg { display: inline-flex; flex-wrap: wrap; align-self: flex-start; border: 1px solid var(--hair); border-radius: var(--r); overflow: hidden; }
-.tm .seg button { border: 0; background: none; padding: 5px 9px; cursor: pointer; color: var(--ink-2); font-size: var(--fs-s); }
-.tm .seg button[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
-.tm .search { position: relative; }
-.tm .search input { width: 100%; padding: 6px 10px; border: 1px solid var(--hair); border-radius: var(--r); background: var(--white); color: var(--ink); }
-.tm .search input:focus { outline: none; border-color: var(--accent); }
-.tm .results { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
-  background: var(--white); border: 1px solid var(--line); box-shadow: 3px 3px 0 rgba(0, 0, 0, .25); max-height: 320px; overflow: auto; }
-.tm .results button { display: flex; gap: 8px; align-items: baseline; width: 100%; text-align: left; border: 0; background: none;
-  padding: 5px 8px; border-radius: var(--r); cursor: pointer; }
-.tm .results button:hover, .tm .results button.on { background: var(--wash); }
-.tm .results .k { font: var(--fs-xs) var(--mono); color: var(--ink-3); min-width: 60px; }
+/* ---- legend (controls column) ---- */
+.tm .legend { display: grid; grid-template-columns: 1fr; gap: 0; }
+.tm .legend button { display: flex; align-items: center; gap: 8px; border: 0; background: none; color: var(--ink); padding: 2px 4px; margin: 0 -4px;
+  border-radius: var(--r); cursor: pointer; text-align: left; font-size: var(--fs-s); width: calc(100% + 8px); }
+.tm .legend button:hover { background: var(--wash); }
+.tm .legend .pct { margin-left: auto; font-size: var(--fs-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.tm .legend-box h2 .n { font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); }
 
-.tm .panel { padding: 14px 16px 6px; display: flex; flex-direction: column; gap: 14px; }
-.tm .eyebrow { font: var(--fs-xs)/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
-.tm .panel h2 { font: 600 var(--fs-xl)/1.2 var(--serif); margin: 4px 0 0; text-wrap: balance; }
-.tm .panel h3 { font: 600 var(--fs-xs)/1.2 var(--serif); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 6px; }
-.tm .code { font: var(--fs-s) var(--mono); color: var(--ink-2); }
-.tm .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.tm .chip { display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px; border: 1px solid var(--hair); border-radius: var(--r);
-  font-size: var(--fs-xs); background: var(--white); color: var(--ink); }
-.tm .sw { width: 10px; height: 10px; border-radius: 2px; border: 1px solid rgba(0, 0, 0, .35); flex: none; }
+/* ---- details panel ---- */
 .tm .native { font-family: var(--tm-native); font-size: 22px; line-height: 1.7; }
 .tm .native.sm { font-size: 17px; }
-.tm dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 3px 12px; margin: 4px 0 0; font-size: var(--fs-s); }
-.tm dt { color: var(--ink-2); white-space: nowrap; }
-.tm dd { margin: 0; overflow-wrap: anywhere; }
-.tm .card { border: 1px solid var(--hair); border-radius: var(--r); padding: 9px 12px; background: var(--white); margin-top: 8px; }
-.tm .card.gl { border-left: 2px solid var(--accent); }
-.tm .card.gl .eyebrow { margin-bottom: 5px; }
+/* each dialect, language or unit inside a panel: ruled off, not boxed */
+.tm .card { border-top: 1px solid var(--hair); padding: 9px 0 4px; margin-top: 10px; }
+.tm .card > b { font-size: var(--fs); }
+.tm .chips { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 6px 0; }
+.tm .chip { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: var(--fs-xs); }
+.tm button.chip { cursor: pointer; color: var(--ink); }
+.tm button.chip:hover { color: var(--accent); }
+.tm section.gl { margin-top: 4px; }
 .tm .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
-.tm .list button { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: 100%;
-  text-align: left; border: 0; background: none; padding: 4px 6px; border-radius: var(--r); cursor: pointer; }
+.tm .list button { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: calc(100% + 12px); color: var(--ink);
+  text-align: left; border: 0; background: none; padding: 4px 6px; margin: 0 -6px; border-radius: var(--r); cursor: pointer; font-size: var(--fs-s); }
 .tm .list button:hover { background: var(--wash); }
-.tm .list .pct { font: var(--fs-xs) var(--mono); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.tm .note { color: var(--ink-2); font-size: var(--fs-s); margin: 4px 0 0; }
-.tm .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 10px; }
-.tm .legend button { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 4px 6px; border-radius: var(--r);
-  cursor: pointer; text-align: left; }
-.tm .legend button:hover { background: var(--wash); }
-.tm-side footer { margin-top: auto; padding: 12px 16px 16px; border-top: 1px solid var(--hair); color: var(--ink-3); font-size: var(--fs-xs); line-height: 1.45; }
+.tm .list .pct { font-size: var(--fs-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .tm :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-@media (max-width: 900px) {
-  .page.tm { display: block; }
-  .tm .mapwrap { height: 62vh; min-height: 340px; }
-  .tm-side { border-left: 0; border-top: 1px solid var(--hair); overflow: visible; }
-}
