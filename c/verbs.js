@@ -43,7 +43,9 @@ async function init(){
   for (const [b,w] of Object.entries(idx.bo)) { BO2W[b]=w; W2BO[w]=b; }
   try { $('#optBo').checked = localStorage.getItem('tv-bo') !== '0'; } catch(e) {}
   applyBo();
+  for (const c of idx.classes||[]) CLS.set(c[0], c);
   renderBrowse(0);
+  renderClasses();
   route();
 }
 function applyBo(){ document.body.classList.toggle('hide-bo', !$('#optBo').checked); }
@@ -111,14 +113,57 @@ function trTag(tr){
   return tr.split('/').filter(Boolean).map(t=>`<span class="tag">${t==='tr'?'transitive':t==='intr'?'intransitive':esc(t)}</span>`).join('');
 }
 
+/* ---------- conjugation classes (data/index.json: classes, cls; c/tools/verb_classes.py) ---------- */
+const CSHORT = {"'bd":"'· b · d", "'o":"'-o-", inv:'one stem', s:'-s', "'":"'-", "'s":"'-, -s", other:'other', few:'–'};
+const CGROUP = {b:'b- future: Coblin I–IV', d:'d- future: Coblin V–VIII', bd:'Future prefix not shown', x:'Outside Coblin’s eight'};
+let CLS = new Map();
+const cshort = id => CSHORT[id] || id;
+const clabel = id => (CLS.get(id)||[])[2] || id;
+const clink = (id, text, title) => `<a class="cls" href="#/c/${encodeURIComponent(id)}" title="${esc(title||clabel(id))}">${esc(text||cshort(id))}</a>`;
+function recClass(r){
+  const c = r.cls; if (!c) return '<span class="note">–</span>';
+  const why = [clabel(c.id)].concat(c.variant?['by another spelling than the best-attested one']:[], c.two?['voiced present and future, voiceless perfect and imperative']:[], c.notes||[]).join(' · ');
+  return clink(c.id, cshort(c.id) + ((c.notes||[]).length?'*':''), `${why} — from ${c.forms.filter(Boolean).join(', ')}`);
+}
+function classLine(L){
+  const ids = (L.cls||[]).filter(i=>i!=='few'); if (!ids.length) return '';
+  const cob = [...new Set(L.recs.filter(r=>r.src==='coblin'&&r.para).map(r=>r.para))];
+  return `<p class="clsline"><span class="k">Class</span> ${ids.map(i=>clink(i, clabel(i))).join(' ')}${cob.length?` <span class="note">Coblin’s own: ${cob.map(esc).join(', ')}</span>`:''}</p>`;
+}
+function renderClasses(){
+  if (!IDX.classes) return;
+  let h = '', g = null;
+  for (const c of IDX.classes){
+    if (c[1]!==g){ g = c[1]; h += `<h4>${esc(CGROUP[g])}</h4>`; }
+    h += `<a href="#/c/${encodeURIComponent(c[0])}"><span>${esc(c[2])}</span><span class="n">${c[5]}</span></a>`;
+  }
+  $('#clist').innerHTML = h;
+}
+function showClass(id){
+  const c = CLS.get(id);
+  if (!c){ $('#view').innerHTML = `<div class="card">No class “${esc(id)}”.</div>`; return; }
+  curLemma = null;
+  const ids = []; for (const [lid, v] of Object.entries(IDX.cls)) if (v.includes(id)) ids.push(lid);
+  const rank = new Map([...LEMMA.keys()].map((k,i)=>[k,i])); ids.sort((a,b)=>rank.get(a)-rank.get(b));
+  const parts = id.split('/').filter(p=>CLS.has(p) && p!==id);
+  let h = `<div class="card"><h1 class="lemma"><span>${esc(c[2])}</span></h1>`;
+  if (c[3]) h += `<p class="formula">${esc(c[3])} <span class="note">present · perfect · future</span></p>`;
+  if (c[4]) h += `<p>${esc(c[4])}</p>`;
+  if (id.includes('/')) h += `<p class="note">The stems fit each of these paradigms; the spelling cannot decide between them. ${parts.map(p=>`${clink(p, clabel(p))} <span class="formula">${esc(CLS.get(p)[3])}</span>`).join(' · ')}</p>`;
+  h += `<p class="note">${ids.length} verbs. The class is read from the best-attested form of each stem in Hill’s lexicon (or, failing that, the first source that gives three stems); other sources may give the verb another class, shown in the table on its page. A verb with homonyms is listed under each of their classes.</p></div>`;
+  h += `<div class="card results">` + ids.map(l=>{ const m = LEMMA.get(l); return `<div class="row"><a href="#/v/${encodeURIComponent(l)}"><b>${esc(l)}</b></a> <span class="bo tok-bo">${esc(W2BO[l]||'')}</span> <span>${esc(m?.gloss||'')}</span></div>`; }).join('') + '</div>';
+  $('#view').innerHTML = h;
+  document.title = c[2] + ' · Tibetan verbs';
+}
+
 function paradigmTable(L, uni, hitKey){
   const rows = L.recs.filter(r => r.stems && Object.keys(r.stems).length);
   if (!rows.length) return '';
-  let h = `<table class="para"><thead><tr><th>Source</th>${STEMS.map(s=>`<th>${s[1]}</th>`).join('')}</tr></thead><tbody>`;
+  let h = `<table class="para"><thead><tr><th>Source</th>${STEMS.map(s=>`<th>${s[1]}</th>`).join('')}<th>Class</th></tr></thead><tbody>`;
   for (const r of rows){
     const label = SRC[r.src].name + (r.hom?` ${r.hom}`:'') + (r.src==='cdtd'?` ${r.n}`: r.src==='coblin' && r.para ? ` ${r.para}` : r.src==='jacques' && r.conj ? ` conj. ${r.conj}`:'');
     h += `<tr><td class="src"><a href="#src-${r.src}">${esc(label)}</a></td>` +
-      STEMS.map(([k])=>`<td>${(r.stems[k]||[]).map(f=>form(f,uni,hitKey)).join('') || '<span class="note">–</span>'}</td>`).join('') + '</tr>';
+      STEMS.map(([k])=>`<td>${(r.stems[k]||[]).map(f=>form(f,uni,hitKey)).join('') || '<span class="note">–</span>'}</td>`).join('') + `<td class="clscol">${recClass(r)}</td></tr>`;
   }
   return `<div class="scroll">${h}</tbody></table></div>`;
 }
@@ -149,7 +194,7 @@ function detail(r, uni){
       return h + '</div>';
     }
     case 'coblin':
-      return `<div class="rec"><div class="vkv">${kv('Paradigm', esc(r.para||''))}${kv('Status', esc(r.reg||''))}${kv('Stem', esc(r.stem))}${kv('Gloss', esc(r.gloss))}${kv('Exceptional features', esc(r.note))}${kv('Page', 'p. '+r.page)}${kv('OCR rows', `<span class="note">${r.raw.map(esc).join('<br>')}</span>`)}</div></div>`;
+      return `<div class="rec"><div class="vkv">${kv('Paradigm', esc(r.para||''))}${kv('Status', esc(r.reg||''))}${kv('Stem', esc(r.stem))}${kv('Gloss', esc(r.gloss))}${kv('Exceptional features', esc(r.note))}</div></div>`;
     case 'jacques':
       return `<div class="rec"><div class="vkv">${kv('Table', esc(r.table)+', p. '+r.page)}${kv('Conjugation', esc(r.conj||''))}${kv('Gloss', esc(r.gloss))}${kv('Note', esc(r.note||''))}</div></div>`;
     case 'lim':
@@ -172,7 +217,7 @@ async function showLemma(id, hitKey, others){
   }
   if (others && others.length)
     h += `<p class="note">Also found as: ${others.map(o=>`<a href="#/v/${encodeURIComponent(o.id)}/${encodeURIComponent(hitKey)}">${esc(o.id)}</a> (${roleSummary(o.roles).replace(/<[^>]+>/g,'')})`).join('; ')}</p>`;
-  h += `<div class="card"><h1 class="lemma"><span>${esc(id)}</span>${bo?`<span class="bo">${esc(bo)}</span>`:''}</h1>${meta.gloss?`<p class="gloss">${esc(meta.gloss)}</p>`:''}`;
+  h += `<div class="card"><h1 class="lemma"><span>${esc(id)}</span>${bo?`<span class="bo">${esc(bo)}</span>`:''}</h1>${meta.gloss?`<p class="gloss">${esc(meta.gloss)}</p>`:''}${classLine(L)}`;
   h += `<div style="margin-top:14px">${paradigmTable(L, uni, hitKey||id)}</div></div>`;
   if (L.xrefs && L.xrefs.length){
     h += `<h2>Cross-references</h2><div class="card">${L.xrefs.map(x=>`<div>${SRC[x.src].name}: ${toks('{{'+x.from+'}}',uni)} — ${esc(x.type)} ${toks('{{'+x.to+'}}',uni)}</div>`).join('')}</div>`;
@@ -247,7 +292,7 @@ function showHome(){
   const n = LEMMA.size, k = KEYS.length;
   curLemma = null;
   $('#view').innerHTML = `<div class="card"><p>Search ${n.toLocaleString()} verbs by any of ${k.toLocaleString()} attested stem forms. Type a form in Wylie (<a href="#/q/bklags">bklags</a>, <a href="#/q/btang">btang</a>, <a href="#/q/'khrud">'khrud</a>, <a href="#/q/zos">zos</a>) or Tibetan script (<a href="#/q/${encodeURIComponent('བསྒྲུབས')}">བསྒྲུབས</a>), or an English word to search the glosses.</p>
-  <p class="note">Each verb page gathers the four stems from every source, with Tibetan script, source sigla, CDTD dialect forms and the full source entries. Turn on <b>Lhasa homophones</b> to find forms that sound like a Wylie syllable (<a href="#/h/cod">cod</a>). <a href="#" data-open="browse">Browse by root letter</a> and <a href="#" data-open="srcs">Sources</a> are in the left column.</p></div>`;
+  <p class="note">Each verb page gathers the four stems from every source, with Tibetan script, source sigla, CDTD dialect forms and the full source entries. Turn on <b>Lhasa homophones</b> to find forms that sound like a Wylie syllable (<a href="#/h/cod">cod</a>). <a href="#" data-open="browse">Browse by root letter</a>, <a href="#" data-open="byclass">by conjugation class</a> and <a href="#" data-open="srcs">Sources</a> are in the left column.</p></div>`;
   document.title = 'Tibetan verbs · The Back Pile';
 }
 
@@ -257,6 +302,7 @@ function route(){
   const [p, a, b] = (()=>{ const i=h.indexOf('/'); if(i<0) return [h]; const rest=h.slice(i+1); const j=rest.indexOf('/'); return j<0?[h.slice(0,i),rest]:[h.slice(0,i),rest.slice(0,j),rest.slice(j+1)]; })();
   if (p==='v') return showLemma(a, b ? norm(b) : null);
   if (p==='q') return showQuery(a);
+  if (p==='c') return showClass(b!=null ? a+'/'+b : a);
   if (p==='h'){ if(!$('#optHomo').checked){ $('#optHomo').checked=true; applyHomo(); } return showHomo(a); }
   if (p==='browse'){ renderBrowse(a); openPanel('browse'); }
   if (p==='about') openPanel('srcs');

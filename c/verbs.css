@@ -107,3 +107,16 @@ details.src .body { padding: 2px 16px 12px; border-top: 1px solid var(--hair-2);
   h1.lemma { font-size: 25px; }
   .hres .row { grid-template-columns: 1fr; }
 }
+
+/* conjugation classes */
+a.cls { display: inline-block; font-size: var(--fs-xs); border: 1px solid var(--hair); border-radius: var(--r); padding: 0 6px; margin-right: 4px; color: var(--ink-2); white-space: nowrap; }
+a.cls:hover { background: var(--fill); text-decoration: none; color: var(--ink); }
+.clsline { margin: 8px 0 0; }
+.clsline .k { font-size: var(--fs-s); color: var(--ink-2); margin-right: 8px; }
+.para td.clscol { white-space: nowrap; }
+.formula { font-family: var(--mono, ui-monospace, monospace); font-size: var(--fs-s); }
+.clist { max-height: 60vh; overflow-y: auto; border-top: 1px solid var(--hair-2); font-size: var(--fs-s); }
+.clist h4 { margin: 10px 4px 2px; font-size: var(--fs-xs); font-weight: 600; color: var(--ink-2); text-transform: none; }
+.clist a { display: flex; justify-content: space-between; gap: 8px; padding: 1px 4px; color: var(--ink); }
+.clist a:hover { background: var(--fill); text-decoration: none; }
+.clist .n { color: var(--ink-2); font-variant-numeric: tabular-nums; }
