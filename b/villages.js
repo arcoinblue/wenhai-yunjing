@@ -1,12 +1,13 @@
-// xoj mjun · Okinawan villages and yadui by 間切. Data: data/villages.json (built by tools/build_villages.py).
+// xoj mjun · Ryukyuan villages: Okinawa, Miyako and Yaeyama by 間切, Amami to Yoron by municipality. Data: data/villages.json (built by tools/build_villages.py).
 // Address: villages.html#m=<間切>&q=<search>&by=<kind|magiri|share|acc>&areas=0
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const DV = '2';   // data version: bump when b/data/villages.json is rebuilt
+  const DV = '3';   // data version: bump when b/data/villages.json is rebuilt
   const KINDS = [['old', 'Old village'], ['M', 'Old village that took in yadui'], ['Y', 'Yadui 屋取'], ['y', 'Dependent yadui'],
-    ['N', 'Recent village'], ['na', 'Village (no settlement data)']];
+    ['N', 'Recent village'], ['na', 'Village (no settlement data)'],
+    ['az', 'Amami: 大字'], ['sk', 'Amami: settlement, not a 大字'], ['tw', 'Amami: newer town (町)']];
   const KL = Object.fromEntries(KINDS);
   const SHAPE = {
     old: '<circle class="f" r="4.3"/>',
@@ -15,14 +16,19 @@
     y: '<path class="f" d="M0-4.4L4.4 0 0 4.4-4.4 0Z"/>',
     N: '<path class="f" d="M0-5.8L5.2 3.6H-5.2Z"/>',
     na: '<circle class="f" r="3.4"/>',
+    az: '<circle class="f" r="3.8"/>',
+    sk: '<rect class="f" x="-3" y="-3" width="6" height="6"/>',
+    tw: '<rect class="f" x="-3.2" y="-3.2" width="6.4" height="6.4"/>',
   };
   const icon = k => `<svg viewBox="-8 -8 16 16" aria-hidden="true"><g class="mk k-${k}">${SHAPE[k]}</g></svg>`;
   const ACC = { 0: 'class 0 (⓪)', 1: 'class 1 (①)', var: 'heard both ways', cmp: 'marked word by word', x: 'form not known', '': 'no mark' };
   const ac = a => `<i class="ac ac-${a}" title="Accent: ${esc(ACC[a])}"></i>`;
+  const REGS_AM = ['奄美大島', '喜界島', '徳之島', '沖永良部島', '与論島'];
   const BINS = [[0, 's0', '0'], [0.1, 's1', 'under 10 %'], [0.25, 's2', '10–25 %'], [0.4, 's3', '25–40 %'], [2, 's4', '40 % or more']];
   const bin = s => s == null ? 'sx' : s === 0 ? 's0' : BINS.find(b => s < b[0])[1];
   // zoom presets: [label, lon0, lat0, lon1, lat1]
-  const PRESETS = [['All', 122.9, 24.0, 128.35, 27.1], ['国頭', 127.82, 26.43, 128.34, 26.89], ['中頭', 127.66, 26.2, 128.02, 26.47],
+  const PRESETS = [['All', 122.9, 24.0, 130.1, 28.6], ['奄美大島', 129.12, 28.0, 129.75, 28.55], ['喜界', 129.88, 28.26, 130.06, 28.39],
+    ['徳之島', 128.86, 27.65, 129.06, 27.9], ['沖永良部・与論', 128.38, 26.99, 128.73, 27.46], ['国頭', 127.82, 26.43, 128.34, 26.89], ['中頭', 127.66, 26.2, 128.02, 26.47],
     ['島尻', 127.62, 26.06, 127.86, 26.25], ['首里・那覇', 127.655, 26.19, 127.74, 26.245], ['伊平屋・伊是名', 127.86, 26.88, 128.05, 27.1],
     ['久米・慶良間', 126.68, 26.12, 127.5, 26.62], ['宮古', 124.6, 24.62, 125.5, 24.97], ['八重山', 123.65, 24.0, 124.36, 24.62]];
 
@@ -55,7 +61,7 @@
       const ms = D.magiri.filter(m => m.region === rg);
       if (!ms.length) return '';
       return `<div class="rg"><div class="rg-h">${esc(rg)}</div>${ms.map(m => `<a class="mi" href="#m=${encodeURIComponent(m.id)}" data-m="${esc(m.id)}">
-        <span class="nm">${esc(m.name)}${m.shuri ? `<small>${esc(plain(m.shuri))}</small>` : ''}</span><span class="n">${total(m.n)}</span>
+        <span class="nm">${esc(m.name)}${m.shuri ? `<small>${esc(plain(m.shuri))}</small>` : m.former ? `<small class="fm">${esc(m.former)}</small>` : ''}</span><span class="n">${total(m.n)}</span>
         <span class="bar" style="width:${Math.max(18, 100 * total(m.n) / max)}%">${counts(m.n)}</span></a>`).join('')}</div>`;
     }).join('');
     $('#mlist').addEventListener('click', e => {
@@ -70,11 +76,12 @@
 
   // ---------- main ----------
   function shell() {
-    const nv = D.vil.length;
+    const nv = D.vil.length, na = D.magiri.filter(isAm).length;
     $('#vilMain').innerHTML = `<div class="vin">
-      <h2 class="pg">Villages and yadui <span class="n">${nv} villages · ${D.magiri.length} 間切</span></h2>
+      <h2 class="pg">Villages and yadui <span class="n">${nv} places · ${D.magiri.length - na} 間切 · ${na} Amami municipalities</span></h2>
       <p class="muted lede">The villages of each 間切 with their names in Shuri (沖縄語辞典) and, for Okinawa, the kind of settlement
-        (<i>The Linguistic Atlas of the Pacific Area</i>): old villages, yadui (屋取) and recent villages. Choose a 間切 on the left or on the map
+        (<i>The Linguistic Atlas of the Pacific Area</i>): old villages, yadui (屋取) and recent villages. From Amami to Yoron, today's 大字,
+        older settlements and newer towns with their readings and administrative units. Choose a 間切 or municipality on the left or on the map
         for its villages; hover over a village for its name and where its position comes from.</p>
       <div class="mapbar">
         <label>Colour by <select id="by">
@@ -83,7 +90,7 @@
         <label class="ck"><input type="checkbox" id="areas"> 間切 areas</label>
         <span class="zoom">${PRESETS.map((p, i) => `<button type="button" class="btn sm" data-z="${i}">${esc(p[0])}</button>`).join('')}</span>
       </div>
-      <div class="mapbox"><svg id="vmap" viewBox="${D.view.join(' ')}" role="img" aria-label="Map of the villages of Okinawa, Miyako and Yaeyama">
+      <div class="mapbox"><svg id="vmap" viewBox="${D.view.join(' ')}" role="img" aria-label="Map of the villages of Amami, Okinawa, Miyako and Yaeyama">
         <defs><linearGradient id="half"><stop offset="50%" stop-color="#fff"/><stop offset="50%" stop-color="#16202e"/></linearGradient>
         <pattern id="nodata" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <rect width="6" height="6" fill="#f3f6fa"/><line x1="0" y1="0" x2="0" y2="6" stroke="#c5cfdb" stroke-width="2"/></pattern></defs>
@@ -181,6 +188,12 @@
   }
   function tipHtml(v) {
     const m = MI[v.m], rel = v.rel && V[v.rel];
+    if (v.adm) return `<div><b>${esc(v.kanji)}</b> ${esc(v.kana)}</div>
+      <div class="ln">${esc(KL[v.cls].replace(/^Amami: /, ''))}</div>
+      <div class="ln">${esc(v.adm)}${m.former ? ` (${esc(m.former)})` : ''}</div>
+      ${v.shoho ? `<div class="ln">正保琉球国絵図 (1649): ${esc(v.shoho)}</div>` : ''}
+      ${showIsl(v) ? `<div class="ln">${esc(v.isl)}</div>` : ''}
+      <div class="ps">Position: ${esc(posTxt(v))}</div>`;
     const relTxt = v.cls === 'y' && rel ? `, of ${esc(rel.kanji || rel.kana)}` : '';
     return `<div><b>${esc(v.kanji || v.kana)}</b> ${v.kanji ? esc(v.kana) : ''}</div>
       <div><span class="sh">${esc(v.shuri || '—')}</span>${ac(v.acc)}</div>
@@ -189,6 +202,8 @@
       ${v.note && !(v.cls === 'y' && rel) ? `<div class="ln">備考: ${esc(v.note)}</div>` : ''}
       <div class="ps">Position: ${esc(posTxt(v))}</div>`;
   }
+  const isAm = m => REGS_AM.includes(m.region);
+  const showIsl = v => v.isl !== '沖縄本島' && v.isl !== MI[v.m].region;
   const posTxt = v => (v.pos.startsWith('at ') ? `at its village (${v.pos.slice(3)})` : v.pos) + (v.moved ? '; moved off a shared point' : '');
 
   // ---------- map: paint ----------
@@ -222,27 +237,27 @@
   const sortNo = (a, b) => (+a.no || 999) - (+b.no || 999) || a.row - b.row;
   function rowHtml(v, withM) {
     const rel = v.rel && V[v.rel];
-    const note = v.cls === 'y' && rel ? `of ${esc(rel.kanji || rel.kana)}` : esc(v.note);
+    const note = v.adm ? (v.shoho ? `${withM ? '正保: ' : ''}${esc(v.shoho)}` : '') : v.cls === 'y' && rel ? `of ${esc(rel.kanji || rel.kana)}` : esc(v.note);
     return `<tr data-r="${v.row}">${withM ? `<td class="jp">${esc(MI[v.m].name)}</td>` : `<td class="no">${esc(v.no)}</td>`}
-      <td class="kd">${icon(v.cls)} ${esc(KL[v.cls].replace(/ 屋取$/, ''))}</td>
+      <td class="kd">${icon(v.cls)} ${esc(KL[v.cls].replace(/ 屋取$/, '').replace(/^Amami: /, ''))}</td>
       <td class="nm">${esc(v.kanji || '')}</td><td class="jp">${esc(v.kana)}</td>
-      <td class="sh">${esc(v.shuri)}${v.shuri ? ac(v.acc) : ''}</td><td class="jp">${note}</td>
-      <td class="jp">${v.isl !== '沖縄本島' ? esc(v.isl) : ''}</td><td class="ps">${esc(posTxt(v))}</td></tr>`;
+      ${v.adm ? `<td class="jp">${esc(v.adm)}</td>` : `<td class="sh">${esc(v.shuri)}${v.shuri ? ac(v.acc) : ''}</td>`}<td class="jp">${note}</td>
+      <td class="jp">${showIsl(v) ? esc(v.isl) : ''}</td><td class="ps">${esc(posTxt(v))}</td></tr>`;
   }
   function table(hl) {
     const box = $('#vt');
     if (hits) {
       const vs = [...hits].map(r => V[r]).sort((a, b) => D.magiri.indexOf(MI[a.m]) - D.magiri.indexOf(MI[b.m]) || sortNo(a, b));
       box.innerHTML = `<div class="mh"><h3>“${esc(st.q)}”</h3><span class="rg">${vs.length} village${vs.length === 1 ? '' : 's'}</span></div>
-        ${vs.length ? `<table class="vt"><thead><tr><th>間切</th><th>Kind</th><th>漢字</th><th>かな</th><th>Shuri</th><th>備考</th><th>Island</th><th>Position</th></tr></thead>
+        ${vs.length ? `<table class="vt"><thead><tr><th>間切</th><th>Kind</th><th>漢字</th><th>かな</th><th>Shuri / unit</th><th>備考 / 正保</th><th>Island</th><th>Position</th></tr></thead>
         <tbody>${vs.slice(0, 400).map(v => rowHtml(v, true)).join('')}</tbody></table>` : '<p class="muted">No village matches.</p>'}`;
     } else if (st.m) {
-      const m = MI[st.m], vs = D.vil.filter(v => v.m === st.m).sort(sortNo);
-      box.innerHTML = `<div class="mh"><h3>${esc(m.name)}</h3>${m.kana ? `<span class="rg">${esc(m.kana)}</span>` : ''}
+      const m = MI[st.m], vs = D.vil.filter(v => v.m === st.m).sort(sortNo), am = isAm(m);
+      box.innerHTML = `<div class="mh"><h3>${esc(m.name)}</h3>${m.kana ? `<span class="rg">${esc(m.kana)}</span>` : ''}${m.former ? `<span class="rg">${esc(m.former)}</span>` : ''}
         ${m.shuri ? `<span class="sh">${esc(m.shuri)}</span>` : ''}<span class="rg">${esc(m.region)}</span>
         <span class="cnt">${KINDS.filter(([k]) => m.n[k]).map(([k, t]) => `<span title="${esc(t)}">${icon(k)}${m.n[k]}</span>`).join('')}
         ${m.share != null ? `<span>yadui ${Math.round(m.share * 100)} %</span>` : ''}</span></div>
-        <table class="vt"><thead><tr><th class="no">No.</th><th>Kind</th><th>漢字</th><th>かな</th><th>Shuri</th><th>備考</th><th>Island</th><th>Position</th></tr></thead>
+        <table class="vt"><thead><tr><th class="no">${am ? '' : 'No.'}</th><th>Kind</th><th>漢字</th><th>かな</th><th>${am ? 'Administrative unit' : 'Shuri'}</th><th>${am ? '正保琉球国絵図 (1649)' : '備考'}</th><th>Island</th><th>Position</th></tr></thead>
         <tbody>${vs.map(v => rowHtml(v, false)).join('')}</tbody></table>`;
     } else {
       box.innerHTML = '';
@@ -263,7 +278,7 @@
     const q = st.q.trim();
     if (!q) { hits = null; return; }
     const fq = fold(q).replace(/\s+/g, '');
-    hits = new Set(D.vil.filter(v => (v.kanji && v.kanji.includes(q)) || (v.kana && v.kana.includes(q))
+    hits = new Set(D.vil.filter(v => (v.kanji && v.kanji.includes(q)) || (v.kana && v.kana.includes(q)) || (v.adm && v.adm.includes(q))
       || fold(v.shuri).replace(/[\s\d/x,]+/g, ' ').split(' ').some(w => w && w.includes(fq))).map(v => v.row));
   }
 

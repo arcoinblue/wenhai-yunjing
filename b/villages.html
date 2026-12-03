@@ -6,7 +6,7 @@
 <title>Villages and yadui · xoj mjun</title>
 <link rel="stylesheet" href="../site.css?v=34">
 <link rel="stylesheet" href="b.css?v=2">
-<link rel="stylesheet" href="villages.css?v=1">
+<link rel="stylesheet" href="villages.css?v=2">
 <link rel="icon" href="data:,">
 </head>
 <body class="shell side-b villages-page">
@@ -25,7 +25,7 @@
   <aside class="controls">
     <h1>Villages and yadui <span class="sub">村と屋取</span></h1>
     <div class="ctl">
-      <input type="search" id="vq" placeholder="Find a village: 漢字, かな or Shuri form" aria-label="Find a village" autocomplete="off">
+      <input type="search" id="vq" placeholder="Find a village: 漢字, かな, Shuri form or unit" aria-label="Find a village" autocomplete="off">
       <div class="hint">Matches are kept on the map and listed under it; the rest fade.</div>
     </div>
     <nav id="mlist" aria-label="間切"></nav>
@@ -34,13 +34,14 @@
       <p><b>Villages.</b> The villages (村) of each 間切 of Okinawa, Miyako and Yaeyama, with their names in Shuri as given in 沖縄語辞典 (国立国語研究所 1963). The accent mark after a form is the dictionary's: 0 and 1 are its two accent classes (⓪, ①), drawn here as a white circle (all low) and a black one (high, then a fall); 0/1 is a name heard both ways, and names written as two words carry a mark on each.</p>
       <p><b>Kinds of settlement</b> (Okinawa only), from <i>The Linguistic Atlas of the Pacific Area</i>: old villages; <b>yadui</b> (屋取), settlements founded by Shuri and Naha gentry who moved to the countryside; <b>dependent yadui</b>, not independent villages, joined by a line to the village they belong to; <b>recent villages</b>; and old villages that took in yadui. Miyako and Yaeyama have names only.</p>
       <p><b>Positions</b> are today's 大字 and 町丁目 points (geolonia, japanese-addresses), GSI place names for villages merged into a larger 字, the village maps in Celik (2020) 『南琉球宮古語史』 for Miyako and Yaeyama, or set by hand; a few are rough guesses, and dependent settlements without a place of their own sit at their village. Villages that share a point are spread on a small ring around it. Hover over a village to see where its position came from. Villages under today's bases are placed where the old site was known, or left out.</p>
-      <p><b>間切 areas</b> are not historical boundaries: each is the land nearest to that 間切's villages (Voronoi cells, clipped to the coast). Coastline: 国土数値情報 行政区域 (N03), simplified by SmartNews Media Research Institute.</p>
-      <p><b>Not on the map:</b> villages with no kanji whose place could not be found, and the Amami islands (to come).</p>
+      <p><b>間切 areas</b> are not historical boundaries: each is the land nearest to that 間切's villages (Voronoi cells, clipped to the coast); in Amami they are also clipped to the municipality. Coastline: 国土数値情報 行政区域 (N03), simplified by SmartNews Media Research Institute.</p>
+      <p><b>Amami to Yoron</b> (奄美大島, 加計呂麻島, 請島, 与路島, 喜界島, 徳之島, 沖永良部島, 与論島), listed by today's municipality, with 奄美市 split into its former 名瀬市, 笠利町 and 住用村. Each place appears once: today's 大字; older settlements (集落) that are not 大字 today, joined by a line to their 大字 where that is known; and newer towns, such as the 町 of urban 名瀬 and the parts of 古仁屋. Readings are Japan Post's (KEN_ALL), left blank where it has none; the administrative unit is today's address. Where a place is on the 正保琉球国絵図 (1649; 東京大学史料編纂所), its village or 間切 seat there is given. Positions are address points (geolonia) or GSI place names; a few sit at their 大字 or are rough guesses, as the tooltip says.</p>
+      <p><b>Not on the map:</b> villages with no kanji whose place could not be found, and, in Amami, 新村 (住用) in the provisional list, whose place could not be found.</p>
     </details>
   </aside>
   <main id="vilMain"><p class="muted">Loading…</p></main>
 </div>
-<script src="villages.js?v=2"></script>
+<script src="villages.js?v=3"></script>
 <script src="../shell.js?v=1"></script>
 </body>
 </html>

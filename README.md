@@ -135,11 +135,17 @@ Ryukyuan languages; its own slip (海文) leads back.
   of the Pacific Area): old villages, yadui (屋取), dependent yadui (joined to their village), recent villages and old
   villages that took in yadui. Colour by kind, by 間切, by the share of yadui in each 間切, or by the accent of the name;
   search by kanji, kana or Shuri form; a 間切 opens its villages in a table. The 間切 areas are Voronoi cells of the
-  villages clipped to the coast, not historical boundaries. Links: `b/villages.html#m=<間切>&q=…&by=<kind|magiri|share|acc>`.
+  villages clipped to the coast, not historical boundaries. Amami to Yoron is listed by municipality (奄美市 split into
+  名瀬, 笠利町 and 住用町): today's 大字, older settlements that are not 大字, and newer towns, each once, with the kana
+  from Japan Post, today's address unit and the 正保琉球国絵図 (1649) entry where there is one.
+  Links: `b/villages.html#m=<間切 or municipality>&q=…&by=<kind|magiri|share|acc>`.
 - Data: `b/data/villages.json` built by `tools/build_villages.py` from `tools/villages_sheet7.tsv` (Sheet7 of the Google
   sheet "index", with the positions added to it: today's 大字/町丁目 points from geolonia japanese-addresses, GSI place
-  names, or set by hand) and `tools/villages_islands.tsv` (its 有人島 index), with the coastline from 国土数値情報 N03
-  (simplified, smartnews-smri/japan-topography). Rows marked "leave out" are not drawn. Rebuild after changing the
+  names, or set by hand), `tools/villages_islands.tsv` (its 有人島 index) and `tools/villages_amami.tsv` (Amami to Yoron:
+  Sheet8's list plus the 大字 and postal 町域 it lacks; kana from KEN_ALL; geolonia and GSI positions), with the
+  coastline from 国土数値情報 N03 for Okinawa and Kagoshima (simplified, smartnews-smri/japan-topography):
+  `python3 -I tools/build_villages.py N03-21_47_210101.json N03-21_46_210101.json b/data/villages.json`.
+  Rows marked "leave out" are not drawn. Rebuild after changing the
   sheet, and bump `DV` in `b/villages.js`.
 
 - **Dialect areas of Japan** (`b/dialects.html`): the sub-dialect areas of 方言文法研究会『日本列島方言区画図』 (four
