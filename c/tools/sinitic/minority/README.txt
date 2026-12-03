@@ -32,7 +32,12 @@ placeF.py, fam.py
           fam.zang_tagger(): 卫藏 / 康 / 安多 for 藏语 from C1-25 (placed from town positions). The Tibetan
           areas stay those of the province plates; each takes the dialect at its place on C1-25, and an area
           lying across two dialects is cut along the plate's division (in merge.py).
-merge.py  python3 merge.py ../../../data/sinitic/minority.json c2-3.json C2-10.json C2-11.json C1-18.json C2-7.json C2-8.json C2-1.json C1-3.json C2-2.json C2-4.json C2-5.json C2-6.json C2-9.json C1-22.json C1-11.json C1-5.json
+q23.py    C1-23 羌语支语言: a language by its hue, its dialects by the direction of the hatching (level, upright or
+          crossed stripes). Gives 尔龚语 and 贵琼语, and 羌语, 嘉戎语, 尔苏语 with dialects; 木雅语 is left to C2-10.
+m16.py    C1-16 苗语 (湘西 / 黔东 / 川黔滇 by hue; south of 25°N in 云南 the province plate is kept and taken as
+          川黔滇方言) and C1-26 南亚语系语言 (佤语 and 布朗语 areas; their dialects are not separated).
+          merge.py also works out the colours (a band of hues per family, set apart from neighbours).
+merge.py  python3 merge.py ../../../data/sinitic/minority.json c2-3.json C2-10.json C2-11.json C1-18.json C2-7.json C2-8.json C2-1.json C1-3.json C2-2.json C2-4.json C2-5.json C2-6.json C2-9.json C1-22.json C1-11.json C1-5.json C1-23.json C1-16.json C1-26.json
           joins the plates by language and draws the dotted envelopes (a closing of ~27 km on a 600 m grid)
 
 The plate scripts are the working scripts as run, with paths and colour ranges written in.
@@ -44,3 +49,15 @@ C2-7/C2-8: pale fills are caught only in part (彝语 and 佤语 south of 25°N,
 Last seven plates: 维吾尔语 almost entirely missing and 蒙古语 in 新疆 missing (pale stipple); 壮语 in 广西 not drawn at all (its fill is the
 paper colour); 瑶语 in 海南 missing; 水语 symbols dropped (too many false matches); 京语 and 布央语 in 广西, 仡佬语 in 广西, 俫语 not found;
 insets (东兴, 江西) not used; 佯僙语 separated from 彝语 in 贵州 by a box around 平塘.
+
+Point symbols, second look
+--------------------------
+Every plate with point symbols was viewed enlarged with the first-pass symbols drawn on it (symview.py).
+  sym.py      legend positions of the symbols per plate; put() writes points into a plate file
+  symcol.py   colour-and-shape finder: fill colour from the legend, blobs of symbol size, shape by overlap with an ideal
+              square / circle / diamond / triangle; kinds that share a colour compete for a blob
+  symfix.py   C2-11 (西藏, read by eye) and C2-1 (东北, colour rules + corrections by eye)
+  symyn.py    C2-7, C2-8 (云南): finder, each language kept inside its district, a few added by eye
+  symrest.py  C2-2 (新疆), C2-9 (贵州): finder + corrections; C2-4 (广西): white symbols, read by eye
+C2-3, C2-5 and C2-10 were right as first read. Still open: a handful of 德昂语 and 纳西语 symbols that touch each other,
+and anything a plate prints as a pale symbol on a pale area.
