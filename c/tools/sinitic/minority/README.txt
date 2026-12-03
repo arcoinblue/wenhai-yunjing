@@ -23,7 +23,16 @@ place7.py, gen.py (with yn_lib.py)
           town positions), C2-4 广西, C2-5 广东 and 海南 (the 海南 panel placed from town positions only),
           C2-6 湖南 湖北 重庆 江西, C2-9 贵州, and C1-3 for 蒙古语 in 内蒙古 west of C2-1's frame.
           Matches shaped like lines (borders, rivers) are dropped.
-merge.py  python3 merge.py ../../../data/sinitic/minority.json c2-3.json C2-10.json C2-11.json C1-18.json C2-7.json C2-8.json C2-1.json C1-3.json C2-2.json C2-4.json C2-5.json C2-6.json C2-9.json
+placeF.py, fam.py
+          second pass, from the family plates (C1), which draw one language by dialect: C1-22 彝语 (six 方言),
+          C1-11 壮语 (北部 / 南部), C1-5 维吾尔语 (three 方言 and their mixtures; placed from town positions).
+          These replace what the province plates gave for the three languages. Dialects are told by hue, so
+          the hatched 土语 inside a 方言 are not separated. Province-border bands, the red province names and
+          thin lines (prefecture borders, rivers) are cut out.
+          fam.zang_tagger(): 卫藏 / 康 / 安多 for 藏语 from C1-25 (placed from town positions). The Tibetan
+          areas stay those of the province plates; each takes the dialect at its place on C1-25, and an area
+          lying across two dialects is cut along the plate's division (in merge.py).
+merge.py  python3 merge.py ../../../data/sinitic/minority.json c2-3.json C2-10.json C2-11.json C1-18.json C2-7.json C2-8.json C2-1.json C1-3.json C2-2.json C2-4.json C2-5.json C2-6.json C2-9.json C1-22.json C1-11.json C1-5.json
           joins the plates by language and draws the dotted envelopes (a closing of ~27 km on a 600 m grid)
 
 The plate scripts are the working scripts as run, with paths and colour ranges written in.

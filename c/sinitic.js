@@ -121,7 +121,7 @@ function paint(){const t0=performance.now(),c=cx,on=mn&&$('oMn').checked,L=(w,co
    const me=mnSel===l,a=mnSel&&!me?.28:1,col=C_(mcol(l));
    if(me){c.globalAlpha=1;c.fillStyle=styleOf({e:mcol(l)},k)}else{c.globalAlpha=a*(far?.2:.07);c.fillStyle=col}c.fill(l.pe);   // a flat tint; the dotted fill only for the selected language (pattern fills are slow)
    L(me?1.6:.7,col,null,a*(me?1:far?.7:.35));c.stroke(l.pe);
-   c.globalAlpha=a;if(l.pp){c.fillStyle=col;c.fill(l.pp);if(me||k>=2){L(me?1.3:.6,me?selc:halo,null,a);c.stroke(l.pp)}}
+   c.globalAlpha=a;if(l.pp){if(l.dp)l.dp.forEach((dpth,i)=>{c.fillStyle=dcol(l,i);c.fill(dpth)});else{c.fillStyle=col;c.fill(l.pp)}if(me||k>=2){L(me?1.3:.6,me?selc:halo,null,a);c.stroke(l.pp)}}
    if(l.pxy.length){c.fillStyle=col;c.strokeStyle=me?selc:halo;c.lineWidth=1/(k*ms);for(const q of l.pxy){c.save();c.translate(q[0],q[1]);c.scale(ms,ms);c.fill(l.sh);c.stroke(l.sh);c.restore()}}}
   c.globalAlpha=1}
  if($('oPt').checked&&mode!=='adm'){for(const d of meta.pts){const s=(d.kind==='plate'?7:5)*bf/Math.sqrt(k)/Math.max(1,Math.sqrt(k)/2),[x,y]=d.xy;c.beginPath();
@@ -142,12 +142,12 @@ function hit(e){const r=fig.getBoundingClientRect(),x=(e.clientX-r.left-T.x)/k,y
  if($('oPt').checked&&mode!=='adm')for(const d of meta.pts){const s=(d.kind==='plate'?7:5)*bf*sc;if(Math.abs(x-d.xy[0])<s/2+1/k&&Math.abs(y-d.xy[1])<s/2+1/k)return {k:'p',o:d}}
  if(mn&&$('oMn').checked){const ms=6.5*bf*sc,pad=5/k;hc.lineWidth=9/k;
   for(const l of mn.langs)for(const q of l.pxy)if(Math.hypot(x-q[0],y-q[1])<ms*.9)return {k:'l',o:l};
-  for(const l of mn.langs)if(l.pp&&x>=l.bb[0]-pad&&x<=l.bb[2]+pad&&y>=l.bb[1]-pad&&y<=l.bb[3]+pad&&(hc.isPointInPath(l.pp,x,y)||hc.isPointInStroke(l.pp,x,y)))return {k:'l',o:l}}
+  for(const l of mn.langs)if(l.pp&&x>=l.bb[0]-pad&&x<=l.bb[2]+pad&&y>=l.bb[1]-pad&&y<=l.bb[3]+pad&&(hc.isPointInPath(l.pp,x,y)||hc.isPointInStroke(l.pp,x,y)))return {k:'l',o:l,d:l.dp?l.dp.findIndex(q=>hc.isPointInPath(q,x,y)):-1}}
  for(const f of feats){const b=f.bb;if(x>=b[0][0]&&x<=b[1][0]&&y>=b[0][1]&&y<=b[1][1]&&hc.isPointInPath(f.p2,x,y))return {k:'c',o:f}}
  return null}
 function hover(e){if(fig.classList.contains('moving')||e.target.closest&&e.target.closest('.zoom'))return;const h=hit(e),o=h?h.o:null;fig.style.cursor=h?'pointer':'';
  if(!h){tip.hidden=true}else if(h.k==='c')showTip(e,o);
- else if(h.k==='l')showTip(e,null,`<b>${esc(o.zh)}</b> ${esc(o.en)}<br>${esc(o.fam)} · plate ${esc(o.plates.join(', '))}<br><span style="color:var(--ink-3)">${mnCount(o)}</span>`);
+ else if(h.k==='l')showTip(e,null,`<b>${esc(o.zh)}</b> ${esc(o.en)}<br>${h.d>=0?`<b>${esc(o.dia[h.d])}</b><br>`:''}${esc(o.fam)} · plate ${esc(o.plates.join(', '))}<br><span style="color:var(--ink-3)">${mnCount(o)}</span>`);
  else showTip(e,null,`<b>${esc(o.s||o.p)}</b><br>${esc(o.r)} · ${esc(o.pl)}${o.n?'<br>in '+esc(o.n):''}<br><span style="color:var(--ink-2)">${esc(o.a)}</span>`);
  const kind=h&&h.k!=='p'?h.k:null,ho=kind?o:null;if(ho!==hov){hov=ho;hovKind=kind;overlay()}}
 
@@ -159,8 +159,9 @@ const MFAM={Bodish:[326,.74,.62,SH.circle],Qiangic:[268,.58,.68,SH.down],Loloish
  Mongolic:[100,.52,.52,SH.square],Tungusic:[188,.55,.50,SH.down],Korean:[300,.40,.74,SH.circle],'Indo-European':[130,.45,.40,SH.diamond],Austronesian:[60,.85,.50,SH.square],Tujia:[84,.45,.45,SH.circle],Mixed:[40,.10,.90,SH.diamond]};
 const MDH=[0,-26,30,-14,44,16,-38,8,-20,36,-8,22],MDL=[0,.10,-.07,.13,-.11,.05,.02,-.14,.16,-.04,.08,-.09];
 function mcol(l){if(l.fam==='Mixed')return 'var(--ink)';const [h,s,L]=MFAM[l.fam];return d3.hsl(h+MDH[l.fi%12],s,Math.min(.9,L+MDL[l.fi%12]))+''}
+function dcol(l,i){const c=d3.hsl(mcol(l)),n=l.dia.length;c.l=Math.max(.3,Math.min(.86,c.l+(n>1?(i/(n-1)-.5):0)*.36));c.h+=(i%2?12:-12)*(n>2?1:.4);return c+''}
 const ringD=r=>'M'+r.map(p=>{const q=proj(p);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join('L')+'Z';
-function prepMn(){if(!mn)return;for(const l of mn.langs){l.pe=new Path2D(l.env.map(ringD).join(''));l.pp=l.patches.length?new Path2D(l.patches.map(ringD).join('')):null;l.pxy=l.pts.map(c=>proj(c));l.sh=new Path2D(MFAM[l.fam][3]);
+function prepMn(){if(!mn)return;for(const l of mn.langs){l.pe=new Path2D(l.env.map(ringD).join(''));l.pp=l.patches.length?new Path2D(l.patches.map(ringD).join('')):null;l.pxy=l.pts.map(c=>proj(c));l.dp=l.dia?l.dia.map((_,i)=>new Path2D(l.patches.filter((r,j)=>l.pd[j]===i).map(ringD).join(''))):null;l.sh=new Path2D(MFAM[l.fam][3]);
   const box=rs=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const r of rs)for(const p of r){const q=proj(p);if(q[0]<x0)x0=q[0];if(q[0]>x1)x1=q[0];if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1]}return [x0,y0,x1,y1]};l.bb=box(l.patches);l.eb=box(l.env)}}
 const mnCount=l=>[l.patches.length?l.patches.length+(l.patches.length>1?' separate areas':' area'):'',l.pts.length?l.pts.length+(l.pts.length>1?' point symbols':' point symbol'):''].filter(Boolean).join(' + ');
 // which counties a language is drawn in (centre of each area or symbol), worked out once
@@ -178,7 +179,8 @@ function selectLang(l,quiet){mnIndex();mnSel=l;sel=null;mnLegend();requestPaint(
  const cs=[...l.cty].sort((a,b)=>b[1]-a[1]);
  $('panel').innerHTML=`<div><div class="eyebrow">Minority language · plate ${esc(l.plates.join(', '))}</div><h2 lang="zh">${esc(l.zh)}</h2><p class="ad">${esc(l.en)} · ${esc(l.fam)}</p></div>`+
   `<div><span class="badge">${l.patches.length>1?'Dispersed':l.patches.length?'One area':'Point symbols'}</span> <span class="note">Drawn on the plate as ${mnCount(l)}${l.km2>40?` (about ${d3.format(',')(Math.round(l.km2/100)*100)} km² of colour)`:''}. They are one object here; the dotted outline is this site’s envelope, not the atlas’s.</span></div>`+
-  (l.id==='zang'?`<div class="lect" style="--c:${mcol(l)}">Tibetan is shown here as the atlas draws it. For its 76 groups and 308 dialects, <a href="tibetic.html">open The Tibetosphere →</a><small>The 卫藏 / 康 / 安多 division of plate C1-25 is not in this preview.</small></div>`:'')+
+  (l.dia?`<div><h3>Dialects</h3>${l.dia.map((d,i)=>`<div class="lect" style="--c:${dcol(l,i)}">${esc(d)}<small>${l.pd.filter(x=>x===i).length} areas</small></div>`).join('')}</div>`:'')+
+  (l.id==='zang'?`<div class="lect" style="--c:${mcol(l)}">For Tibetan’s 76 groups and 308 dialects, <a href="tibetic.html">open The Tibetosphere →</a><small>卫藏 / 康 / 安多 here follow plate C1-25.</small></div>`:'')+
   `<div><h3>Drawn in ${cs.length} ${cs.length===1?'county':'counties'}</h3><div class="chips">${cs.slice(0,60).map(([f,n])=>`<button class="chipbtn" data-id="${esc(f.properties.id)}">${esc(f.properties.n)}${n>1?` <small>${n}</small>`:''}</button>`).join('')}</div></div>`;
  $('panel').querySelectorAll('.chipbtn').forEach(b=>b.onclick=()=>{const g=feats.find(x=>x.properties.id===b.dataset.id);select(g);zoomTo(path.bounds(g),7)});
  if(!quiet&&window.innerWidth<900)$('panel').scrollIntoView({behavior:'smooth',block:'nearest'})}
@@ -217,7 +219,7 @@ $('q').addEventListener('change',e=>{const [n,pf]=e.target.value.split(' · ').m
 const reTheme=()=>{if(!feats)return;const d=isDark();if(d!==dark){dark=d;draw();legend();statusLegend();mnLegend()}};
 new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 
-Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=7').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
+Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=8').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
  topo=a;ctx=b;meta=c;mn=m;for(const [,ls] of d3.groups(mn.langs,l=>l.fam))ls.forEach((l,i)=>l.fi=i);feats=topojson.feature(topo,topo.objects.c).features;dark=isDark();
  for(const x of meta.pian)PK.set(x.r+'|'+x.p,x.k);
  const pv=[...new Set(feats.map(f=>f.properties.pv))];

@@ -33,19 +33,41 @@ REG=[('zang','藏语','Tibetan','Bodish'),('baima','白马语','Baima','Bodish')
  ('huihui','回辉话','Tsat (Huihui)','Austronesian'),('tujia','土家语','Tujia','Tujia'),
  ('wutun','五屯话','Wutun','Mixed'),('tangwang','唐汪话','Tangwang','Mixed'),('daohua','倒话','Daohua','Mixed')]
 L={r[0]:dict(id=r[0],zh=r[1],en=r[2],fam=r[3],plates=[],patches=[],pts=[]) for r in REG}
+ONLY={'yi':{'C1-22'},'uygur':{'C1-5'},'zhuang':{'C1-11'}}   # these languages are taken from their family plate alone
 plates=[]
 for f in sys.argv[2:]:
     d=json.load(open(f)); pl=d.get('plate') or d['sheet']; plates.append(pl)
     items=d['langs'].items() if isinstance(d['langs'],dict) else [(l['id'],l) for l in d['langs']]
     for k,v in items:
         if not v['patches'] and not v['pts']: continue
+        if k in ONLY and pl not in ONLY[k]: continue
         l=L[k]; l['plates'].append(pl); l['patches']+=v['patches']; l['pts']+=v['pts']
+        if 'dia' in v: l['dia']=v['dia']; l['pd']=v['pd']
+
 M=600.; S=geo.__dict__.get('R',6371000.)/M
 allp=np.array([p for l in L.values() for r in l['patches'] for p in r]+[p for l in L.values() for p in l['pts']])
 A=geo.albers(allp)*S; o=A.min(0)-150; W,H=(A.max(0)-o+150).astype(int)
 def px(ll): return geo.albers(np.asarray(ll,float))*S-o
 def ll(q): return geo.inv_albers((np.asarray(q,float)+o)/S)
 K=lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n))
+# 藏语: each area gets 卫藏 / 康 / 安多 from plate C1-25; an area that lies across two of them is cut along the plate's division
+import fam
+lab_at=fam.zang_tagger(); z=L['zang']; z['dia']=['卫藏方言','康方言','安多方言']; z['plates'].append('C1-25'); newp=[]; newd=[]
+for r in z['patches']:
+    q=px(r); x0,y0=np.floor(q.min(0)).astype(int); x1,y1=np.ceil(q.max(0)).astype(int)+1
+    mm=np.zeros((y1-y0,x1-x0),np.uint8); cv2.fillPoly(mm,[(q-[x0,y0]).astype(np.int32)],1); ys,xs=np.nonzero(mm)
+    if len(ys)==0: newp.append(r); newd.append(int(lab_at(np.array(r).mean(0)[None])[0])); continue
+    lb=lab_at(ll(np.stack([xs+x0,ys+y0],1))); cnt=np.bincount(lb+1,minlength=4)[1:]
+    if cnt.max()>=.9*cnt.sum() or len(ys)<400: newp.append(r); newd.append(int(cnt.argmax())); continue
+    for i in range(3):
+        if cnt[i]<25: continue
+        sub=np.zeros_like(mm); sub[ys[lb==i],xs[lb==i]]=1; sub=cv2.morphologyEx(sub,cv2.MORPH_OPEN,K(3))
+        cs,_=cv2.findContours(sub,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+        for c in cs:
+            if cv2.contourArea(c)<12: continue
+            c=cv2.approxPolyDP(c,.8,True)[:,0,:]
+            if len(c)>=3: newp.append([[round(float(a_),3),round(float(b_),3)] for a_,b_ in ll(c+[x0,y0])]); newd.append(i)
+z['patches']=newp; z['pd']=newd; print('藏语 areas by dialect',[newd.count(i) for i in (0,1,2)],'of',len(newp))
 out=[]
 for l in L.values():
     if not l['plates']: continue
