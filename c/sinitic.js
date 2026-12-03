@@ -108,7 +108,7 @@ function requestPaint(){if(!cv)return;clearTimeout(idle);if(!raf)raf=requestAnim
 function paint(){const t0=performance.now(),c=cx,on=mn&&$('oMn').checked,L=(w,col,dash,a)=>{c.lineWidth=w/k;c.strokeStyle=C_(col);c.setLineDash(dash?dash.map(v=>v/k):[]);c.globalAlpha=a??1};
  c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle=V('--tm-sea');c.fillRect(0,0,cv.width,cv.height);setT(c,T);c.lineJoin='round';
  c.fillStyle=V('--sn-land');c.fill(G.land);L(.5,'var(--sn-pv)');c.stroke(G.land);c.fillStyle=V('--tm-sea');c.fill(G.sea);
- const ca=on?.5:1;for(const g of groups){c.globalAlpha=ca*(g.dim?.16:1);c.fillStyle=styleOf(g.d,k);c.fill(g.p)}
+ const ca=+$('oOp').value/100;for(const g of groups){c.globalAlpha=ca*(g.dim?.16:1);c.fillStyle=styleOf(g.d,k);c.fill(g.p)}
  L(.4,'var(--sn-cty)',null,ca);c.stroke(G.cty);c.globalAlpha=1;c.fillStyle=V('--tm-sea');c.fill(G.lakes);
  if($('oRv').checked){L(.8,'var(--sn-river)');c.stroke(G.rivers)}
  L(.8,'var(--sn-pv)',[4,3],mode==='adm'?1:.55);c.stroke(G.mv);
@@ -213,13 +213,17 @@ function plates(){$('plates').innerHTML=`<button type="button" data-p="" aria-pr
 
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;focus=null;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));legend();restyle();if(sel)select(sel,true)});
 ['oSub','oMix','oPt','oRv','oLb','oMn'].forEach(id=>$(id).onchange=restyle);
+// opacity of the Chinese dialect layer: half while the minority layer is over it, full without it, until the slider is moved by hand
+let opSet=false;const opShow=()=>{$('oOpV').textContent=$('oOp').value+'%'};
+$('oOp').oninput=()=>{opSet=true;opShow();requestPaint()};
+$('oMn').addEventListener('change',()=>{if(!opSet){$('oOp').value=$('oMn').checked?50:100;opShow();requestPaint()}});
 $('zin').onclick=()=>zs().transition().call(zoom.scaleBy,1.7);$('zout').onclick=()=>zs().transition().call(zoom.scaleBy,1/1.7);$('zfit').onclick=()=>{plate=null;plates();restyle();zs().transition().call(zoom.transform,d3.zoomIdentity)};
 $('q').addEventListener('change',e=>{const [n,pf]=e.target.value.split(' · ').map(s=>s.trim());if(!n)return;
  const f=feats.find(f=>f.properties.n===n&&(!pf||f.properties.pf===pf))||feats.find(f=>f.properties.n.startsWith(n))||feats.find(f=>f.properties.n.includes(n));if(f){select(f);zoomTo(path.bounds(f),7)}});
 const reTheme=()=>{if(!feats)return;const d=isDark();if(d!==dark){dark=d;draw();legend();statusLegend();mnLegend()}};
 new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 
-Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=10').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
+Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=11').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
  topo=a;ctx=b;meta=c;mn=m;for(const [,ls] of d3.groups(mn.langs,l=>l.fam))ls.forEach((l,i)=>l.fi=i);feats=topojson.feature(topo,topo.objects.c).features;dark=isDark();
  for(const x of meta.pian)PK.set(x.r+'|'+x.p,x.k);
  const pv=[...new Set(feats.map(f=>f.properties.pv))];

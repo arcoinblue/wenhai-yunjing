@@ -62,3 +62,7 @@ html.lights .side-c { --sn-nm: #e1e4e8; --sn-land: #f6f5f1; --sn-river: #4b93cf;
 .sn .chipbtn.ml { border-left: 4px solid var(--c); }
 .sn .chipbtn small { color: var(--ink-3); }
 .sn footer .ast { display: block; margin-top: 8px; }
+
+.sn-tog label.op { flex-basis: 100%; cursor: default; gap: 8px; }
+.sn-tog label.op input[type=range] { flex: 1 1 90px; min-width: 70px; max-width: 170px; margin: 0; accent-color: var(--ink-2, currentColor); }
+.sn-tog label.op output { min-width: 3.2ch; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-3); }

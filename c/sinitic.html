@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="c.css?v=5">
 <script src="light.js?v=1"></script>
 <link rel="stylesheet" href="tibetic.css?v=5">
-<link rel="stylesheet" href="sinitic.css?v=3">
+<link rel="stylesheet" href="sinitic.css?v=4">
 <link rel="icon" href="data:,">
 </head>
 <body class="shell side-c tm-page sn-page">
@@ -53,16 +53,17 @@
       </div>
       <div class="sn-tog">
         <label class="mn"><input type="checkbox" id="oMn" checked>Minority languages</label>
-        <label><input type="checkbox" id="oSub" checked>小片 lines</label>
+        <label><input type="checkbox" id="oSub">小片 lines</label>
         <label><input type="checkbox" id="oMix" checked>Mixed-county stripes</label>
         <label><input type="checkbox" id="oPt" checked>Pockets</label>
-        <label><input type="checkbox" id="oRv" checked>Rivers</label>
-        <label><input type="checkbox" id="oLb" checked>Labels</label>
+        <label><input type="checkbox" id="oRv">Rivers</label>
+        <label><input type="checkbox" id="oLb">Labels</label>
+        <label class="op" for="oOp">Chinese dialects<input type="range" id="oOp" min="0" max="100" step="5" value="50" aria-label="Opacity of the Chinese dialect layer"><output id="oOpV" for="oOp">50%</output></label>
       </div>
     </div>
     <div class="panel" id="panel" aria-live="polite"></div>
     <div class="panel sn-legend">
-      <div id="mnbox"><h3>Minority languages<span class="sub">second pass under way</span></h3><div class="sn-lg" id="mnl"></div></div>
+      <div id="mnbox"><h3>Minority languages</h3><div class="sn-lg" id="mnl"></div></div>
       <div><h3>Legend</h3><div class="sn-lg" id="legend"></div></div>
       <div><h3>Mixed and uncertain counties</h3><div class="sn-st" id="stl"></div></div>
     </div>
@@ -74,6 +75,6 @@
 </div>
 <script src="vendor/d3-7.9.0.min.js"></script>
 <script src="vendor/topojson-client-3.1.0.min.js"></script>
-<script src="sinitic.js?v=10"></script>
+<script src="sinitic.js?v=11"></script>
 </body>
 </html>

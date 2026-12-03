@@ -49,3 +49,15 @@ C2-7/C2-8: pale fills are caught only in part (彝语 and 佤语 south of 25°N,
 Last seven plates: 维吾尔语 almost entirely missing and 蒙古语 in 新疆 missing (pale stipple); 壮语 in 广西 not drawn at all (its fill is the
 paper colour); 瑶语 in 海南 missing; 水语 symbols dropped (too many false matches); 京语 and 布央语 in 广西, 仡佬语 in 广西, 俫语 not found;
 insets (东兴, 江西) not used; 佯僙语 separated from 彝语 in 贵州 by a box around 平塘.
+
+Point symbols, second look
+--------------------------
+Every plate with point symbols was viewed enlarged with the first-pass symbols drawn on it (symview.py).
+  sym.py      legend positions of the symbols per plate; put() writes points into a plate file
+  symcol.py   colour-and-shape finder: fill colour from the legend, blobs of symbol size, shape by overlap with an ideal
+              square / circle / diamond / triangle; kinds that share a colour compete for a blob
+  symfix.py   C2-11 (西藏, read by eye) and C2-1 (东北, colour rules + corrections by eye)
+  symyn.py    C2-7, C2-8 (云南): finder, each language kept inside its district, a few added by eye
+  symrest.py  C2-2 (新疆), C2-9 (贵州): finder + corrections; C2-4 (广西): white symbols, read by eye
+C2-3, C2-5 and C2-10 were right as first read. Still open: a handful of 德昂语 and 纳西语 symbols that touch each other,
+and anything a plate prints as a pale symbol on a pale area.
