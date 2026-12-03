@@ -18,7 +18,7 @@ const isTib=r=>r.kind==='dialect'||r.kind==='mixed'||r.kind==='enclave'||r.kind=
 const SECT=['Central section','South-Eastern section','North-Eastern section','Eastern section','North-Western section','Western section','South-Western section','Southern section'];
 const sectColour={};
 
-fetch('data/tibetic.json?v=5').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(e=>{
+fetch('data/tibetic.json?v=6').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(e=>{
   $('#status').textContent='The map data could not be loaded ('+e.message+'). Reload the page to try again.';
 });
 
@@ -48,25 +48,32 @@ function init(recs){
 
 /* ---------- drawing ---------- */
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+// surrounding languages are dimmed by mixing with the land colour, not by transparency, so nothing beneath shows through
+const dimmed=c=>`color-mix(in srgb, ${c} 42%, var(--tm-nt))`;
+// Map 4's own non-Tibetic areas, where no other source covers them: coloured by family when all their codes share one
+const fbTs=r=>r.kind==='tibetospheric';
 function lingFill(r){
   if(r.kind==='uninhabited')return 'var(--tm-void)';
-  if(r.kind.startsWith('nontibetic')||r.kind.startsWith('tibetospheric'))return 'var(--tm-nt)';
+  if(r.kind.startsWith('nontibetic')||r.kind.startsWith('tibetospheric'))return r.fam&&FAM[r.fam]?(fbTs(r)?FAM[r.fam].colour:dimmed(FAM[r.fam].colour)):'var(--tm-nt)';
   return r.fill;
 }
+const ovFill=r=>r.ts?r.fill:dimmed(r.fill);
 function draw(){
   const gL=$('#layerL'), gA=$('#layerA'), gT=$('#labels');
   const byArea=(a,b)=>b.area-a.area;
   const drawL=r=>{
-    el('path',{d:r.d,'fill-rule':'evenodd',fill:lingFill(r),class:'reg','data-id':r.id},gL);
-    if(r.kind==='enclave'||r.kind.startsWith('tibetospheric')) el('path',{d:r.d,'fill-rule':'evenodd',fill:'url(#dots)',class:'ov'},gL);
+    el('path',{d:r.d,'fill-rule':'evenodd',style:'fill:'+lingFill(r),class:'reg','data-id':r.id},gL);
+    if(r.kind==='enclave'||r.kind.startsWith('tibetospheric')) el('path',{d:r.d,'fill-rule':'evenodd',fill:r.fam&&r.kind==='tibetospheric'?'url(#tsdots)':'url(#dots)',class:'ov'},gL);
     if(r.kind==='mixed') el('path',{d:r.d,'fill-rule':'evenodd',fill:'url(#stripes)',class:'ov'},gL);
   };
   const drawO=r=>{
-    el('path',{d:r.d,'fill-rule':'evenodd',fill:r.fill,class:'reg xr'+(r.ts?'':' dim'),'data-id':r.id},gL);
+    el('path',{d:r.d,'fill-rule':'evenodd',style:'fill:'+ovFill(r),class:'reg xr','data-id':r.id},gL);
     if(r.ts&&r.fam!=='Tibetic') el('path',{d:r.d,'fill-rule':'evenodd',fill:'url(#tsdots)',class:'ov'},gL);
   };
   // one stack, bottom to top: Map 4's own non-Tibetic areas as the fallback, the atlas, uninhabited land,
-  // Nepal and Bhutan, the Tibetic dialects, and the minority languages of Map X.1 on top
+  // Nepal and Bhutan, the Tibetic dialects, and the minority languages of Map X.1 on top.
+  // tools/tibetic_seams.py has already clipped every source by the ones above it and grown neighbours over the seams,
+  // so only the fallback floor and Map X.1's enclaves inside Tibetic areas still lie under or over something else.
   const Ls=[...L.values()].sort(byArea);
   Ls.filter(r=>!isTib(r)&&r.kind!=='uninhabited').forEach(drawL);
   [...G.values()].filter(r=>!r.ts).sort(byArea).forEach(drawO);
@@ -191,7 +198,7 @@ function title(id){
   }
 }
 function swatch(id){
-  if(isOv(id[0]))return R(id).fill;
+  if(isOv(id[0]))return ovFill(R(id));
   if(id[0]==='A'){const r=A.get(id);return r.adm==null?'var(--tm-nt)':r.fill}
   return lingFill(L.get(id));
 }
