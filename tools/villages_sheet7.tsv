@@ -1,6 +1,6 @@
 # Sheet7 of the Google sheet "index" (Okinawan villages by 間切), exported for tools/build_villages.py.
 # Names and Shuri forms: 沖縄語辞典. Settlement classes (Y yadui, y dependent yadui, N recent village, M old village that took in yadui):
-# The Linguistic Atlas of the Pacific Area. lat/lng/match/check: positions added to the sheet (current 大字 points, GSI place names, or by hand).
+# The Linguistic Atlas of the Pacific Area. lat/lng/match/check: positions added to the sheet (current 大字 points, GSI place names, Celik 2020 maps for Miyako and Yaeyama, or by hand).
 row	間切	no	類	漢字	かな	首里	備考	lat	lng	match	check
 2	*			沖縄	おきなわ	ucinaa	沖縄本土を言う				
 3	*			地下	じげ	zizi 0	沖縄本土を言う				
@@ -779,44 +779,44 @@ row	間切	no	類	漢字	かな	首里	備考	lat	lng	match	check
 776											
 777	*			宮古	みやこ	mjaaku 1					
 778	*			平良	ひらら	hwirara 0					
-779	平良			池間	いけま	icima 0	池間島	24.92415	125.24671	exact	
-780	平良			大神	おおがみ	ugan 0	大神島	24.91559	125.30761	no match	checked
-781	平良			狩俣	かりまた	karimata 0		24.88707	125.28154	exact	
-782	平良			島尻	しまじり	simaziri 0		24.85761	125.30443	exact	
-783	平良			大浦	おおうら	uhura 0		24.8445	125.30113	exact	
-784	平良			西原	にしはら	nisibaru 0		24.82928	125.29939	exact	
+779	平良			池間	いけま	icima 0	池間島	24.92537	125.24545	Celik 2020 map	
+780	平良			大神	おおがみ	ugan 0	大神島	24.91594	125.30766	Celik 2020 map	checked
+781	平良			狩俣	かりまた	karimata 0		24.89552	125.2749	Celik 2020 map	
+782	平良			島尻	しまじり	simaziri 0		24.87542	125.29623	Celik 2020 map	
+783	平良			大浦	おおうら	uhura 0		24.84527	125.30195	Celik 2020 map	
+784	平良			西原	にしはら	nisibaru 0		24.83069	125.29659	Celik 2020 map	
 785	平良			西仲宗根	にしなかそね	irinakaz̧uni 0		24.81091	125.29375	exact	
 786	平良			荷川取	なかどり	nikaduri 0		24.81792	125.28208	exact	
 787	平良			前里		meez̧atu 0		24.9254	125.24288	exact	
 788	平良			東仲宗根	ひがしなかそね	agarinakaz̧uni 0		24.8023	125.29219	exact	
-789	平良			長間	ながま	nagama 0		24.77714	125.36002	exact	
-790	平良			比嘉	ひが	hwiza 1		24.76955	125.3799	exact	
+789	平良			長間	ながま	nagama 0		24.77036	125.36409	Celik 2020 map	
+790	平良			比嘉	ひが	hwiza 1		24.77004	125.37881	Celik 2020 map	
 791	*			砂川	うるか	urukaa 0					
 792	砂川			下里	しもざと	simuz̧atu 0		24.78617	125.2942	exact	
 793	砂川			西里	みしざと	nisiz̧atu 1		24.77277	125.32853	exact	
 794	砂川			松原	まつばら	maçibaru 0		24.78123	125.28042	exact	
-795	砂川			宮国	みやぐに	mjaagun 0		24.7309	125.31733	exact	
-796	砂川			野原	のざと	nubaru 0		24.75765	125.32513	exact	
+795	砂川			宮国	みやぐに	mjaagun 0		24.72375	125.32235	Celik 2020 map	
+796	砂川			野原	のざと	nubaru 0		24.76129	125.32342	Celik 2020 map	
 797	砂川			新里	あらざと	sinz̧atu 0		24.73174	125.33826	exact	
-798	砂川			砂川	すながわ	urukaa 0		24.74305	125.34917	exact	
-799	砂川			友利	ともり	tumui 1		24.73259	125.37502	exact	
-800	砂川			福里	ふくざと	hukuz̧atu 0		24.7525	125.39261	exact	
-801	砂川			新城	あらぐすく	araguşiku 0		24.74759	125.41743	exact	
-802	砂川			保良	ぼら	hura 0		24.73299	125.4304	exact	
+798	砂川			砂川	すながわ	urukaa 0		24.73308	125.35337	Celik 2020 map	
+799	砂川			友利	ともり	tumui 1		24.73111	125.35894	Celik 2020 map	
+800	砂川			福里	ふくざと	hukuz̧atu 0		24.75253	125.39303	Celik 2020 map	
+801	砂川			新城	あらぐすく	araguşiku 0		24.74997	125.41487	Celik 2020 map	
+802	砂川			保良	ぼら	hura 0		24.73214	125.42523	Celik 2020 map	
 803	*			下地	しもじ	simuzi 1					
-804	下地			久貝	くがい	kugee 0		24.79043	125.27173	exact	
+804	下地			久貝	くがい	kugee 0		24.78566	125.26446	Celik 2020 map	
 805	下地			川満	かわみつ	kaamiçu 0		24.75832	125.30235	exact	
-806	下地			上地		ʔwiici 0/1		24.74853	125.28457	exact	
+806	下地			上地		ʔwiici 0/1		24.74838	125.27697	Celik 2020 map	
 807	下地			嘉手苅	かでかる	kadikaru 0		24.73033	125.3019	exact	
 808	下地			洲鎌	すがま	sugama 0		24.73408	125.28717	exact	
-809	下地			与那覇	よなは	junahwa 0		24.73502	125.27568	exact	
-810	下地			栗間	くりま	kurima 0		24.72407	125.25178	no match	checked
-811	下地			佐和田	さわだ	saata 0		24.84037	125.16367	no match	checked
-812	下時			長浜	ながはま	x		24.83659	125.16547		new
-813	下地			国仲	くになか	kuninaka 1		24.82619	125.16928	no match	checked
-814	下地			仲地	なかち	nakazi 0	1766년 伊良部에서 분촌	24.81982	125.17469	no match	checked
-815	下地			伊良部	いらぶ	irabu 0		24.83527	125.18604	exact	
-816				佐良浜	さらはま			24.84085	125.20969		new
+809	下地			与那覇	よなは	junahwa 0		24.74926	125.26782	Celik 2020 map	
+810	下地			栗間	くりま	kurima 0		24.72433	125.2516	Celik 2020 map	checked
+811	下地			佐和田	さわだ	saata 0		24.84038	125.16327	Celik 2020 map	checked
+812	下時			長浜	ながはま	x		24.83717	125.16616	Celik 2020 map	new
+813	下地			国仲	くになか	kuninaka 1		24.82673	125.16956	Celik 2020 map	checked
+814	下地			仲地	なかち	nakazi 0	1766년 伊良部에서 분촌	24.82035	125.17477	Celik 2020 map	checked
+815	下地			伊良部	いらぶ	irabu 0		24.81642	125.17867	Celik 2020 map	
+816				佐良浜	さらはま			24.84106	125.21047	Celik 2020 map	new
 817	*			多良間	たらま	tarama 0					
 818	多良間島			仲筋	なかすじ	nakaşizi 0		24.65776	124.68543	exact	
 819	多良間島			塩川	しおかわ	sjugaa 0		24.65699	124.714	exact	
@@ -825,36 +825,36 @@ row	間切	no	類	漢字	かな	首里	備考	lat	lng	match	check
 822	*			八重山	やえやま	jeema 1					
 823	*			石垣	いしがき	isigaci 0					
 824	石垣			崎枝	さきえだ	saciida 1		24.43573	124.10009	exact	
-825	石垣			川平	かびら	kabira 0		24.45519	124.12874	exact	
+825	石垣			川平	かびら	kabira 0		24.46125	124.14091	Celik 2020 map	
 826	石垣			桴海	ふかい	hukai 0		24.46084	124.22893	exact	
 827	石垣			名蔵	なぐら	nagura 0		24.40761	124.15611	exact	
 828	石垣			新川	あらかわ	miigaa 1		24.36475	124.1286	exact	
-829	石垣			石垣	いしがき	isigaci 0		24.36795	124.15283	exact	
-830	石垣			竹富	たけとみ	dakidun 0		24.32613	124.08908	exact	
-831	石垣			新城	あらぐすく	araguşiku 0		24.23403	123.94495	exact	
-832	石垣			黒島	くろしま	kurusima 0		24.23709	124.01192	exact	
+829	石垣			石垣	いしがき	isigaci 0		24.34079	124.157	Celik 2020 map	
+830	石垣			竹富	たけとみ	dakidun 0		24.32734	124.0884	Celik 2020 map	
+831	石垣			新城	あらぐすく	araguşiku 0		24.23499	123.94161	Celik 2020 map (新城上地; 下地 24.21396,123.93112)	
+832	石垣			黒島	くろしま	kurusima 0		24.2369	124.01504	Celik 2020 map	
 833	石垣			南風見	はえみ	hweemi 0		24.28278	123.84576	exact	
 834	石垣			仲間	なかま	nakama 0		24.27346	123.88682	guess: 仲間港 at mouth of 仲間川, 西表 (GSI); rough	check
 835	*			大浜	おおはま	uhwama 0					
 836	大浜			大川	おおかわ	uukaa 0		24.3618	124.16699	exact	
 837	大浜			登野城	とのしろ	tunuguşiku 1		24.37806	124.17819	exact	
-838	大浜			平得	ひらえ	hwirai 0		24.38155	124.18613	exact	
+838	大浜			平得	ひらえ	hwirai 0		24.33901	124.17602	Celik 2020 map	
 839	大浜			真栄里	まえざと	meez̧atu 0		24.38354	124.19805	exact	
-840	大浜			大浜	おおはま	uhwama 0		24.36366	124.20043	exact	
-841	大浜			上原	うえはら	ʔwiibaru 0		24.37508	123.82522	exact	
-842	大浜			西表	いりおもて	iriumuti 0		24.34441	123.78248	exact	
+840	大浜			大浜	おおはま	uhwama 0		24.34468	124.19819	Celik 2020 map	
+841	大浜			上原	うえはら	ʔwiibaru 0		24.41791	123.79965	Celik 2020 map	
+842	大浜			西表	いりおもて	iriumuti 0		24.38974	123.74756	Celik 2020 map (祖納)	
 843	大浜			崎山	さきやま	sacijama 0		24.30523	123.68567	exact	
-844	大浜			波照間	はてるま	hatiruma 0		24.05859	123.78243	exact	
+844	大浜			波照間	はてるま	hatiruma 0		24.06131	123.77798	Celik 2020 map	
 845	*			宮良	みやら	mjaara 0					
-846	宮良			宮良	みやら	mjaara 0		24.39432	124.22237	exact	
-847	宮良			白保	しらほ	sirahu 0		24.39918	124.23547	exact	
-848	宮良			小浜	こはま	kubama 1		24.33908	123.98016	exact	
+846	宮良			宮良	みやら	mjaara 0		24.35296	124.22406	Celik 2020 map	
+847	宮良			白保	しらほ	sirahu 0		24.3529	124.24231	Celik 2020 map	
+848	宮良			小浜	こはま	kubama 1		24.34009	123.98084	Celik 2020 map	
 849	宮良			桃里	とうざと	mumusatu 0		24.44968	124.24539	exact	
 850	宮良			野底	のそこ	nuz̧uku 0		24.49459	124.23956	exact	
 851	宮良			伊原間	いばるま	ibaruma 0		24.51384	124.28542	exact	
 852	宮良			平久保	ひらくぼ	hwirakubu 0		24.57876	124.31954	exact	
 853	宮良			盛山		murijama 1		24.38727	124.2431	exact	
-854	宮良			鳩間	はとま	hatuma 0		24.47225	123.82043	exact	
-855	宮良			古見	こみ	kumi 0		24.32205	123.87814	exact	
+854	宮良			鳩間	はとま	hatuma 0		24.46953	123.82343	Celik 2020 map	
+855	宮良			古見	こみ	kumi 0		24.31918	123.90882	Celik 2020 map	
 856	宮良			高那	たかな	takana 0		24.37213	123.88956	exact	
 857	*			与那国	よなぐに	junaguni 1					
