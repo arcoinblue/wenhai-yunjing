@@ -1,6 +1,7 @@
 /* Villages and yadui (b/villages.html) */
 .villages-page { --side: 250px;
-  --k-old: var(--ink); --k-Y: var(--accent); --k-y: #7ea3cf; --k-N: #8390a2; --k-na: #a9b4c2; }
+  --k-old: var(--ink); --k-Y: var(--accent); --k-y: #7ea3cf; --k-N: #8390a2; --k-na: #a9b4c2;
+  --k-az: #4f7a63; --k-sk: #ffffff; --k-tw: #b9cdbf; }
 
 /* ---- sidebar: 間切 list ---- */
 #mlist { padding: 4px 0 10px; border-top: 1px solid var(--hair); }
@@ -15,6 +16,8 @@
 .bar i { display: block; height: 100%; }
 .b-old { background: var(--k-old); } .b-M { background: #4c5a6d; } .b-Y { background: var(--k-Y); }
 .b-y { background: var(--k-y); } .b-N { background: #c4ccd6; } .b-na { background: var(--k-na); }
+.b-az { background: var(--k-az); } .b-sk { background: #8fb39e; } .b-tw { background: var(--k-tw); }
+.mi .nm small.fm { font: 11px var(--jp); font-style: normal; }
 #vq { font-family: var(--jp); }
 
 /* ---- main ---- */
@@ -55,6 +58,8 @@ h2.pg .n { font-size: var(--fs-s); color: var(--ink-3); font-weight: 400; margin
 .k-Y path.f, .k-y path.f { stroke: var(--k-Y); stroke-width: 1.8; }
 .k-N .f { fill: var(--white); } .k-N path.f { stroke: #59677a; }
 .k-na .f { fill: var(--k-na); } .k-na .f { stroke: #6d7a8c; }
+.k-az .f { fill: var(--k-az); stroke: #2d4a3a; } .k-sk .f { fill: var(--k-sk); stroke: var(--k-az); stroke-width: 1.8; }
+.k-tw .f { fill: var(--k-tw); stroke: #2d4a3a; }
 /* accent of the name */
 .by-acc .mk .f { stroke: var(--ink) !important; stroke-width: 1.3 !important; }
 .by-acc .a-0 .f { fill: var(--white) !important; } .by-acc .a-1 .f { fill: var(--ink) !important; }

@@ -1,0 +1,322 @@
+# Amami to Yoron: today's 大字, other settlements (集落) and newer towns (町), one row each.
+# kind: az 大字 · sk 集落 or postal 町域, not a 大字 · tw newer town. kana: Japan Post KEN_ALL (blank where it has none).
+# shoho: the village or 間切 seat on 正保琉球国絵図 (1649). Positions: geolonia address points, GSI place names, or as stated.
+no	isl	unit	kanji	kana	kind	adm	shoho	lat	lng	pos	src
+2	奄美大島	瀬戸内町	古仁屋	こにや	az	大島郡瀬戸内町大字古仁屋		28.15046	129.31468	address point	Sheet8 row 2
+3	奄美大島	瀬戸内町	清水	せいすい	az	大島郡瀬戸内町大字清水		28.14117	129.33017	address point	Sheet8 row 3
+4	奄美大島	瀬戸内町	手安	てあん	az	大島郡瀬戸内町大字手安		28.15686	129.30168	address point	Sheet8 row 4
+5	奄美大島	瀬戸内町	小名瀬	こなせ	az	大島郡瀬戸内町大字小名瀬	西間切 小名瀬村	28.19475	129.286	address point	Sheet8 row 5
+6	奄美大島	瀬戸内町	阿鉄	あてつ	az	大島郡瀬戸内町大字阿鉄		28.19196	129.29777	address point	Sheet8 row 6
+7	奄美大島	瀬戸内町	油井	ゆい	az	大島郡瀬戸内町大字油井		28.18303	129.30082	address point	Sheet8 row 7
+8	奄美大島	瀬戸内町	久根津	くねつ	az	大島郡瀬戸内町大字久根津	東間切 くねつ村	28.16944	129.30622	address point	Sheet8 row 8
+9	奄美大島	瀬戸内町	嘉鉄	かてつ	az	大島郡瀬戸内町大字嘉鉄		28.14143	129.34328	address point	Sheet8 row 9
+10	奄美大島	瀬戸内町	蘇刈	そかる	az	大島郡瀬戸内町大字蘇刈		28.13022	129.36948	address point	Sheet8 row 10
+11	奄美大島	瀬戸内町	伊須	いす	az	大島郡瀬戸内町大字伊須		28.15342	129.34351	address point	Sheet8 row 11
+12	奄美大島	瀬戸内町	阿木名	あぎな	az	大島郡瀬戸内町大字阿木名	東間切 あきな村	28.17498	129.32728	address point	Sheet8 row 12
+13	奄美大島	瀬戸内町	勝浦	かちうら	az	大島郡瀬戸内町大字勝浦		28.18545	129.34256	address point	Sheet8 row 13
+14	奄美大島	瀬戸内町	網野子	あみのこ	az	大島郡瀬戸内町大字網野子		28.17579	129.36528	address point	Sheet8 row 14
+15	奄美大島	瀬戸内町	節子	せっこ	az	大島郡瀬戸内町大字節子		28.18215	129.38708	address point	Sheet8 row 15
+16	奄美大島	瀬戸内町	嘉徳	かとく	az	大島郡瀬戸内町大字嘉徳	東間切 かとく村	28.195	129.40797	address point	Sheet8 row 16
+17	奄美大島	瀬戸内町	西古見	にしこみ	az	大島郡瀬戸内町大字西古見	西間切 西ノ古見村	28.23848	129.15694	address point	Sheet8 row 17
+18	奄美大島	瀬戸内町	管鈍	くだどん	az	大島郡瀬戸内町大字管鈍		28.23109	129.19398	address point	Sheet8 row 18
+19	奄美大島	瀬戸内町	花天	けてん	az	大島郡瀬戸内町大字花天		28.22268	129.23369	address point	Sheet8 row 19
+20	奄美大島	瀬戸内町	久慈	くじ	az	大島郡瀬戸内町大字久慈		28.23406	129.24892	address point	Sheet8 row 20
+21	奄美大島	瀬戸内町	古志	こし	az	大島郡瀬戸内町大字古志	西間切 こし村	28.23212	129.28312	address point	Sheet8 row 21
+22	奄美大島	瀬戸内町	篠川	しのかわ	az	大島郡瀬戸内町大字篠川		28.23042	129.29967	address point	Sheet8 row 22
+23	奄美大島	瀬戸内町	阿室釜	あむろがま	az	大島郡瀬戸内町大字阿室釜		28.20266	129.27453	address point	Sheet8 row 23
+24	加計呂麻島	瀬戸内町	瀬武	せたけ	az	大島郡瀬戸内町大字瀬武		28.16719	129.20653	address point	Sheet8 row 24
+25	加計呂麻島	瀬戸内町	木慈	きじ	az	大島郡瀬戸内町大字木慈		28.16005	129.21683	address point	Sheet8 row 25
+26	加計呂麻島	瀬戸内町	武名	たけな	az	大島郡瀬戸内町大字武名	西間切 たけな村	28.15941	129.26358	address point	Sheet8 row 26
+27	加計呂麻島	瀬戸内町	三浦	みうら	az	大島郡瀬戸内町大字三浦		28.15683	129.27133	address point	Sheet8 row 27
+28	加計呂麻島	瀬戸内町	俵	ひょう	az	大島郡瀬戸内町大字俵		28.13721	129.23693	address point	Sheet8 row 28
+29	加計呂麻島	瀬戸内町	瀬相	せそう	az	大島郡瀬戸内町大字瀬相		28.12426	129.24049	address point	Sheet8 row 29
+30	加計呂麻島	瀬戸内町	嘉入	かにゅう	az	大島郡瀬戸内町大字嘉入		28.13757	129.2254	address point	Sheet8 row 30
+31	加計呂麻島	瀬戸内町	須子茂	すこも	az	大島郡瀬戸内町大字須子茂	西間切 すこも村	28.14847	129.21285	address point	Sheet8 row 31
+32	加計呂麻島	瀬戸内町	阿多地	あだち	az	大島郡瀬戸内町大字阿多地		28.15457	129.20216	address point	Sheet8 row 32
+33	加計呂麻島	瀬戸内町	実久	さねく	az	大島郡瀬戸内町大字実久		28.17393	129.19037	address point	Sheet8 row 33
+34	加計呂麻島	瀬戸内町	芝	しば	az	大島郡瀬戸内町大字芝	西間切 芝村	28.19252	129.20212	address point	Sheet8 row 34
+35	加計呂麻島	瀬戸内町	薩川	さつかわ	az	大島郡瀬戸内町大字薩川		28.17742	129.20247	address point	Sheet8 row 35
+36	加計呂麻島	瀬戸内町	西阿室	にしあむろ	az	大島郡瀬戸内町大字西阿室		28.11795	129.2264	address point	Sheet8 row 36
+37	加計呂麻島	瀬戸内町	呑之浦		sk	大島郡瀬戸内町, not a 大字		28.11687	129.2595	GSI place name	Sheet8 row 37
+38	加計呂麻島	瀬戸内町	押角	おしかく	az	大島郡瀬戸内町大字押角		28.12243	129.27001	address point	Sheet8 row 38
+39	加計呂麻島	瀬戸内町	勝能	かちゆき	az	大島郡瀬戸内町大字勝能	西間切 おしかく村; 東間切 かちよく村	28.11044	129.28398	address point	Sheet8 row 39
+40	加計呂麻島	瀬戸内町	諸数	しょかず	az	大島郡瀬戸内町大字諸数		28.11106	129.3042	address point	Sheet8 row 40
+41	加計呂麻島	瀬戸内町	生間	いけんま	az	大島郡瀬戸内町大字生間		28.1052	129.32702	address point	Sheet8 row 41
+42	加計呂麻島	瀬戸内町	渡連	どれん	az	大島郡瀬戸内町大字渡連		28.10686	129.34153	address point	Sheet8 row 42
+43	加計呂麻島	瀬戸内町	安脚場		sk	大島郡瀬戸内町, not a 大字		28.10741	129.34656	GSI place name	Sheet8 row 43
+44	加計呂麻島	瀬戸内町	徳浜		sk	大島郡瀬戸内町, not a 大字		28.07355	129.32753	GSI place name	Sheet8 row 44
+45	加計呂麻島	瀬戸内町	諸鈍	しょどん	az	大島郡瀬戸内町大字諸鈍	東間切 しよとん村	28.08224	129.32976	address point	Sheet8 row 45
+46	加計呂麻島	瀬戸内町	野見山	のみやま	az	大島郡瀬戸内町大字野見山		28.09366	129.29993	address point	Sheet8 row 46
+47	加計呂麻島	瀬戸内町	秋徳	あきとく	az	大島郡瀬戸内町大字秋徳	東間切 かめの川村	28.08317	129.27502	address point	Sheet8 row 47
+48	加計呂麻島	瀬戸内町	於斉	おさい	az	大島郡瀬戸内町大字於斉	西間切 おさい村	28.11036	129.2576	address point	Sheet8 row 48
+49	加計呂麻島	瀬戸内町	伊子茂	いこも	az	大島郡瀬戸内町大字伊子茂		28.10755	129.23989	address point	Sheet8 row 49
+50	加計呂麻島	瀬戸内町	花富	けどみ	az	大島郡瀬戸内町大字花富		28.09205	129.22716	address point	Sheet8 row 50
+51	請島	瀬戸内町	池地	いけじ	az	大島郡瀬戸内町大字池地	西間切 うけ村	28.03667	129.21838	address point	Sheet8 row 51
+52	請島	瀬戸内町	請阿室	うけあむろ	az	大島郡瀬戸内町大字請阿室		28.02289	129.25549	address point	Sheet8 row 52
+53	与路島	瀬戸内町	与路	よろ	az	大島郡瀬戸内町大字与路	西間切 よろ村	28.04146	129.15724	address point	Sheet8 row 53
+55	奄美大島	奄美市笠利町	佐仁	さに	az	奄美市笠利町大字佐仁		28.5125	129.67458	address point	Sheet8 row 55
+56	奄美大島	奄美市笠利町	屋仁	やに	az	奄美市笠利町大字屋仁	笠利間切 やん村	28.49761	129.65568	address point	Sheet8 row 56
+57	奄美大島	奄美市笠利町	笠利	かさり	az	奄美市笠利町大字笠利		28.48798	129.68962	address point	Sheet8 row 57
+58	奄美大島	奄美市笠利町	赤木名		sk	奄美市笠利町, not a 大字		28.45219	129.67814	GSI: 赤木名郵便局	Sheet8 row 58
+59	奄美大島	奄美市笠利町	手花部	てけぶ	az	奄美市笠利町大字手花部		28.44443	129.67388	address point	Sheet8 row 59
+60	奄美大島	龍郷町	龍郷	たつごう	az	大島郡龍郷町龍郷		28.45105	129.60435	address point	Sheet8 row 60
+61	奄美大島	龍郷町	瀬留	せどめ	az	大島郡龍郷町瀬留		28.42197	129.59111	address point	Sheet8 row 61
+62	奄美大島	龍郷町	浦	うら	az	大島郡龍郷町浦	名瀬間切 うら村	28.40875	129.5868	address point	Sheet8 row 62
+63	奄美大島	奄美市名瀬	大熊	だいくま	az	奄美市名瀬大字大熊		28.41335	129.51932	address point	Sheet8 row 63
+64	奄美大島	龍郷町	秋名	あきな	az	大島郡龍郷町秋名		28.44704	129.55837	address point	Sheet8 row 64
+65	奄美大島	奄美市名瀬	芦花部	あしけぶ	az	奄美市名瀬大字芦花部		28.43058	129.54234	address point	Sheet8 row 65
+67	奄美大島	大和村	大和浜	やまとはま	az	大島郡大和村大字大和浜		28.33462	129.37407	address point	Sheet8 row 67
+68	奄美大島	大和村	戸円	とえん	az	大島郡大和村大字戸円		28.33808	129.33111	address point	Sheet8 row 68
+69	奄美大島	大和村	名音	なおん	az	大島郡大和村大字名音	焼内間切 なをん村	28.31443	129.3298	address point	Sheet8 row 69
+70	奄美大島	大和村	思勝	おんがち	az	大島郡大和村大字思勝		28.33169	129.39462	address point	Sheet8 row 70
+71	奄美大島	大和村	湯湾釜	ゆわんがま	az	大島郡大和村大字湯湾釜	焼内間切 ゆあんかま村	28.34715	129.42162	address point	Sheet8 row 71
+72	奄美大島	大和村	今里	いまざと	az	大島郡大和村大字今里		28.31852	129.27294	address point	Sheet8 row 72
+73	奄美大島	宇検村	宇検	うけん	az	大島郡宇検村大字宇検	焼内間切 うけん村	28.30676	129.23968	address point	Sheet8 row 73
+74	奄美大島	宇検村	湯湾	ゆわん	az	大島郡宇検村大字湯湾	焼内間切 seat	28.26514	129.33838	address point	Sheet8 row 74
+75	奄美大島	宇検村	田検	たけん	az	大島郡宇検村大字田検		28.29632	129.29683	address point	Sheet8 row 75
+76	奄美大島	宇検村	芦検	あしけん	az	大島郡宇検村大字芦検		28.29169	129.26677	address point	Sheet8 row 76
+77	奄美大島	宇検村	久志	くし	az	大島郡宇検村大字久志		28.28732	129.23364	address point	Sheet8 row 77
+78	奄美大島	宇検村	名柄	ながら	az	大島郡宇検村大字名柄		28.24686	129.24202	address point	Sheet8 row 78
+79	奄美大島	奄美市住用町	城	ぐすく	az	奄美市住用町大字城	住用間切 かねく村	28.31336	129.45868	address point	Sheet8 row 79
+80	奄美大島	奄美市住用町	東城		sk	奄美市住用町, not a 大字		28.2947	129.44333	GSI: 東城小・中学校	Sheet8 row 80
+81	奄美大島	奄美市住用町	東仲間	ひがしなかま	az	奄美市住用町大字東仲間		28.28899	129.42666	address point	Sheet8 row 81
+82	奄美大島	奄美市住用町	西仲間	にしなかま	az	奄美市住用町大字西仲間		28.26609	129.40535	address point	Sheet8 row 82
+83	奄美大島	奄美市住用町	役勝	やくがち	az	奄美市住用町大字役勝		28.23817	129.37275	address point	Sheet8 row 83
+84	奄美大島	奄美市住用町	山間	やんま	az	奄美市住用町大字山間		28.2207	129.41577	address point	Sheet8 row 84
+87	喜界島	喜界町	小野津	おのつ	az	大島郡喜界町大字小野津		28.36659	130.00698	address point	Sheet8 row 87
+88	喜界島	喜界町	志戸桶	しとおけ	az	大島郡喜界町大字志戸桶		28.36347	130.02083	address point	Sheet8 row 88
+89	喜界島	喜界町	伊実久	いさねく	az	大島郡喜界町大字伊実久		28.35203	129.99142	address point	Sheet8 row 89
+90	喜界島	喜界町	佐手久	さでく	az	大島郡喜界町大字佐手久		28.34897	130.01446	address point	Sheet8 row 90
+91	喜界島	喜界町	伊砂	いさご	az	大島郡喜界町大字伊砂	西目間切 いしやく村	28.34491	129.97898	address point	Sheet8 row 91
+92	喜界島	喜界町	塩道	しおみち	az	大島郡喜界町大字塩道		28.34732	130.0036	address point	Sheet8 row 92
+93	喜界島	喜界町	早町	そうまち	az	大島郡喜界町大字早町		28.33786	129.99603	address point	Sheet8 row 93
+94	喜界島	喜界町	白水	しらみず	az	大島郡喜界町大字白水		28.33056	129.99676	address point	Sheet8 row 94
+95	喜界島	喜界町	嘉鈍	かどん	az	大島郡喜界町大字嘉鈍		28.31806	129.99124	address point	Sheet8 row 95
+96	喜界島	喜界町	阿伝	あでん	az	大島郡喜界町大字阿伝		28.30709	129.98303	address point	Sheet8 row 96
+97	喜界島	喜界町	大朝戸	おおあさと	az	大島郡喜界町大字大朝戸		28.32662	129.97449	address point	Sheet8 row 97
+98	喜界島	喜界町	西目	にしめ	az	大島郡喜界町大字西目		28.33389	129.97912	address point	Sheet8 row 98
+99	喜界島	喜界町	坂嶺	さかみね	az	大島郡喜界町大字坂嶺		28.34075	129.97478	address point	Sheet8 row 99
+100	喜界島	喜界町	中熊	なかぐま	az	大島郡喜界町大字中熊		28.33682	129.96734	address point	Sheet8 row 100
+101	喜界島	喜界町	中間	なかま	az	大島郡喜界町大字中間		28.33244	129.96168	address point	Sheet8 row 101
+102	喜界島	喜界町	先内	さきない	sk	大島郡喜界町, in 大字中熊		28.33588	129.96438	GSI place name	Sheet8 row 102
+103	喜界島	喜界町	島中	しまなか	az	大島郡喜界町大字島中		28.3244	129.964	address point	Sheet8 row 103
+104	喜界島	喜界町	池治	いけじ	az	大島郡喜界町大字池治		28.32598	129.95571	address point	Sheet8 row 104
+105	喜界島	喜界町	滝川	たきがわ	az	大島郡喜界町大字滝川		28.31867	129.96783	address point	Sheet8 row 105
+106	喜界島	喜界町	城久	ぐすく	az	大島郡喜界町大字城久		28.31477	129.96148	address point	Sheet8 row 106
+107	喜界島	喜界町	山田	やまだ	az	大島郡喜界町大字山田		28.30603	129.96247	address point	Sheet8 row 107
+108	喜界島	喜界町	羽里	はさと	az	大島郡喜界町大字羽里		28.30884	129.95111	address point	Sheet8 row 108
+109	喜界島	喜界町	川嶺	かわみね	az	大島郡喜界町大字川嶺		28.29794	129.95281	address point	Sheet8 row 109
+110	喜界島	喜界町	蒲生	がもう	sk	大島郡喜界町, in 大字花良治		28.29594	129.9806	GSI place name	Sheet8 row 110
+111	喜界島	喜界町	花良治	けらじ	az	大島郡喜界町大字花良治		28.29226	129.97538	address point	Sheet8 row 111
+112	喜界島	喜界町	浦原	うらはら	az	大島郡喜界町大字浦原		28.28509	129.95916	address point	Sheet8 row 112
+113	喜界島	喜界町	先山	さきやま	sk	大島郡喜界町, not a 大字		28.28435	129.96063	GSI place name	Sheet8 row 113
+114	喜界島	喜界町	上嘉鉄	かみかてつ	az	大島郡喜界町大字上嘉鉄	荒木間切 しつる村	28.28423	129.94652	address point	Sheet8 row 114
+115	喜界島	喜界町	赤連	あかれん	az	大島郡喜界町大字赤連		28.32109	129.9466	address point	Sheet8 row 115
+116	喜界島	喜界町	湾	わん	az	大島郡喜界町大字湾		28.31339	129.93766	address point	Sheet8 row 116
+117	喜界島	喜界町	中里	なかさと	az	大島郡喜界町大字中里		28.31393	129.92296	address point	Sheet8 row 117
+118	喜界島	喜界町	荒木	あらき	az	大島郡喜界町大字荒木		28.30011	129.92444	address point	Sheet8 row 118
+119	喜界島	喜界町	手久津久	てくづく	az	大島郡喜界町大字手久津久		28.29287	129.93626	address point	Sheet8 row 119
+121	徳之島	天城町	浅間	あさま	az	大島郡天城町大字浅間		27.83512	128.89358	address point	Sheet8 row 121
+122	徳之島	徳之島町	亀津	かめつ	az	大島郡徳之島町亀津	東間切 かめつ村	27.73917	129.00781	address point	Sheet8 row 122
+123	徳之島	伊仙町	伊仙	いせん	az	大島郡伊仙町大字伊仙	面縄間切 seat	27.67935	128.93576	address point	Sheet8 row 123
+124	徳之島	天城町	松原	まつばら	az	大島郡天城町大字松原		27.8584	128.91228	address point	Sheet8 row 124
+125	徳之島	徳之島町	井之川	いのかわ	az	大島郡徳之島町井之川		27.77352	129.00514	address point	Sheet8 row 125
+126	徳之島	天城町	天城	あまぎ	az	大島郡天城町大字天城		27.8184	128.90783	address point	Sheet8 row 126
+127	徳之島	徳之島町	山	さん	az	大島郡徳之島町山		27.86189	128.94281	address point	Sheet8 row 127
+128	徳之島	徳之島町	徳和瀬	とくわせ	az	大島郡徳之島町徳和瀬		27.75454	129.02435	address point	Sheet8 row 128
+129	徳之島	徳之島町	花徳	けどく	az	大島郡徳之島町花徳	東間切 花徳村	27.82145	128.95101	address point	Sheet8 row 129
+130	徳之島	徳之島町	金見	かなみ	az	大島郡徳之島町金見		27.88647	128.95773	address point	Sheet8 row 130
+131	徳之島	伊仙町	馬根	ばね	az	大島郡伊仙町大字馬根		27.70955	128.9428	address point	Sheet8 row 131
+132	徳之島	徳之島町	手々	てて	az	大島郡徳之島町手々	西目間切 てゝ村	27.88097	128.92547	address point	Sheet8 row 132
+133	徳之島	徳之島町	母間	ぼま	az	大島郡徳之島町母間		27.79832	128.97475	address point	Sheet8 row 133
+134	徳之島	徳之島町	亀徳	かめとく	az	大島郡徳之島町亀徳		27.74543	129.02032	address point	Sheet8 row 134
+135	徳之島	徳之島町	尾母	おも	az	大島郡徳之島町尾母		27.71377	128.9872	address point	Sheet8 row 135
+136	徳之島	伊仙町	糸木名	いときな	az	大島郡伊仙町大字糸木名		27.73159	128.93021	address point	Sheet8 row 136
+137	徳之島	伊仙町	犬田布	いぬたぶ	az	大島郡伊仙町大字犬田布		27.716	128.90079	address point	Sheet8 row 137
+138	徳之島	天城町	岡前	おかぜん	az	大島郡天城町大字岡前		27.8408	128.9023	address point	Sheet8 row 138
+140	沖永良部島	和泊町	和泊	わどまり	az	大島郡和泊町大字和泊		27.39217	128.65128	address point	Sheet8 row 140
+141	沖永良部島	知名町	知名	ちな	az	大島郡知名町大字知名	徳時間切 ぢな村	27.33435	128.5675	address point	Sheet8 row 141
+142	沖永良部島	知名町	上城	かみしろ	az	大島郡知名町大字上城	徳時間切 西目村	27.38413	128.57212	address point	Sheet8 row 142
+143	沖永良部島	知名町	瀬利覚	せりかく	az	大島郡知名町大字瀬利覚		27.33861	128.57997	address point	Sheet8 row 143
+144	沖永良部島	和泊町	国頭	くにがみ	az	大島郡和泊町大字国頭		27.42788	128.68882	address point	Sheet8 row 144
+145	沖永良部島	知名町	田皆	たみな	az	大島郡知名町大字田皆		27.3877	128.53892	address point	Sheet8 row 145
+146	沖永良部島	知名町	芦清良	あしきようら	az	大島郡知名町大字芦清良		27.35101	128.59119	address point	Sheet8 row 146
+147	沖永良部島	知名町	正名	まさな	az	大島郡知名町大字正名		27.37049	128.53229	address point	Sheet8 row 147
+148	沖永良部島	知名町	上平川	かみひらかわ	az	大島郡知名町大字上平川		27.3694	128.58068	address point	Sheet8 row 148
+149	沖永良部島	和泊町	玉城	たまじろ	az	大島郡和泊町大字玉城		27.38412	128.63283	address point	Sheet8 row 149
+150	沖永良部島	和泊町	後蘭	ごらん	az	大島郡和泊町大字後蘭		27.38154	128.5931	address point	Sheet8 row 150
+151	沖永良部島	和泊町	仁志	にし	az	大島郡和泊町大字仁志		27.39585	128.58243	address point	Sheet8 row 151
+152	沖永良部島	知名町	赤嶺	あかみね	az	大島郡知名町大字赤嶺		27.37316	128.60471	address point	Sheet8 row 152
+153	沖永良部島	和泊町	大城	おおじろ	az	大島郡和泊町大字大城	大城間切 seat	27.37847	128.62336	address point	Sheet8 row 153
+154	沖永良部島	和泊町	手々知名	てでちな	az	大島郡和泊町大字手々知名		27.4021	128.65671	address point	Sheet8 row 154
+155	沖永良部島	和泊町	出花	でぎ	az	大島郡和泊町大字出花		27.41604	128.65511	address point	Sheet8 row 155
+156	沖永良部島	知名町	住吉	すみよし	az	大島郡知名町大字住吉		27.36506	128.53319	address point	Sheet8 row 156
+157	沖永良部島	和泊町	内城	うちじろ	az	大島郡和泊町大字内城		27.38456	128.61198	address point	Sheet8 row 157
+158	沖永良部島	和泊町	畦布	あぜふ	az	大島郡和泊町大字畦布	きびる間切 あぜふ村	27.40405	128.63388	address point	Sheet8 row 158
+160	与論島	与論町	茶花	ちゃばな	az	大島郡与論町大字茶花	あがさ（むきや村内）村	27.04814	128.41977	address point	Sheet8 row 160
+161	与論島	与論町	朝戸	あさと	az	大島郡与論町大字朝戸		27.04019	128.434	address point	Sheet8 row 161
+162	与論島	与論町	麦屋西区	にしく	sk	大島郡与論町, in 大字麦屋 (postal 町域 西区)		27.026194	128.442958	at 麦屋	Sheet8 row 162
+163	与論島	与論町	麦屋東区	ひがしく	sk	大島郡与論町, in 大字麦屋 (postal 町域 東区)		27.026194	128.442958	at 麦屋	Sheet8 row 163
+164	与論島	与論町	古里	ふるさと	az	大島郡与論町大字古里		27.04315	128.44616	address point	Sheet8 row 164
+166	与論島	与論町	立長	りっちょう	az	大島郡与論町大字立長		27.03745	128.41445	address point	Sheet8 row 166
+167	与論島	与論町	城	ぐすく	sk	大島郡与論町, not a 大字		27.03031	128.43383	GSI place name	Sheet8 row 167
+168	与論島	与論町	叶	かのう	sk	大島郡与論町, not a 大字		27.04903	128.42933	GSI place name	Sheet8 row 168
+169	与論島	与論町	那間	なま	az	大島郡与論町大字那間		27.05741	128.4351	address point	Sheet8 row 169
+200	奄美大島	大和村	国直	くになお	az	大島郡大和村大字国直		28.37534	129.40877	address point	geolonia
+201	奄美大島	大和村	大棚	おおだな	az	大島郡大和村大字大棚		28.33853	129.35503	address point	geolonia
+202	奄美大島	大和村	大金久	おおがねく	az	大島郡大和村大字大金久	焼内間切 けせん村	28.36061	129.34284	address point	geolonia
+203	奄美大島	大和村	志戸勘	しどかん	az	大島郡大和村大字志戸勘		28.31858	129.29318	address point	geolonia
+204	奄美大島	大和村	津名久	つなぐ	az	大島郡大和村大字津名久		28.34505	129.41037	address point	geolonia
+205	奄美大島	奄美市住用町	和瀬	わせ	az	奄美市住用町大字和瀬		28.29884	129.47718	address point	geolonia
+206	奄美大島	奄美市住用町	川内	かわうち	az	奄美市住用町大字川内		28.30939	129.42176	address point	geolonia
+207	奄美大島	奄美市住用町	市	いち	az	奄美市住用町大字市		28.21514	129.45371	address point	geolonia
+208	奄美大島	奄美市住用町	摺勝	すりがち	az	奄美市住用町大字摺勝		28.30449	129.44268	address point	geolonia
+209	奄美大島	奄美市住用町	石原	いしはら	az	奄美市住用町大字石原		28.25885	129.42754	address point	geolonia
+210	奄美大島	奄美市住用町	神屋	かみや	az	奄美市住用町大字神屋		28.28756	129.38986	address point	geolonia
+211	奄美大島	奄美市住用町	見里	みざと	az	奄美市住用町大字見里		28.27828	129.44086	address point	geolonia
+212	奄美大島	奄美市名瀬	仲勝	なかがち	az	奄美市名瀬大字仲勝		28.37504	129.52631	address point	geolonia
+213	奄美大島	奄美市名瀬	伊津部	いつぶ	az	奄美市名瀬大字伊津部		28.37409	129.50646	address point	geolonia; kana from its 町
+214	奄美大島	奄美市名瀬	伊津部勝	いつぶがち	az	奄美市名瀬大字伊津部勝		28.34049	129.51408	address point	geolonia
+215	奄美大島	奄美市名瀬	名瀬勝	なぜがち	az	奄美市名瀬大字名瀬勝		28.33065	129.52452	address point	geolonia
+216	奄美大島	奄美市名瀬	小宿	こしゅく	az	奄美市名瀬大字小宿	名瀬間切 小敷村	28.38316	129.46779	address point	geolonia
+217	奄美大島	奄美市名瀬	小湊	こみなと	az	奄美市名瀬大字小湊		28.30909	129.51979	address point	geolonia
+218	奄美大島	奄美市名瀬	崎原	さきばる	az	奄美市名瀬大字崎原		28.33963	129.54508	address point	geolonia
+219	奄美大島	奄美市名瀬	有屋	ありや	az	奄美市名瀬大字有屋		28.37418	129.51454	address point	geolonia
+220	奄美大島	奄美市名瀬	有良	ありら	az	奄美市名瀬大字有良		28.43071	129.52811	address point	geolonia
+221	奄美大島	奄美市名瀬	朝仁	あさに	az	奄美市名瀬大字朝仁		28.39624	129.47991	address point	geolonia
+222	奄美大島	奄美市名瀬	朝戸	あさと	az	奄美市名瀬大字朝戸		28.33038	129.48321	address point	geolonia
+223	奄美大島	奄美市名瀬	根瀬部	ねせぶ	az	奄美市名瀬大字根瀬部		28.37631	129.42692	address point	geolonia
+224	奄美大島	奄美市名瀬	浦上	うらがみ	az	奄美市名瀬大字浦上		28.38685	129.54397	address point	geolonia
+225	奄美大島	奄美市名瀬	知名瀬	ちなせ	az	奄美市名瀬大字知名瀬		28.36947	129.44862	address point	geolonia
+226	奄美大島	奄美市名瀬	西仲勝	にしなかがち	az	奄美市名瀬大字西仲勝		28.31914	129.50976	address point	geolonia
+227	奄美大島	奄美市名瀬	金久	かねく	az	奄美市名瀬大字金久		28.38052	129.48523	address point	geolonia; kana from its 町
+228	奄美大島	奄美市笠利町	万屋	まんや	az	奄美市笠利町大字万屋		28.44241	129.70435	address point	geolonia
+229	奄美大島	奄美市笠利町	中金久	なかがねく	az	奄美市笠利町大字中金久		28.44455	129.68213	address point	geolonia
+230	奄美大島	奄美市笠利町	和野	わの	az	奄美市笠利町大字和野		28.43006	129.70314	address point	geolonia
+231	奄美大島	奄美市笠利町	喜瀬	きせ	az	奄美市笠利町大字喜瀬	笠利間切 喜瀬村	28.43934	129.65641	address point	geolonia
+232	奄美大島	奄美市笠利町	外金久	そとがねく	az	奄美市笠利町大字外金久		28.46386	129.67798	address point	geolonia
+233	奄美大島	奄美市笠利町	宇宿	うしゅく	az	奄美市笠利町大字宇宿	笠利間切 うすく村	28.45593	129.70925	address point	geolonia
+234	奄美大島	奄美市笠利町	川上	かわかみ	az	奄美市笠利町大字川上		28.48309	129.66885	address point	geolonia
+235	奄美大島	奄美市笠利町	平	たいら	az	奄美市笠利町大字平		28.41606	129.67302	address point	geolonia
+236	奄美大島	奄美市笠利町	用	よう	az	奄美市笠利町大字用		28.51514	129.68814	address point	geolonia
+237	奄美大島	奄美市笠利町	用安	ようあん	az	奄美市笠利町大字用安		28.40582	129.64911	address point	geolonia
+238	奄美大島	奄美市笠利町	節田	せった	az	奄美市笠利町大字節田	笠利間切 せつた村	28.42174	129.69346	address point	geolonia
+239	奄美大島	奄美市笠利町	辺留	べる	az	奄美市笠利町大字辺留		28.47857	129.69462	address point	geolonia
+240	奄美大島	奄美市笠利町	里	さと	az	奄美市笠利町大字里		28.44984	129.68888	address point	geolonia
+241	奄美大島	奄美市笠利町	須野	すの	az	奄美市笠利町大字須野		28.46801	129.70308	address point	geolonia
+242	奄美大島	宇検村	佐念	さねん	az	大島郡宇検村大字佐念		28.26017	129.23209	address point	geolonia
+243	奄美大島	宇検村	屋鈍	やどん	az	大島郡宇検村大字屋鈍		28.26041	129.18288	address point	geolonia
+244	奄美大島	宇検村	平田	へだ	az	大島郡宇検村大字平田	西間切 へた村	28.2558	129.2202	address point	geolonia
+245	奄美大島	宇検村	生勝	いけがち	az	大島郡宇検村大字生勝		28.28633	129.24478	address point	geolonia
+246	奄美大島	宇検村	部連	ぶれん	az	大島郡宇検村大字部連		28.25805	129.27608	address point	geolonia
+247	奄美大島	宇検村	阿室	あむろ	az	大島郡宇検村大字阿室		28.25174	129.19331	address point	geolonia
+248	奄美大島	宇検村	須古	すこ	az	大島郡宇検村大字須古	焼内間切 すこ村	28.25549	129.30674	address point	geolonia
+249	奄美大島	龍郷町	中勝	なかがち	az	大島郡龍郷町中勝		28.38467	129.57324	address point	geolonia
+250	奄美大島	龍郷町	久場	くば	az	大島郡龍郷町久場		28.43389	129.59594	address point	geolonia
+251	奄美大島	龍郷町	嘉渡	かど	az	大島郡龍郷町嘉渡	笠利間切 かとく村	28.45556	129.56808	address point	geolonia
+252	奄美大島	龍郷町	大勝	おおがち	az	大島郡龍郷町大勝		28.39506	129.58222	address point	geolonia
+253	奄美大島	龍郷町	安木屋場	あんきやば	az	大島郡龍郷町安木屋場		28.47538	129.61001	address point	geolonia
+254	奄美大島	龍郷町	屋入	やにゅう	az	大島郡龍郷町屋入		28.41467	129.60086	address point	geolonia
+255	奄美大島	龍郷町	幾里	いくさと	az	大島郡龍郷町幾里		28.44615	129.56292	address point	geolonia
+256	奄美大島	龍郷町	戸口	とぐち	az	大島郡龍郷町戸口	古見間切 とくち村	28.3679	129.58202	address point	geolonia
+257	奄美大島	龍郷町	芦徳	あしとく	az	大島郡龍郷町芦徳		28.4222	129.6188	address point	geolonia
+258	奄美大島	龍郷町	赤尾木	あかおぎ	az	大島郡龍郷町赤尾木	笠利間切 かしけん村	28.41279	129.62988	address point	geolonia
+259	喜界島	喜界町	長嶺	ながみね	az	大島郡喜界町大字長嶺		28.34069	129.98852	address point	geolonia
+260	徳之島	伊仙町	中山	なかやま	az	大島郡伊仙町大字中山		27.71382	128.96139	address point	geolonia
+261	徳之島	伊仙町	佐弁	さべん	az	大島郡伊仙町大字佐弁		27.68541	128.98547	address point	geolonia
+262	徳之島	伊仙町	八重竿	やえざお	az	大島郡伊仙町大字八重竿		27.72711	128.94294	address point	geolonia
+263	徳之島	伊仙町	古里	ふるさと	az	大島郡伊仙町大字古里		27.68229	128.9535	address point	geolonia
+264	徳之島	伊仙町	喜念	きねん	az	大島郡伊仙町大字喜念		27.69482	128.99122	address point	geolonia
+265	徳之島	伊仙町	小島	こじま	az	大島郡伊仙町大字小島		27.74412	128.91058	address point	geolonia
+266	徳之島	伊仙町	崎原	さきばる	az	大島郡伊仙町大字崎原		27.72793	128.90334	address point	geolonia
+267	徳之島	伊仙町	木之香	きのこ	az	大島郡伊仙町大字木之香		27.71172	128.91726	address point	geolonia
+268	徳之島	伊仙町	検福	けんぶく	az	大島郡伊仙町大字検福		27.68126	128.94966	address point	geolonia
+269	徳之島	伊仙町	目手久	めてぐ	az	大島郡伊仙町大字目手久		27.69315	128.97516	address point	geolonia
+270	徳之島	伊仙町	阿三	あさん	az	大島郡伊仙町大字阿三		27.69213	128.92982	address point	geolonia
+271	徳之島	伊仙町	阿権	あごん	az	大島郡伊仙町大字阿権	面縄間切 あこん村	27.70723	128.92491	address point	geolonia
+272	徳之島	伊仙町	面縄	おもなわ	az	大島郡伊仙町大字面縄		27.68973	128.96329	address point	geolonia
+273	徳之島	天城町	与名間	よなま	az	大島郡天城町大字与名間	西目間切 よなま村	27.88043	128.89912	address point	geolonia
+274	徳之島	天城町	兼久	かねく	az	大島郡天城町大字兼久		27.80156	128.91612	address point	geolonia
+275	徳之島	天城町	大津川	おおつかわ	az	大島郡天城町大字大津川		27.78561	128.90432	address point	geolonia
+276	徳之島	天城町	平土野	へとの	az	大島郡天城町大字平土野	西目間切 seat	27.81154	128.89595	address point	geolonia
+277	徳之島	天城町	当部	とうべ	az	大島郡天城町大字当部		27.78844	128.94771	address point	geolonia
+278	徳之島	天城町	瀬滝	せたき	az	大島郡天城町大字瀬滝	西目間切 せたき村	27.77926	128.91139	address point	geolonia
+279	徳之島	天城町	西阿木名	にしあぎな	az	大島郡天城町大字西阿木名		27.76182	128.93982	address point	geolonia
+280	徳之島	徳之島町	下久志	しもくし	az	大島郡徳之島町下久志		27.79308	129.00104	address point	geolonia
+281	徳之島	徳之島町	南原	みなみはら	az	大島郡徳之島町南原		27.70407	128.99935	address point	geolonia
+282	徳之島	徳之島町	白井	しらい	az	大島郡徳之島町白井		27.73235	128.9622	address point	geolonia
+283	徳之島	徳之島町	神之嶺	かみのみね	az	大島郡徳之島町神之嶺		27.76806	129.02437	address point	geolonia
+284	徳之島	徳之島町	諸田	しょだ	az	大島郡徳之島町諸田		27.76706	129.03129	address point	geolonia
+285	徳之島	徳之島町	轟木	とどろき	az	大島郡徳之島町轟木		27.8344	128.93272	address point	geolonia
+286	沖永良部島	和泊町	伊延	いのべ	az	大島郡和泊町大字伊延		27.41122	128.64287	address point	geolonia
+287	沖永良部島	和泊町	古里	ふるさと	az	大島郡和泊町大字古里		27.36834	128.62437	address point	geolonia
+288	沖永良部島	和泊町	和	わ	az	大島郡和泊町大字和	大城間切 和村	27.3948	128.6387	address point	geolonia
+289	沖永良部島	和泊町	喜美留	きびる	az	大島郡和泊町大字喜美留	きびる間切 seat	27.41049	128.66569	address point	geolonia
+290	沖永良部島	和泊町	根折	ねおり	az	大島郡和泊町大字根折		27.39803	128.62029	address point	geolonia
+291	沖永良部島	和泊町	永嶺	ながみね	az	大島郡和泊町大字永嶺		27.39293	128.59289	address point	geolonia
+292	沖永良部島	和泊町	瀬名	せな	az	大島郡和泊町大字瀬名		27.3975	128.60415	address point	geolonia
+293	沖永良部島	和泊町	皆川	みなかわ	az	大島郡和泊町大字皆川		27.37093	128.63249	address point	geolonia
+294	沖永良部島	和泊町	西原	にしばる	az	大島郡和泊町大字西原		27.42118	128.66616	address point	geolonia
+295	沖永良部島	和泊町	谷山	たにやま	az	大島郡和泊町大字谷山		27.38437	128.58273	address point	geolonia
+296	沖永良部島	知名町	下城	しもじろ	az	大島郡知名町大字下城		27.38274	128.56239	address point	geolonia
+297	沖永良部島	知名町	下平川	しもひらかわ	az	大島郡知名町大字下平川	大城間切 下平川村	27.35896	128.60119	address point	geolonia
+298	沖永良部島	知名町	久志検	ぐしけん	az	大島郡知名町大字久志検		27.37137	128.59714	address point	geolonia
+299	沖永良部島	知名町	余多	あまた	az	大島郡知名町大字余多		27.36122	128.61028	address point	geolonia
+300	沖永良部島	知名町	大津勘	おおつかん	az	大島郡知名町大字大津勘		27.34834	128.54699	address point	geolonia
+301	沖永良部島	知名町	屋子母	やこも	az	大島郡知名町大字屋子母		27.3393	128.55153	address point	geolonia
+302	沖永良部島	知名町	屋者	やじゃ	az	大島郡知名町大字屋者		27.35592	128.60172	address point	geolonia
+303	沖永良部島	知名町	徳時	とくどき	az	大島郡知名町大字徳時	徳時間切 seat	27.35356	128.53992	address point	geolonia
+304	沖永良部島	知名町	新城	しんじょう	az	大島郡知名町大字新城		27.39381	128.57003	address point	geolonia
+305	沖永良部島	知名町	竿津	さおづ	az	大島郡知名町大字竿津		27.36952	128.61198	address point	geolonia
+306	沖永良部島	知名町	黒貫	くろぬき	az	大島郡知名町大字黒貫		27.34616	128.58694	address point	geolonia
+161	与論島	与論町	麦屋		az	大島郡与論町大字麦屋	むきや村	27.026194	128.442958	address point	geolonia
+301	奄美大島	奄美市住用町	戸玉	とだま	sk	奄美市住用町, in 大字山間		28.23668	129.42941	GSI place name	KEN_ALL
+302	奄美大島	奄美市名瀬	朝仁新町	あさにしんまち	tw	奄美市名瀬朝仁新町		28.396417	129.485419	address point	geolonia
+303	奄美大島	奄美市名瀬	朝仁町	あさにちょう	tw	奄美市名瀬朝仁町		28.398802	129.48229	address point	geolonia
+304	奄美大島	奄美市名瀬	朝日町	あさひちょう	tw	奄美市名瀬朝日町		28.397354	129.527994	address point	geolonia
+305	奄美大島	奄美市名瀬	有屋町	ありやちょう	tw	奄美市名瀬有屋町		28.392237	129.528958	address point	geolonia
+306	奄美大島	奄美市名瀬	安勝町	あんがちちょう	tw	奄美市名瀬安勝町		28.375147	129.501845	address point	geolonia
+307	奄美大島	奄美市名瀬	石橋町	いしばしちょう	tw	奄美市名瀬石橋町		28.37431	129.498639	address point	geolonia
+308	奄美大島	奄美市名瀬	伊津部町	いつぶちょう	tw	奄美市名瀬伊津部町		28.377944	129.497773	address point	geolonia
+309	奄美大島	奄美市名瀬	井根町	いねちょう	tw	奄美市名瀬井根町		28.376155	129.490328	address point	geolonia
+310	奄美大島	奄美市名瀬	入舟町	いりふねちょう	tw	奄美市名瀬入舟町		28.381814	129.494935	address point	geolonia
+311	奄美大島	奄美市名瀬	小又	こまた	sk	奄美市名瀬, in 大字浦上		28.386849	129.543969	at 浦上	KEN_ALL
+312	奄美大島	奄美市名瀬	浦上町	うらがみちょう	tw	奄美市名瀬浦上町		28.393429	129.533829	address point	geolonia
+313	奄美大島	奄美市名瀬	春日町	かすがちょう	tw	奄美市名瀬春日町		28.366252	129.504713	address point	geolonia
+314	奄美大島	奄美市名瀬	金久町	かねくちょう	tw	奄美市名瀬金久町		28.380331	129.491746	address point	geolonia
+315	奄美大島	奄美市名瀬	久里町	くさとちょう	tw	奄美市名瀬久里町		28.373709	129.496851	address point	geolonia
+316	奄美大島	奄美市名瀬	小浜町	こはまちょう	tw	奄美市名瀬小浜町		28.383364	129.502435	address point	geolonia
+317	奄美大島	奄美市名瀬	小俣町	こまたちょう	tw	奄美市名瀬小俣町		28.369925	129.502233	address point	geolonia
+318	奄美大島	奄美市名瀬	幸町	さいわいちょう	tw	奄美市名瀬幸町		28.378863	129.493252	address point	geolonia
+319	奄美大島	奄美市名瀬	佐大熊町	さだいくまちょう	tw	奄美市名瀬佐大熊町		28.391461	129.506104	address point	geolonia
+320	奄美大島	奄美市名瀬	塩浜町	しおはまちょう	tw	奄美市名瀬塩浜町		28.387511	129.493453	address point	geolonia
+321	奄美大島	奄美市名瀬	末広町	すえひろちょう	tw	奄美市名瀬末広町		28.378414	129.495407	address point	geolonia
+322	奄美大島	奄美市名瀬	大熊町	だいくまちょう	tw	奄美市名瀬大熊町		28.402798	129.522735	address point	geolonia
+323	奄美大島	奄美市名瀬	仲勝町	なかがちちょう	tw	奄美市名瀬仲勝町		28.38794	129.527141	address point	geolonia
+324	奄美大島	奄美市名瀬	永田町	ながたちょう	tw	奄美市名瀬永田町		28.374363	129.492123	address point	geolonia
+325	奄美大島	奄美市名瀬	長浜町	ながはまちょう	tw	奄美市名瀬長浜町		28.396309	129.493543	address point	geolonia
+326	奄美大島	奄美市名瀬	鳩浜町	はとはまちょう	tw	奄美市名瀬鳩浜町		28.399181	129.520568	address point	geolonia
+327	奄美大島	奄美市名瀬	浜里町	はまさとちょう	tw	奄美市名瀬浜里町		28.398887	129.472483	address point	geolonia
+328	奄美大島	奄美市名瀬	平田町	ひらたちょう	tw	奄美市名瀬平田町		28.355079	129.49981	address point	geolonia
+329	奄美大島	奄美市名瀬	平松町	ひらまつちょう	tw	奄美市名瀬平松町		28.39959	129.46845	address point	geolonia
+330	奄美大島	奄美市名瀬	古田町	ふるたちょう	tw	奄美市名瀬古田町		28.369358	129.497473	address point	geolonia
+331	奄美大島	奄美市名瀬	真名津町	まなづちょう	tw	奄美市名瀬真名津町		28.364266	129.497588	address point	geolonia
+332	奄美大島	奄美市名瀬	港町	みなとまち	tw	奄美市名瀬港町		28.380562	129.496018	address point	geolonia
+333	奄美大島	奄美市名瀬	柳町	やなぎまち	tw	奄美市名瀬柳町		28.379729	129.488751	address point	geolonia
+334	奄美大島	奄美市名瀬	矢之脇町	やのわきちょう	tw	奄美市名瀬矢之脇町		28.383995	129.49167	address point	geolonia
+335	奄美大島	奄美市名瀬	和光町	わこうちょう	tw	奄美市名瀬和光町		28.387036	129.519314	address point	geolonia
+336	奄美大島	宇検村	石良	いしら	sk	大島郡宇検村, not a 大字		28.2708	129.31186	GSI place name	KEN_ALL
+337	奄美大島	瀬戸内町	大湊	おおみなと	tw	大島郡瀬戸内町, in 大字古仁屋		28.152178	129.318086	at 古仁屋	KEN_ALL
+338	奄美大島	瀬戸内町	春日	かすが	tw	大島郡瀬戸内町, in 大字古仁屋		28.148747	129.31128	address point	KEN_ALL
+339	奄美大島	瀬戸内町	高丘	たかおか	tw	大島郡瀬戸内町, in 大字古仁屋		28.152178	129.318086	at 古仁屋	KEN_ALL
+340	奄美大島	瀬戸内町	船津	ふなつ	tw	大島郡瀬戸内町, in 大字古仁屋		28.152178	129.318086	at 古仁屋	KEN_ALL
+341	奄美大島	瀬戸内町	松江	まつえ	tw	大島郡瀬戸内町, in 大字古仁屋		28.152178	129.318086	at 古仁屋	KEN_ALL
+342	奄美大島	瀬戸内町	宮前	みやまえ	tw	大島郡瀬戸内町, in 大字古仁屋		28.152178	129.318086	at 古仁屋	KEN_ALL
+343	奄美大島	瀬戸内町	瀬久井西	せくいにし	tw	大島郡瀬戸内町, in 大字古仁屋		28.144403	129.319506	address point	KEN_ALL
+344	奄美大島	瀬戸内町	瀬久井東	せくいひがし	tw	大島郡瀬戸内町, in 大字古仁屋		28.143206	129.32028	address point	KEN_ALL
+345	加計呂麻島	瀬戸内町	知之浦	ちのうら	sk	大島郡瀬戸内町, not a 大字		28.16332	129.26339	GSI place name	KEN_ALL
+346	奄美大島	龍郷町	円	えん	sk	大島郡龍郷町, not a 大字		28.45785	129.58757	GSI place name	KEN_ALL
+347	奄美大島	龍郷町	玉里	たまざと	sk	大島郡龍郷町, not a 大字		28.415357	129.588955	rough guess (between 瀬留 and 浦)	KEN_ALL
+348	徳之島	徳之島町	旭ケ丘	あさひがおか	sk	大島郡徳之島町, not a 大字		27.7833015	129.00309	rough guess (between 井之川 and 下久志)	KEN_ALL
+349	徳之島	天城町	前野	まえの	sk	大島郡天城町, not a 大字		27.84488	128.90118	GSI place name	KEN_ALL
+350	沖永良部島	和泊町	上手々知名	うえててちな	sk	大島郡和泊町, not a 大字		27.402099	128.656713	at 手々知名	KEN_ALL
