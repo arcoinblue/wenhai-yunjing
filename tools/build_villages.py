@@ -134,6 +134,7 @@ def pos(v):
     m = v['match']
     if m.startswith('at 備考'): return 'at ' + m.split(':', 1)[1].strip()
     if m.startswith('guess'): return 'rough guess' if 'rough' in m else 'GSI place name'
+    if m.startswith('Celik'): return 'Celik 2020 map'
     if m in ('exact',) or m.startswith(('spelling', 'kanji from kana')): return 'address point'
     return 'set by hand'
 for v in vil: v['pos'] = pos(v)
