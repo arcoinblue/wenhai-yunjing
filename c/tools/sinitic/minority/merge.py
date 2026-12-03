@@ -1,0 +1,39 @@
+"""Merge the per-plate files into data/sinitic/minority.json; envelopes on one common grid (600 m)."""
+import sys, json, numpy as np, cv2
+sys.path.insert(0,'.'); import geo
+REG=[('zang','藏语','Tibetan','Bodish'),('baima','白马语','Baima','Bodish'),
+ ('qiang','羌语','Qiang','Qiangic'),('pumi','普米语','Pumi (Prinmi)','Qiangic'),('jiarong','嘉戎语','rGyalrong','Qiangic'),('lawurong','拉坞戎语','Lavrung (Khroskyabs)','Qiangic'),
+ ('ersu','尔苏语','Ersu','Qiangic'),('muya','木雅语','Muya (Minyag)','Qiangic'),('namuyi','纳木依语','Namuyi','Qiangic'),('queyu','却域语','Queyu (Choyu)','Qiangic'),
+ ('shixing','史兴语','Shixing','Qiangic'),('zhaba','扎坝语','Zhaba (nDrapa)','Qiangic'),
+ ('yi','彝语','Yi','Loloish'),('lisu','傈僳语','Lisu','Loloish'),('naxi','纳西语','Naxi','Loloish'),
+ ('miao','苗语','Miao','Hmong-Mien'),
+ ('kazak','哈萨克语','Kazakh','Turkic'),('salar','撒拉语','Salar','Turkic'),('wyugur','西部裕固语','Western Yugur','Turkic'),
+ ('mongol','蒙古语','Mongolian','Mongolic'),('tu','土族语','Monguor (Tu)','Mongolic'),('eyugur','东部裕固语','Eastern Yugur','Mongolic'),('dongxiang','东乡语','Dongxiang','Mongolic'),
+ ('baoan','保安语','Bonan','Mongolic'),('kangjia','康家语','Kangjia','Mongolic'),
+ ('wutun','五屯话','Wutun','Mixed'),('tangwang','唐汪话','Tangwang','Mixed'),('daohua','倒话','Daohua','Mixed')]
+L={r[0]:dict(id=r[0],zh=r[1],en=r[2],fam=r[3],plates=[],patches=[],pts=[]) for r in REG}
+plates=[]
+for f in sys.argv[2:]:
+    d=json.load(open(f)); pl=d.get('plate') or d['sheet']; plates.append(pl)
+    items=d['langs'].items() if isinstance(d['langs'],dict) else [(l['id'],l) for l in d['langs']]
+    for k,v in items:
+        if not v['patches'] and not v['pts']: continue
+        l=L[k]; l['plates'].append(pl); l['patches']+=v['patches']; l['pts']+=v['pts']
+M=600.; S=geo.__dict__.get('R',6371000.)/M
+allp=np.array([p for l in L.values() for r in l['patches'] for p in r]+[p for l in L.values() for p in l['pts']])
+A=geo.albers(allp)*S; o=A.min(0)-150; W,H=(A.max(0)-o+150).astype(int)
+def px(ll): return geo.albers(np.asarray(ll,float))*S-o
+def ll(q): return geo.inv_albers((np.asarray(q,float)+o)/S)
+K=lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n))
+out=[]
+for l in L.values():
+    if not l['plates']: continue
+    m=np.zeros((H,W),np.uint8)
+    for r in l['patches']: cv2.fillPoly(m,[px(r).astype(np.int32)],1)
+    km2=int(m.sum()*(M/1000)**2)
+    for p in l['pts']: q=px([p])[0]; cv2.circle(m,(int(q[0]),int(q[1])),5,1,-1)
+    R=45; e=cv2.erode(cv2.dilate(m,K(2*R+1)),K(2*28+1))
+    cs,_=cv2.findContours(e,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
+    l['env']=[[[round(float(x),3),round(float(y),3)] for x,y in ll(cv2.approxPolyDP(c,2.0,True)[:,0,:])] for c in cs if cv2.contourArea(c)>30]
+    l['km2']=km2; out.append(l); print(l['zh'],l['plates'],len(l['patches']),len(l['pts']),len(l['env']),km2)
+json.dump(dict(plates=plates,langs=out),open(sys.argv[1],'w'),ensure_ascii=False,separators=(',',':'))
