@@ -1,8 +1,9 @@
 /* Manchu on side C: romanization <-> script, the grammatical words, and the word / sentence parser.
    Used by manchu.js (the page) and by node for tests: MNC.init(lexRows) first, then MNC.parse(text).
    Romanization: Möllendorff (ū, š), with v = ū and x = š as typing shortcuts. The loanword letters
-   (k' g' h' ts' dz ž sy c'y jy) are not typed yet; in pasted script they are read back.
-   Grammar after L. M. Gorelova, Manchu Grammar (Brill 2002), cited by section and page. */
+   (k' g' h' ts' dz ž sy c'y jy) are typed as written; z alone is ž.
+   Grammar after L. M. Gorelova, Manchu Grammar (Brill 2002), cited by section and page; references that
+   begin "Roth Li" are to G. Roth Li, Manchu: A Textbook for Reading Documents (Hawai‘i 2000). */
 (function (root) {
   'use strict';
 
@@ -150,7 +151,7 @@
     ombi: { ip: 'ojo', imp: ['oso'] },
     jembi: { ip: 'jete', perf: ['jeke'], imp: ['jefu'] },
     jimbi: { ip: 'jide', imp: ['jio'] },
-    gaimbi: { imp: ['gaisu'] },
+    gaimbi: { ip: 'gaija', imp: ['gaisu'] },
     baimbi: { imp: ['baisu'] },
     benjimbi: { imp: ['benju'] },
     gajimbi: { imp: ['gaji', 'gaju'] },
@@ -176,6 +177,8 @@
     G('bi', 'PTL', 'COP', 'copula after a nominal predicate: is, there is (the existential verb bi- is a separate word)', 'IV.9, pp. 368–9', { alt: 'PRON' }),
     G('kai', 'PTL', 'EMPH', 'sentence-final particle of certainty: indeed, surely; can stand in for the copula', 'IV.9, p. 369'),
     G('dere', 'PTL', 'PROB', 'sentence-final particle of supposition: probably, it must be; also in unreal conditions', 'IV.9, pp. 370–1', { alt: 'N' }),
+    G('aise', 'PTL', 'perhaps', 'sentence-final particle of conjecture: perhaps, I suppose', 'Roth Li p. 366'),
+    G('ayoo', 'PTL', 'I.fear', 'sentence-final particle of fear or doubt: I fear that, probably; ayoo sembi: to be afraid that', 'IV.5.8.3, p. 308; Roth Li pp. 361, 366'),
     G('dabala', 'PTL', 'only', 'restrictive sentence-final particle: only, merely, that is all; after an imperfect participle', 'IV.9, pp. 371–2'),
     G('inu', 'PTL', 'COP.AFF', 'at the end of a sentence: affirmative copula (it is indeed); elsewhere the adverb also, too', 'IV.9, pp. 369–70'),
     G('inu', 'ADV', 'also', 'also, too; even; yes (adverb)', 'IV.9, p. 370'),
@@ -236,6 +239,7 @@
     G('aisilame', 'POST', 'helping', 'in accordance with; takes the dative de', 'IV.8.1, p. 346', { gov: 'DAT' }),
     G('dahame', 'POST', 'since', 'according to (takes be); after a participle + be: because, since', 'IV.8.1, pp. 345–6; IV.8.3, pp. 364–5', { gov: 'ACC' }),
     G('onggolo', 'POST', 'before', 'before (in time); after an imperfect participle: before doing', 'IV.5.7.7, pp. 283–4'),
+    G('jakade', 'POST', 'before', 'in front of, in the presence of, near, by; takes the genitive i (ejen i jakade)', 'IV.8.3, pp. 363–4; Roth Li p. 356', { gov: 'GEN' }),
     G('manggi', 'CNJ', 'after', 'after (doing), once; follows a perfect participle', 'IV.8.1, p. 351; IV.8.3, p. 361'),
     G('jakade', 'CNJ', 'when', 'when, since, because (after an imperfect participle); in the presence of (after i)', 'IV.8.3, pp. 363–4'),
     G('nakū', 'CNJ', 'as.soon.as', 'as soon as, after; after an imperative', 'IV.8.3, p. 367'),
@@ -341,6 +345,8 @@
     AUX: ['auxiliary', 'V-me mutembi: can; V-me jabdumbi: manage, have time to; V-me wajimbi: finish; V-me bahanambi: know how to', 'IV.5.9, pp. 310–2'],
     DES: ['desiderative', 'V-ki sembi: want to, intend to (optative + se- “to say”)', 'IV.5.8.2.1, pp. 293–5; IV.5.9, p. 319'],
     PROH: ['prohibitive', 'ume V-re: do not (ume + imperfect participle)', 'IV.5.8.2.3, p. 304'],
+    RES: ['resultative', 'V-fi bi, V-fi bihe: the action is done and its result stands (ejefi bi: it is recorded)', 'Roth Li pp. 358–9'],
+    CONT: ['continuative', 'V-hai bi, V-hai bihe: the action has kept on up to now, or kept on in the past (erehei bi)', 'IV.5.7.5, pp. 281–2; Roth Li pp. 358–9'],
     SUB: ['subordinate predicate', 'a participle or converb with a form of bi-, o- or se- as a clause link: V-ha bime, V-ra oci, V-rakū ofi, V-ha seme, V-ra onggolo, V-me ohode…', 'IV.5.9, pp. 313–21'],
   };
   // ------------------------------------------------------------- lexicon -------------
@@ -394,6 +400,38 @@
     return s.split(/[,，;；]\s*/)[0].replace(/\s*\([^)]*\)\s*$/, '').trim();
   }
 
+  // particles the dictionary splits off its own headwords (the `seg` note: ba+be, bi+o, bi+dere)
+  const SEGCL = { be: ['ACC', 'accusative, written together', 'IV.2.8, pp. 166–75'], de: ['DAT', 'dative-locative, written together', 'IV.2.8, pp. 182–9'],
+    ci: ['ABL', 'ablative, written together', 'IV.2.8, pp. 190–3'], i: ['GEN', 'genitive / instrumental, written together', 'IV.2.8, pp. 175–82'],
+    deri: ['ABL.PROL', 'from, through, written together', 'IV.2.8, pp. 193–4'], o: ['Q', 'interrogative particle, written together', 'IV.9, pp. 376–7'],
+    ni: ['Q', 'interrogative / exclamatory particle, written together', 'IV.9, pp. 377–8'], kai: ['EMPH', 'particle of certainty, written together', 'IV.9, p. 369'],
+    dere: ['PROB', 'particle of supposition, written together', 'IV.9, pp. 370–1'] };
+  // Is a headword only the verb form `a`? Its Korean gloss says: none at all (the entry has only the 淸文鑑 Chinese), or a
+  // gloss that ends as that form would in Korean (gene 가라; genembio 가느냐?; banjire 사는, 살아갈; bici ~이 있다면).
+  // Most of the comma items have to end so: dasame 거듭하여, 재차, 다시 한번 is an adverb; duha 창자 is no participle.
+  function koItems(ko) {
+    return (ko || '').replace(/^=\s*[a-zūš' ]+/, '').replace(/\[[^\]]*\]/g, '').split(/[,;，；]\s*/)
+      .map(x => x.replace(/\([^)]*\)/g, '').trim()).filter(x => /[가-힣]/.test(x));
+  }
+  function formish(ko, a) {
+    if (/^=\s*[a-zūš']+(?<!mbi)(\s|$)/.test(ko || '')) return false;      // "= funggaha": a variant of another word
+    const its = koItems(ko);
+    if (!its.length) return true;
+    const lab = a.lab || '', q = a.m.some(m => m.t === 'clit' && m.lab === 'Q');
+    const jong = it => { const c = it[it.length - 1]; return c >= '가' && c <= '힣' ? (c.charCodeAt(0) - 0xAC00) % 28 : -1; };
+    let test;
+    if (q) test = it => /[?？]$/.test(it) || /(냐|까|가|나|니|지)$/.test(it.replace(/[?？!.\s]+$/, ''));
+    else if (a.m.length === 1 && a.m[0].lab === 'IMP' || /^IMP/.test(lab)) test = it => /(라|오|요|렴|려므나)$/.test(it);
+    else if (lab === 'OPT') test = it => /(자|라|요|다)$/.test(it);
+    else if (/CVB|COND|CONC|CONV/.test(lab)) test = it => /(며|면|서|고|여|게|도록|지만|려고|니|도|까지)$/.test(it) || /[하되]어$/.test(it);
+    else if (/^NEG/.test(lab)) test = it => /(않|못|없|말|아니|안 |모르)/.test(it) && (/다$/.test(it) || /(는|던)$/.test(it) || jong(it) === 4 || jong(it) === 8);
+    else if (lab === 'PFV') test = it => /[았었였했렸졌났갔왔됐]다$/.test(it) || /던$/.test(it) || (jong(it) === 4 && !/는$/.test(it) && it.length > 1 && (/\s/.test(it) || /[한은인된운온난른린진힌긴]$/.test(it)));
+    else if (lab === 'IPFV') test = it => /다$/.test(it) || /는$/.test(it) || (jong(it) === 8 && it.length > 1 && (/\s/.test(it) || /[할을일될울올날를릴질힐길갈]$/.test(it)));
+    else test = it => /(다|요|오)$/.test(it);
+    const hit = its.filter(it => test(it.replace(/[!.~\s]+$/, ''))).length;
+    return hit > 0 && hit * 2 >= its.length;
+  }
+
   // ------------------------------------------------------------- one word ------------
   // An analysis: { lemma, pos, m: [{f, t:'root'|'der'|'inf'|'clit', lab, d, ref}], s: score (lower is better), via }
   function analyseWord(w) {
@@ -401,23 +439,47 @@
     const push = a => { if (!out.some(b => b.key === a.key)) out.push(a); };
     // 1. grammatical words
     for (const g of GRAMX.get(w) || []) push({ key: 'g:' + g.f + g.c + g.g, lemma: g.base || w, pos: g.c, gram: g, m: [{ f: w, t: 'root', lab: g.g }], s: 0 });
-    // 2. dictionary headword
+    // 2. dictionary headword, weighed against the verb forms the word could be (3.)
     const r = LEX.get(w);
     const isForm = FORMOF.get(w);
-    // a headword that looks like a verb form (→ tuwambi; 가자, 되오?) yields to the analysed form
-    const verbal = r && !/mbi$/.test(w) && (!r[1] || /ngge$/.test(w) || /^\[불교\]|^[\u4e00-\u9fff]+\s*\(juwan/.test(r[1]) || /^\(?[a-zūš]+\s*의/.test(r[1])) || r && !/mbi$/.test(w) && /^→|(?:다|자|오|라|고|며|면|서|니|까|가|는|던|할|될)[?!.]?(?:,|$)|하여|하고|하면/.test(r[1] || '');
-    const strongForm = isForm && isForm.some(x => !/^(IMP|CAUS|PASS|PASS\/CAUS|FEM|VAR)$/.test(x[1]));
-    if (r) push({ key: 'l:' + w, lemma: w, pos: /mbi$/.test(w) ? 'V' : 'N', m: [{ f: w, t: 'root' }], s: strongForm ? 1.5 : verbal ? 1.45 : 0.2, hwform: verbal });
-    // 3. verb forms
     const VF = verbForms(w);
     for (const lem in IRR) if ((IRR[lem].perf || []).includes(w)) VF.push({ key: 'v:' + lem + ':pf:' + w, lemma: lem, pos: 'V', slot: 'part', lab: 'PFV', m: [{ f: w, t: 'root', lab: 'PFV', d: 'irregular perfect participle', ref: 'IV.5.6.1, pp. 254–7' }], s: 0.3 });
     for (const lem in IRR) if ((IRR[lem].imp || []).includes(w)) VF.push({ key: 'v:' + lem + ':imp:' + w, lemma: lem, pos: 'V', slot: 'fin', lab: 'IMP', m: [{ f: w, t: 'root', lab: 'IMP', d: 'irregular imperative', ref: 'IV.5.8.2.2, pp. 296–300' }], s: 0.3 });
+    const strongForm = isForm && isForm.some(x => !/^(IMP|CAUS|PASS|PASS\/CAUS|FEM|VAR)$/.test(x[1]));
+    // a headword that is only a form of a verb (araha 造作, genembio 가느냐?, → tuwambi) yields to the analysed form;
+    // one with a meaning of its own (šolo, sure, dasame) stays a word
+    let verbal = false;
+    if (r && !/mbi$/.test(w)) {
+      const best = VF.filter(a => a.s <= 1.35).sort((a, b) => a.s - b.s)[0];
+      const none = !koItems(r[1]).length && !/^=/.test(r[1] || '');
+      if (/^→/.test(r[1] || '')) verbal = true;
+      else if (best) verbal = best.slot === 'nom' || formish(r[1], best);
+      else if (/ngge$/.test(w)) verbal = none;
+      else verbal = none || /(다|라|자|오|요)[?!.]?$/.test(koItems(r[1])[0] || '') && /[?？~\s]/.test(r[1]);
+      // gene 가라, obu: the bare stem as an imperative is the reading of such a headword
+      const imps = VF.filter(a => a.m.length === 1 && a.m[0].lab === 'IMP');
+      if (imps.length && (none || formish(r[1], imps[0]))) { verbal = true; for (const a of imps) a.s = Math.min(a.s, 1.3); }
+    }
+    if (r) push({ key: 'l:' + w, lemma: w, pos: /mbi$/.test(w) ? 'V' : 'N', m: [{ f: w, t: 'root' }], s: strongForm ? 1.5 : verbal ? 1.45 : 0.2, hwform: verbal });
+    // a headword the dictionary itself divides (babe = ba+be, bio = bi+o): the first part and its particles
+    const sg = r && r[3] && r[3].seg ? r[3].seg.split('+') : null;
+    if (sg && sg.length > 1 && sg.join('') === w && sg.slice(1).every(x => SEGCL[x])) {
+      const B = analyseWord(sg[0]);
+      const b = (/^(kai|dere|o)$/.test(sg[1]) && B.find(a => a.pos !== 'CASE' && a.pos !== 'PRON' && a.s < 1)) || B[0];
+      if (b.pos !== 'UNK') push({ key: 's:' + sg.join('-'), lemma: b.lemma, pos: b.pos, gram: b.gram, lab: b.lab, slot: b.slot,
+        m: b.m.concat(sg.slice(1).map(x => ({ f: x, t: 'clit', lab: SEGCL[x][0], d: SEGCL[x][1], ref: SEGCL[x][2] }))), s: 0.15, via: 'dict' });
+    }
+    // waka-o, inu-o: the interrogative o joined to a predicative word
+    if (w.length > 3 && w.endsWith('o')) for (const g of GRAMX.get(w.slice(0, -1)) || []) if (/^(NEG|PTL)$/.test(g.c))
+      push({ key: 'g:' + g.f + g.c + '-o', lemma: g.f, pos: g.c, gram: g, m: [{ f: g.f, t: 'root', lab: g.g }, { f: 'o', t: 'clit', lab: 'Q', d: CLIT[0][3], ref: CLIT[0][4] }], s: 0.1 });
+    // 3. verb forms
     // 4. headwords the dictionary calls forms of another word (oho, baha, agese): confirm the analysis or add it
     for (let [lem, lab] of isForm || []) {
       if (/CAUS|PASS|FEM|VAR/.test(lab)) continue;           // derived words are words of their own
       const up = FORMOF.get(lem); if (up && up[0] && !/CAUS|PASS/.test(up[0][1])) lem = up[0][0];   // biheni -> bihe -> bimbi
-      const same = VF.filter(a => a.lemma === lem);
-      const b = same.find(a => a.lab === lab);
+      const same = VF.filter(a => a.lemma === lem).sort((a, b) => a.m.length - b.m.length || a.s - b.s);
+      // the dictionary's label, or failing that the simplest regular analysis of the same verb (okini: o-kini, not o-ki-ni)
+      const b = same.find(a => a.lab === lab && !a.m.some(m => m.t === 'clit')) || same.find(a => a.lab === lab && lab !== 'OPT') || same.sort((a, b) => a.s - b.s)[0];
       if (b) { b.s = Math.min(b.s, lab === 'IMP' ? 1.0 : 0.4); b.via = 'dict'; continue; }
       const pos = /mbi$/.test(lem) ? 'V' : 'N';
       const rt = pos === 'V' ? lem.slice(0, -3) : lem;
@@ -425,8 +487,14 @@
       push({ key: 'f:' + lem + lab, lemma: lem, pos, lab, m: tail ? [{ f: rt, t: 'root' }, { f: tail, t: 'inf', lab: lab }] : [{ f: w, t: 'root', lab }], s: lab === 'IMP' ? 1.6 : 0.4, via: 'dict' });
     }
     for (const a of VF) push(a);
-    // 5. noun + plural / case
-    for (const a of nounForms(w)) push(a);
+    // 5. noun + plural / case. A headword glossed as just that (julgei 옛날의, sunjacingge 다섯째인 것) is shown divided
+    const KOCASE = { GEN: /의$/, DAT: /(에|에서|에게)$/, ACC: /[을를]$/, ABL: /(부터|에서|보다)$/, NR: /것$/, 'GEN.NR': /것$/ };
+    for (const a of nounForms(w)) {
+      const re = a.m.length === 2 && KOCASE[a.m[1].lab];
+      if (r && re && !(a.m[1].lab === 'NR' && VF.some(v => v.slot === 'nom' && v.s <= 1.35)) && (r[1] || '').replace(/\([^)]*\)/g, '').split(/[,;.]\s*/).some(x => re.test(x.trim()) || /속격|여격|대격|탈격/.test(x))) { a.s = 0.15; a.via = 'dict'; }
+      push(a);
+    }
+    out.sort((a, b) => a.s - b.s);
     // a spelling variant (u/ū, o/ū): fusihun ~ fusihūn
     if (!out.length) for (const hw of LOOSE.get(loose(w)) || []) push({ key: 'x:' + hw, lemma: hw, pos: /mbi$/.test(hw) ? 'V' : 'N', m: [{ f: w, t: 'root' }], s: 3, variant: hw });
     out.sort((a, b) => a.s - b.s);
@@ -436,6 +504,7 @@
 
   const CLIT = [    // outer clitics, tried before the verb ending: [form, label, may follow slot]
     ['o', 'Q', /fin|part|imp/, 'interrogative particle written together with the verb (ombio)', 'IV.9, pp. 376–7'],
+    ['nio', 'Q', /fin|part/, 'interrogative particle nio written together (jimbinio)', 'IV.5.10, p. 324; Roth Li p. 367'],
     ['ni', 'Q', /fin|part/, 'interrogative / exclamatory particle written together (biheni)', 'IV.9, pp. 377–8'],
     ['na', 'Q', /fin|part/, 'interrogative particle written together (jihena)', 'IV.9, pp. 375–6'],
     ['n', 'Q', /neg/, 'ni reduced to -n after a negative (generakūn)', 'IV.9, p. 378'],
@@ -450,7 +519,7 @@
     const layers = [[w, []]];
     for (let k = 0; k < 2; k++) {
       for (const [x, cl] of layers.slice()) for (const c of CLIT) {
-        if (x.length > c[0].length + 1 && x.endsWith(c[0]) && !cl.some(z => z[0] === c[0])) layers.push([x.slice(0, -c[0].length), [c, ...cl]]);
+        if (x.length > c[0].length + 1 && x.endsWith(c[0]) && !cl.some(z => z[0] === c[0] || (z[1] === 'Q' && c[1] === 'Q')) && !(cl.length && c[1] === 'Q')) layers.push([x.slice(0, -c[0].length), [c, ...cl]]);
       }
     }
     for (const [x0, cl] of layers) {
@@ -472,7 +541,7 @@
         }
         if (bad) continue;
         if (suf === '' && (cl.length || nr)) continue;
-        for (const [lem, how, pen, ders] of stemLemmas(st, X)) {
+        for (const [lem, how, pen, ders] of stemLemmas(st, X, suf)) {
           const info = LEX.get(lem);
           const notes = (info && info[3]) || {};
           let s = 1 + pen - (how === 'ip' ? 0.05 : 0);
@@ -482,13 +551,19 @@
             // -ra/-re/-ro: a stem ending in i or u takes -re (gūni-re, donji-re, sabu-re) though its perfect is -ha
             const lastV = (hst.match(/[aeiouū](?=[^aeiouū]*$)/) || [''])[0];
             const want = X.r && /[iu]/.test(lastV) ? HV.e : HV[harmony(hst)];
-            if (vi !== want) s += 1.2;
+            // a stem with only i and u takes -ha or -he, verb by verb (isinjiha, iliha; jihe, buhe): III.2, pp. 94–9
+            const neutral = !X.r && !/[aeoū]/.test(hst) && vi < 2;
+            const known = (notes.perf || []).filter(c => /^(ngk|k|h)[aeo]$/.test(c) && suf.startsWith(c));
+            if (how === 'hap') s += vi === 0 ? 0 : 3;
+            else if (neutral) s += known.length || !(notes.perf || []).some(c => suf[0] === c[0] && c.length === 2 && !suf.startsWith('ngk')) ? 0 : 0.6;
+            else if (vi !== want) s += 1.2;
           }
           if (X.p) {
             const cls = notes.perf || [];
             if (cls.length) { if (!cls.some(c => c.startsWith(X.p === 'ngk' ? 'ngk' : X.p) && (X.p !== 'k' || !c.startsWith('ngk')))) s += 1.5; else s -= 0.3; }
             else if (X.p !== 'h') s += 1.4;
-            if (IRR[lem] && IRR[lem].perf) s += 1;
+            const pf = st + suf.slice(0, X.p.length + 1);
+            if (how !== 'hap' && IRR[lem] && IRR[lem].perf && !IRR[lem].perf.includes(pf)) s += 1;
           }
           if (X.r) { if (how !== 'ip' && IPSTEM.has(lem.slice(0, -3) + 'X')) s += 0; if (how !== 'ip' && hasIP(lem)) s += 0.7; }
           if (X.irr && !(IRR[lem] && IRR[lem].imp && IRR[lem].imp.includes(x))) continue;
@@ -510,9 +585,14 @@
   }
   function hasIP(lem) { const n = (LEX.get(lem) || [])[3] || {}; return !!(IRR[lem] && IRR[lem].ip) || (n.impf || []).some(x => /^nd|tere|dere/.test(x)); }
   // verb stem -> [lemma, 'st'|'ip', penalty, derivational morphs]
-  function stemLemmas(st, X) {
+  function stemLemmas(st, X, suf) {
     const out = [];
     if (X.r && IPSTEM.has(st)) for (const lem of IPSTEM.get(st)) out.push([lem, 'ip', 0, null]);
+    // baha- + -ha is baha: bahakū, bahabi, bahangge belong to bahambi, not to bambi
+    if (suf && /^ha/.test(suf)) for (const lem of VSTEM.get(st + 'ha') || []) {
+      const n = (LEX.get(lem) || [])[3] || {};
+      if ((n.pform || []).concat((IRR[lem] || {}).perf || []).includes(st + 'ha')) out.push([lem, 'hap', -0.4, null]);
+    }
     for (const lem of VSTEM.get(st) || []) out.push([lem, 'st', 0, null]);
     if (!out.length) {     // a derived verb not in the dictionary: arabu- -> ara-mbi + bu
       for (const d of DERIV) for (const f of d[0]) {
@@ -618,9 +698,21 @@
       const prev = t.first ? null : T[i - 1], next = t.last ? null : T[i + 1];
       const choose = f => { const k = t.an.findIndex(f); if (k >= 0) t.pick = k; };
       const gpos = p => choose(a => a.gram && a.pos === p);
+      const pa = prev && an(prev);
+      const afterPart = !!pa && (pa.pos === 'V' && (pa.slot === 'part' || /^(PFV|IPFV|NEG\.PFV|NEG\.IPFV)$/.test(pa.lab || '')) || /^(akū|unde|waka|sere|sehe)$/.test(prev.w));
+      const plain = () => { let k = t.an.findIndex(a => !a.gram && a.m.length > 1 && a.pos === 'N'); if (k < 0) k = t.an.findIndex(a => !a.gram && a.pos !== 'UNK'); if (k >= 0) t.pick = k; };
       switch (t.w) {
-        case 'be': if (prev && isNom(prev)) gpos('CASE'); else gpos('PRON'); break;
-        case 'bi': if (prev && !(an(prev).pos === 'V' && /CVB|COND|CONC/.test(an(prev).lab || '') && !/^IPFV\.CVB$/.test(an(prev).lab) ) && (t.last || /^(kai|dere|dabala|ni|o|inu|kai)$/.test(next ? next.w : ''))) gpos('PTL');
+        // amban be, aha be at the head of a clause: "we, your servants" (Roth Li p. 351), not amban + accusative
+        case 'be': if (prev && /^(amban|aha)$/.test(prev.w) && selfRef(T, i - 1)) gpos('PRON');
+          else if (prev && isNom(prev)) gpos('CASE'); else gpos('PRON'); break;
+        // conjunctions made of a noun + de are conjunctions after a participle; elsewhere the noun (harangga ba-de, tasha erin-de)
+        case 'bade': case 'erinde': case 'fonde': case 'turgunde': if (afterPart) gpos('CNJ'); else plain(); break;
+        case 'jakade': if (afterPart) gpos('CNJ'); else gpos('POST'); break;
+        // anggala after a numeral counts persons (juwan ilan anggala); acame / aisilame are postpositions only after de
+        case 'anggala': if (prev && NUMW.test(prev.w)) plain(); else gpos('CNJ'); break;
+        case 'acame': case 'aisilame': if (prev && prev.w === 'de') gpos('POST'); else choose(a => a.pos === 'V'); break;
+        case 'bi': if (prev && an(prev).pos === 'V' && /^(PFV\.CVB|DUR\.CVB)$/.test(an(prev).lab || '') && (t.last || /^(kai|dere|dabala|ni|o)$/.test(next ? next.w : ''))) gpos('PTL');
+          else if (prev && !(an(prev).pos === 'V' && /CVB|COND|CONC/.test(an(prev).lab || '') && !/^IPFV\.CVB$/.test(an(prev).lab) ) && (t.last || /^(kai|dere|dabala|ni|o|inu|kai)$/.test(next ? next.w : ''))) gpos('PTL');
           else if (prev && an(prev).pos === 'V' && an(prev).lab === 'IPFV.CVB' && (t.last || /^(kai|dere|dabala|ni|o)$/.test(next ? next.w : ''))) gpos('PTL');
           else if (prev && isNom(prev) && t.last) gpos('PTL'); else gpos('PRON'); break;
         case 'i': if (prev && (t.joined || isNom(prev))) gpos('CASE'); else gpos('PRON'); break;
@@ -646,14 +738,29 @@
           gram: { c: 'IDEO', g: 'IDEO', d: 'ideophone (sound or manner word), used with seme / sembi', ref: 'IV.7, pp. 334–44' } });
         t.pick = 0;
       }
+      // a bare stem is an imperative at the end of its clause or before se- (šolo šangna sehe); elsewhere the noun it also is
+      {
+        const a = an(t), imp = k => { const x = t.an[k]; return x.pos === 'V' && x.m.length === 1 && x.m[0].lab === 'IMP'; };
+        const slotImp = t.last || (next && /^se(me|mbi|re|he|fi|ci|hebi|hengge|rengge)$/.test(next.w)) || (next && /^(bai|nakū)$/.test(next.w));
+        if (imp(t.pick) && !slotImp) { const k = t.an.findIndex(x => x.pos !== 'V' && x.pos !== 'UNK' && !x.hwform); if (k >= 0) t.pick = k; }
+        else if (a.hwform && slotImp) { const k = t.an.findIndex((x, k) => imp(k)); if (k >= 0) t.pick = k; }
+      }
       // after ume (in the same clause) the first word that can be an imperfect participle is the verb
       if (prev && !t.first) {
         let j = i - 1; while (j >= 0 && !T[j].brk && T[j].w !== 'ume') j--;
-        if (j >= 0 && T[j].w === 'ume' && !T.slice(j + 1, i).some(x => x.proh)) { const k = t.an.findIndex(a => a.pos === 'V' && a.lab === 'IPFV'); if (k >= 0) { t.pick = k; t.proh = j; } }
+        if (j >= 0 && T[j].w === 'ume' && !T.slice(j + 1, i).some(x => x.proh)) { let k = t.an.findIndex(a => a.pos === 'V' && a.lab === 'IPFV'); if (k < 0 && t.last) k = t.an.findIndex(a => a.pos === 'V' && a.m[0].lab === 'IMP'); if (k >= 0) { t.pick = k; t.proh = j; } }
       }
       // before unde: imperfect participle; before akū: a participle
       if (next && next.w === 'unde') { const k = t.an.findIndex(a => a.pos === 'V' && a.lab === 'IPFV'); if (k >= 0) t.pick = k; }
     });
+  }
+  const NUMW = /^(emu|juwe|ilan|duin|sunja|ninggun|nadan|jakūn|uyun|juwan|tofohon|orin|gūsin|dehi|susai|ninju|nadanju|jakūnju|uyunju|tanggū|minggan|tumen|udu|ududu|geren)$/;
+  // is amban / aha at i the writer's word for himself? at the head of the clause, or after a connective, an adverb or a converb
+  function selfRef(T, i) {
+    if (T[i].first) return true;
+    const p = T[i - 1], a = p.an[p.pick];
+    if (/^(ofi|oci|jalin|dahame|manggi|jakade|turgunde|bade|uttu|tuttu|te|ne|damu|jai|geli)$/.test(p.w)) return true;
+    return ['CNJ', 'ADV'].includes(a.pos) || (a.pos === 'V' && /CVB|COND|CONC|CONV/.test(a.lab || ''));
   }
   function phraseAt(T, i) {
     const cands = PHR.get(T[i].w); if (!cands) return null;
@@ -706,6 +813,9 @@
           const lab = prevA.lab || '';
           const auxBi = (nt.w === 'bi' && na.pos === 'PTL') || (nt.w !== 'bi' && na.lemma === 'bimbi');
           if (lab === 'IPFV.CVB' && auxBi) { join = true; why = 'PROG'; }
+          else if (lab === 'PFV.CVB' && ((nt.w === 'bi' && na.pos === 'PTL') || nt.w === 'bihe')) { join = true; why = 'RES'; }
+          else if (lab === 'DUR.CVB' && ((nt.w === 'bi' && na.pos === 'PTL') || nt.w === 'bihe')) { join = true; why = 'CONT'; }
+          else if (lab === 'COND' && nt.w === 'acame') { join = true; why = 'MOD'; }
           else if (/^PFV$/.test(lab) && auxBi) { join = true; why = 'PERF'; }
           else if (/PFV|IPFV/.test(lab) && /^(akū|unde)$/.test(nt.w) && prevA.pos === 'V') { join = true; why = 'NEG'; }
           else if (lab === 'COND' && (na.lemma === 'ombi' || na.lemma === 'acambi' || /^(ojorakū|ombi|acambi|acara|acarakū|ojoro|oci)$/.test(nt.w))) { join = true; why = 'MOD'; }
