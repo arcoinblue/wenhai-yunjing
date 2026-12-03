@@ -13,26 +13,22 @@ const SUBN={湘南小片:'官话与土话并用 — a two-dialect area (B1-10 §
 const STX={whole:['Whole county','Listed once; one lect.'],split:['Several lects','Listed under more than one group, 片 or 小片. Main stripe = county-seat lect where the atlas says so.'],tie:['Listed equally','Listed under more than one lect on an equal footing (no county-seat hint); no lect is called main.'],partial:['Partly listed','Only part of the county is on a plate; the rest is grey.'],enclave:['Pockets only','Only small pockets are listed.'],inferred:['Inferred','Not in the atlas lists, but every neighbour is in the same 片.'],none:['No dialect listed','Not on any B1 plate — mostly minority-language areas.']};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id),fig=$('mapwrap'),tip=$('tip');
-let topo,ctx,meta,feats,mode='pian',focus=null,plate=null,sel=null,k=1,svg,gz,proj,path,zoom,bf=1,dark=false,T=d3.zoomIdentity,kc=1,zt=0,mn=null,mnSel=null,cbox=null;
+let topo,ctx,meta,feats,mode='pian',focus=null,plate=null,sel=null,k=1,proj,path,zoom,bf=1,dark=false,T=d3.zoomIdentity,kc=1,zt=0,mn=null,mnSel=null,cbox=null;
 const PK=new Map(),admCol=new Map();
 const isDark=()=>!document.documentElement.classList.contains('lights');
 function shade(r,v,mute){const b=HSL[r];if(!b)return 'var(--sn-nm)';let [h,s,l]=b;v=Math.max(0,v||0);h+=DH[v%5];l+=DL[v%5];if(mute)s*=.45;
  if(dark){l=.22+(l-.5)*.6;s*=.85}return d3.hsl(h,s,Math.min(.92,Math.max(.12,l)))+''}
 const kOf=e=>e?(PK.get(e[0]+'|'+e[1])??0):0;
 const colE=e=>!e?'var(--sn-nm)':mode==='reg'?shade(e[0],0):shade(e[0],kOf(e),e[1]==='未分片');
-const pats=new Set();
-function pat(id,html,w,rot){if(!pats.has(id)){pats.add(id);const pt=svg.select('defs').append('pattern').attr('id',id).attr('class','pt').attr('patternUnits','userSpaceOnUse').attr('width',w).attr('height',w).html(html);if(rot)pt.attr('data-r',1)}return `url(#${id})`}
-function stripe(cs){cs=cs.filter(Boolean);const id='s'+(dark?'d':'')+cs.join('_').replace(/[^\w]/g,'');const w=cs.length*5;
- return pat(id,cs.map((c,i)=>`<rect x="${i*5}" width="5" height="${w}" fill="${c}"/>`).join(''),w,1)}
 function fill(f){const p=f.properties;
  if(mode==='adm')return admCol.get(p.pfc)||'var(--sn-nm)';
  if(p.st==='none'||!p.m||p.st==='enclave')return 'var(--sn-nm)';
- if(p.st==='inferred'){const c=colE(p.m);return pat('i'+(dark?'d':'')+c.replace(/[^\w]/g,''),`<rect width="6" height="6" fill="var(--sn-nm)"/><rect width="6" height="6" fill="${c}" opacity=".55"/><circle cx="3" cy="3" r=".7" fill="var(--ink)" opacity=".35"/>`,6)}
+ if(p.st==='inferred')return {i:colE(p.m)};
  if(!$('oMix').checked||p.st==='whole')return colE(p.m);
- if(p.st==='partial')return stripe([colE(p.m),'var(--sn-nm)']);
+ if(p.st==='partial')return {s:[colE(p.m),'var(--sn-nm)']};
  const ok=p.o.filter(e=>!/少量|少数|岛|村庄|一带|移民村|也有|部分居民|一些村镇|零散|城区也通行/.test(e[4]||'')||/除外|以外/.test(e[4]||''));
  const cs=[...new Set([colE(p.m),...ok.map(colE)])];
- return cs.length>1?stripe(cs.slice(0,3)):colE(p.m)}
+ return cs.length>1?{s:cs.slice(0,3)}:colE(p.m)}
 const stOf=p=>p.st==='split'&&p.t?'tie':p.st;
 function inPlate(p){if(!plate)return true;return [p.m,...(p.o||[])].some(e=>e&&e[3]===plate)}
 function matches(p){if(!inPlate(p))return false;if(!focus)return true;const es=[p.m,...(p.o||[])].filter(Boolean);
@@ -59,60 +55,101 @@ function statusLegend(){const a=shade('中原官话',0),b=shade('江淮官话',2
  const cnt=d3.rollup(feats,v=>v.length,f=>stOf(f.properties));
  $('stl').innerHTML=Object.entries(STX).map(([s,[t,d]])=>`<svg viewBox="0 0 34 16" style="overflow:hidden">${sws[s]}</svg><span><b>${t}</b> · ${cnt.get(s)||0}<br><span style="color:var(--ink-2)">${d}</span></span>`).join('')}
 
-function draw(){const W=fig.clientWidth,H=fig.clientHeight;bf=Math.max(.6,Math.min(1,Math.min(W,H*1.3)/900));dark=isDark();
+/* ---- Drawing. The map is painted on a canvas (2,889 counties as separate SVG shapes were slow, most of all in
+   Safari). A full paint draws everything as vectors; while a zoom or pan is moving, the last full paint is
+   reused as a picture and the sharp paint follows when the gesture pauses (or every frame, if painting is fast).
+   Hover and selection outlines live on a second canvas on top, so moving the mouse never repaints the map. ---- */
+let cv,cx,ov,ox,snap,sx2,snapT=null,W=0,H=0,dpr=1,G=null,raf=0,idle=0,paintMs=99,hov=null,hovKind=null,css={},groups=[],pcache=new Map();
+const hc=document.createElement('canvas').getContext('2d');   // hit tests, in map coordinates
+const V=n=>css[n]??(css[n]=getComputedStyle(fig).getPropertyValue(n).trim());
+const C_=c=>typeof c==='string'&&c.startsWith('var(')?V(c.slice(4,-1)):c;
+function tile(key,w,fn){let p=pcache.get(key);if(!p){const t=document.createElement('canvas');t.width=t.height=w*2;const g=t.getContext('2d');g.scale(2,2);fn(g);p=cx.createPattern(t,'repeat');p.w=w;pcache.set(key,p)}return p}
+function styleOf(d,k){if(typeof d==='string')return C_(d);let p;
+ if(d.s){const cs=d.s.map(C_),w=cs.length*5;p=tile('s'+cs.join('|'),w,g=>cs.forEach((c,i)=>{g.fillStyle=c;g.fillRect(i*5,0,5,w)}));p.setTransform(new DOMMatrix().rotate(45).scale(.5/k))}
+ else if(d.i){const c=C_(d.i);p=tile('i'+c,6,g=>{g.fillStyle=V('--sn-nm');g.fillRect(0,0,6,6);g.globalAlpha=.55;g.fillStyle=c;g.fillRect(0,0,6,6);g.globalAlpha=.35;g.fillStyle=V('--ink');g.beginPath();g.arc(3,3,.7,0,7);g.fill()});p.setTransform(new DOMMatrix().scale(.5/k))}
+ else{const c=C_(d.e);p=tile('e'+c,5,g=>{g.globalAlpha=.13;g.fillStyle=c;g.fillRect(0,0,5,5);g.globalAlpha=1;g.beginPath();g.arc(2.5,2.5,.8,0,7);g.fill()});p.setTransform(new DOMMatrix().scale(.5/k))}
+ return p}
+
+function draw(){W=fig.clientWidth;H=fig.clientHeight;dpr=Math.min(2,window.devicePixelRatio||1);bf=Math.max(.6,Math.min(1,Math.min(W,H*1.3)/900));dark=isDark();css={};pcache.clear();
  const cov={type:'FeatureCollection',features:feats.filter(f=>f.properties.m)};
  proj=d3.geoConicEqualArea().parallels([25,47]).rotate([-105,0]).fitExtent([[16,16],[W-56,H-16]],cov);path=d3.geoPath(proj).digits(2);
- d3.select(fig).select('svg').remove();pats.clear();
- svg=d3.select(fig).insert('svg',':first-child').attr('id','map').attr('viewBox',`0 0 ${W} ${H}`).attr('width',W).attr('height',H);svg.append('defs');gz=svg.append('g');
- const o=ctx.objects;
- gz.append('path').datum(topojson.feature(ctx,o.w_countries)).attr('d',path).attr('fill','var(--sn-land)').attr('stroke','var(--sn-pv)').attr('stroke-width',.5).attr('vector-effect','non-scaling-stroke');
- gz.append('path').datum(topojson.feature(ctx,o.w_ocean)).attr('d',path).attr('fill','var(--tm-sea)');
- gz.append('g').attr('id','cty').selectAll('path').data(feats).join('path').attr('class','cty').attr('d',path)
-  .on('pointermove',(e,f)=>showTip(e,f)).on('pointerleave',()=>tip.hidden=true).on('click',(e,f)=>select(f));
- gz.append('path').datum(topojson.feature(ctx,o.w_lakes)).attr('d',path).attr('fill','var(--tm-sea)').attr('pointer-events','none');
- gz.append('g').attr('id','rv').selectAll('path').data(topojson.feature(ctx,o.w_rivers).features).join('path').attr('class','rv').attr('d',path);
- const C=topo.objects.c,m=(a,i)=>a.properties.m?a.properties.m[i]:'∅',tg=a=>a.properties.m?topOf(a.properties.m[0]):'∅';
- gz.append('path').attr('id','mv').attr('class','mv').datum(topojson.mesh(topo,C,(a,b)=>a!==b&&a.properties.pv!==b.properties.pv));
- gz.append('path').attr('id','ms').attr('class','ms').datum(topojson.mesh(topo,C,(a,b)=>a!==b&&a.properties.m&&b.properties.m&&m(a,0)===m(b,0)&&m(a,1)===m(b,1)&&m(a,2)!==m(b,2)));
- gz.append('path').attr('id','mp').attr('class','mp').datum(topojson.mesh(topo,C,(a,b)=>a!==b&&a.properties.m&&b.properties.m&&m(a,0)===m(b,0)&&m(a,1)!==m(b,1)));
- gz.append('path').attr('id','mr').attr('class','mr').datum(topojson.mesh(topo,C,(a,b)=>a!==b&&tg(a)===tg(b)&&m(a,0)!==m(b,0)));
- gz.append('path').attr('id','mg').attr('class','mg').datum(topojson.mesh(topo,C,(a,b)=>a!==b&&tg(a)!==tg(b)));
- gz.append('path').attr('class','nat').datum(topojson.feature(ctx,o.w_border));
- gz.selectAll('#mv,#ms,#mp,#mr,#mg,.nat').attr('d',path);
- drawMn();
- gz.append('path').attr('id','selp').attr('class','selp');
- gz.append('g').attr('id','pt').selectAll('g').data(meta.pts).join('g')
-  .html(d=>d.kind==='plate'?`<rect fill="${shade(d.r,1)}" stroke="var(--sn-reg)" stroke-width=".8"/>`:`<circle fill="${shade(d.r,4)}" stroke="var(--paper)" stroke-width=".9"/>`)
-  .on('pointermove',(e,d)=>showTip(e,null,`<b>${esc(d.s||d.p)}</b><br>${esc(d.r)} · ${esc(d.pl)}${d.n?'<br>in '+esc(d.n):''}<br><span style="color:var(--ink-2)">${esc(d.a)}</span>`)).on('pointerleave',()=>tip.hidden=true)
-  .on('click',(e,d)=>{const f=d.id?feats.find(f=>f.properties.id===d.id):feats.find(f=>d3.geoContains(f,d.c));if(f)select(f)});
- const lb=gz.append('g').attr('id','lb');
- lb.append('g').attr('id','lc').selectAll('text').data(feats.filter(f=>f.properties.c)).join('text').attr('class','c').attr('text-anchor','middle').attr('fill','var(--ink-2)').attr('x',f=>proj(f.properties.c)[0]).attr('y',f=>proj(f.properties.c)[1])
-  .text(f=>f.properties.n.replace(/(各族|[一-鿿]{1,2}族)+自治(县|旗)$/,'$2').replace(/^(.{2,})[县市区旗]$/,'$1'));
- lb.append('g').attr('id','lp').selectAll('text').data(meta.pian.filter(x=>x.p!=='未分片')).join('text').attr('class','p').attr('text-anchor','middle').attr('font-weight',700).attr('x',d=>proj(d.pt)[0]).attr('y',d=>proj(d.pt)[1]).attr('font-size',d=>(Math.min(13,9+d.a/8)/13).toFixed(3)+'em').text(x=>x.p);
- lb.append('g').attr('id','lr').selectAll('text').data(meta.regs).join('text').attr('class','r').attr('text-anchor','middle').attr('font-weight',700).attr('x',d=>proj(d.pt)[0]).attr('y',d=>proj(d.pt)[1]).attr('fill','var(--sn-reg)').attr('letter-spacing','.2em').text(x=>x.r);
- gz.select('#pt').selectAll('g').each(d=>{d.xy=proj(d.c)});
- // Zoom lives on the map box. Panning only moves the SVG as one composited layer (no repaint);
- // a change of scale stretches that layer and is redrawn sharp once the gesture pauses.
- if(!zoom){zoom=d3.zoom().scaleExtent([1,40]).on('zoom',e=>{T=e.transform;applyT();if(T.k!==kc){clearTimeout(zt);zt=setTimeout(commit,140)}})
-   .on('start',()=>{tip.hidden=true;fig.classList.add('moving')}).on('end',()=>fig.classList.remove('moving'));
+ if(!cv){cv=document.createElement('canvas');cv.id='map';ov=document.createElement('canvas');ov.id='ovl';fig.insertBefore(ov,fig.firstChild);fig.insertBefore(cv,ov);cx=cv.getContext('2d');ox=ov.getContext('2d');
+  snap=document.createElement('canvas');sx2=snap.getContext('2d');
+  fig.addEventListener('pointermove',e=>{if(!raf2)raf2=requestAnimationFrame(()=>{raf2=0;hover(e)})});fig.addEventListener('pointerleave',()=>{tip.hidden=true;hov=null;overlay()});
+  fig.addEventListener('click',e=>{if(e.target.closest('.zoom'))return;const h=hit(e);if(!h)return;if(h.k==='c')select(h.o);else if(h.k==='l')selectLang(h.o);else{const d=h.o,f=d.id?feats.find(f=>f.properties.id===d.id):feats.find(f=>d3.geoContains(f,d.c));if(f)select(f)}})}
+ for(const c of [cv,ov,snap]){c.width=W*dpr;c.height=H*dpr;c.style.width=W+'px';c.style.height=H+'px'}
+ const P=o=>new Path2D(path(o)||''),o=ctx.objects,Cc=topo.objects.c,m=(a,i)=>a.properties.m?a.properties.m[i]:'∅',tg=a=>a.properties.m?topOf(a.properties.m[0]):'∅';
+ for(const f of feats){f.p2=P(f);f.bb=path.bounds(f);f.xy=f.properties.c?proj(f.properties.c):null;f.lab=f.properties.n.replace(/(各族|[一-鿿]{1,2}族)+自治(县|旗)$/,'$2').replace(/^(.{2,})[县市区旗]$/,'$1')}
+ G={land:P(topojson.feature(ctx,o.w_countries)),sea:P(topojson.feature(ctx,o.w_ocean)),lakes:P(topojson.feature(ctx,o.w_lakes)),rivers:P(topojson.feature(ctx,o.w_rivers)),nat:P(topojson.feature(ctx,o.w_border)),
+  cty:P(topojson.mesh(topo,Cc)),
+  mv:P(topojson.mesh(topo,Cc,(a,b)=>a!==b&&a.properties.pv!==b.properties.pv)),
+  ms:P(topojson.mesh(topo,Cc,(a,b)=>a!==b&&a.properties.m&&b.properties.m&&m(a,0)===m(b,0)&&m(a,1)===m(b,1)&&m(a,2)!==m(b,2))),
+  mp:P(topojson.mesh(topo,Cc,(a,b)=>a!==b&&a.properties.m&&b.properties.m&&m(a,0)===m(b,0)&&m(a,1)!==m(b,1))),
+  mr:P(topojson.mesh(topo,Cc,(a,b)=>a!==b&&tg(a)===tg(b)&&m(a,0)!==m(b,0))),
+  mg:P(topojson.mesh(topo,Cc,(a,b)=>a!==b&&tg(a)!==tg(b)))};
+ for(const d of meta.pts)d.xy=proj(d.c);for(const x of meta.pian)x.xy=proj(x.pt);for(const x of meta.regs)x.xy=proj(x.pt);
+ prepMn();
+ if(!zoom){zoom=d3.zoom().scaleExtent([1,40]).on('zoom',e=>{T=e.transform;k=T.k;frame()})
+   .on('start',()=>{tip.hidden=true;fig.classList.add('moving')}).on('end',()=>{fig.classList.remove('moving');paintSoon(0)});
   zs().call(zoom).on('dblclick.zoom',null)}
  zoom.extent([[0,0],[W,H]]).translateExtent([[-W*.2,-H*.2],[W*1.2,H*1.2]]);
- restyle();commit();if(sel)select(sel,true);if(mnSel)selectLang(mnSel,true);if(plate)zoomPlate(false)}
-
+ restyle();if(sel)select(sel,true);if(mnSel)selectLang(mnSel,true);if(plate)zoomPlate(false)}
+let raf2=0;
 const zs=()=>d3.select(fig);
-function applyT(){svg.style('transform',`translate(${T.x}px,${T.y}px) scale(${T.k/kc})`)}
-function commit(){clearTimeout(zt);kc=k=T.k;gz.attr('transform',`scale(${kc})`);applyT();scaleBits()}
+function setT(c,T){c.setTransform(dpr*T.k,0,0,dpr*T.k,dpr*T.x,dpr*T.y)}
+function paintSoon(ms){clearTimeout(idle);idle=setTimeout(()=>{paint();overlay()},ms)}
+// one animation frame of a gesture: sharp if painting is fast enough, otherwise the last paint moved and stretched
+function frame(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
+ if(paintMs<22||!snapT){paint()}else{const s=T.k/snapT.k;cx.setTransform(1,0,0,1,0,0);cx.fillStyle=V('--tm-sea');cx.fillRect(0,0,cv.width,cv.height);
+  cx.imageSmoothingQuality='low';cx.drawImage(snap,(T.x-s*snapT.x)*dpr,(T.y-s*snapT.y)*dpr,cv.width*s,cv.height*s);paintSoon(130)}
+ overlay()})}
+function requestPaint(){if(!cv)return;clearTimeout(idle);if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint();overlay()})}
 
-function scaleBits(){svg.selectAll('pattern.pt').attr('patternTransform',function(){return (this.dataset.r?'rotate(45) ':'')+`scale(${1/k})`});
- gz.select('#pt').selectAll('g').each(function(d){const [x,y]=d.xy,s=(d.kind==='plate'?7:5)*bf/Math.sqrt(k)/Math.max(1,Math.sqrt(k)/2);const g=d3.select(this);
-  g.select('rect').attr('x',x-s/2).attr('y',y-s/2).attr('width',s).attr('height',s);g.select('circle').attr('cx',x).attr('cy',y).attr('r',s/2)});
- // label sizes are set on the three groups and inherited, not on each of ~3,000 texts
- const lb=gz.select('#lb').attr('stroke-width',3*bf/k);
- lb.select('#lr').attr('display',k<5?null:'none').attr('font-size',13*bf/Math.max(1,k*.8)).attr('opacity',k>2.2?.45:1);
- lb.select('#lp').attr('display',k>=1.8?null:'none').attr('font-size',13*bf/k).attr('transform',k<3?`translate(0,${13*bf/k})`:null);
- lb.select('#lc').attr('display',k>=6?null:'none').attr('font-size',9*bf/k);
- const ms=6.5*bf/Math.sqrt(k)/Math.max(1,Math.sqrt(k)/2);
- gz.select('#mn').classed('far',k<2.5).selectAll('g.mp').attr('transform',d=>`translate(${d.xy[0]},${d.xy[1]}) scale(${ms})`)}
+function paint(){const t0=performance.now(),c=cx,on=mn&&$('oMn').checked,L=(w,col,dash,a)=>{c.lineWidth=w/k;c.strokeStyle=C_(col);c.setLineDash(dash?dash.map(v=>v/k):[]);c.globalAlpha=a??1};
+ c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.fillStyle=V('--tm-sea');c.fillRect(0,0,cv.width,cv.height);setT(c,T);c.lineJoin='round';
+ c.fillStyle=V('--sn-land');c.fill(G.land);L(.5,'var(--sn-pv)');c.stroke(G.land);c.fillStyle=V('--tm-sea');c.fill(G.sea);
+ const ca=on?.5:1;for(const g of groups){c.globalAlpha=ca*(g.dim?.16:1);c.fillStyle=styleOf(g.d,k);c.fill(g.p)}
+ L(.4,'var(--sn-cty)',null,ca);c.stroke(G.cty);c.globalAlpha=1;c.fillStyle=V('--tm-sea');c.fill(G.lakes);
+ if($('oRv').checked){L(.8,'var(--sn-river)');c.stroke(G.rivers)}
+ L(.8,'var(--sn-pv)',[4,3],mode==='adm'?1:.55);c.stroke(G.mv);
+ if(mode==='pian'){if($('oSub').checked){L(.7,'var(--sn-pian)',[3,2],.85);c.stroke(G.ms)}L(1.1,'var(--sn-pian)');c.stroke(G.mp)}
+ if(mode!=='adm'){L(1.8,'var(--sn-reg)');c.stroke(G.mr)}
+ L(2.4,'var(--ink)',null,.8);c.stroke(G.mg);L(2.6,'var(--sn-reg)',null,.75);c.stroke(G.nat);c.globalAlpha=1;c.setLineDash([]);
+ if(on){const far=k<2.5,ms=6.5*bf/Math.sqrt(k)/Math.max(1,Math.sqrt(k)/2),halo=V('--sn-halo'),selc=V('--sn-sel');
+  const vx0=-T.x/k,vy0=-T.y/k,vx1=(W-T.x)/k,vy1=(H-T.y)/k;
+  for(const l of mn.langs){const b=l.eb;if(b[2]<vx0||b[0]>vx1||b[3]<vy0||b[1]>vy1)continue;   // off screen
+   const me=mnSel===l,a=mnSel&&!me?.28:1,col=C_(mcol(l));
+   if(me){c.globalAlpha=1;c.fillStyle=styleOf({e:mcol(l)},k)}else{c.globalAlpha=a*(far?.2:.07);c.fillStyle=col}c.fill(l.pe);   // a flat tint; the dotted fill only for the selected language (pattern fills are slow)
+   L(me?1.6:.7,col,null,a*(me?1:far?.7:.35));c.stroke(l.pe);
+   c.globalAlpha=a;if(l.pp){c.fillStyle=col;c.fill(l.pp);if(me||k>=2){L(me?1.3:.6,me?selc:halo,null,a);c.stroke(l.pp)}}
+   if(l.pxy.length){c.fillStyle=col;c.strokeStyle=me?selc:halo;c.lineWidth=1/(k*ms);for(const q of l.pxy){c.save();c.translate(q[0],q[1]);c.scale(ms,ms);c.fill(l.sh);c.stroke(l.sh);c.restore()}}}
+  c.globalAlpha=1}
+ if($('oPt').checked&&mode!=='adm'){for(const d of meta.pts){const s=(d.kind==='plate'?7:5)*bf/Math.sqrt(k)/Math.max(1,Math.sqrt(k)/2),[x,y]=d.xy;c.beginPath();
+   if(d.kind==='plate'){c.rect(x-s/2,y-s/2,s,s);c.fillStyle=shade(d.r,1);L(.8,'var(--sn-reg)')}else{c.arc(x,y,s/2,0,7);c.fillStyle=shade(d.r,4);L(.9,'var(--paper)')}c.fill();c.stroke()}}
+ if($('oLb').checked){c.setTransform(dpr,0,0,dpr,0,0);c.textAlign='center';c.lineJoin='round';c.strokeStyle=V('--sn-halo');c.lineWidth=3*bf;const fam=V('--cjk')||'serif',sx=p=>[p[0]*k+T.x,p[1]*k+T.y];
+  const txt=(s,p,dy)=>{const [x,y]=sx(p);if(x<-40||y<-20||x>W+40||y>H+20)return;c.strokeText(s,x,y+(dy||0));c.fillText(s,x,y+(dy||0))};
+  if(k>=6){c.font=`${9*bf*Math.min(1.6,k/6)}px ${fam}`;c.fillStyle=V('--ink-2');for(const f of feats)if(f.xy)txt(f.lab,f.xy)}
+  if(k>=1.8){c.fillStyle=V('--ink');for(const x of meta.pian)if(x.p!=='未分片'){c.font=`700 ${Math.min(13,9+x.a/8)*bf}px ${fam}`;txt(x.p,x.xy,k<3?13*bf:0)}}
+  if(k<5){c.font=`700 ${13*bf*k/Math.max(1,k*.8)}px ${fam}`;c.fillStyle=V('--ink');c.globalAlpha=k>2.2?.45:1;for(const x of meta.regs)txt(x.r,x.xy);c.globalAlpha=1}}
+ sx2.setTransform(1,0,0,1,0,0);sx2.drawImage(cv,0,0);snapT=T;fig.dataset.paint=(performance.now()-t0).toFixed(1);paintMs=paintMs>90?performance.now()-t0:paintMs*.7+(performance.now()-t0)*.3}
+
+function overlay(){if(!ov)return;ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,ov.width,ov.height);setT(ox,T);ox.lineJoin='round';
+ if(hov&&hovKind==='c'){ox.lineWidth=1.4/k;ox.strokeStyle=V('--sn-sel');ox.stroke(hov.p2)}
+ if(hov&&hovKind==='l'&&hov!==mnSel){ox.lineWidth=1.6/k;ox.strokeStyle=C_(mcol(hov));ox.stroke(hov.pe);if(hov.pp){ox.lineWidth=1.2/k;ox.strokeStyle=V('--sn-sel');ox.stroke(hov.pp)}}
+ if(sel){ox.lineWidth=2.6/k;ox.strokeStyle=V('--sn-sel');ox.stroke(sel.p2)}}
+// what is under the pointer: a pocket marker, a minority language (its areas, with a few pixels of slack, or a symbol), or a county
+function hit(e){const r=fig.getBoundingClientRect(),x=(e.clientX-r.left-T.x)/k,y=(e.clientY-r.top-T.y)/k,sc=1/Math.sqrt(k)/Math.max(1,Math.sqrt(k)/2);
+ if($('oPt').checked&&mode!=='adm')for(const d of meta.pts){const s=(d.kind==='plate'?7:5)*bf*sc;if(Math.abs(x-d.xy[0])<s/2+1/k&&Math.abs(y-d.xy[1])<s/2+1/k)return {k:'p',o:d}}
+ if(mn&&$('oMn').checked){const ms=6.5*bf*sc,pad=5/k;hc.lineWidth=9/k;
+  for(const l of mn.langs)for(const q of l.pxy)if(Math.hypot(x-q[0],y-q[1])<ms*.9)return {k:'l',o:l};
+  for(const l of mn.langs)if(l.pp&&x>=l.bb[0]-pad&&x<=l.bb[2]+pad&&y>=l.bb[1]-pad&&y<=l.bb[3]+pad&&(hc.isPointInPath(l.pp,x,y)||hc.isPointInStroke(l.pp,x,y)))return {k:'l',o:l}}
+ for(const f of feats){const b=f.bb;if(x>=b[0][0]&&x<=b[1][0]&&y>=b[0][1]&&y<=b[1][1]&&hc.isPointInPath(f.p2,x,y))return {k:'c',o:f}}
+ return null}
+function hover(e){if(fig.classList.contains('moving')||e.target.closest&&e.target.closest('.zoom'))return;const h=hit(e),o=h?h.o:null;fig.style.cursor=h?'pointer':'';
+ if(!h){tip.hidden=true}else if(h.k==='c')showTip(e,o);
+ else if(h.k==='l')showTip(e,null,`<b>${esc(o.zh)}</b> ${esc(o.en)}<br>${esc(o.fam)} · plate ${esc(o.plates.join(', '))}<br><span style="color:var(--ink-3)">${mnCount(o)}</span>`);
+ else showTip(e,null,`<b>${esc(o.s||o.p)}</b><br>${esc(o.r)} · ${esc(o.pl)}${o.n?'<br>in '+esc(o.n):''}<br><span style="color:var(--ink-2)">${esc(o.a)}</span>`);
+ const kind=h&&h.k!=='p'?h.k:null,ho=kind?o:null;if(ho!==hov){hov=ho;hovKind=kind;overlay()}}
 
 /* ---- Minority languages (少数民族语言卷). The atlas draws most of them as scattered areas or point symbols.
    Each language is one object: its areas and symbols highlight and select together, inside a dotted
@@ -123,16 +160,8 @@ const MFAM={Bodish:[326,.74,.62,SH.circle],Qiangic:[268,.58,.68,SH.down],Loloish
 const MDH=[0,-26,30,-14,44,16,-38,8,-20,36,-8,22],MDL=[0,.10,-.07,.13,-.11,.05,.02,-.14,.16,-.04,.08,-.09];
 function mcol(l){if(l.fam==='Mixed')return 'var(--ink)';const [h,s,L]=MFAM[l.fam];return d3.hsl(h+MDH[l.fi%12],s,Math.min(.9,L+MDL[l.fi%12]))+''}
 const ringD=r=>'M'+r.map(p=>{const q=proj(p);return q[0].toFixed(1)+','+q[1].toFixed(1)}).join('L')+'Z';
-function drawMn(){if(!mn)return;
- const L=gz.append('g').attr('id','mn').selectAll('g').data(mn.langs).join('g').attr('class','ml').style('--c',mcol);
- L.append('path').attr('class','env').attr('d',l=>l.env.map(ringD).join(''))
-  .attr('fill',l=>{const c=mcol(l);return pat('mn'+l.id,`<rect width="5" height="5" fill="${c}" opacity=".13"/><circle cx="2.5" cy="2.5" r=".8" fill="${c}"/>`,5)});
- L.filter(l=>l.patches.length).append('path').attr('class','pa').attr('d',l=>l.patches.map(ringD).join(''));
- L.selectAll('g.mp').data(l=>l.pts.map(c=>({l,xy:proj(c)}))).join('g').attr('class','mp')
-  .html(d=>`<circle class="hit" r="1.3"/><path d="${MFAM[d.l.fam][3]}"/>`);
- L.filter(l=>l.patches.length).append('path').attr('class','hit').attr('d',l=>l.patches.map(ringD).join(''));
- L.on('pointermove',(e,l)=>showTip(e,null,`<b>${esc(l.zh)}</b> ${esc(l.en)}<br>${esc(l.fam)} · plate ${esc(l.plates.join(', '))}<br><span style="color:var(--ink-3)">${mnCount(l)}</span>`))
-  .on('pointerleave',()=>tip.hidden=true).on('click',(e,l)=>selectLang(l))}
+function prepMn(){if(!mn)return;for(const l of mn.langs){l.pe=new Path2D(l.env.map(ringD).join(''));l.pp=l.patches.length?new Path2D(l.patches.map(ringD).join('')):null;l.pxy=l.pts.map(c=>proj(c));l.sh=new Path2D(MFAM[l.fam][3]);
+  const box=rs=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const r of rs)for(const p of r){const q=proj(p);if(q[0]<x0)x0=q[0];if(q[0]>x1)x1=q[0];if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1]}return [x0,y0,x1,y1]};l.bb=box(l.patches);l.eb=box(l.env)}}
 const mnCount=l=>[l.patches.length?l.patches.length+(l.patches.length>1?' separate areas':' area'):'',l.pts.length?l.pts.length+(l.pts.length>1?' point symbols':' point symbol'):''].filter(Boolean).join(' + ');
 // which counties a language is drawn in (centre of each area or symbol), worked out once
 function mnIndex(){if(!mn||cbox)return;cbox=feats.map(f=>d3.geoBounds(f));const byC=new Map();
@@ -144,9 +173,8 @@ function mnLegend(){const B=$('mnl');if(!B||!mn)return;
  B.innerHTML=d3.groups(mn.langs,l=>l.fam).map(([fam,ls])=>`<div class="mnf">${esc(fam)}</div>`+ls.map(l=>`<button class="lg p" data-l="${l.id}" aria-pressed="${mnSel===l}"><svg viewBox="-9 -5 18 10" style="border:0;background:none">${l.patches.length?`<rect x="-9" y="-5" width="18" height="10" rx="3" fill="${mcol(l)}"/>`:`<path d="${MFAM[l.fam][3]}" transform="scale(8.5)" fill="${mcol(l)}" stroke="var(--sn-halo)" stroke-width=".12"/>`}</svg>${esc(l.zh)} <span class="en">${esc(l.en)}</span><span class="ct">${l.patches.length||''}${l.patches.length&&l.pts.length?'+':''}${l.pts.length?l.pts.length+'◆':''}</span></button>`).join('')).join('');
  B.querySelectorAll('button').forEach(b=>b.onclick=()=>{const l=mn.langs.find(x=>x.id===b.dataset.l);if(mnSel===l){clearLang();return}if(!$('oMn').checked){$('oMn').checked=true;restyle()}selectLang(l);
   const pts=l.env.flat().map(p=>proj(p));zoomTo([[d3.min(pts,q=>q[0]),d3.min(pts,q=>q[1])],[d3.max(pts,q=>q[0]),d3.max(pts,q=>q[1])]],9)})}
-function clearLang(){mnSel=null;gz.select('#mn').classed('pick',false).selectAll('g.ml').classed('on',false);mnLegend()}
-function selectLang(l,quiet){mnIndex();mnSel=l;sel=null;gz.select('#selp').attr('d',null);
- gz.select('#mn').classed('pick',true).selectAll('g.ml').classed('on',d=>d===l);mnLegend();
+function clearLang(){mnSel=null;mnLegend();requestPaint()}
+function selectLang(l,quiet){mnIndex();mnSel=l;sel=null;mnLegend();requestPaint();
  const cs=[...l.cty].sort((a,b)=>b[1]-a[1]);
  $('panel').innerHTML=`<div><div class="eyebrow">Minority language · plate ${esc(l.plates.join(', '))}</div><h2 lang="zh">${esc(l.zh)}</h2><p class="ad">${esc(l.en)} · ${esc(l.fam)}</p></div>`+
   `<div><span class="badge">${l.patches.length>1?'Dispersed':l.patches.length?'One area':'Point symbols'}</span> <span class="note">Drawn on the plate as ${mnCount(l)}${l.km2>40?` (about ${d3.format(',')(Math.round(l.km2/100)*100)} km² of colour)`:''}. They are one object here; the dotted outline is this site’s envelope, not the atlas’s.</span></div>`+
@@ -155,17 +183,17 @@ function selectLang(l,quiet){mnIndex();mnSel=l;sel=null;gz.select('#selp').attr(
  $('panel').querySelectorAll('.chipbtn').forEach(b=>b.onclick=()=>{const g=feats.find(x=>x.properties.id===b.dataset.id);select(g);zoomTo(path.bounds(g),7)});
  if(!quiet&&window.innerWidth<900)$('panel').scrollIntoView({behavior:'smooth',block:'nearest'})}
 
-function restyle(){if(!gz)return;gz.selectAll('path.cty').attr('fill',fill).classed('dim',f=>!matches(f.properties));
- gz.select('#pt').attr('display',$('oPt').checked&&mode!=='adm'?null:'none');gz.select('#rv').attr('display',$('oRv').checked?null:'none');
- gz.select('#lb').attr('display',$('oLb').checked?null:'none');gz.select('#mp').attr('display',mode==='pian'?null:'none');gz.select('#ms').attr('display',mode==='pian'&&$('oSub').checked?null:'none');
- gz.select('#mr').attr('display',mode==='adm'?'none':null);const on=mn&&$('oMn').checked;gz.select('#mn').attr('display',on?null:'none');gz.select('#cty').attr('opacity',on?.5:null);$('mnbox').classList.toggle('off',!on);gz.select('#mv').attr('opacity',mode==='adm'?1:.55)}
+// counties that share a fill are painted as one shape
+function restyle(){if(!cv)return;const by=new Map();
+ for(const f of feats){const d=fill(f),dim=!matches(f.properties),key=JSON.stringify(d)+dim;let g=by.get(key);if(!g)by.set(key,g={d,dim,p:new Path2D()});g.p.addPath(f.p2)}
+ groups=[...by.values()];$('mnbox').classList.toggle('off',!(mn&&$('oMn').checked));requestPaint()}
 
 function lectLine(e){return `${esc(e[0])} › <b style="display:inline">${esc(e[1])}</b>${e[2]?' › '+esc(e[2]):''}`}
 function showTip(ev,f,html){if(fig.classList.contains('moving'))return;const r=fig.getBoundingClientRect();
  if(!html){const p=f.properties,st=stOf(p);html=`<b>${esc(p.n)}</b><br>${esc(p.pf)} · ${esc(p.pv)}<br>`+(p.m?lectLine(p.m)+(p.o.length?`<br>+ ${p.o.slice(0,4).map(e=>esc(e[0]==p.m[0]?e[1]+(e[2]?' '+e[2]:''):e[0]+' '+e[1])).join(', ')}${p.o.length>4?' …':''}`:''):'<span style="color:var(--ink-2)">no Chinese dialect listed</span>')+(st!=='whole'&&st!=='none'?`<br><span class="badge">${STX[st][0]}</span>`:'')}
  tip.innerHTML=html;let x=ev.clientX-r.left+14,y=ev.clientY-r.top+14;if(x+270>r.width)x-=290;if(y+130>r.height)y-=140;tip.style.left=(x-12)+'px';tip.style.top=(y-12)+'px';tip.hidden=false}
 
-function select(f,quiet){if(mnSel)clearLang();mnIndex();sel=f;const p=f.properties,st=stOf(p);gz.select('#selp').attr('d',path(f));
+function select(f,quiet){if(mnSel)clearLang();mnIndex();sel=f;const p=f.properties,st=stOf(p);overlay();
  const ml=mn&&mn.byC.get(p.id)?[...mn.byC.get(p.id)]:[];
  const es=[p.m,...p.o].filter(Boolean);
  $('panel').innerHTML=`<div><div class="eyebrow">County</div><h2 lang="zh">${esc(p.n)}</h2><p class="ad">${esc(p.pf)} · ${esc(p.pv)} · <span class="code">${esc(p.id)}</span></p></div><div><span class="badge">${STX[st][0]}</span> <span class="note">${STX[st][1]}</span>`+
@@ -189,7 +217,7 @@ $('q').addEventListener('change',e=>{const [n,pf]=e.target.value.split(' · ').m
 const reTheme=()=>{if(!feats)return;const d=isDark();if(d!==dark){dark=d;draw();legend();statusLegend();mnLegend()}};
 new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 
-Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=6').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
+Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json'].map(u=>fetch('data/sinitic/'+u+'?v=7').then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}))).then(([a,b,c,m])=>{
  topo=a;ctx=b;meta=c;mn=m;for(const [,ls] of d3.groups(mn.langs,l=>l.fam))ls.forEach((l,i)=>l.fi=i);feats=topojson.feature(topo,topo.objects.c).features;dark=isDark();
  for(const x of meta.pian)PK.set(x.r+'|'+x.p,x.k);
  const pv=[...new Set(feats.map(f=>f.properties.pv))];
