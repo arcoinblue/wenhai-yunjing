@@ -18,7 +18,12 @@ c2_7_c2_8.py
           plates C2-7 and C2-8 云南省 A/B: A is used north of 25°N and B south of it (they overlap and use
           different colours for the same language); point symbols are told apart by colour, outline shape
           and a box around where each language is found -> C2-7.json, C2-8.json
-merge.py  python3 merge.py ../../../data/sinitic/minority.json c2-3.json C2-10.json C2-11.json C1-18.json C2-7.json C2-8.json
+place7.py, gen.py (with yn_lib.py)
+          the remaining plates, from one table of legend positions per plate: C2-1 东北, C2-2 新疆 (placed from
+          town positions), C2-4 广西, C2-5 广东 and 海南 (the 海南 panel placed from town positions only),
+          C2-6 湖南 湖北 重庆 江西, C2-9 贵州, and C1-3 for 蒙古语 in 内蒙古 west of C2-1's frame.
+          Matches shaped like lines (borders, rivers) are dropped.
+merge.py  python3 merge.py ../../../data/sinitic/minority.json c2-3.json C2-10.json C2-11.json C1-18.json C2-7.json C2-8.json C2-1.json C1-3.json C2-2.json C2-4.json C2-5.json C2-6.json C2-9.json
           joins the plates by language and draws the dotted envelopes (a closing of ~27 km on a 600 m grid)
 
 The plate scripts are the working scripts as run, with paths and colour ranges written in.
@@ -27,3 +32,6 @@ told from the paper), 贵琼语 (not found), 羌语 only roughly (pale stripes),
 C2-11 义都语 (pale fill, left out), 门巴语 at 错那 and 墨脱 only in part, some point symbols missed (独龙语, 扎语).
 C2-7/C2-8: pale fills are caught only in part (彝语 and 佤语 south of 25°N, 苗语, 壮语 as one rough block); not found: 布央语 areas,
 拉基语, 普标语, 克蔑语, 布芒语, 仙岛语 (pale symbols); symbols of other languages may be miscounted.
+Last seven plates: 维吾尔语 almost entirely missing and 蒙古语 in 新疆 missing (pale stipple); 壮语 in 广西 not drawn at all (its fill is the
+paper colour); 瑶语 in 海南 missing; 水语 symbols dropped (too many false matches); 京语 and 布央语 in 广西, 仡佬语 in 广西, 俫语 not found;
+insets (东兴, 江西) not used; 佯僙语 separated from 彝语 in 贵州 by a box around 平塘.
