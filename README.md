@@ -112,6 +112,12 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
 The 文海 slip on the home page turns over on hover and opens **xoj mjun** (`b/`), the site's other side for the
 Ryukyuan languages; its own slip (海文) leads back.
 
+- **Kana notation, sheet** (`b/kana/sheet.html`): every mora of the notation in one table by two criteria chosen from
+  onset, onset series, glide, vowel and vowel type; the criteria left over are filters. Data `b/kana/sheet.json`, built
+  by `tools/build_kana_sheet.py` from the consonant pages `b/kana/NN.html`. Link: `sheet.html#r=onset&c=vowel&glide=1`.
+- **Kana notation, keyboard** (`b/kana/keyboard.html`): type the dictionary's roma and get its kana (longest match over
+  the inventory; a repeated vowel is ー, a doubled consonant ッ, `"` `^` `~` after a vowel mark it, a backtick takes the next
+  spelling of the same roma), or paste kana to read it as roma and IPA; on-screen keys for every mora. Uses `sheet.json`.
 - **Noun accent groups** (`b/accent.html`): for each lect, the accent groups of nouns of up to 3 syllables and
   4 morae by word length (σ × μ), every noun in each group with its series tag (A / B / C, from UniCog and 類別語彙),
   and the guess of which series are merged or kept apart, overall and per proto shape. From 琉球諸語語彙集成（二次付き）3.7;
@@ -119,6 +125,9 @@ Ryukyuan languages; its own slip (海文) leads back.
   coloured by system or by one pair's verdict; approximate points from `tools/ryukyu_places.tsv`; coastlines from
   Global Map Japan 1:1,000,000, GSI), **Find a noun** (kana, romanization or gloss across all lects; a row opens the
   word in its group). Links: `b/accent.html#l=<lect>&s=<source>&len=<σ>-<μ>`, `#view=map`, `#view=find&q=…`.
+- Since 2026-12-04 the analysis matches a noun to a proto form only when the gloss agrees in meaning, marks distinctions
+  that rest on word length alone (*by length* on Kakeroma, Tokunoshima and Okinawa; *length only*, one step down,
+  elsewhere; de Boer 2010, 9.4.2), and notes reflexes of one series that depend on the sounds of the word.
 - Data: `b/data/accent/` built by `tools/build_accent.py` from the analysis HTML (琉球諸語_名詞アクセント系列対応_3_7.html);
   `b/data/ryukyu-land.json` by `tools/build_ryukyu_map.py`.
 - **Accent classes** (`b/classes.html`): Martin's word classes (類別語彙) and their reflexes in Myōgi-shō, Tōkyō, Kyōto
@@ -133,6 +142,9 @@ Ryukyuan languages; its own slip (海文) leads back.
   3.7b LHL-L). Each reflex has a state: regular, regular for the shape, variants with one regular, not regular, or
   another length than the class (left out of the counts). The view also screens other shapes for effects not
   accounted for.
+- Kyōto: HHL counts as the older form of regular HLL; cells where Umegaki [U] and Hirayama [H] differ are shown
+  per source, with the regular share according to each. Classes defined by the reflex they are scored on (3.5a/b and
+  3.7a/b in Tōkyō, 2.5 in Kyōto) are marked *by def.*
 - Data: `b/data/classes/` built by `tools/build_classes.py` from an .xlsx download of the MartinCorrected_final sheet
   (tabs '1-4 filtered', '1-4 compounds 2+2', '1-4', and 'Class reflexes', whose green and yellow reflex cells mark
   the regular reflexes and the classes whose regular reflex is unknown). Rebuild after changing the sheet, and bump

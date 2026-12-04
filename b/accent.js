@@ -5,7 +5,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = n => Number(n).toLocaleString('en');
-  const DV = '4';   // data version: bump when b/data/accent is rebuilt, so browsers fetch the new files
+  const DV = '5';   // data version: bump when b/data/accent is rebuilt, so browsers fetch the new files
   const LO = ['A', 'B', 'C', 'AB', 'AC', 'BC', 'ABC'];
   const PAIRS = ['A–B', 'A–C', 'B–C'];
   let IDX = null; const cache = new Map();
@@ -22,6 +22,10 @@
   }
   const VC = { merged: 'v-m', 'merged?': 'v-m v-q', distinct: 'v-d', 'distinct?': 'v-d v-q', unclear: 'v-u' };
   const verdict = (v, t) => `<span class="v ${VC[v] || 'v-n'}"${t ? ` title="${esc(t)}"` : ''}>${esc(!v || v === '—' || v === 'nodata' ? 'no data' : v)}</span>`;
+  // a distinction that rests on the length of the words alone: 'by length' where length goes with the series (Kakeroma,
+  // Tokunoshima, Okinawa), 'length only' elsewhere (doubtful; the verdict was taken down one step)
+  const lenTag = t => /length only/.test(t || '') ? '<span class="ln q" title="The two series differ only in the length of their words, outside the area where length goes with a series: doubtful, the verdict is taken down one step.">length only</span>'
+    : /by length/.test(t || '') ? '<span class="ln" title="The two series differ only in the length of their words; here length goes with the series.">by length</span>' : '';
   const shape = s => esc(String(s).replace(/(\d)σ(\d)μ/, '$1σ·$2μ'));
   const syl = sh => +String(sh).match(/(\d)σ/)?.[1] || 0;
   const mor = sh => +String(sh).match(/(\d)μ/)?.[1] || 0;
@@ -232,11 +236,12 @@
     return `<div class="corr">${w.corr.map(c => `<div class="cc">
       <div class="cc-h"><span class="cc-ps" title="Proto shape">*${shape(c.ps)}</span>${sys(c.sys)}
         <span class="cc-n">${c.n} words · A ${c.ns[0]} · B ${c.ns[1]} · C ${c.ns[2]}</span></div>
-      <div class="cc-p">${c.pairs.map((p, i) => `<span><span class="cc-pl">${PAIRS[i]}</span>${verdict(p[0], p[1])}</span>`).join('')}</div>
+      <div class="cc-p">${c.pairs.map((p, i) => `<span><span class="cc-pl">${PAIRS[i]}</span>${verdict(p[0], p[1])}${lenTag(p[1])}</span>`).join('')}</div>
       <table class="cc-t">${c.cls.map(x => `<tr><td>${lab(x.l)}</td><td class="arr">→</td><td>${x.rx.slice(0, 4).map(r => {
         const [sh, pc] = r[1].split('・');
         return `<span class="rx">${pitch(r[0], w.note, { n: syl(sh), m: mor(sh), id: w.id, raw: true })}<small>${shape(sh)} · ${esc(pc || '')}</small></span>`;
-      }).join('')}</td></tr>`).join('')}</table></div>`).join('')}</div>`;
+      }).join('')}</td></tr>`).join('')}</table></div>`).join('')}</div>
+      ${(w.cond || []).length ? `<div class="cnd"><b>Conditioned reflexes</b>${w.cond.map(t => `<p>${esc(t)}</p>`).join('')}</div>` : ''}`;
   }
   function word(x) {
     const [kana, roma, gloss, ser, title, bad] = x;

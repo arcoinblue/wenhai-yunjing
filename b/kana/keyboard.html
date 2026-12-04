@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard · Kana notation · xoj mjun</title><link rel="stylesheet" href="../../site.css?v=34"><link rel="stylesheet" href="../b.css?v=2"><link rel="stylesheet" href="kana.css?v=6"><link rel="icon" href="data:,"></head><body class="side-b kana-page kb-page">
+<header class="site">
+  <a class="brand" href="../"><span class="zh">海文</span><span class="en">xoj mjun</span></a>
+  <nav><a href="../accent.html">Accent groups</a><a href="../classes.html">Accent classes</a><a href="./" aria-current="page">Kana notation</a><a href="../villages.html">Villages</a><a href="../dialects.html">Dialect map</a></nav>
+  <a class="other-side" href="../../" title="The Tangut Wenhai">文海 ›</a>
+</header>
+<div class="wrap"><div class="ktitle"><h1><a href="./">Kana notation</a><small>仮名表記 · keyboard</small></h1><a class="sheet-link" href="sheet.html">Sheet ›</a></div>
+<p class="intro" lang="en">Type the dictionary's roma on an ordinary keyboard and get its kana, or paste kana to read it back as roma. The keys below type what a keyboard lacks.</p>
+<main class="kb">
+  <section class="kb-io">
+    <textarea id="kIn" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Type roma: 'kwa, ki&quot;, mayaa, attaa, NNkashi …  or paste kana"></textarea>
+    <div class="kb-out" id="kOut" aria-live="polite"></div>
+    <div class="kb-lines" id="kLines"></div>
+  </section>
+  <section class="kb-keys">
+    <div class="kb-row" id="kSpecial"></div>
+    <div class="cnav kb-onsets" id="kOnsets" aria-label="Onsets"></div>
+    <div class="kb-morae" id="kMorae"></div>
+  </section>
+  <details class="kb-help" open><summary>How to type</summary>
+    <table>
+      <tr><th>Mora</th><td>Its roma, as on the consonant pages: <kbd>ka</kbd> カ, <kbd>kya</kbd> キャ, <kbd>kwa</kbd> クァ, <kbd>cha</kbd> チャ, <kbd>'ka</kbd> ˀカ, <kbd>'a</kbd> ˀア (<kbd>'a`</kbd> 'ア).</td></tr>
+      <tr><th>Long vowel</th><td>Repeat the vowel, or type <kbd>-</kbd> or <kbd>:</kbd> — <kbd>mayaa</kbd> マヤー. A full stop keeps two vowels apart: <kbd>ma.a</kbd> マア.</td></tr>
+      <tr><th>ッ</th><td>Double the consonant, or type <kbd>Q</kbd> — <kbd>attaa</kbd> アッター.</td></tr>
+      <tr><th>ン</th><td><kbd>n</kbd> before a consonant or at the end; <kbd>N</kbd> anywhere — <kbd>kaNa</kbd> カンア.</td></tr>
+      <tr><th>Marked vowels</th><td>A mark after the letter: <kbd>"</kbd> for ï ë ä (and <kbd>u"</kbd> ɯ, <kbd>o"</kbd> ø), <kbd>^</kbd> for â (and <kbd>e^</kbd> ɛ, <kbd>ae^</kbd> æ), <kbd>~</kbd> for ã ĩ ũ ẽ õ; they combine: <kbd>i"~</kbd> ï̃. <kbd>v.</kbd> is ṿ.</td></tr>
+      <tr><th>ŋ</th><td>Capital <kbd>G</kbd>: <kbd>Ga</kbd> カ゚. Plain <kbd>nga</kbd> is ン + ガ.</td></tr>
+      <tr><th>Same roma, another kana</th><td>A backtick after the mora takes the next spelling: <kbd>ki"</kbd> キィ, <kbd>ki"`</kbd> キィ゚; <kbd>s</kbd> ス, <kbd>s`</kbd> ㇲ. Or click the mora in the result.</td></tr>
+      <tr><th>Final consonants</th><td>A consonant with no vowel after it is the small kana: <kbd>mak</kbd> マㇰ.</td></tr>
+    </table>
+  </details>
+</main>
+<footer>Inventory and word counts as on the consonant pages. Where one roma has several spellings, the one in more words comes first.</footer></div>
+<script src="keyboard.js?v=1"></script>
+</body></html>

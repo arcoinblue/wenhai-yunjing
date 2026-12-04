@@ -136,6 +136,13 @@ table.sb { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); }
 .key span { display: inline-flex; align-items: center; gap: 4px; }
 .key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
 
+.gc .bd { font-size: 10px; color: var(--unk); border: 1px solid var(--unk); border-radius: 2px; padding: 0 3px; white-space: nowrap; }
+.wt td.bysrc .sp { display: inline-flex; align-items: flex-start; margin-right: 6px; padding: 1px 2px; border-radius: 2px; }
+.wt td.bysrc .sp sup { font-size: 9px; color: var(--ink-2); line-height: 1; }
+.wt td.bysrc { background: none !important; }
+.wt td.bysrc .sp.reg { background: var(--reg-wash); } .wt td.bysrc .sp.cond { background: var(--cond-wash); }
+.wt td.bysrc .sp.irr, .wt td.bysrc .sp.var { background: var(--irr-wash); }
+.wcap sup { color: var(--ink-2); }
 /* ---- shape of the word ---- */
 .rule { margin: 26px 0 0; }
 .rule h3.sec .n { font: 400 var(--fs-s) var(--serif); color: var(--ink-2); margin-left: 8px; }
