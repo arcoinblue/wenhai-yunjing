@@ -351,7 +351,7 @@
   (function fromHash() {
     const m = location.hash.match(/^#([wp])=(.*)$/s);
     if (!m) return;
-    const v = decodeURIComponent(m[2]);
+    let v; try { v = decodeURIComponent(m[2]); } catch (e) { return; }   // a malformed % escape: ignore the address
     if (m[1] === 'w') { ST.w = v; ST.view = 'write'; } else { ST.p = v; ST.view = 'parse'; }
     history.replaceState(null, '', location.pathname + location.search);
   })();

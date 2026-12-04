@@ -170,7 +170,7 @@ window.TG = (() => {
 
   // ---- radical pictures ---------------------------------------------------------------------------
   const radImg = (n, cls = 'rimg') => S.radNames.has(n)
-    ? `<img class="${cls}" src="img/rad/${n}.png" alt="${n}" title="${n}" loading="lazy">`
+    ? `<span class="rsp ${cls}" data-r="${n}" role="img" aria-label="${n}" title="${n}"></span>`
     : `<span class="rbad" title="not a radical">${esc(n)}</span>`;
   // code -> pictures, parts separated
   const codePics = code => code ? code.split('-').map(p => `<span class="rpart">${syls(p).map(s => radImg(s)).join('')}</span>`).join('<span class="rdash">-</span>') : '';
@@ -186,7 +186,7 @@ window.TG = (() => {
     let h = `<div class="pk-bar"><button type="button" data-a="dash" title="Next part (-)">– next part</button><button type="button" data-a="undo" title="Remove the last radical">⌫ undo</button><button type="button" data-a="clear">clear</button></div><div class="pk-grid">`;
     Object.keys(byCons).sort().forEach(c => {
       h += `<div class="pk-row"><span class="pk-c">${c}</span>` + byCons[c].sort((a, b) => vk(vorder(a.n)) - vk(vorder(b.n)))
-        .map(r => `<button type="button" class="pk" data-r="${r.n}" title="${r.n} · no. ${r.no} · ${CAT[r.cat]} · in ${r.cnt} characters"><img src="img/rad/${r.n}.png" alt="" loading="lazy"><span>${r.n}</span></button>`).join('') + '</div>';
+        .map(r => `<button type="button" class="pk" data-r="${r.n}" title="${r.n} · no. ${r.no} · ${CAT[r.cat]} · in ${r.cnt} characters"><i class="rsp" data-r="${r.n}"></i><span>${r.n}</span></button>`).join('') + '</div>';
     });
     el.innerHTML = h + '</div>';
     el.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });   // keep focus in the box

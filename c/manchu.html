@@ -6,10 +6,10 @@
 <script src="gate.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manchu · The Back Pile</title>
-<link rel="stylesheet" href="../site.css?v=34">
-<link rel="stylesheet" href="c.css?v=3">
+<link rel="stylesheet" href="../site.css?v=35">
+<link rel="stylesheet" href="c.css?v=6">
 <script src="light.js?v=1"></script>
-<link rel="stylesheet" href="manchu.css?v=2">
+<link rel="stylesheet" href="manchu.css?v=3">
 <link rel="icon" href="data:,">
 </head>
 <body class="shell side-c mnc-page dir-v">
@@ -87,7 +87,7 @@
     <span class="loading muted" id="loading">Loading the dictionary…</span>
 
     <div id="vWrite">
-      <textarea id="wtext" class="wtext" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type romanization: manju gisun, abka-i fejergi, v = ū, x = š"></textarea>
+      <textarea id="wtext" aria-label="Manchu in Möllendorff romanization" class="wtext" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type romanization: manju gisun, abka-i fejergi, v = ū, x = š"></textarea>
       <div class="sugg" id="sugg" aria-live="polite"></div>
       <div class="sheet" id="wout" aria-label="Manchu script"><span class="empty">The script appears here.</span></div>
       <div class="lines">
@@ -104,7 +104,7 @@
     </div>
 
     <div id="vParse" hidden>
-      <textarea id="ptext" class="ptext" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste Manchu script or romanization: a passage, a sentence or one word"></textarea>
+      <textarea id="ptext" aria-label="Manchu text to parse" class="ptext" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste Manchu script or romanization: a passage, a sentence or one word"></textarea>
       <div class="pbar">
         <button type="button" class="btn sm" id="pFromW" title="Parse the text of the writer">Use the writer’s text</button>
         <button type="button" class="btn sm" id="pToW" title="Open this text, romanized, in the writer">Open in the writer</button>
@@ -125,7 +125,7 @@
   </main>
 </div>
 <script src="mnc.js?v=4"></script>
-<script src="manchu.js?v=3"></script>
-<script src="../shell.js?v=1"></script>
+<script src="manchu.js?v=4"></script>
+<script src="../shell.js?v=2"></script>
 </body>
 </html>

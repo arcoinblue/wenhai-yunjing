@@ -44,7 +44,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) select(null); });
     render();
     fromHash();
-  });
+  }, () => { $('#pmain').innerHTML = '<p class="muted">Could not load data/rhymes.json. Reload the page to try again.</p>'; });
 
   function fromHash() {
     const r = +new URLSearchParams(location.hash.slice(1)).get('r');

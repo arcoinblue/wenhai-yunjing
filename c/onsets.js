@@ -23,7 +23,8 @@
     Object.keys(DEF).forEach(function (k) { st[k] = DEF[k]; });
     location.hash.replace(/^#/, '').split('&').forEach(function (kv) {
       var i = kv.indexOf('='); if (i < 0) return;
-      var k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1));
+      var k = kv.slice(0, i), v;
+      try { v = decodeURIComponent(kv.slice(i + 1)); } catch (e) { return; }   // a malformed % escape: skip this value
       if (k in st) st[k] = typeof st[k] === 'boolean' ? v === '1' : v;
     });
   }

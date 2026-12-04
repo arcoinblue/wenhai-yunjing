@@ -80,11 +80,15 @@ fetch('data/wenhai.json?v=19').then(r => r.json()).then(d => {
   initPageView();
   document.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (e.metaKey || e.altKey || e.ctrlKey) return;   // leave the browser's own shortcuts (Back, Forward) alone
     if (!$('#pageView').hidden) return;          // the page viewer has its own keys
     if (e.key === 'ArrowLeft' || e.key === 'p') go(cur - 1);
     if (e.key === 'ArrowRight' || e.key === 'n') go(cur + 1);
   });
   fromHash();
+}, () => {
+  $('#main').innerHTML = '<p class="muted" style="padding:18px 22px">Could not load data/wenhai.json. Reload the page to try again.</p>';
+  $('#panelBody').innerHTML = '';
 });
 
 function loadOpts() {
@@ -113,6 +117,10 @@ function fromHash() {
   const c = Math.min(Math.max(+p.get('c') || 1, 1), D.charts.length);
   cur = c;
   sel = p.get('s') ? { type: 'cell', key: p.get('s') } : p.get('r') ? { type: 'row', key: p.get('r') } : null;
+  if (sel) {                                     // an address that names no cell or row of the chart: no selection
+    const m = /^([1-4])-([1-3])(?:-(\w+))?$/.exec(sel.key);
+    if (!m || (sel.type === 'cell' ? !COLMAP[m[3]] : m[3] != null)) sel = null;
+  }
   $('#chartSel').value = c;
   render();
   showPanel();
@@ -218,6 +226,9 @@ function fit() {
   const wrap = $('#chartWrap'), main = $('#main');
   wrap.style.zoom = 1;
   if (!$('#optFit').checked) return;
+  // On a phone the whole chart cannot be read at any zoom that fits: leave it at full size and let #main scroll,
+  // starting at the right edge, where the chart begins (唇音 on the right).
+  if (window.matchMedia('(max-width: 700px)').matches) { main.scrollLeft = main.scrollWidth; return; }
   const avail = main.clientWidth - 36;
   const need = wrap.offsetWidth;
   const z = Math.min(1, avail / need);

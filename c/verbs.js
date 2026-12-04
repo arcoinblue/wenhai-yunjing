@@ -153,7 +153,7 @@ function showClass(id){
   h += `<p class="note">${ids.length} verbs. The class is read from the best-attested form of each stem in Hill’s lexicon (or, failing that, the first source that gives three stems); other sources may give the verb another class, shown in the table on its page. A verb with homonyms is listed under each of their classes.</p></div>`;
   h += `<div class="card results">` + ids.map(l=>{ const m = LEMMA.get(l); return `<div class="row"><a href="#/v/${encodeURIComponent(l)}"><b>${esc(l)}</b></a> <span class="bo tok-bo">${esc(W2BO[l]||'')}</span> <span>${esc(m?.gloss||'')}</span></div>`; }).join('') + '</div>';
   $('#view').innerHTML = h;
-  document.title = c[2] + ' · Tibetan verbs';
+  document.title = c[2] + ' · Tibetan verbs · The Back Pile';
 }
 
 function paradigmTable(L, uni, hitKey){
@@ -297,7 +297,8 @@ function showHome(){
 }
 
 function route(){
-  const h = decodeURIComponent(location.hash.replace(/^#\/?/,''));
+  let h = location.hash.replace(/^#\/?/,'');
+  try { h = decodeURIComponent(h); } catch (e) { h = ''; }   // a malformed % escape: show the start page
   $('#sugg').hidden = true;
   const [p, a, b] = (()=>{ const i=h.indexOf('/'); if(i<0) return [h]; const rest=h.slice(i+1); const j=rest.indexOf('/'); return j<0?[h.slice(0,i),rest]:[h.slice(0,i),rest.slice(0,j),rest.slice(j+1)]; })();
   if (p==='v') return showLemma(a, b ? norm(b) : null);
@@ -501,4 +502,4 @@ $('#optBo').addEventListener('change', ()=>{ try { localStorage.setItem('tv-bo',
 $('#optHomo').addEventListener('change', ()=>{ applyHomo(); const v=$('#q').value.trim(); if (v) go(v); });
 for (const id of ['#optTone','#optVow','#optCoda']) $(id).addEventListener('change', ()=>{ const v=$('#q').value.trim(); if (v && $('#optHomo').checked) showHomo(v); });
 window.addEventListener('hashchange', route);
-init();
+init().catch(() => { $('#view').innerHTML = '<p class="muted">Could not load the data. Reload the page to try again.</p>'; });

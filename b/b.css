@@ -5,7 +5,7 @@
   --jp: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", var(--cjk);
   /* side B is printed in blue: navy ink and frames, a cool paper, 縹 (hanada) for links and selection */
   --paper: #f8fafd; --white: #ffffff;
-  --ink: #16202e; --ink-2: #4c5a6d; --ink-3: #8390a2;
+  --ink: #16202e; --ink-2: #4c5a6d; --ink-3: #66748a;
   --line: #1d3352; --hair: #d0d9e5; --hair-2: #e6ecf4; --fill: #edf2f8; --empty: #b9c5d3;
   --accent: #2a64a8; --accent-2: #1c4a82; --wash: #e3ecf8;
   --sA: #b3361f; --sB: #2b5797; --sC: #2e6b39;

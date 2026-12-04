@@ -111,9 +111,9 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 .pc:hover { background: var(--fill); }
 .pc.sel { border-color: var(--accent); background: var(--wash); }
 .pc .t { font: 22px/1.25 var(--kss); }
-.pc .n { font: 10.5px var(--mono); color: var(--ink-3); }
+.pc .n { font: 11px var(--mono); color: var(--ink-3); }
 .pc .r { font: 13.5px var(--serif); white-space: nowrap; }
-.pc .g { font-size: 10.5px; color: var(--kc, var(--bad)); white-space: nowrap; }
+.pc .g { font-size: 11px; color: var(--kc, var(--bad)); white-space: nowrap; }
 .pc.bad .r { color: var(--bad); }
 .pc.auto .r { text-decoration: underline dotted var(--warn); }
 .pnote { font-size: var(--fs-xs); color: var(--ink-2); font-style: italic; }
@@ -148,4 +148,4 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
   border-radius: 2px; background: var(--fill); color: var(--ink); cursor: pointer; font: inherit; min-width: 0; }
 .pk:hover { border-color: var(--ink-3); border-bottom-color: var(--kc); }
 .pk .kt { font-size: 21px; line-height: 1.2; }
-.pk .pr { font-size: 10px; color: var(--ink-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk .pr { font-size: 11px; color: var(--ink-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

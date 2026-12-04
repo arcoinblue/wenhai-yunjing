@@ -32,5 +32,54 @@
     if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setup();
+  // The nav scrolls sideways on a phone: bring the current page's link into view.
+  function showCurrent() {
+    var nav = document.querySelector('.site nav'), a = nav && nav.querySelector('a[aria-current]');
+    if (!a || nav.scrollWidth <= nav.clientWidth) return;
+    nav.scrollLeft = Math.max(0, a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2);
+  }
+
+  // Table cells and rows that open something on a click: make them reachable by Tab and Enter/Space too.
+  var CLICKABLE = 'td[data-cell], .rn[data-row], .grid td.cell, tr[data-go], #vt tbody tr';
+  function keyable(root) {
+    Array.prototype.forEach.call(root.querySelectorAll(CLICKABLE), function (el) {
+      if (el.hasAttribute('tabindex')) return;
+      el.setAttribute('tabindex', '0');
+      if (el.tagName !== 'TR' && el.tagName !== 'TD') el.setAttribute('role', 'button');
+    });
+  }
+  function keys() {
+    keyable(document);
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { keyable(document); return; }
+    }).observe(document.body, { childList: true, subtree: true });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key !== 'Enter' && e.key !== ' ') || e.target !== document.activeElement) return;
+      if (!e.target.matches || !e.target.matches(CLICKABLE)) return;
+      e.preventDefault(); e.target.click();
+    });
+  }
+
+  // "Hover for …": where there is no hover (a phone), a tap on something with a title shows the title in a bubble.
+  function taps() {
+    if (!window.matchMedia('(hover: none)').matches) return;
+    var tip = null, timer = 0;
+    function hide() { if (tip) tip.hidden = true; }
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest && e.target.closest('main [title], #panel [title], .detail [title]');
+      if (!el || !el.title || el.closest('.site')) { hide(); return; }
+      if (!tip) { tip = document.createElement('div'); tip.className = 'tap-tip'; tip.setAttribute('role', 'status'); document.body.appendChild(tip); }
+      tip.textContent = el.title; tip.hidden = false;
+      var r = el.getBoundingClientRect(), w = Math.min(300, window.innerWidth - 16);
+      tip.style.maxWidth = w + 'px';
+      var x = Math.max(8, Math.min(r.left, window.innerWidth - tip.offsetWidth - 8));
+      var y = r.bottom + 6; if (y + tip.offsetHeight > window.innerHeight - 8) y = Math.max(8, r.top - tip.offsetHeight - 6);
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+      clearTimeout(timer); timer = setTimeout(hide, 6000);
+    });
+    window.addEventListener('scroll', hide, true);
+  }
+
+  function start() { setup(); showCurrent(); keys(); taps(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

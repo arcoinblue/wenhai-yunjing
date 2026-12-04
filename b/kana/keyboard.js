@@ -172,7 +172,7 @@
     });
     $('#kLines').addEventListener('click', e => { const b = e.target.closest('.cp'); if (!b) return; navigator.clipboard?.writeText(b.dataset.c).then(() => { b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1200); }); });
     input().addEventListener('input', render);
-    const h = location.hash.match(/^#t=(.*)$/); if (h) input().value = decodeURIComponent(h[1]);
+    const h = location.hash.match(/^#t=(.*)$/); if (h) { try { input().value = decodeURIComponent(h[1]); } catch (e) { /* malformed % escape */ } }
     window.KanaKB = { fromRoma, fromKana, lines };      // for tests
     render(); input().focus();
   }).catch(e => { $('#kOut').innerHTML = `<p class="ph">The data couldn't be loaded (${esc(e.message)}).</p>`; });

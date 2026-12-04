@@ -22,7 +22,7 @@
 .v-u { color: var(--ink-3); border-color: transparent; }
 .v-n { color: var(--ink-3); }
 .n { font-size: var(--fs-xs); color: var(--ink-3); font-weight: 400; font-variant-numeric: tabular-nums; }
-.isl { font-size: .6em; color: var(--ink-2); margin-left: .55em; font-weight: 400; font-family: var(--jp); }
+.isl { font-size: max(11px, .6em); color: var(--ink-2); margin-left: .55em; font-weight: 400; font-family: var(--jp); }
 .pat { font-family: var(--jp); letter-spacing: .14em; white-space: nowrap; }
 .legend .sl { min-width: 1.9em; }
 .legend > div:nth-child(even) { margin: -2px 0 4px; }
@@ -36,7 +36,7 @@
 .li.all { font-family: var(--serif); font-weight: 600; margin-bottom: 2px; }
 .li.sub { padding-left: 16px; }
 .li small { color: var(--ink-2); font-size: 11px; margin-left: 2px; }
-.li .sl { font-size: 10px; min-width: 1.7em; line-height: 1.5; }
+.li .sl { font-size: 11px; min-width: 1.7em; line-height: 1.5; }
 .li .sys-sep { display: none; }
 .lg-h { font-weight: 600; margin: 9px 0 2px; font-family: var(--jp); }
 .li-ih { color: var(--ink-2); font-size: var(--fs-xs); margin-top: 3px; font-family: var(--jp); }
@@ -143,7 +143,7 @@ h4.ph .n { font-size: var(--fs-s); margin-left: 6px; }
 .wk { font: 600 15px var(--jp); }
 .wr { color: var(--ink-2); margin-left: 4px; font-style: italic; }
 .wg { margin-left: 5px; font-family: var(--jp); font-size: 12.5px; }
-.tg-s { display: inline-block; margin-left: 5px; font: 600 10px/1.45 var(--serif); padding: 0 3px; border-radius: 2px;
+.tg-s { display: inline-block; margin-left: 5px; font: 600 11px/1.45 var(--serif); padding: 0 3px; border-radius: 2px;
   color: #fff; background: var(--ink-3); vertical-align: 1px; cursor: help; }
 .t-A { background: var(--sA); } .t-B { background: var(--sB); } .t-C { background: var(--sC); }
 .tg-s.bad { box-shadow: 0 0 0 2px #e3b23c; }
@@ -242,7 +242,7 @@ table.fnd .tg-s { margin: 0; }
 .ov td.c2 { text-align: center; white-space: nowrap; border-left: 1px solid var(--hair-2); }
 .ov td.c2.mg { background: color-mix(in srgb, var(--fill) 70%, transparent); }
 .ov td.c2.na { color: var(--ink-3); }
-.c2l { font-size: 10px; color: var(--ink-3); margin-left: 4px; vertical-align: middle; font-weight: 600; }
+.c2l { font-size: 11px; color: var(--ink-3); margin-left: 4px; vertical-align: middle; font-weight: 600; }
 .ov td.c2 .pc-lab { font-size: var(--fs-s); }
 .ov tr.h1 th { border-bottom: 0; padding-bottom: 0; }
 .ov th.c2g { text-align: center; font-weight: 400; border-bottom: 1px solid var(--hair); }
@@ -250,7 +250,7 @@ table.fnd .tg-s { margin: 0; }
 .ov th.c2h .sl { font-size: 11px; }
 
 /* length-only distinctions and conditioned reflexes (2026-12-04) */
-.ln { font-size: 10px; color: var(--ink-2); border: 1px solid var(--hair); border-radius: 2px; padding: 0 3px; white-space: nowrap; }
+.ln { font-size: 11px; color: var(--ink-2); border: 1px solid var(--hair); border-radius: 2px; padding: 0 3px; white-space: nowrap; }
 .ln.q { color: #9a7414; border-color: #9a7414; }
 .cnd { margin: 8px 0 14px; font-size: var(--fs-s); border-left: 2px solid var(--hair); padding-left: 10px; }
 .cnd p { margin: 2px 0; color: var(--ink-2); }

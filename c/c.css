@@ -10,7 +10,7 @@
   color-scheme: dark;
   --bo: "Tibetan Local", "Noto Serif Tibetan", "Kailasa", "Microsoft Himalaya", "Jomolhari", serif;
   --paper: #13151b; --white: #1a1d24;
-  --ink: #e6e2d8; --ink-2: #a8a397; --ink-3: #6f6b63;
+  --ink: #e6e2d8; --ink-2: #a8a397; --ink-3: #8f8a80;
   --line: #cfc8b6; --hair: #333741; --hair-2: #252830; --fill: #1f2229; --empty: #4a4e57;
   --accent: #d6a548; --accent-2: #f0c46c; --wash: #3a3120;
   --ok: #8fbf86; --ok-wash: #1f2b20; --warn: #d8b25a; --warn-wash: #2e2818; --bad: #e0806a; --bad-wash: #321f1b;
@@ -41,7 +41,7 @@
 html.lights .side-c {
   color-scheme: light;
   --paper: #fbfaf6; --white: #ffffff;
-  --ink: #1d1c1a; --ink-2: #5b5852; --ink-3: #8d8982;
+  --ink: #1d1c1a; --ink-2: #5b5852; --ink-3: #75716a;
   --line: #1d1c1a; --hair: #d8d5ce; --hair-2: #ecebe6; --fill: #f3f2ed; --empty: #c4c0b8;
   --accent: #946510; --accent-2: #74500c; --wash: #f5ead2;
   --ok: #2e6b39; --ok-wash: #ecf4ec; --warn: #87661a; --warn-wash: #faf3e1; --bad: #a3321f; --bad-wash: #fbece8;
@@ -86,14 +86,19 @@ html.lights .side-c a.slip:hover { box-shadow: -3px 3px 0 rgba(29, 28, 26, .08);
   font: var(--fs-xs)/1 var(--serif); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .side-c .tiles a:hover, .side-c .tiles a:focus-visible { text-decoration: none; border-color: var(--accent); }
 .side-c .tiles a:hover .t, .side-c .tiles a:focus-visible .t { color: var(--accent); }
+/* The tiles show a few glyphs of each script: subsets (c/tools/tiles_fonts.py), so the front page does not fetch the whole fonts. */
+@font-face { font-family: "Tile bo"; font-display: swap; src: url("fonts/tiles-bo.woff2?v=1") format("woff2"); }
+@font-face { font-family: "Tile mnc"; font-display: swap; src: url("fonts/tiles-mnc.woff2?v=1") format("woff2"); }
+@font-face { font-family: "Tile kss"; font-display: swap; src: url("fonts/tiles-kss.woff2?v=1") format("woff2"); }
+@font-face { font-family: "Tile jur"; font-display: swap; src: url("fonts/tiles-jur.woff2?v=1") format("woff2"); }
 .side-c .tiles .g { height: 40px; flex: none; display: flex; align-items: center; justify-content: center;
   font: 400 22px/1.2 var(--bo); color: var(--ink-2); white-space: nowrap; }
-.side-c .tiles .g[lang="bo"] { font-size: 19px; padding-top: 6px; }
+.side-c .tiles .g[lang="bo"] { font-family: "Tile bo", "Noto Serif Tibetan", "Kailasa", "Microsoft Himalaya", "Jomolhari", serif; font-size: 19px; padding-top: 6px; }
 .side-c .tiles .g.cjk { font-family: var(--cjk); }
-.side-c .tiles .g.mnc-t { font-family: "Manchu Local", "Noto Sans Mongolian", "Mongolian Baiti", serif;
+.side-c .tiles .g.mnc-t { font-family: "Tile mnc", "Noto Sans Mongolian", "Mongolian Baiti", serif;
   writing-mode: vertical-lr; font-size: 20px; line-height: 1; }
-.side-c .tiles .g.kss-t { font-family: "Khitan Local", "Noto Serif Khitan Small Script", serif; font-size: 20px; }
-.side-c .tiles .g.jur-t { font-family: "Jurchen Local", serif; font-size: 24px; }
+.side-c .tiles .g.kss-t { font-family: "Tile kss", "Noto Serif Khitan Small Script", serif; font-size: 20px; }
+.side-c .tiles .g.jur-t { font-family: "Tile jur", serif; font-size: 24px; }
 .side-c .tiles .t { font: 600 var(--fs-s)/1.25 var(--serif); }
 .side-c .tiles .prov { position: absolute; top: 5px; right: 6px; font: 400 10px/1 var(--serif); color: var(--warn);
   border: 1px solid currentColor; border-radius: var(--r); padding: 1px 3px; }

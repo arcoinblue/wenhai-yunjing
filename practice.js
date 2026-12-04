@@ -7,7 +7,8 @@
   const save = () => TG.save(P, KEY);
   let cur = null, done = false, hinted = 0, recent = [], ok = 0, tried = 0, streak = 0, pk = null;
 
-  await TG.load();
+  try { await TG.load(); }
+  catch (e) { $('#card').innerHTML = '<p class="muted">Could not load data/tangut.json. Reload the page to try again.</p>'; return; }
   const coded = S.chars.filter(c => c.k);
 
   // ---- options ----------------------------------------------------------------------------------
@@ -55,7 +56,7 @@
           <div class="meta">${ch.sy.length} radical${ch.sy.length > 1 ? 's' : ''}${parts > 1 ? ` in ${parts} parts` : ''}${ch.wh ? ` · Wenhai ${esc(ch.wh)}` : ''}</div>
         </div>
       </div>
-      <div class="pc-code"><input id="code" class="codebox" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type the code, e.g. maca-nali"></div>
+      <div class="pc-code"><input id="code" class="codebox" aria-label="Radical code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type the code, e.g. maca-nali"></div>
       <div class="preview" id="prev"><span class="ph">Radicals you type appear here.</span></div>
       <div class="pc-row">
         <button class="btn pri" id="bCheck">Check <span class="kbd">Enter</span></button>

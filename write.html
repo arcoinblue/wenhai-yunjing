@@ -4,8 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Write Tangut · 文海 / The Tangut Wenhai</title>
-<link rel="stylesheet" href="site.css?v=34">
-<link rel="stylesheet" href="tg.css?v=33">
+<meta name="description" content="Write Tangut by radical code, reading or meaning, with the reading and gloss under each word; or paste Tangut text to have it parsed.">
+<link rel="stylesheet" href="site.css?v=35">
+<link rel="stylesheet" href="tg.css?v=34">
+<link rel="stylesheet" href="img/rad.css?v=1">
 <link rel="icon" href="data:,">
 </head>
 <body class="shell tg-page">
@@ -88,7 +90,7 @@
         <button type="button" data-m="code" class="on">Radicals</button><button type="button" data-m="read">Reading</button><button type="button" data-m="mean">Meaning</button><button type="button" data-m="text">Tangut</button>
         <span class="hint" id="count"></span>
       </div>
-      <input id="q" class="codebox" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input id="q" class="codebox" aria-label="Search by radical code, reading, meaning or Tangut" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="preview" id="prev"></div>
       <div class="results" id="res"></div>
       <div class="picker" id="pk"></div>
@@ -96,7 +98,7 @@
     </div>
 
     <div id="vParse" hidden>
-      <textarea id="ptext" class="ptext" rows="3" spellcheck="false" autocomplete="off" placeholder="Paste Tangut text: a passage, a sentence or one character"></textarea>
+      <textarea id="ptext" aria-label="Tangut text to parse" class="ptext" rows="3" spellcheck="false" autocomplete="off" placeholder="Paste Tangut text: a passage, a sentence or one character"></textarea>
       <div class="pbar">
         <button type="button" class="btn sm" id="pFromDraft" title="Parse the sentence of the current draft">Use the draft</button>
         <button type="button" class="btn sm" id="pToDraft" title="Open this text, as split here, as a new draft in the writer">Open in the writer</button>
@@ -115,11 +117,11 @@
     </div>
   </main>
 </div>
-<script src="tg-common.js?v=30"></script>
+<script src="tg-common.js?v=31"></script>
 <script src="tg-gram.js?v=1"></script>
 <script src="tg-verb.js?v=2"></script>
-<script src="write.js?v=33"></script>
+<script src="write.js?v=34"></script>
 <script type="module" src="fonts.js?v=30"></script>
-<script src="shell.js?v=1"></script>
+<script src="shell.js?v=2"></script>
 </body>
 </html>

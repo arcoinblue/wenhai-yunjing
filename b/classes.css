@@ -136,7 +136,7 @@ table.sb { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); }
 .key span { display: inline-flex; align-items: center; gap: 4px; }
 .key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
 
-.gc .bd { font-size: 10px; color: var(--unk); border: 1px solid var(--unk); border-radius: 2px; padding: 0 3px; white-space: nowrap; }
+.gc .bd { font-size: 11px; color: var(--unk); border: 1px solid var(--unk); border-radius: 2px; padding: 0 3px; white-space: nowrap; }
 .wt td.bysrc .sp { display: inline-flex; align-items: flex-start; margin-right: 6px; padding: 1px 2px; border-radius: 2px; }
 .wt td.bysrc .sp sup { font-size: 9px; color: var(--ink-2); line-height: 1; }
 .wt td.bysrc { background: none !important; }
@@ -160,8 +160,9 @@ table.sh { margin: 8px 0 4px; }
 .sbar .var, .key .st-var { background: var(--var); } .sbar .irr, .key .st-irr { background: var(--irr); }
 .rule .wscroll { max-height: 420px; overflow-y: auto; }
 
+.gscroll { overflow-x: auto; }
 @media (max-width: 900px) {
   .grid th.c, .grid td.c { width: 58px; }
-  .meter { display: none; }
+  .gscroll > table.grid { min-width: 620px; }
   .mg .row { grid-template-columns: 1fr; }
 }

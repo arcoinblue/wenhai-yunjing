@@ -9,7 +9,8 @@
   const draft = () => ST.drafts.find(d => d.id === ST.cur) || ST.drafts[0];
   let caret = draft().units.length, results = [], sel = 0, pk = null, dragFrom = null;
 
-  await TG.load();
+  try { await TG.load(); }
+  catch (e) { $('#board').innerHTML = '<span class="empty">Could not load data/tangut.json. Reload the page to try again.</span>'; return; }
 
   // ---- options -----------------------------------------------------------------------------------
   const lang = () => TG.lang();

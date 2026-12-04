@@ -4,4 +4,3 @@ Disallow: /c/data/
 Disallow: /c/tools/
 Disallow: /c/fonts/
 Disallow: /c/jurchen/
-Disallow: /c/vendor/

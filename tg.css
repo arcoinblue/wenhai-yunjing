@@ -2,7 +2,8 @@
 .tg-page #pmain { padding: 20px 28px 60px; }
 
 /* radical pictures (Alan Downes's, colours as in the source) */
-img.rimg { height: 30px; vertical-align: middle; mix-blend-mode: multiply; }
+/* radical pictures: cells of one sprite (img/rad.css, from tools/build_rad_sprite.py), drawn at the height --h */
+.rsp.rimg { --h: 30px; }
 .rpart { display: inline-flex; gap: 1px; align-items: center; padding: 2px 3px; border: 1px solid var(--hair); border-radius: var(--r); background: var(--white); }
 .rdash { color: var(--ink-3); margin: 0 3px; font-family: var(--mono); }
 .rbad { color: var(--accent); font: 13px var(--mono); padding: 0 2px; }
@@ -17,7 +18,7 @@ img.rimg { height: 30px; vertical-align: middle; mix-blend-mode: multiply; }
 .pk-c { width: 18px; font: 600 13px var(--mono); color: var(--ink-3); display: flex; align-items: center; }
 button.pk { display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 1px; min-width: 38px; padding: 2px 3px 1px;
   border: 1px solid var(--hair-2); border-radius: var(--r); background: var(--white); cursor: pointer; }
-button.pk img { height: 28px; mix-blend-mode: multiply; }
+button.pk .rsp { --h: 28px; }
 button.pk span { font: 11px var(--mono); color: var(--ink); }
 button.pk:hover { border-color: var(--ink); }
 button.pk.off { opacity: .2; cursor: default; }
@@ -107,7 +108,7 @@ button.pk.off:hover { border-color: var(--hair-2); }
 .res .t { font-family: var(--tg); font-size: 28px; line-height: 1.1; white-space: nowrap; }
 .res .r { font: 12.5px var(--ipa); }
 .res .g { font-size: 11px; line-height: 1.2; color: var(--ink-2); text-align: center; max-height: 2.4em; overflow: hidden; }
-.res .k { font: 10px var(--mono); color: var(--ink-3); }
+.res .k { font: 11px var(--mono); color: var(--ink-3); }
 .drafts { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
 .drafts select { width: auto; max-width: 150px; padding: 3px 6px; }
 
@@ -145,7 +146,7 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 .pw { display: flex; flex-direction: column; align-items: stretch; padding: 0 0 2px; cursor: pointer; }
 .pw:hover { background: var(--fill); }
 .pcs { display: flex; }
-.pch .g { color: var(--ink-3); font-size: 10.5px; }
+.pch .g { color: var(--ink-3); font-size: 11px; }
 .wg { margin: 1px 4px 0; padding: 3px 4px 1px; border: 0; border-top: 1.5px solid var(--ink-3); background: transparent; font: var(--fs-xs)/1.25 var(--serif);
   color: var(--ink); text-align: center; cursor: pointer; overflow-wrap: anywhere; max-width: 100%; }
 .wg:hover { border-top-color: var(--ink); }
@@ -169,7 +170,7 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 .pp .pch.aff .t, .pp .pch.aff .g { color: var(--ink-2); }
 .pw1.pp { border-bottom: 2px dotted var(--ink-2); }
 .dgram { margin: 4px 0 6px; font-size: var(--fs-s); }
-.parsed button:focus { outline: none; }
+.parsed button:focus:not(:focus-visible) { outline: none; }
 .parsed button:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
 
 /* details of a word or character */
@@ -227,6 +228,7 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
   .tg-page .page.split { display: flex; flex-direction: column; }
   .tg-page #pmain { order: -1; }
   .tg-page .controls { border-top: 1px solid var(--line); border-bottom: 0; }
+  .picker .pk-grid { max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 4px; }
 }
 @media (max-width: 760px) {
   .tg-page #pmain { padding: 12px 10px 40px; }
