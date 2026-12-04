@@ -71,7 +71,8 @@ def work_of(dw):
             groups.append({'names': names_of(td[0]), 'pat': own(td[1]), 'n': int(txt(td[2]).replace(',', '')),
                            'abc': [int(txt(td[k]) or 0) for k in (3, 4, 5)], 'w': words})
         blocks.append({'s': int(mm.group(1)), 'm': int(mm.group(2)), 'g': groups})
-    return {'id': dw['id'], 'src': own(ws).replace('guess', '').strip(), 'sys': txt(ws.select_one('.sys')),
+    cond = [p.get_text(' ', strip=True).replace('Conditioned. ', '') for p in dw.select('div.cnd > p')]
+    return {'id': dw['id'], 'src': own(ws).replace('guess', '').strip(), 'sys': txt(ws.select_one('.sys')), 'cond': cond,
             'pairs': list(m.groups()[:3]) if m else [], 'nouns': int(m.group(4).replace(',', '')) if m else 0,
             'matched': int(m.group(5).replace(',', '')) if m else 0, 'refs': refs, 'note': note,
             'corr': corr, 'blocks': blocks}

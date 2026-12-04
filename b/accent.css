@@ -248,3 +248,9 @@ table.fnd .tg-s { margin: 0; }
 .ov th.c2g { text-align: center; font-weight: 400; border-bottom: 1px solid var(--hair); }
 .ov th.c2h { width: 92px; }
 .ov th.c2h .sl { font-size: 11px; }
+
+/* length-only distinctions and conditioned reflexes (2026-12-04) */
+.ln { font-size: 10px; color: var(--ink-2); border: 1px solid var(--hair); border-radius: 2px; padding: 0 3px; white-space: nowrap; }
+.ln.q { color: #9a7414; border-color: #9a7414; }
+.cnd { margin: 8px 0 14px; font-size: var(--fs-s); border-left: 2px solid var(--hair); padding-left: 10px; }
+.cnd p { margin: 2px 0; color: var(--ink-2); }

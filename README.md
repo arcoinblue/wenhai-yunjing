@@ -119,6 +119,9 @@ Ryukyuan languages; its own slip (海文) leads back.
   coloured by system or by one pair's verdict; approximate points from `tools/ryukyu_places.tsv`; coastlines from
   Global Map Japan 1:1,000,000, GSI), **Find a noun** (kana, romanization or gloss across all lects; a row opens the
   word in its group). Links: `b/accent.html#l=<lect>&s=<source>&len=<σ>-<μ>`, `#view=map`, `#view=find&q=…`.
+- Since 2026-12-04 the analysis matches a noun to a proto form only when the gloss agrees in meaning, marks distinctions
+  that rest on word length alone (*by length* on Kakeroma, Tokunoshima and Okinawa; *length only*, one step down,
+  elsewhere; de Boer 2010, 9.4.2), and notes reflexes of one series that depend on the sounds of the word.
 - Data: `b/data/accent/` built by `tools/build_accent.py` from the analysis HTML (琉球諸語_名詞アクセント系列対応_3_7.html);
   `b/data/ryukyu-land.json` by `tools/build_ryukyu_map.py`.
 - **Accent classes** (`b/classes.html`): Martin's word classes (類別語彙) and their reflexes in Myōgi-shō, Tōkyō, Kyōto
