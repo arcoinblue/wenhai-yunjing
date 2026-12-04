@@ -115,6 +115,9 @@ Ryukyuan languages; its own slip (海文) leads back.
 - **Kana notation, sheet** (`b/kana/sheet.html`): every mora of the notation in one table by two criteria chosen from
   onset, onset series, glide, vowel and vowel type; the criteria left over are filters. Data `b/kana/sheet.json`, built
   by `tools/build_kana_sheet.py` from the consonant pages `b/kana/NN.html`. Link: `sheet.html#r=onset&c=vowel&glide=1`.
+- **Kana notation, keyboard** (`b/kana/keyboard.html`): type the dictionary's roma and get its kana (longest match over
+  the inventory; a repeated vowel is ー, a doubled consonant ッ, `"` `^` `~` after a vowel mark it, a backtick takes the next
+  spelling of the same roma), or paste kana to read it as roma and IPA; on-screen keys for every mora. Uses `sheet.json`.
 - **Noun accent groups** (`b/accent.html`): for each lect, the accent groups of nouns of up to 3 syllables and
   4 morae by word length (σ × μ), every noun in each group with its series tag (A / B / C, from UniCog and 類別語彙),
   and the guess of which series are merged or kept apart, overall and per proto shape. From 琉球諸語語彙集成（二次付き）3.7;

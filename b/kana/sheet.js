@@ -94,7 +94,7 @@
     refresh();
   }
 
-  fetch('sheet.json?v=1').then(r => r.json()).then(d => {
+  fetch('sheet.json?v=2').then(r => r.json()).then(d => {
     D = d;
     const ser = Object.fromEntries(d.onset.map(o => [o.k, o.s])), vt = Object.fromEntries(d.vowel.map(v => [v.k, v.g]));
     S = d.slots.map(([id, kana, roma, ipa, n, g, vv]) => ({ id, kana, roma, ipa, n, onset: id.slice(0, 2), series: ser[id.slice(0, 2)], glide: g, vowel: vv, vtype: vt[vv] }));
