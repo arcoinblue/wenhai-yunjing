@@ -112,6 +112,9 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
 The 文海 slip on the home page turns over on hover and opens **xoj mjun** (`b/`), the site's other side for the
 Ryukyuan languages; its own slip (海文) leads back.
 
+- **Kana notation, sheet** (`b/kana/sheet.html`): every mora of the notation in one table by two criteria chosen from
+  onset, onset series, glide, vowel and vowel type; the criteria left over are filters. Data `b/kana/sheet.json`, built
+  by `tools/build_kana_sheet.py` from the consonant pages `b/kana/NN.html`. Link: `sheet.html#r=onset&c=vowel&glide=1`.
 - **Noun accent groups** (`b/accent.html`): for each lect, the accent groups of nouns of up to 3 syllables and
   4 morae by word length (σ × μ), every noun in each group with its series tag (A / B / C, from UniCog and 類別語彙),
   and the guess of which series are merged or kept apart, overall and per proto shape. From 琉球諸語語彙集成（二次付き）3.7;
