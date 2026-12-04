@@ -1,0 +1,46 @@
+/* Write / parse Jurchen (c/jurchen.html). The page shares its parts (mode switch, text boxes, suggestions, interlinear
+   lines, parsed cards, details, character list) with the Khitan page and loads khitan.css for them; only what differs is
+   here. Text face: Alari Xuwasun Jurchen (SIL OFL 1.1, fonts/OFL-AlariXuwasunJurchen.txt). */
+@font-face { font-family: "Jurchen Local"; font-weight: 400; font-display: swap;
+  src: url("fonts/alari-xuwasun-jurchen-400.woff2") format("woff2"); }
+.jur-page { --kss: "Jurchen Local", "Alari Xuwasun Jurchen", serif;
+  --j-w: #d6a548; --j-s: #8fbf86; --j-v: #8aa9d6; --j-u: var(--ink-3); }
+html.lights .jur-page { --j-w: #946510; --j-s: #2e6b39; --j-v: #2f5a96; }
+.t-W { --kc: var(--j-w); } .t-S, .t-C { --kc: var(--j-s); } .t-V { --kc: var(--j-v); } .t-U { --kc: var(--j-u); }
+.jur-page .ptext { line-height: 1.6; }
+.jur-page .keys td:nth-child(even) { white-space: normal; }
+
+/* the written sheet: words of characters, a label under each */
+.jsheet .jl { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: flex-start; }
+.jsheet .jl + .jl { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--hair-2); }
+.jw { display: inline-flex; gap: 2px; }
+.jf { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 1.1em; }
+.jf button { font: 1em/1.1 var(--kss); color: inherit; background: none; border: 0; padding: 0 1px; cursor: pointer; border-radius: 2px; }
+.jf button:hover { background: var(--fill); }
+.jf button.sel { background: var(--wash); outline: 1px solid var(--accent); }
+.jf .cap { font: var(--fs-xs)/1.2 var(--serif); color: var(--ink-2); white-space: nowrap; border-top: 2px solid var(--kc, transparent); padding-top: 1px; }
+.jf.auto .cap { text-decoration: underline dotted var(--warn); }
+.jf.bad { color: var(--bad); font: 600 14px/1.2 var(--serif); align-self: center; }
+.no-lab .jf .cap { display: none; }
+.dir-v .jsheet { writing-mode: vertical-rl; text-orientation: upright; height: 420px; }
+.dir-v .jsheet .jl { gap: 22px 12px; }
+.dir-v .jsheet .jl + .jl { margin: 0 14px 0 0; padding: 0 12px 0 0; border-top: 0; border-right: 1px dashed var(--hair-2); }
+.dir-v .jsheet .jw { gap: 0; }
+.dir-v .jsheet .jf { flex-direction: row; }
+.dir-v .jsheet .jf .cap { display: none; }
+.dir-v .jsheet .jf.bad { writing-mode: horizontal-tb; }
+
+/* parsed cards and details */
+.jur-page .pc { min-width: 46px; }
+.jur-page .pc .t { font-size: 30px; }
+.jur-page .pc .m { font-size: 11px; color: var(--ink-2); max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jur-page .pcs { gap: 2px; flex-wrap: wrap; }
+.jur-page .pb { align-items: flex-start; }
+.jur-page .dt { font-size: 84px; }
+.dimg { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: var(--fs-xs); color: var(--ink-2); }
+.dimg img { width: 84px; height: 84px; background: #fff; border: 1px solid var(--hair); border-radius: var(--r); padding: 4px; }
+.dtab { border-collapse: collapse; margin: 6px 0 0; font-size: var(--fs-s); }
+.dtab th { text-align: left; font-weight: 400; color: var(--ink-2); padding: 1px 14px 1px 0; vertical-align: top; white-space: nowrap; }
+.dtab td { padding: 1px 0; }
+.dtab .cjk { font-family: var(--cjk); }
+.jur-page .pk .kt { font-size: 24px; }

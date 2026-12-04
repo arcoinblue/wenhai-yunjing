@@ -70,6 +70,9 @@ html.lights .side-c a.slip:hover { box-shadow: -3px 3px 0 rgba(29, 28, 26, .08);
 @font-face { font-family: "Khitan Local"; font-weight: 400; font-display: swap;
   src: url("fonts/noto-serif-khitan-small-script-400.woff2") format("woff2"); }
 .side-c .contents .t .zh.kss-t { font-family: "Khitan Local", "Noto Serif Khitan Small Script", serif; }
+/* Jurchen (c/jurchen.html): Alari Xuwasun Jurchen, SIL OFL 1.1 */
+@font-face { font-family: "Jurchen Local"; font-weight: 400; font-display: swap;
+  src: url("fonts/alari-xuwasun-jurchen-400.woff2") format("woff2"); }
 
 /* ------------------------------------------------------------ front-page tiles ---- */
 /* Side C's contents as small squares: the script as the face, the title under it; the description is in the tooltip. */
@@ -90,6 +93,7 @@ html.lights .side-c a.slip:hover { box-shadow: -3px 3px 0 rgba(29, 28, 26, .08);
 .side-c .tiles .g.mnc-t { font-family: "Manchu Local", "Noto Sans Mongolian", "Mongolian Baiti", serif;
   writing-mode: vertical-lr; font-size: 20px; line-height: 1; }
 .side-c .tiles .g.kss-t { font-family: "Khitan Local", "Noto Serif Khitan Small Script", serif; font-size: 20px; }
+.side-c .tiles .g.jur-t { font-family: "Jurchen Local", serif; font-size: 24px; }
 .side-c .tiles .t { font: 600 var(--fs-s)/1.25 var(--serif); }
 .side-c .tiles .prov { position: absolute; top: 5px; right: 6px; font: 400 10px/1 var(--serif); color: var(--warn);
   border: 1px solid currentColor; border-radius: var(--r); padding: 1px 3px; }
