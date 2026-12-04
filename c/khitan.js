@@ -336,7 +336,7 @@
   function fromHash() {
     const m = location.hash.match(/^#([wp])=(.*)$/);
     if (!m) return false;
-    const t = decodeURIComponent(m[2]);
+    let t; try { t = decodeURIComponent(m[2]); } catch (e) { return false; }   // a malformed % escape: ignore the address
     if (m[1] === 'w') { ST.w = t; ST.view = 'write'; } else { ST.p = t; ST.view = 'parse'; }
     $('#wtext').value = ST.w; $('#ptext').value = ST.p;
     return true;

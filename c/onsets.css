@@ -50,7 +50,7 @@
 .pmc:hover { border-color: var(--ink-2); }
 .pmc .sym { font: italic 600 17px var(--serif); }
 .pmc .rx { font: 12px var(--serif); color: var(--ink-2); }
-.pmc .n { font-size: 10.5px; color: var(--ink-2); }
+.pmc .n { font-size: 11px; color: var(--ink-2); }
 .pmc.sel { outline: 2px solid var(--ink); outline-offset: -2px; }
 .searching .pmc.dim { opacity: .28; }
 .searching .pmc.hit { box-shadow: 0 0 0 2px var(--accent), 0 0 10px 1px var(--accent); }
@@ -61,7 +61,7 @@
 .pmnote { font-size: var(--fs-s); margin: 4px 0; }
 .chars { font-size: 18px; letter-spacing: .08em; }
 .pmlink { font-family: inherit; }
-.pmt td .ct { display: block; font-size: 10px; color: var(--ink-3); }
+.pmt td .ct { display: block; font-size: 11px; color: var(--ink-3); }
 .detail .pmx th { white-space: nowrap; }
 .quad .pmq { font: italic 600 12.5px/24px var(--serif); }
 .quad .pmq.inf { background-image: none; outline: 1px dashed var(--ink); outline-offset: -3px; font-weight: 400; opacity: .85; }

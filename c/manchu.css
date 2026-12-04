@@ -97,7 +97,7 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 .parsed .sel { border-color: var(--accent); background: var(--wash); }
 .pu.sel > .wg { border-top-color: var(--accent); }
 .pch.sel { border-color: var(--accent); background: var(--white); }
-.parsed button:focus { outline: none; }
+.parsed button:focus:not(:focus-visible) { outline: none; }
 .parsed button:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
 .px { font: 22px var(--mnc); color: var(--ink-3); padding: 6px 2px; align-self: flex-start; }
 

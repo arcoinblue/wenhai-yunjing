@@ -19,7 +19,7 @@ table.rt { border-collapse: collapse; font: var(--fs)/1.2 var(--ipa); }
 .rt thead th { position: sticky; top: 0; z-index: 2; background: var(--white); font: 600 var(--fs-s)/1.2 var(--serif);
   border-bottom: 1px solid var(--line); padding: 7px 9px; }
 .rt thead th.blk { font-size: var(--fs); }
-.rt thead th .full { display: block; font: 400 10px/1.1 var(--serif); color: var(--ink-2); margin-top: 2px; }
+.rt thead th .full { display: block; font: 400 11px/1.1 var(--serif); color: var(--ink-2); margin-top: 2px; }
 .rt th.she, .rt td.she { border-left: 0; }
 .rt td.she { font: var(--fs)/1.35 var(--serif); background: var(--white); border-right: 1px solid var(--line); min-width: 66px; }
 .rt td.she .s2 { display: block; color: var(--ink-2); font-size: var(--fs-s); }

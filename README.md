@@ -98,7 +98,7 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
 - `practice.html`, `practice.js`, `write.html`, `write.js`, `tg-common.js`, `tg.css`: the practice and writing pages
 - `data/tangut.json`: all 6,175 characters and 18,042 words of the Tangut Character Dictionary v2.2 (readings, meanings,
   radical codes, Wenhai positions; MB readings from the Digital Wenhai), the 176 radicals and the reduced groups;
-  `img/rad/*.png`: the radical pictures from the same dictionary
+  `img/rad/*.png`: the radical pictures from the same dictionary (the pages load them as one sprite, `img/rad.png` + `img/rad.css`, built by `tools/build_rad_sprite.py`)
 - `groups.html`, `groups.css`, `groups.js`, `data/groups.json`: the character groups page and its data;
   `tools/build_groups.py`, `tools/groups_lib.py`, `tools/gong1988.json`: the build (needs Numberbatch 17.06 en/zh rows, see the script)
 - `pages/`: Wenhai page images, one per folio side (2400 px, grayscale); sides with no surviving text have none

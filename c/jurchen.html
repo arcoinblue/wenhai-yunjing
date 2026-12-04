@@ -6,10 +6,10 @@
 <script src="gate.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jurchen (provisional) · The Back Pile</title>
-<link rel="stylesheet" href="../site.css?v=34">
-<link rel="stylesheet" href="c.css?v=5">
+<link rel="stylesheet" href="../site.css?v=35">
+<link rel="stylesheet" href="c.css?v=6">
 <script src="light.js?v=1"></script>
-<link rel="stylesheet" href="khitan.css?v=1">
+<link rel="stylesheet" href="khitan.css?v=2">
 <link rel="stylesheet" href="jurchen.css?v=1">
 <link rel="icon" href="data:,">
 </head>
@@ -83,7 +83,7 @@
     <span class="loading muted" id="loading">Loading the characters…</span>
 
     <div id="vWrite">
-      <textarea id="wtext" class="wtext" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type labels: AMBA-an4 ANCU-un1 GURU-un1"></textarea>
+      <textarea id="wtext" aria-label="Jurchen character labels" class="wtext" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type labels: AMBA-an4 ANCU-un1 GURU-un1"></textarea>
       <div class="sugg" id="sugg" aria-live="polite"></div>
       <div class="ksheet jsheet" id="wout" aria-label="Jurchen"><span class="empty">The characters appear here.</span></div>
       <div class="lines">
@@ -103,7 +103,7 @@
     </div>
 
     <div id="vParse" hidden>
-      <textarea id="ptext" class="ptext" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste Jurchen text, or labels"></textarea>
+      <textarea id="ptext" aria-label="Jurchen text to parse" class="ptext" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste Jurchen text, or labels"></textarea>
       <div class="pbar">
         <button type="button" class="btn sm" id="pFromW" title="Parse the text of the writer">Use the writer’s text</button>
         <button type="button" class="btn sm" id="pToW" title="Open this text, as labels, in the writer">Open in the writer</button>
@@ -126,6 +126,6 @@
   </main>
 </div>
 <script src="jurchen.js?v=1"></script>
-<script src="../shell.js?v=1"></script>
+<script src="../shell.js?v=2"></script>
 </body>
 </html>

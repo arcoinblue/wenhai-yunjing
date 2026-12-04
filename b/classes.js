@@ -138,8 +138,8 @@
     $('#clsMain').innerHTML = `<div class="cl-in">
       <h2 class="pg">${L}-mora classes <span class="n">${num(total)} words · ${ks.length} classes</span></h2>
       <p class="muted lede">${lede}</p>
-      <table class="grid"><thead><tr><th class="c">Class</th>${IDX.lects.map(x => `<th>${lname(x.k)}</th>`).join('')}</tr></thead>
-      <tbody>${ks.map(k => `<tr><td class="c"><a href="#c=${esc(k.c)}">${esc(k.c)}</a><span class="n">${num(k.n)}</span></td>${IDX.lects.map(x => `<td class="cell" data-c="${esc(k.c)}" data-l="${x.k}">${cellHTML(k, x.k)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      <div class="gscroll"><table class="grid"><thead><tr><th class="c">Class</th>${IDX.lects.map(x => `<th>${lname(x.k)}</th>`).join('')}</tr></thead>
+      <tbody>${ks.map(k => `<tr><td class="c"><a href="#c=${esc(k.c)}">${esc(k.c)}</a><span class="n">${num(k.n)}</span></td>${IDX.lects.map(x => `<td class="cell" data-c="${esc(k.c)}" data-l="${x.k}">${cellHTML(k, x.k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
       ${counts ? '' : mergeHTML(L)}</div>`;
     $$('.grid td.cell').forEach(td => td.addEventListener('click', () => go({ c: td.dataset.c, l: td.dataset.l })));
   }

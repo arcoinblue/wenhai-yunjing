@@ -19,7 +19,7 @@
 .cnav a{font-family:var(--ipa);font-size:14px;min-width:30px;text-align:center;padding:2px 5px;border:1px solid var(--k-line);border-radius:3px;text-decoration:none;color:var(--ink);background:var(--card)}
 .cnav a:hover{border-color:var(--sea)}
 .cnav a[aria-current="page"]{background:var(--sea);color:var(--paper);border-color:var(--sea)}
-.cnav a small{display:block;font-family:var(--mono);font-size:9px;color:var(--muted);line-height:1}
+.cnav a small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1}
 .cnav a[aria-current="page"] small{color:var(--paper);opacity:.8}
 
 .phead{display:flex;align-items:flex-end;gap:16px;margin:22px 0 0;flex-wrap:wrap}
@@ -38,15 +38,15 @@
 #q{font:inherit;font-family:var(--serif);font-size:14px;padding:4px 9px;border:1px solid var(--faint);border-radius:4px;background:var(--card);color:var(--ink);width:220px}
 
 main.cols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start;padding:12px 0 60px}
-@media (max-width:960px){main.cols{grid-template-columns:1fr}}
+@media (max-width:960px){main.cols{grid-template-columns:minmax(0,1fr)}}
 .chart-wrap{overflow-x:auto;padding-bottom:6px}
 table.chart{border-collapse:separate;border-spacing:5px}
 .chart th{font-weight:400;color:var(--muted)}
 .chart thead tr.vg th{font-size:11px;letter-spacing:.04em;text-align:left;padding:0 2px;border-bottom:1px solid var(--k-line)}
 .chart thead tr.vh th{font-family:var(--ipa);font-size:15px;padding:2px 0 0}
-.chart thead tr.vh th small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+.chart thead tr.vh th small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted)}
 .chart tbody th{font-family:var(--ipa);font-size:14px;text-align:right;padding-right:6px;white-space:nowrap;position:sticky;left:0;background:var(--paper);z-index:1}
-.chart tbody th small{display:block;font-family:var(--mono);font-size:9.5px}
+.chart tbody th small{display:block;font-family:var(--mono);font-size:11px}
 .chart td{padding:0}
 .empty{width:88px;height:92px;display:flex;align-items:center;justify-content:center;color:var(--empty);font-family:var(--kana);font-size:16px}
 
@@ -62,8 +62,8 @@ table.chart{border-collapse:separate;border-spacing:5px}
 .block[aria-selected="true"]{border-color:var(--sea);background:var(--sea-soft)}
 .block.dim{opacity:.25}
 .block.none .kana{color:var(--muted)}
-.block .code{position:absolute;top:3px;left:5px;font-family:var(--mono);font-size:9.5px;color:var(--muted)}
-.block .n{position:absolute;top:3px;right:5px;font-size:9.5px;color:var(--muted)}
+.block .code{position:absolute;top:3px;left:5px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.block .n{position:absolute;top:3px;right:5px;font-size:11px;color:var(--muted)}
 .block .kana{font-family:var(--kana);font-size:23px;line-height:1.1;white-space:nowrap}
 .block .roma{font-size:12.5px;margin-top:3px}
 .block .ipa{font-family:var(--ipa);font-size:12.5px;color:var(--muted)}
@@ -140,7 +140,7 @@ table.sheet{border-collapse:separate;border-spacing:0;font-size:13px}
 .sheet .hl{font-family:var(--ipa);font-size:15px;color:var(--ink)}
 .sheet .hl.txt{font-family:var(--ui);font-size:13px}
 .sheet th .jp{font-family:var(--jp);font-size:11px;margin-left:5px}
-.sheet th small{display:block;font-family:var(--mono);font-size:9.5px;line-height:1.1}
+.sheet th small{display:block;font-family:var(--mono);font-size:11px;line-height:1.1}
 .sheet td{padding:2px;border-bottom:1px solid var(--hair-2);border-right:1px solid var(--hair-2);vertical-align:top}
 .sheet tr.sep th,.sheet tr.sep td{border-top:1px solid var(--line)}
 .sheet td.e{color:var(--empty);text-align:center;vertical-align:middle;font-family:var(--kana);font-size:12px}
@@ -154,7 +154,7 @@ table.sheet{border-collapse:separate;border-spacing:0;font-size:13px}
 .sb .kana{font-family:var(--kana);font-size:19px;white-space:nowrap}
 .sb .roma{font-size:11.5px}
 .sb .ipa{font-family:var(--ipa);font-size:11px;color:var(--muted)}
-.sb .code,.sb .n{font-family:var(--mono);font-size:9px;color:var(--muted)}
+.sb .code,.sb .n{font-family:var(--mono);font-size:11px;color:var(--muted)}
 .hide-code .sb .code,.hide-roma .sb .roma,.hide-ipa .sb .ipa,.hide-n .sb .n{display:none}
 .hide-n .sb{background:var(--card)}
 .cnav a.sheet-link{font-family:var(--ui);font-size:12.5px;padding:4px 9px;margin-right:6px;color:var(--sea-ink);border-color:var(--sea)}

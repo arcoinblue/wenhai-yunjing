@@ -23,6 +23,9 @@ table.ch td.rot { writing-mode: vertical-rl; white-space: nowrap; }
 /* a filled cell keeps the sheet's colour, and dark ink on it unless the sheet says otherwise */
 table.ch td.bg { color: #1d1c1a; }
 table.ch td.bg.dk { color: #f2efe6; }
+/* a black cell of the sheet: hatched, so that it does not pass for an empty cell on the dark paper */
+table.ch td.bg.blk { background-image: repeating-linear-gradient(45deg, transparent 0 5px, rgba(255, 255, 255, .13) 5px 6px); }
+.ch-more { margin: -6px 0 8px; font-size: var(--fs-xs); color: var(--ink-2); }
 table.ch td a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); }
 table.ch tr.fz td { position: sticky; z-index: 2; }
 table.ch td.fzc { position: sticky; z-index: 1; }

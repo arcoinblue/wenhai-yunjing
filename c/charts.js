@@ -43,7 +43,7 @@
     else if (o.sup || o.sub) inner.appendChild(el(o.sup ? 'sup' : 'sub', null, text));
     else inner.textContent = text;
     styled(td, o);
-    if (o.bg) { td.style.background = o.bg; cls.push('bg'); if (dark(o.bg)) cls.push('dk'); }
+    if (o.bg) { td.style.background = o.bg; cls.push('bg'); if (dark(o.bg)) cls.push('dk'); if (/^#0[0-9a-f]0[0-9a-f]0[0-9a-f]$/i.test(o.bg)) cls.push('blk'); }
     /* a text colour from the sheet is only safe on the sheet's own fill: on an unfilled cell the page may be dark */
     if (o.c && (o.bg || o.c !== '#ffffff')) td.style.color = o.c;
     if (o.h) cls.push('h' + o.h);
@@ -105,7 +105,8 @@
   }
 
   function current() {
-    var h = decodeURIComponent(location.hash.slice(1));
+    var h = location.hash.slice(1);
+    try { h = decodeURIComponent(h); } catch (e) { return 0; }   // a malformed % escape: first chart
     for (var i = 0; i < charts.length; i++) if (decodeURIComponent(slug(charts[i].name)) === h) return i;
     return 0;
   }
@@ -117,8 +118,10 @@
     view.textContent = '';
     view.appendChild(el('h2', null, ch.name));
     var wrap = el('div', 'ch-wrap'), t = table(ch);
-    wrap.appendChild(t); view.appendChild(wrap);
+    var more = el('p', 'ch-more', 'The chart is wider than the window: scroll it sideways for the rest →');
+    wrap.appendChild(t); view.appendChild(more); view.appendChild(wrap);
     stick(t, ch);
+    more.hidden = wrap.scrollWidth <= wrap.clientWidth + 2;
     document.title = ch.name + ' · Random charts · The Back Pile';
   }
 

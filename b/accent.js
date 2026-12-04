@@ -199,7 +199,8 @@
       <select id="findIn"><option value="any">form or gloss</option><option value="form">form</option><option value="gloss">gloss</option></select>
       <label class="ex"><input type="checkbox" id="findEx"> whole</label></div><div id="findOut"><p class="muted">${WORDS ? '' : 'Loading the word list…'}</p></div>`;
     if (!WORDS) {
-      WORDS = await fetch('data/accent/words.json?v=' + DV).then(r => r.json());
+      try { WORDS = await fetch('data/accent/words.json?v=' + DV).then(r => r.json()); }
+      catch (e) { WORDS = null; $('#findOut').innerHTML = '<p class="muted">Could not load the word list. Reload the page to try again.</p>'; return; }
       WORDS.w.forEach(x => { x.push(kata(x[0]), fold(x[1]), x[2]); });
     }
     const go = () => { st.q = $('#findQ').value.trim(); writeHash(); results(); };
@@ -270,7 +271,9 @@
   }
 
   async function lect() {
-    const L = await lectData(st.l);
+    let L;
+    try { L = await lectData(st.l); }
+    catch (e) { cache.delete(st.l); $('#accMain').innerHTML = '<p class="muted">Could not load this lect’s data. Reload the page to try again.</p>'; return; }
     const w = L.works.find(x => x.id === st.s) || L.works[0];
     const blocks = w.blocks.filter(b => b.s > 0);
     const key = b => `${b.s}-${b.m}`;
@@ -346,5 +349,6 @@
     if (!st.hl) $('#accMain').scrollTop = 0;
   }
   window.addEventListener('hashchange', route);
-  fetch('data/accent/index.json?v=' + DV).then(r => r.json()).then(d => { IDX = d; sidebar(); route(); });
+  fetch('data/accent/index.json?v=' + DV).then(r => r.json()).then(d => { IDX = d; sidebar(); route(); },
+    () => { $('#accMain').innerHTML = '<p class="muted">Could not load the data. Reload the page to try again.</p>'; });
 })();
