@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<script src="gate.js?v=1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jurchen (provisional) · The Back Pile</title>
+<link rel="stylesheet" href="../site.css?v=34">
+<link rel="stylesheet" href="c.css?v=5">
+<script src="light.js?v=1"></script>
+<link rel="stylesheet" href="khitan.css?v=1">
+<link rel="stylesheet" href="jurchen.css?v=1">
+<link rel="icon" href="data:,">
+</head>
+<body class="shell side-c kss-page jur-page dir-h">
+<header class="site">
+  <a class="brand" href="./"><span class="zh"><span class="mir">文海</span></span><span class="en">The Back Pile</span></a>
+  <nav>
+    <a href="verbs.html">Verb stems</a>
+    <a href="tibetic.html">The Tibetosphere</a>
+    <a href="sinitic.html">The Sinosphere*</a>
+    <a href="oc.html">Old Chinese rhymes</a>
+    <a href="onsets.html">Old Chinese onsets</a>
+    <a href="manchu.html">Manchu</a>
+    <a href="khitan.html">Khitan</a>
+    <a href="jurchen.html" aria-current="page">Jurchen</a>
+    <a href="charts.html">Random charts</a>
+  </nav>
+  <button class="lightswitch" type="button" aria-pressed="false" aria-label="Light switch"><span class="rocker"></span></button>
+  <a class="other-side" href="../" title="The Tangut Wenhai">文海 ›</a>
+</header>
+<div class="page split">
+  <aside class="controls">
+    <h1><span id="ttl">Write Jurchen</span> <span class="prov">provisional</span></h1>
+
+    <fieldset class="opts">
+      <legend>Script</legend>
+      <div class="row">
+        <label><input type="radio" name="dir" value="v"> columns</label>
+        <label><input type="radio" name="dir" value="h" checked> lines</label>
+      </div>
+      <div class="side-note">Columns run top to bottom, right to left, as on the stones.</div>
+      <label class="blk"><input type="checkbox" id="optLab" checked> label under each character</label>
+    </fieldset>
+
+    <fieldset class="opts w-only">
+      <legend>Typing</legend>
+      <div class="side-note">Each character has a <b>label</b>. Words are separated by spaces, characters inside a word by <b>-</b>: <i>AMBA-an4 ANCU-un1</i>.</div>
+      <table class="keys" aria-label="Labels">
+        <tr><td><span class="kbd">MORI</span></td><td>word-sign, in capitals</td></tr>
+        <tr><td><span class="kbd">an4</span></td><td>syllable sign; the number tells homophones apart</td></tr>
+        <tr><td><span class="kbd">BIRAb</span></td><td>variant of BIRA</td></tr>
+        <tr><td><span class="kbd">J235.05</span></td><td>no reading: Jin 1984 page and entry</td></tr>
+        <tr><td><span class="kbd">U+19089</span></td><td>code point</td></tr>
+      </table>
+      <div class="side-note">Spelling follows the Manchu page: <i>e</i> for ə, <i>x</i> for ʃ, <i>h</i> for x, <i>c</i> for tʃ, <i>j</i> for dʒ, <i>ng</i> for ŋ. Case may be left out (<i>mori</i>), and so may the number (<i>an</i>): the first homophone is taken and underlined, as it is a guess.</div>
+    </fieldset>
+
+    <fieldset class="opts">
+      <legend>Characters</legend>
+      <input type="search" id="find" class="find" placeholder="Find: label, reading, meaning, U+code" aria-label="Find a character" autocomplete="off">
+      <div id="pal" class="pal"></div>
+      <div class="side-note w-only">Click a character to type it at the cursor.</div>
+      <div class="side-note p-only">Click a character for its details.</div>
+    </fieldset>
+
+    <details class="about">
+      <summary>How to use</summary>
+      <p><b>Write</b>: type labels and the characters appear as you type. Suggestions are characters whose label, Manchu cognate or English meaning begins like the word at the cursor: <span class="kbd">Tab</span> takes the first, a click any. Anything that is not a character is marked in red. Click a written character for its details.</p>
+      <p><b>Parse</b>: paste Jurchen text (Unicode 18.0), labels, or both. Each character is shown with its label, reading and meaning.</p>
+      <p><b>What this is</b>: a character-level tool for the 914 characters of the Unicode Jurchen block. Readings are those of the Ming <i>Sino-Jurchen Vocabulary</i> as given by Jin Qizong; the Jin-dynasty pronunciation was different and is not attempted. 99 characters have no reading, and many meanings are open.</p>
+      <p><b>Sources</b>: code points, radical and stroke counts and source references from Unicode 18.0. Readings and the Jin 1984 entries from Andrew West’s proposal WG2 N5207 (after Jin Qizong, <i>Nüzhenwen cidian</i>, 1984). Chinese and Korean meanings from a Korean translation of Jin Guangping &amp; Jin Qizong, <i>Nüzhen yuyan wenzi yanjiu</i> (1980), or from Jin 1984 where marked; English and Manchu cognates by the site author, some corrected after Kane &amp; Miyake, “Jurchen”, in <i>The Tungusic Languages</i> (Routledge, 2023). The labels are this site’s own.</p>
+      <p><b>Font and images</b>: the text face is Alari Xuwasun Jurchen by Sulfa, Dooran and Raxon7 (Alari; public test version, SIL Open Font License 1.1), a Fangsong restyling of the proposal’s forms, as distributed with mkpoli’s <a href="https://github.com/mkpoli/jurchen-input">jurchen-input</a>. The small images are scans of Ming manuscript copies of the Vocabulary from Andrew West’s BabelStone Jurchen scan fonts, or the Unicode chart form where no scan exists.</p>
+      <p>Texts are kept in this browser only.</p>
+    </details>
+  </aside>
+
+  <main id="pmain">
+    <div class="views" id="views" role="tablist" aria-label="Mode">
+      <button type="button" role="tab" data-v="write" class="on">Write</button><button type="button" role="tab" data-v="parse">Parse</button>
+    </div>
+    <span class="loading muted" id="loading">Loading the characters…</span>
+
+    <div id="vWrite">
+      <textarea id="wtext" class="wtext" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type labels: AMBA-an4 ANCU-un1 GURU-un1"></textarea>
+      <div class="sugg" id="sugg" aria-live="polite"></div>
+      <div class="ksheet jsheet" id="wout" aria-label="Jurchen"><span class="empty">The characters appear here.</span></div>
+      <div class="lines">
+        <div class="ln"><span class="lab">Jurchen</span><span class="val kss-line" data-k="S"></span><button type="button" class="btn sm" data-copy="S">Copy</button></div>
+        <div class="ln"><span class="lab">Labels</span><span class="val" data-k="L"></span><button type="button" class="btn sm" data-copy="L">Copy</button></div>
+        <div class="ln"><span class="lab">Reading</span><span class="val" data-k="R"></span><button type="button" class="btn sm" data-copy="R">Copy</button></div>
+        <div class="ln"><span class="lab">Code points</span><span class="val nums" data-k="N"></span><button type="button" class="btn sm" data-copy="N">Copy</button></div>
+        <div class="ln"><span class="lab"></span><span class="val side-note copied"></span><button type="button" class="btn sm" data-copy="all">Copy all</button></div>
+      </div>
+      <div class="pbar">
+        <button type="button" class="btn sm pri" id="wParse">Parse this</button>
+        <button type="button" class="btn sm" id="wEx" title="‘Great Jin State’, from the Kyŏngwŏn inscription">Example</button>
+        <button type="button" class="btn sm" id="wLink">Copy link</button>
+        <button type="button" class="btn sm" id="wClear">Clear</button>
+        <span class="hint" id="wcount"></span>
+      </div>
+    </div>
+
+    <div id="vParse" hidden>
+      <textarea id="ptext" class="ptext" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste Jurchen text, or labels"></textarea>
+      <div class="pbar">
+        <button type="button" class="btn sm" id="pFromW" title="Parse the text of the writer">Use the writer’s text</button>
+        <button type="button" class="btn sm" id="pToW" title="Open this text, as labels, in the writer">Open in the writer</button>
+        <button type="button" class="btn sm" id="pEx" title="‘Great Jin State’, from the Kyŏngwŏn inscription">Example</button>
+        <button type="button" class="btn sm" id="pLink">Copy link</button>
+        <button type="button" class="btn sm" id="pClear">Clear</button>
+        <span class="hint" id="pcount"></span>
+      </div>
+      <div class="tally" id="tally"></div>
+      <div class="kparsed" id="parsed" aria-label="Parsed text"></div>
+      <div class="lines">
+        <div class="ln"><span class="lab">Jurchen</span><span class="val kss-line" data-k="S"></span><button type="button" class="btn sm" data-copy="S">Copy</button></div>
+        <div class="ln"><span class="lab">Labels</span><span class="val" data-k="L"></span><button type="button" class="btn sm" data-copy="L">Copy</button></div>
+        <div class="ln"><span class="lab">Reading</span><span class="val" data-k="R"></span><button type="button" class="btn sm" data-copy="R">Copy</button></div>
+        <div class="ln"><span class="lab">Code points</span><span class="val nums" data-k="N"></span><button type="button" class="btn sm" data-copy="N">Copy</button></div>
+        <div class="ln"><span class="lab"></span><span class="val side-note copied"></span><button type="button" class="btn sm" data-copy="all">Copy all</button></div>
+      </div>
+    </div>
+    <section class="pdet" id="pdet" aria-live="polite"></section>
+  </main>
+</div>
+<script src="jurchen.js?v=1"></script>
+<script src="../shell.js?v=1"></script>
+</body>
+</html>
