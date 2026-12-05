@@ -17,3 +17,6 @@ ctx.topo.json (neighbouring countries, ocean, rivers, lakes, borders) is clipped
   python3 s2t.py         → ../../data/sinitic/s2t.json    繁體 table (OpenCC s2tw + place-name corrections in OVR;
                            run after the data or the page's Chinese text changes; pip install opencc)
 The minority layer is built in minority/ (see minority/README.txt); its dialect envelopes by minority/dia_env.py.
+
+Sources in a county's panel: sources.tsv (one placed title per row: level, map_id = county id / pfc / province code)
+  python3 sources.py     → ../../data/sinitic/sources.json

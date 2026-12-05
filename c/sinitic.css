@@ -77,3 +77,12 @@ html.lights .side-c { --sn-nm: #e1e4e8; --sn-land: #f6f5f1; --sn-river: #4b93cf;
   font: inherit; font-family: var(--cjk); cursor: pointer; border-radius: 0; }
 .sn .lect.dia:hover { background: var(--fill); }
 .sn .lect.dia[aria-pressed="true"] { background: var(--wash); border-left-width: 8px; }
+/* sources in a county's panel */
+.sn #srcq { width: 100%; box-sizing: border-box; margin: 2px 0 4px; font: var(--fs-s) var(--cjk); }
+.sn .lvh { margin: 12px 0 2px; font: 600 var(--fs-xs) var(--serif); color: var(--ink-2); letter-spacing: .03em; }
+.sn .lvh .n { font-weight: 400; color: var(--ink-3); }
+.sn ol.src { list-style: none; margin: 0; padding: 0; }
+.sn ol.src li { padding: 6px 0; border-top: 1px solid var(--hair); font-family: var(--cjk); line-height: 1.45; }
+.sn ol.src .t { font-weight: 600; overflow-wrap: anywhere; }
+.sn ol.src .in { color: var(--ink-2); font-size: var(--fs-xs); }
+.sn ol.src .in i { font-family: var(--serif); color: var(--ink-3); }
