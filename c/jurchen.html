@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="c.css?v=6">
 <script src="light.js?v=1"></script>
 <link rel="stylesheet" href="khitan.css?v=2">
-<link rel="stylesheet" href="jurchen.css?v=1">
+<link rel="stylesheet" href="jurchen.css?v=2">
 <link rel="icon" href="data:,">
 </head>
 <body class="shell side-c kss-page jur-page dir-h">
@@ -68,9 +68,10 @@
     <details class="about">
       <summary>How to use</summary>
       <p><b>Write</b>: type labels and the characters appear as you type. Suggestions are characters whose label, Manchu cognate or English meaning begins like the word at the cursor: <span class="kbd">Tab</span> takes the first, a click any. Anything that is not a character is marked in red. Click a written character for its details.</p>
-      <p><b>Parse</b>: paste Jurchen text (Unicode 18.0), labels, or both. Each character is shown with its label, reading and meaning.</p>
+      <p><b>Parse</b>: paste Jurchen text (Unicode 18.0), labels, or both. Each character is shown with its label, reading and meaning. Below, each line is cut into words: words of the index of Jin 1984 (gold), grammatical characters such as case markers and verb endings (green, with a label such as GEN or PST), and characters that stand alone. Spaces are not needed. A dotted word is a guess: its spelling was worked out from the dictionary pages and one of its characters may be another. Click a word for its entry.</p>
       <p><b>What this is</b>: a character-level tool for the 914 characters of the Unicode Jurchen block. Readings are those of the Ming <i>Sino-Jurchen Vocabulary</i> as given by Jin Qizong; the Jin-dynasty pronunciation was different and is not attempted. 99 characters have no reading, and many meanings are open.</p>
       <p><b>Sources</b>: code points, radical and stroke counts and source references from Unicode 18.0. Readings and the Jin 1984 entries from Andrew West’s proposal WG2 N5207 (after Jin Qizong, <i>Nüzhenwen cidian</i>, 1984). Chinese and Korean meanings from a Korean translation of Jin Guangping &amp; Jin Qizong, <i>Nüzhen yuyan wenzi yanjiu</i> (1980), or from Jin 1984 where marked; English and Manchu cognates by the site author, some corrected after Kane &amp; Miyake, “Jurchen”, in <i>The Tungusic Languages</i> (Routledge, 2023). The labels are this site’s own.</p>
+      <p><b>Words</b>: the 1,956 words of the index of Jin Qizong 1984 (pp. 325–391), with Chinese meanings from it and English by the site author, and its table of grammatical characters (pp. 392–400). The index gives no characters; each word is spelled here from the pages of the dictionary where it is cited.</p>
       <p><b>Font and images</b>: the text face is Alari Xuwasun Jurchen by Sulfa, Dooran and Raxon7 (Alari; public test version, SIL Open Font License 1.1), a Fangsong restyling of the proposal’s forms, as distributed with mkpoli’s <a href="https://github.com/mkpoli/jurchen-input">jurchen-input</a>. The small images are scans of Ming manuscript copies of the Vocabulary from Andrew West’s BabelStone Jurchen scan fonts, or the Unicode chart form where no scan exists.</p>
       <p>Texts are kept in this browser only.</p>
     </details>
@@ -114,10 +115,13 @@
       </div>
       <div class="tally" id="tally"></div>
       <div class="kparsed" id="parsed" aria-label="Parsed text"></div>
+      <div class="anal" id="anal" aria-label="Words"></div>
       <div class="lines">
         <div class="ln"><span class="lab">Jurchen</span><span class="val kss-line" data-k="S"></span><button type="button" class="btn sm" data-copy="S">Copy</button></div>
         <div class="ln"><span class="lab">Labels</span><span class="val" data-k="L"></span><button type="button" class="btn sm" data-copy="L">Copy</button></div>
         <div class="ln"><span class="lab">Reading</span><span class="val" data-k="R"></span><button type="button" class="btn sm" data-copy="R">Copy</button></div>
+        <div class="ln"><span class="lab">Words</span><span class="val" data-k="W"></span><button type="button" class="btn sm" data-copy="W">Copy</button></div>
+        <div class="ln"><span class="lab">Gloss</span><span class="val" data-k="G"></span><button type="button" class="btn sm" data-copy="G">Copy</button></div>
         <div class="ln"><span class="lab">Code points</span><span class="val nums" data-k="N"></span><button type="button" class="btn sm" data-copy="N">Copy</button></div>
         <div class="ln"><span class="lab"></span><span class="val side-note copied"></span><button type="button" class="btn sm" data-copy="all">Copy all</button></div>
       </div>
@@ -125,7 +129,7 @@
     <section class="pdet" id="pdet" aria-live="polite"></section>
   </main>
 </div>
-<script src="jurchen.js?v=1"></script>
+<script src="jurchen.js?v=2"></script>
 <script src="../shell.js?v=2"></script>
 </body>
 </html>
