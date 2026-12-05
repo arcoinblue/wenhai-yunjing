@@ -1,0 +1,44 @@
+# Era names (eras.html): rebuild data/eras.json and data/eracal.json, applying the corrections in the
+# "era fixes" tab of the Google Sheet 年號. Runs once a day and on demand (Actions > Sync era names > Run workflow);
+# commits only when something changed. The sheet must be shared "Anyone with the link: Viewer".
+name: Sync era names
+
+on:
+  schedule:
+    - cron: '41 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eras-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet opencc==1.4.2 pypinyin==0.55.0 hanja==0.15.1
+      - name: DILA Time Authority data
+        run: |
+          git clone --depth 1 https://github.com/DILA-edu/Authority-Databases /tmp/dila
+          python3 tools/eras/dila2sqlite.py /tmp/dila/authority_time/SQL/authority_time.sql tools/eras/src/dila.db
+      - run: python3 tools/eras/fixes_sync.py
+      - run: python3 tools/eras/build_eras.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet -- data/eras.json data/eracal.json tools/eras/src/fixes.json; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/eras.json data/eracal.json tools/eras/src/fixes.json
+          git commit -m "Era names: apply the sheet's era fixes"
+          git pull --rebase --quiet
+          git push

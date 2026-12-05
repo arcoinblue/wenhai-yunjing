@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Era names · 文海 / The Tangut Wenhai</title>
+<meta name="description" content="Era names (年號) of China, Japan, Korea, Vietnam and their neighbours on one timeline, with search, a year view and day-by-day conversion of lunar dates.">
+<link rel="stylesheet" href="site.css?v=35">
+<link rel="stylesheet" href="eras.css?v=1">
+<link rel="icon" href="data:,">
+</head>
+<body class="shell eras-page">
+<header class="site">
+  <a class="brand" href="./"><span class="zh">文海</span><span class="en">The Tangut Wenhai</span></a>
+  <nav>
+    <a href="tables.html">Rhyme tables</a>
+    <a href="rhymes.html">Rhymes</a>
+    <a href="pairs.html">Stem pairs</a>
+    <a href="practice.html">Radical codes</a>
+    <a href="write.html">Write</a>
+    <a href="groups.html">Groups</a>
+    <a href="eras.html" aria-current="page">Era names</a>
+  </nav>
+  <details class="display"><summary>Display</summary><div class="menu">
+    <fieldset class="opts fontsel"><legend>Tangut font</legend><div id="fontBox"></div></fieldset>
+    <fieldset class="opts"><legend>Dates</legend>
+      <label><input type="radio" name="cal" value="jul" checked> Julian before 1582-10-15, then Gregorian</label>
+      <label><input type="radio" name="cal" value="greg"> proleptic Gregorian</label>
+    </fieldset>
+  </div></details>
+</header>
+<div id="erasApp" class="page split">
+  <aside class="controls">
+    <h1>Era names <span class="sub">年號</span></h1>
+
+    <form id="qform" autocomplete="off">
+      <input type="search" id="q" placeholder="建武 · 光緒甲午 · 1038 · 1868-10-23" aria-label="Search era names">
+      <div class="hint">An era name (any script: 光绪, 霊亀, 건무, jianwu, めいじ), a ruler or state, an era year
+        (<span class="cjk">建武3</span>, <span class="cjk">光緒甲午</span>), a year (<span class="mono">-140</span> = 141 BCE) or a date.</div>
+    </form>
+
+    <nav id="views" class="opts row" aria-label="View">
+      <button type="button" class="vbtn" data-v="timeline">Timeline</button>
+      <button type="button" class="vbtn" data-v="year">Year</button>
+      <button type="button" class="vbtn" data-v="table">List</button>
+    </nav>
+
+    <fieldset class="opts" id="regBox">
+      <legend>Regions</legend>
+    </fieldset>
+
+    <fieldset class="opts">
+      <legend>Show</legend>
+      <label><input type="checkbox" id="optRival" checked> rival claimants and rebels</label>
+      <label><input type="checkbox" id="optRegnal" checked> years counted by reign (no era name)</label>
+      <label><input type="checkbox" id="optTg"> only names with a Tangut spelling</label>
+    </fieldset>
+
+    <div class="legend">
+      <div><span class="sw"></span> era name</div>
+      <div><span class="sw regnal"></span> reign years, no era name</div>
+      <div><span class="sw rival"></span> rival claimant or rebel</div>
+      <div><span class="sw yr"></span> dated to the year only</div>
+      <div>Ctrl/⌘ + scroll or the − + buttons zoom the timeline. Click a name for its dates and its calendar.</div>
+    </div>
+
+    <details class="about">
+      <summary>About</summary>
+      <p>Dates are Julian Day based. Chinese, Japanese and Korean eras, with every lunar month, are from the
+        <a href="https://authority.dila.edu.tw/time/" target="_blank" rel="noopener">DILA Time Authority Database</a>
+        (Dharma Drum Institute of Liberal Arts; data on <a href="https://github.com/DILA-edu/Authority-Databases" target="_blank" rel="noopener">GitHub</a>,
+        CC BY-SA 3.0), so a date can be converted to the day. DILA's own caveat applies: the first and last dates of some
+        eras are not authoritative, and a few months are marked as proleptic (used before or after the era's real span).</p>
+      <p>Vietnam, the regimes and claimants DILA leaves out (柔然, 高昌, 于闐, 吐蕃, 渤海, 南詔, 大理, rebels…) and native
+        Korean eras missing from DILA are from the Chinese Wikipedia lists 越南年號列表, 中國年號列表 and 朝鮮半島年號列表 (CC BY-SA 4.0),
+        dated to the lunar month or year by the Chinese calendar of the time. Dynasties' use of another state's era
+        (高麗 using Song eras, 楚 using Later Tang eras…) is not listed separately.</p>
+      <p>Reign years of Shang and Zhou kings and the Japanese reigns before 593 (Nihon shoki chronology) follow the
+        site author's sheet 年號; kana readings of Japanese eras are from the same sheet. Tangut spellings come from the
+        Tangut dictionary used on <a href="write.html">Write</a>. Data built by <span class="mono">tools/eras/build_eras.py</span>;
+        corrections can be made in the sheet's <i>era fixes</i> tab.</p>
+    </details>
+  </aside>
+
+  <main id="emain"><p class="muted">Loading…</p></main>
+
+  <aside id="epanel" hidden>
+    <button id="eclose" class="rclose" title="Close" aria-label="Close">×</button>
+    <div id="ebody"></div>
+  </aside>
+</div>
+<script src="eras.js?v=1"></script>
+<script type="module" src="fonts.js?v=30"></script>
+<script src="shell.js?v=2"></script>
+</body>
+</html>

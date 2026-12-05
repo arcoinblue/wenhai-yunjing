@@ -79,6 +79,20 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   character, with every link shown, and a view of all links of one
   character (`groups.html#ch=<character>`). Data built by `tools/build_groups.py`.
 
+- **Era names** (`eras.html`): the era names (年號) of China, Japan, Korea, Vietnam and their neighbours (柔然, 高昌,
+  于闐, 吐蕃, 渤海, 南詔, 大理…), rival claimants and rebels, and years counted by reign, on one zoomable timeline packed by
+  region, with a year view (every era in use in a year, or the lunar date of a given day in each calendar) and a
+  sortable list with CSV download. Search takes an era name in traditional, simplified or Japanese characters, pinyin,
+  kana or hangul, a ruler or state, an era year (`建武3`, `光緒甲午`), a year (`-140` = 141 BCE) or a date
+  (`1868-10-23`). The panel of an era gives its dates, 元年, readings, Tangut spelling (from the Tangut dictionary, with
+  a link to Write), other eras of the same name, and its calendar year by year and month by month.
+  Chinese, Japanese and Korean eras and their lunar months (to the day) are from the DILA Time Authority Database
+  (CC BY-SA 3.0); Vietnam and what DILA lacks are from the Chinese Wikipedia lists (CC BY-SA 4.0), dated by the
+  Chinese calendar; Shang/Zhou reign years, the Nihon shoki reigns before 593 and kana readings are from the site
+  author's sheet 年號. Data built by `tools/eras/build_eras.py` (`data/eras.json`, `data/eracal.json`); the workflow
+  *Sync era names* rebuilds it daily with the corrections in the sheet's *era fixes* tab (key, field, value).
+  Links: `eras.html#e=<key>`, `#v=year&y=<year>`, `#v=year&d=<YYYY-MM-DD>`, `#q=<search>`.
+
 - Tangut font switch: Noto Serif Tangut and BabelStone Tangut Wenhai (both bundled, SIL OFL), and Tangut Yinchuan,
   which is not redistributable and is used only if installed or loaded from the reader's own file (kept in their browser).
 
