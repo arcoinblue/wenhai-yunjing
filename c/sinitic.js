@@ -258,12 +258,32 @@ function showTip(ev,f,html){if(fig.classList.contains('moving'))return;const r=f
  if(!html){const p=f.properties,st=stOf(p);html=`<b>${esc(p.n)}</b><br>${esc(p.pf)} · ${esc(p.pv)}<br>`+(p.m?lectLine(p.m)+(p.o.length?`<br>+ ${p.o.slice(0,4).map(e=>esc(e[0]==p.m[0]?e[1]+(e[2]?' '+e[2]:''):e[0]+' '+e[1])).join(', ')}${p.o.length>4?' …':''}`:''):'<span style="color:var(--ink-2)">no Chinese dialect listed</span>')+(st!=='whole'&&st!=='none'?`<br><span class="badge">${STX[st][0]}</span>`:'')}
  tip.innerHTML=html;let x=ev.clientX-r.left+14,y=ev.clientY-r.top+14;if(x+270>r.width)x-=290;if(y+130>r.height)y-=140;x=Math.max(16,x);y=Math.max(16,y);tip.style.left=(x-12)+'px';tip.style.top=(y-12)+'px';tip.hidden=false}
 
+/* ---- Sources: titles from the site owner's reading list that name this county, its prefecture or its province
+   (data/sinitic/sources.json, built by tools/sinitic/sources.py). Titles stay as written (data-keep). ---- */
+let SRC=null,srcP=null,srcN=60,srcQ='';
+const cjkOf=s=>{const i=String(s||'').search(/[㐀-鿿]/);return i<0?String(s||''):s.slice(i)};
+function sources(){const box=$('srcbox');if(!box||!sel)return;
+ if(!SRC){box.innerHTML=`<h3>Sources</h3><p class="note">${srcP===false?'The source list could not be loaded.':'Loading the source list…'}</p>`;return}
+ const p=sel.properties,q=srcQ.trim().toLowerCase(),ok=i=>!q||(SRC.E[i][0]+' '+SRC.E[i][2]).toLowerCase().includes(q);
+ const self=p.pfc===p.id,own=(SRC.byC[p.id]||[]).concat(self?SRC.byPf[p.id]||[]:[]),pf=self?[]:SRC.byPf[p.pfc]||[],pv=SRC.byPv[p.id.slice(0,2)]||[];
+ const secs=[[own,`Naming ${p.n}`],[pf,`${p.pf}, no closer place named`],[pv,`${p.pv}, no closer place named`]];
+ const total=secs.reduce((n,x)=>n+x[0].length,0);let left=srcN,more=0;
+ const item=i=>{const e=SRC.E[i];return `<li><div class="t">${esc(e[0])}</div><div class="in">${esc(cjkOf(e[1]))}${e[2]&&e[2]!==e[1]?' › '+esc(e[2]):''}${e[3]?` · ［${esc(e[3])}］`:''}${e[5]?' · <i>historical</i>':''}${e[4]?' · <i title="The title names no place; placed by its heading in the list">by heading</i>':''}</div></li>`};
+ const body=secs.map(([ids,t])=>{const m=ids.filter(ok);if(!m.length)return '';const sh=m.slice(0,Math.max(0,left));left-=sh.length;more+=m.length-sh.length;
+  return sh.length?`<div class="lvh">${esc(t)} <span class="n">${m.length}</span></div><ol class="src" data-keep>${sh.map(item).join('')}</ol>`:''}).join('');
+ const had=document.activeElement&&document.activeElement.id==='srcq',pos=had?document.activeElement.selectionStart:0;
+ box.innerHTML=`<h3>Sources <span class="n">${own.length} on the county · ${secs[1][0].length} prefecture-wide · ${pv.length} province-wide</span></h3>`+
+  (total?`<input type="search" id="srcq" placeholder="Filter titles" value="${esc(srcQ)}" aria-label="Filter sources" data-keep>`:'<p class="note">No title in the list names this county, its prefecture or its province.</p>')+
+  (total&&!body?'<p class="note">Nothing matches.</p>':body)+(more?`<p class="clear"><button type="button" id="srcmore">Show ${Math.min(more,200)} more</button> · ${more} not shown</p>`:'');
+ if(had){const i=$('srcq');if(i){i.focus();i.setSelectionRange(pos,pos)}}}
+$('panel').addEventListener('input',e=>{if(e.target.id==='srcq'){srcQ=e.target.value;srcN=60;sources()}});
+$('panel').addEventListener('click',e=>{if(e.target.id==='srcmore'){srcN+=200;sources()}});
 function select(f,quiet){if(mnSel)clearLang();mnIndex();sel=f;const p=f.properties,st=stOf(p);overlay();pills();
  const ml=mn&&mn.byC.get(p.id)?[...mn.byC.get(p.id)]:[];
  const es=[p.m,...p.o].filter(Boolean);
  $('panel').innerHTML=XBTN+`<div><h2 lang="zh">${esc(p.n)}</h2><div class="path">County · ${esc(p.pf)} · ${esc(p.pv)} · <span class="code">${esc(p.id)}</span></div></div><div><span class="badge">${STX[st][0]}</span> <span class="note">${STX[st][1]}</span>`+
   es.map((e,i)=>`<div class="lect" style="--c:${colE(e)}">${i===0&&(st==='split'||st==='partial')?'<span class="main">main</span>':''}${i===0&&st==='tie'?'<span class="main">listed equally</span>':''}${lectLine(e)}<small>${esc(e[3])}${e[4]?' · “'+esc(e[4])+'”':''}</small>${NOTE[e[1]]&&!(e[1]==='粤北片')?`<small>${esc(NOTE[e[1]])}</small>`:''}${SUBN[e[2]]?`<small>${esc(SUBN[e[2]])}</small>`:''}</div>`).join('')+
-  '</div>'+(ml.length?`<div><h3>Minority languages drawn here</h3><div class="chips">${ml.map(l=>`<button class="chipbtn ml" data-l="${l.id}" style="--c:${mcol(l)}">${esc(l.zh)} <small>${esc(l.en)}</small></button>`).join('')}</div></div>`:'')+(p.m&&p.m[2]?`<div><h3>Same 小片</h3><div class="chips">${feats.filter(g=>g!==f&&g.properties.m&&g.properties.m[0]===p.m[0]&&g.properties.m[1]===p.m[1]&&g.properties.m[2]===p.m[2]).slice(0,40).map(g=>`<button class="chipbtn" data-id="${esc(g.properties.id)}">${esc(g.properties.n)}</button>`).join('')}</div></div>`:'')+CLEAR;
+  '</div>'+(ml.length?`<div><h3>Minority languages drawn here</h3><div class="chips">${ml.map(l=>`<button class="chipbtn ml" data-l="${l.id}" style="--c:${mcol(l)}">${esc(l.zh)} <small>${esc(l.en)}</small></button>`).join('')}</div></div>`:'')+(p.m&&p.m[2]?`<div><h3>Same 小片</h3><div class="chips">${feats.filter(g=>g!==f&&g.properties.m&&g.properties.m[0]===p.m[0]&&g.properties.m[1]===p.m[1]&&g.properties.m[2]===p.m[2]).slice(0,40).map(g=>`<button class="chipbtn" data-id="${esc(g.properties.id)}">${esc(g.properties.n)}</button>`).join('')}</div></div>`:'')+'<div id="srcbox"></div>'+CLEAR;srcN=60;srcQ='';sources();
  $('panel').querySelectorAll('.chipbtn').forEach(b=>b.onclick=()=>{if(b.dataset.l){selectLang(mn.langs.find(x=>x.id===b.dataset.l));return}const g=feats.find(x=>x.properties.id===b.dataset.id);select(g);zoomTo(path.bounds(g),6)});
  if(!quiet&&window.innerWidth<900)$('panel').scrollIntoView({behavior:'smooth',block:'nearest'})}
 
@@ -305,6 +325,7 @@ Promise.all(['cn.topo.json','ctx.topo.json','meta.json','minority.json','coast.j
  const pv=[...new Set(feats.map(f=>f.properties.pv))];
  for(const [p,fs] of d3.groups(feats,f=>f.properties.pv)){const hue=(pv.indexOf(p)*47)%360;[...new Set(fs.map(f=>f.properties.pfc))].forEach((c,i)=>admCol.set(c,d3.hsl(hue,.35+.15*(i%3)/2,.74+.1*((i*7)%4)/3)+''))}
  buildSearch();
+ srcP=fetch('data/sinitic/sources.json?v=1').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{SRC=d;sources()}).catch(()=>{srcP=false;sources()});
  $('status').remove();$('panel').innerHTML=EMPTY;plates();legend();statusLegend();draw();mnLegend();pills();if(script==='t')convTree(PAGE);
  const ro=new ResizeObserver(()=>{clearTimeout(ro.t);ro.t=setTimeout(draw,150)});ro.observe(fig);
 }).catch(err=>{const l=$('status');if(l)l.textContent='Could not load map data: '+err.message;console.error(err)});
