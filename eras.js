@@ -172,7 +172,15 @@
   }
 
   // ------------------------------------------------------------------ timeline
-  const ROWH = 36, AXIS = 26, Y0 = -1260, Y1 = 2035;
+  const ROWH = 39, AXIS = 48, Y0 = -1260, Y1 = 2035;
+  // the line of dynasties traditionally counted as legitimate (正統): drawn first and darker
+  const MAINLINE = new Set(['商', '周', '秦', '西漢', '新', '東漢', '曹魏', '西晉', '東晉', '劉宋', '南齊', '南梁', '陳', '隋', '唐', '武周',
+    '後梁', '後唐', '後晉', '後漢', '後周', '北宋', '南宋', '元', '明', '清', '民國']);
+  // periods of Chinese history, shown under the year axis (astronomical years: -769 = 770 BCE)
+  const PERIODS = [[-1259, -1045, '商'], [-1045, -770, '西周'], [-769, -475, '春秋'], [-474, -220, '戰國'], [-220, -206, '秦'],
+    [-205, 9, '西漢'], [9, 23, '新'], [23, 220, '東漢'], [220, 280, '三國'], [280, 317, '西晉'], [317, 420, '東晉十六國'],
+    [420, 589, '南北朝'], [589, 618, '隋'], [618, 907, '唐'], [907, 979, '五代十國'], [979, 1127, '北宋'],
+    [1127, 1279, '南宋 · 金'], [1279, 1368, '元'], [1368, 1644, '明'], [1644, 1912, '清'], [1912, 2035, '民國']];
   let layout = null;
   function buildLayout() {
     const byPol = new Map();
@@ -189,13 +197,21 @@
         const a = Math.min(...es.map(e => e.s)), b = Math.max(...es.map(e => e.e == null ? 2462900 : e.e));
         pols.push({ pi, es, a: fyear(a), b: fyear(b + 1) });
       }
-      pols.sort((x, y) => x.a - y.a || (P[x.pi].k === 'rival') - (P[y.pi].k === 'rival'));
+      const isMain = p => g === 'cn' && MAINLINE.has(P[p.pi].n);
+      pols.sort((x, y) => isMain(y) - isMain(x) || x.a - y.a || (P[x.pi].k === 'rival') - (P[y.pi].k === 'rival'));
       const rows = [];
+      let mainRows = 0;
       for (const p of pols) {
-        const gap = 3 + P[p.pi].n.length * 14 / st.ppy;      // room for the state's name
-        let r = rows.findIndex(end => end + gap <= p.a);
-        if (r < 0) { r = rows.length; rows.push(0); }
-        rows[r] = p.b; p.row = r;
+        // a state takes at least the width of its name, so a short-lived one keeps its label
+        const nameW = (P[p.pi].n.length * 13 + 10) / st.ppy;
+        const end = Math.max(p.b, p.a + nameW);
+        const from = isMain(p) ? 0 : mainRows;                // the main line keeps the top rows to itself
+        // the main line may touch or overlap its predecessor by a year or two (a dynasty's first months)
+        const slack = isMain(p) ? 2.5 : -1 / st.ppy;
+        let r = rows.findIndex((e, k) => k >= from && e <= p.a + slack);
+        if (r < 0) { r = rows.length; rows.push(-Infinity); }
+        rows[r] = Math.max(rows[r], end); p.row = r; p.main = isMain(p);
+        if (p.main) mainRows = Math.max(mainRows, r + 1);
       }
       regions.push({ g, pols, nrows: rows.length });
     }
@@ -223,14 +239,14 @@
       for (const p of R.pols) {
         const top = y + p.row * ROWH, pol = P[p.pi];
         const x0 = (p.a - Y0) * st.ppy, w = Math.max(2, (p.b - p.a) * st.ppy);
-        html.push(`<div class="pol${pol.k === 'rival' ? ' rival' : ''}" style="left:${x0}px;top:${top}px;width:${w}px" title="${esc(pol.n)}"><span>${esc(pol.n)}</span></div>`);
+        html.push(`<div class="pol${pol.k === 'rival' ? ' rival' : ''}${p.main ? ' main' : ''}" style="left:${x0}px;top:${top}px;width:${w}px" title="${esc(pol.n)}"><span>${esc(pol.n)}</span></div>`);
         for (const e of p.es) {
           const a = fyear(e.s), b = e.e == null ? fyear(2462900) : fyear(e.e + 1);
           const ex = (a - Y0) * st.ppy, ew = Math.max(1.5, (b - a) * st.ppy);
-          const cls = ['era', e.t !== 'era' ? 'regnal' : '', pol.k === 'rival' ? 'rival' : '', e.sp === 'y' ? 'yr' : '',
+          const cls = ['era', p.main ? 'main' : '', e.t !== 'era' ? 'regnal' : '', pol.k === 'rival' ? 'rival' : '', e.sp === 'y' ? 'yr' : '',
             hits && !hits.has(e.i) ? 'dim' : '', hits && hits.has(e.i) ? 'hit' : '', st.e === e.k ? 'on' : ''].filter(Boolean).join(' ');
           const lb = label(e), labelHtml = ew > 16 * Math.min(lb.length, 6) ? esc(lb) : '';
-          html.push(`<a class="${cls}" data-i="${e.i}" style="left:${ex}px;top:${top + 15}px;width:${ew}px" title="${esc(label(e) + ' · ' + pol.n + (e.r ? ' ' + e.r : '') + ' · ' + fmtJD(e.s, e.sp) + ' – ' + fmtJD(e.e, e.ep))}">${labelHtml}</a>`);
+          html.push(`<a class="${cls}" data-i="${e.i}" style="left:${ex}px;top:${top + 18}px;width:${ew}px" title="${esc(label(e) + ' · ' + pol.n + (e.r ? ' ' + e.r : '') + ' · ' + fmtJD(e.s, e.sp) + ' – ' + fmtJD(e.e, e.ep))}">${labelHtml}</a>`);
         }
       }
       y += R.nrows * ROWH + 10;
@@ -239,8 +255,10 @@
         <span class="zoom"><button type="button" class="btn sm" data-z="-1" title="Zoom out">−</button><button type="button" class="btn sm" data-z="1" title="Zoom in">+</button></span></div>
       <div id="tl"><div class="tlin" style="width:${W}px;height:${y + 10}px">
         <div class="grid">${grid.join('')}</div>
-        <div class="axis" style="width:${W}px">${ticks.join('')}</div>
-        ${html.join('')}<div class="cursor" hidden><span></span></div></div></div>`;
+        <div class="axis" style="width:${W}px"><div class="ticks">${ticks.join('')}</div>
+          <div class="periods">${st.regs.has('cn') ? PERIODS.map(([a, b, n]) => `<span style="left:${(a - Y0) * st.ppy}px;width:${(b - a) * st.ppy}px" title="${esc(n)}: ${esc(yr(a))} – ${esc(yr(b))}"><b>${esc(n)}</b></span>`).join('') : ''}</div>
+          <span class="ylab" hidden></span></div>
+        ${html.join('')}</div></div>`;
     const tl = $('#tl');
     const nHits = hits ? hits.size : null;
     $('#tlinfo').textContent = nHits == null ? `${E.filter(e => visible(e) && e.s != null).length} names` : `${nHits} match${nHits === 1 ? '' : 'es'}`;
@@ -458,7 +476,7 @@
       if (ys) { const n = +ys.dataset.ystep; if (st.d) { const j = ymdToJD(st.d[0], st.d[1], st.d[2], st.greg) + 0; st.d = null; st.y = jdToYMD(j, st.greg)[0] + n; } else st.y = (st.y != null ? st.y : 1038) + n; render(); return; }
       const it = ev.target.closest('[data-i]');
       if (it) { ev.preventDefault(); openEra(E[+it.dataset.i]); return; }
-      const ax = ev.target.closest('.axis');
+      const ax = ev.target.closest('.ticks');
       if (ax) { const tl = $('#tl'); const x = ev.clientX - tl.getBoundingClientRect().left + tl.scrollLeft; st.y = Math.floor(x / st.ppy + Y0); st.d = null; st.v = 'year'; render(); }
     });
     main.addEventListener('submit', ev => {
@@ -475,10 +493,11 @@
     }, { passive: false });
     main.addEventListener('mousemove', ev => {
       const tl = $('#tl'); if (!tl || !tl.contains(ev.target)) return;
-      const c = $('.cursor', tl); const x = ev.clientX - tl.getBoundingClientRect().left + tl.scrollLeft;
-      c.hidden = false; c.style.left = x + 'px'; c.style.top = tl.scrollTop + 'px';
-      $('span', c).textContent = yr(Math.floor(x / st.ppy + Y0));
+      const c = $('.ylab', tl); const x = ev.clientX - tl.getBoundingClientRect().left + tl.scrollLeft;
+      c.hidden = false; c.style.left = x + 'px';
+      c.textContent = yr(Math.floor(x / st.ppy + Y0));
     });
+    main.addEventListener('mouseleave', () => { const c = $('.ylab'); if (c) c.hidden = true; });
     $('#epanel').addEventListener('click', ev => {
       const cy = ev.target.closest('tr.cy');
       if (cy) { const m = cy.nextElementSibling; if (m) m.hidden = !m.hidden; return; }
