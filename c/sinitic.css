@@ -2,9 +2,9 @@
    this file adds the map's own colours, the plate chips, the legend tree and the county panel.
    Dialect colours are computed in sinitic.js (darker under the side C dark theme). */
 .side-c { --sn-nm: #2c2f36; --sn-land: #1c1f26; --sn-river: #3f6f99; --sn-pv: #5b5f68; --sn-reg: #d77d97; --sn-pian: #c5a06a;
-  --sn-cty: rgba(220, 210, 190, .16); --sn-sel: #fff; --sn-halo: rgba(12, 14, 19, .8); --sn-sea: #0d0f14; }
+  --sn-cty: rgba(220, 210, 190, .16); --sn-sel: #fff; --sn-halo: rgba(12, 14, 19, .8); --sn-sea: #0d0f14; --sn-coast: #86a9c9; }
 html.lights .side-c { --sn-nm: #e1e4e8; --sn-land: #f6f5f1; --sn-river: #4b93cf; --sn-pv: #8d8f96; --sn-reg: #6b1a2f; --sn-pian: #8a5a1c;
-  --sn-cty: rgba(120, 100, 70, .35); --sn-sel: #111; --sn-halo: rgba(255, 255, 255, .85); --sn-sea: #dfe2e2; }
+  --sn-cty: rgba(120, 100, 70, .35); --sn-sel: #111; --sn-halo: rgba(255, 255, 255, .85); --sn-sea: #dfe2e2; --sn-coast: #3f6d92; }
 
 /* ---- map ---- */
 .sn .mapwrap { background: var(--sn-sea); cursor: grab; }
@@ -50,3 +50,30 @@ html.lights .side-c { --sn-nm: #e1e4e8; --sn-land: #f6f5f1; --sn-river: #4b93cf;
 .sn .chipbtn small { color: var(--ink-3); }
 .sn .tip .badge { color: inherit; }
 .sn .tip .badge::after { content: none; }
+
+/* ---- options ---- */
+.sn .opts label.sub { padding-left: 20px; }
+.sn .opts.script label { display: inline-block; margin-right: 12px; }
+.sn .opts.script [lang] { font-family: var(--cjk); }
+
+/* ---- what is picked, as pills on the map, each with an × ---- */
+.sn .pills { position: absolute; left: 12px; top: 12px; right: 60px; z-index: 4; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+.sn .pills[hidden] { display: none; }
+.sn .pill { pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 2px 2px 2px 10px;
+  background: var(--white); border: 1px solid var(--hair); border-radius: 999px; font: var(--fs-xs)/1.5 var(--serif); color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25); cursor: default; }
+.sn .pill .t { color: var(--ink-3); }
+.sn .pill .v { font-family: var(--cjk); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sn .pill button, .sn .map-panel .x { flex: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: none;
+  color: var(--ink-2); font: 17px/1 var(--serif); cursor: pointer; }
+.sn .pill button:hover, .sn .map-panel .x:hover { background: var(--wash); color: var(--ink); }
+.sn .pill button:focus-visible, .sn .map-panel .x:focus-visible, .sn .lect.dia:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* × at the top of the details panel, staying in view while it scrolls */
+.sn .map-panel .x { float: right; position: sticky; top: 0; width: 30px; height: 30px; font-size: 22px; margin: -4px -6px 0 8px;
+  border: 1px solid var(--hair); background: var(--paper); }
+
+/* dialects of a minority language in the panel: buttons that pick one out on the map */
+.sn .lect.dia { display: block; width: 100%; text-align: left; background: none; border: 0; border-left: 4px solid var(--c); color: var(--ink);
+  font: inherit; font-family: var(--cjk); cursor: pointer; border-radius: 0; }
+.sn .lect.dia:hover { background: var(--fill); }
+.sn .lect.dia[aria-pressed="true"] { background: var(--wash); border-left-width: 8px; }
