@@ -1,0 +1,155 @@
+cls	cat	rom	form	gloss	notes	check	cps	glyph	match	note2
+1(一)	Noun/adj suffix	an		noun/adj suffix (語尾字)	group 1		U+18EF8	𘻸	resolved by glyph 米 = main-body J080.07 (〔義〕詞綴字·單行無意義; e.g. amba-an 大). Other /an/ signs 南柔另庆祢 are full words	
+1(一)	Noun/adj suffix	in		noun/adj suffix	group 1		U+18F11	𘼑	resolved by glyph 列 = J089.07 (〔義〕名詞的詞綴字; e.g. alin, uʃïn, xatʃïn). The other /in/ sign 柔(J067) is in loanword ian-li-in	
+1(一)	Noun/adj suffix	on		noun/adj suffix	group 1		U+18F4F	𘽏	resolved by glyph 发 = J110.07. Other /on/ signs: 尨(J110.02)='how?', 乒(J263.03)=wo-on	
+1(一)	Noun/adj suffix	un		noun/adj suffix	group 1		U+18EC8	𘻈	resolved by glyph 土 = J062.01 (〔義〕名詞詞綴字; e.g. ʃï-la-un, ʃou-un). Other /un/: 夆(J238)=un-du-xun word	
+1(一)	Noun/adj suffix	an	an (gan)	noun/adj suffix	group 2; parenthetical (g)an disambiguates		U+18E15	𘸕		
+1(一)	Noun/adj suffix	ə	ə (gən)	noun/adj suffix	group 2; (g)ə — variant U+19186 also exists		U+18EAC	𘺬		
+1(一)	Noun/adj suffix	un	(un)	noun/adj suffix	group 3 (sign 昊)		U+18F83	𘾃	resolved: sign 昊 = U+18F83 (read (x)un; J127.01, 〔文〕形容詞和名詞的詞綴); same sign as adj-suffix wun(xun), row 29	Was U+1913F, which is J177.03 xun 正 (奉), a different sign. 昊 is J127.01 = U+18F83 (body p.127; glyph image checked).
+1(一)	Noun/adj suffix	xon		noun/adj suffix	group 4		U+18EF1	𘻱	no Sheet2 sign read /xon/ found	Code point changed in pass 2 from U+18F60 to U+18EF1 (appendix 岁(男) xon = adjective suffix xon(xoŋ), row 27). Checked: body p.77 entry 077-01 男/岁 xoŋ (inda-xoŋ 犬) = U+18EF1; U+18F60 is its 116-02 variant.
+1(一)	Noun/adj suffix	xun		noun/adj suffix	group 4		U+18FBB	𘾻		Appendix writes xun (not xuŋ). Same glyph as adjective suffix xun(xuŋ) f. (row 28).
+1(一)	Noun/adj suffix	giŋ	giŋ (giɛn)	noun/adj suffix	group 4		U+190DC	𙃜	resolved: appendix '个 giŋ(giɛn)' = glyph 个 = U+190DC (reading giɛn, J246.01); forms colour/attribute adjectives: so-gien 黃, non-gian 青, fula-gien 紅. (The two /giŋ/ signs 承=京, 帯=絵 are transcription chars, not this suffix)	
+1(一)	Noun/adj suffix	r	r (ru)	noun/adj suffix	group 5		U+18EC7	𘻇	resolved by glyph 竿 = J237.04 (〔文〕名詞詞綴/語尾字 for living things; e.g. nəku-r 朋友, mudu-r 龍). Other /r/: 甬(J253)=mua-r	
+1(一)	Noun/adj suffix	ku		noun/adj suffix	group 5		U+19159	𙅙	resolved by glyph 冊 = J285.02 (〔文〕名詞詞綴 for 器物; e.g. tira-ku 枕, xala-ku 褲). U+19163(J289) = abbreviated variant of 冊	
+1(一)	Noun/adj suffix	mo		noun/adj suffix	group 5		U+18F4A	𘽊	resolved by glyph 爻/麦 = J109.01 (〔文〕名詞詞綴 = 樹木; e.g. xoldo-mo 松, fojo-mo 李). Other /mo/: 弓(J043)=遠 word	
+1(二)	Noun suffix	xa		noun suffix (綴尾字)			U+18F84	𘾄	noun-suffix /xa/ = glyph 甲/帀 J127.02 (forms nouns: oʃï-xa 星, liwa-xa 魚, dʒï-xa 錢). Distinct from the verb past-finite /xa/=用. Medium confidence	
+1(二)	Noun suffix	xə		noun suffix			U+18FA4	𘾤	resolved by glyph 叟 = J138.05 (appendix uses 叟 for xə both as noun-suffix & past-finite verb). Other /xə/: 枭(J018)=xə-tʃə-ni 城	
+1(二)	Noun suffix	xi	xi (çi)	noun suffix			U+18EAE	𘺮	resolved by glyph 屛/屏 = J053.03 (same sign as the past-adjectival verb 'xi'). Other /çi/: 盂(J015)	
+1(二)	Noun suffix	xo		noun suffix			U+18FD0	𘿐	resolved by glyph 叏 = J154.01 (〔義〕名詞的詞綴單行無意義; e.g. or-xo-da 人參). Others: 态(J033), 盍(J160)=xoldo 松	
+1(二)	Noun suffix	gi	gi (ŋgi)	noun suffix			U+18F26	𘼦		
+1(二)	Noun suffix	go	go (ŋgo)	noun suffix	no 'ŋgo' in Sheet2; nearest 'go'		U+19044	𙁄	no Sheet2 sign read /go-ngo-NF/ found	
+1(二)	Noun suffix	gu	gu (ŋgu)	noun suffix			U+18F6D	𘽭		
+1(三)	Noun plural suffix	ʃï		plural suffix (複數形詞綴)			U+18F1A	𘼚	plural suffix /ʃï/ = glyph 苑 J093.03 (appendix 苑). The directive-aux ʃï is a different sign (盂). 3rd cand U+18FBD	
+1(三)	Noun plural suffix	sə		plural suffix			U+190F2	𙃲	plural suffix /sə/ = glyph 来/釆 J251.08 (〔文〕名詞多數形詞綴; bəgi-sə 官們, gə-bu-sə 諸名; grouped w/ 苑ʃï 余ə 帯ta). Same sign = suppl-aux sə. Other /sə/: 赤(J186)=gə-sə, 臥(J075)=sə-dʒə, 䴪(J233)=sə-kə	
+1(三)	Noun plural suffix	ə		plural suffix			U+190B1	𙂱	plural suffix /ə/ = glyph 余 J230.04 (appendix 余; 〔文〕distinguishes 余 ə from 輼 wə/dʒï). Finite-verb ə is a different sign (敛)	
+1(三)	Noun plural suffix	ta		plural suffix			U+18F48	𘽈	plural suffix /ta/ = glyph 帯 J108.01 (appendix 帯). Distinct from pronoun ta=包 and ta-ku-ra 'send'=去(J066), 塔=柔(J160)	
+2	Adjective suffix	ə	ə (wə)	adjective only (形容詞專用)			U+18F33	𘼳	adj suffix ə(wə) = 史 with an extra stroke, J100.03 (音 gə, ə; fu-ə 舊, ʃu-ə 直). Same sign in ei-(w)ə 不 (p.221) and ou-lə-wə	Was U+1915B, which is 冬 (J286.02), the applicative wə of row 96. The appendix glyph is J100.03 = U+18F33 (glyph image checked). Plain 史 is bə (U+18F2D, row 53).
+2	Adjective suffix	xon	xon (xoŋ) m.	used with noun senses (與名詞義)	masculine form		U+18EF1	𘻱	masc adj-suffix xon(xoŋ) = glyph 岁/屶 J077.01 (inda-xoŋ 犬, nan-xa-xoŋ). Pairs with xun(xuŋ)=昊 f. Other /xoŋ/ cand U+18F60(芳)=了	
+2	Adjective suffix	xun	xun (xuŋ) f.	used with noun senses	feminine form		U+18FBB	𘾻		Was U+1913F (昊). The f. partner of 岁 xon in the appendix is 千, the noun suffix xun of row 10. Checked: body p.147 entry 147-03 千 xuŋ (詞綴字, 單行無意義) = U+18FBB.
+2	Adjective suffix	wun	wun (xun)	adj + noun (兼用)	sign 昊; matched via 'xun'		U+18F83	𘾃	> U+18F83 (昊) J127.01, reading (x)un; same sign as row 8	Was U+1913F = J177.03 xun 正 (奉), a different sign. 昊 = J127.01 (body p.127: 音 (x)un, 〔文〕形容詞和名詞的詞綴) = U+18F83.
+2	Adjective suffix	dʒiaŋ	dʒiaŋ (giɛn)	adj + noun (同上)			U+190DC	𙃜	appendix adj-suffix dʒiaŋ(giɛn): 2 /giɛn/ signs — 東(U+18FAE)=建州/太監/根, 个(U+190DC)=colour-adj(row 11). '于'-glyph unmatched — left flagged	
+2	Adjective suffix	giɛn		adj + noun (同上)			U+18FAE	𘾮	appendix adj-suffix giɛn: same 2 signs; the non-colour one is 東(U+18FAE) (fari-gien 暗, gən-gien 根). Likely U+18FAE — left flagged to confirm	
+2	Adjective suffix	gai	gai (ŋai) m.	adj + noun (同上)	masculine		U+18F93	𘾓		Was U+18FDF, which is 可 (J159.04), the exclamative gai of row 117. The adjective gai(ŋai) m. is the 鳥-shaped sign = U+18F93 (ŋgai, J133.05); matched by glyph image. Its f. partner gə is U+18F88 (row 33).
+2	Adjective suffix	gə	f.	adj + noun (同上)	feminine		U+18F88	𘾈	unresolved: 9 homophone /gə/ signs (U+18E0A, U+18EBC, U+18F33, U+18F54, U+19179, U+19021, U+18EDE, U+19047, U+1909E). Appendix '鳥 gə f.' (pairs with gai=鳥 U+18FDF) not yet isolated — left flagged	鳥-shaped gə f. = U+18F88 (ŋgə, J129.03), the partner of ŋgai U+18F93 (row 32); matched by glyph image. U+18F33 in the old candidate list is the ə(wə) sign of row 26.
+2	Adjective suffix	buru	m./f.	deverbal-adj suffix; usable as adj/noun/verb			U+19055	𙁕	deverbal-adj suffix buru = glyph 伐/戈 J202.02 (atʃï-buru 聖, mu-tə-buru 作成, tou-ja-buru 傳). Other /buru/: 庠(J190)=buru-wə 失 'fail'	
+2	Adjective suffix	sui		deverbal-adj suffix (動詞狀)			U+18E51	𘹑		
+2	Adjective suffix	guai-jy		negative-adjective suffix (否定)	guai' not in Sheet2 (cf. 否定助動詞 guai y)		U+19057 U+18ED4	𙁗𘻔		光 = J203.03 (Jin reads goi, also guai) + 枣 y = J068.02; Jin p.203: 光枣 goi-y 非 (index goi-y 非 pp.68, 203).
+3(一)	Pronoun (personal)	mi-ni		my (我的, 主格)	2 signs: mi + ni		U+1900A U+1915E	𙀊𙅞	multi-sign: mi U+1900A + ni (2 cand)	兵 mi (the only mi sign, J175.10) + 羊 ni (same glyph as genitive ni, row 47).
+3(一)	Pronoun (personal)	mə-ni		our / 我們的 (屬格)	2 signs: mə + ni		U+19028 U+1915E	𙀨𙅞	multi-sign word: mə + ni (ni genitive = U+1915E, row 47). mə 'we' is a separate pronoun sign (2 cand)	First sign is 床 J186.05 (Jin reads min/mən; Unicode min), not a mə sign: Jin p.186 has 床羊 mən-ni 我們的. + 羊 ni (row 47).
+3(一)	Pronoun (personal)	ʃa		you (pl.) 你們 (主格)			U+18EA9	𘺩	3 /ʃa/ candidates: 灸(U+18FEA)=progressive-aux(row104)/紗, 舍(U+190BD)=ʃa-xa 耳, U+18F49(J108.02). Pronoun 盉 'you-pl' not clearly matched to these glyphs — left flagged (likely U+18F49 by elimination, glyph unconfirmed)	The appendix glyph is 圣 = U+18EA9 (J051.06), which Jin and Unicode read ʃu: index ʃu 諸、你們 (p.52); p.281 writes ʃu du 你們 with this sign. The appendix's ʃa is its own reading.
+3(二)	Pronoun (demonstr.)	ta		that / its (其)			U+19103	𙄃	demonstr. pronoun ta = glyph 包 J257.05 (〔文〕指示代名詞=其; ta sabi 其北, ta fo-on 其時). Appendix 包	
+3(二)	Pronoun (demonstr.)	ou-lə-wə		this, this one (此、這個)	3 signs: ou + lə + wə		U+190E2 U+19077 U+18F33	𙃢𙁷𘼳	multi-sign: ou U+190E2 + lə (3 cand) + wə U+1915B	余 ou (the only ou sign) + 伐 lə (row 77) + the ə(wə) sign of row 26 (J100.03).
+3(二)	Pronoun (demonstr.)	ou (g)uru		here (此處)	2 signs: ou + guru	yes	U+190E2 U+18F5B	𙃢𘽛	multi-sign: ou U+190E2 + guru (cf. gurun root)	Still open: the second glyph is 盍 = U+18F5B (J114.07), not 国 guru U+18F78, but Jin and Unicode read 盍 budu/ta (p.114) while the appendix reads (g)uru. ou = U+190E2.
+3(三)	Pronoun (interrog.)	wə-ə		who? (誰)	2 signs: wə + ə		U+19005 U+1915D	𙀅𙅝	multi-sign: wə U+1915B + ə (7 cand)	皁 = U+19005 (J174.04; Unicode reading o, Jin reads it wə, e.g. guei ʃï wə-ə 國史院 p.267) + 圭 ə = U+1915D (J281.01). Matched by glyph image.
+3(三)	Pronoun (interrog.)	ai		what? how? (什麼/怎麼)			U+19157	𙅗	interrogative ai 'what/how' = glyph 卓/卆 J134.02 (〔文〕疑問代名詞·什麼/怎麼). Other /ai/: 尧(J293)=xaxa-ai 男子; (J156)	
+3(三)	Pronoun (interrog.)	ja		which? (哪)			U+18F55	𘽕	interrogative ja 'which/where' = glyph 类 J113.03 (〔義〕哪/哪里). Other /ja/: 卦(J086)=ja-bun 走	
+4	Postposition (所有格 genitive)	i		of (的)			U+18F2E	𘼮	genitive -i = glyph 戈 J096.01 (〔文〕所有格後置詞, =之/的, after a vowel; pairs with 羊=ni after ŋ). Other /i/: 亭=一, 旱=永樂	
+4	Postposition (所有格 genitive)	ni		of (的)			U+1915E	𙅞	genitive -ni = glyph 羊 J287.03 (〔義〕所有格後置詞字; guru-un ni 國的, ədʒən ni nialma 君的人). Pairs with 戈=i	
+4	Postposition (所在格 locative)	do		at, in (在、于)			U+18F5D	𘽝	locative -do = glyph 半 J115.02 (do 於, do-lo 中; fo-on do 時). appendix 半	
+4	Postposition (所在格 locative)	du		at, in (在、于)			U+19167	𙅧	locative -du = glyph 羊/弟 J290.07 (〔文〕所在格·于/於·接陰性音後; pairs with 半 do after back-vowel). ədʒən ni muʃïn du 于君之心	
+4	Postposition (于格 dative)	y		at/to/give (在、于、給與)			U+18ED4	𘻔	unresolved here: 5 /y/ signs — 枕(J068)=negative goi-y, 舟(J200), 住(J206)=御 y-ʃï 御史, 飞(J021)=reads y. Appendix 于格 glyph (支/飞) ambiguous vs these; left flagged	
+4	Postposition (指定格)	du		— (Manchu has none; cf. Mongolian inu/anu)			U+18E8D	𘺍	指定格 du = glyph 叏 J044.02 (〔文〕後置詞·指定前面語詞為動詞主體·'指定格'; ~Mongolian inu/anu). appendix 丈	
+4	Postposition (處置格 accus.)	ba	m.	OBJ marker (把、將)			U+1905F	𙁟	accusative ba (masc) = glyph 床/序 J196.01 (〔文〕處置格·把/將·接陽性音後·陰性用 史=bə). Variant 矛(J056). Non-ba: U+190F4(岀)=ba-nu-xuŋ, U+18E5B(半)=ba-dʒu-xi	
+4	Postposition (處置格 accus.)	bə	f.	OBJ marker (把、將)			U+18F2D	𘼭		
+4	Postposition (處置格 accus.)	bo	after vowel o	OBJ marker (把、將)	接元音 o 之後		U+18EB1	𘺱	accusative bo (after vowel o) = glyph 元 J055.04 (appendix 元). Other /bo/: 溇(J042), 庋(J185)=bo-xo 土, 胤(J190)=bo-do-lo 趕	
+4	Postposition (造格 instrum.)	gi	gi (cji)	with, by (以)			U+190A8	𙂨	instrumental -gi = glyph 斥 J226.01 (appendix 斥; = 以 with/by: fuli-gi 以, antʃu-la-buru gi 以金). Other /gi/: 佔(J212)=繪, 班(J265)=協	
+4	Postposition (從格 ablative)	ti		from, by (從、由)			U+19075	𙁵	ablative -ti = glyph 伴 J209.02 (〔文〕從格·滿文 tʃi·漢文從/由; ti-xai-gi 從, fam-ti 南). Other /ti/: 对(J283)=泥	
+5.1	Verb form (終止形 finite)	bie	(n)	present/future finite	現在(未來)		U+18ED0	𘻐	finite -bie = glyph 老 J065.02 (〔義〕動詞基本形的語尾字; e.g. sa-bie 見, baxa-bie 得). Distinct from 更=have/participle	
+5.1	Verb form (終止形 finite)	a	(m)	present finite	現在		U+18E77	𘹷	present-finite -a = glyph 东 J037.01 (〔文〕現在終止形, pairs with 敛 ə; e.g. sa-a 是, ra-a 寫). Other /a/: 阿(J015), 牛(J229) phonetic	Appendix note: 《女真譯語》 verb endings ra/rə (夬, 秂) are written a/ə (东, 敛) in the 進士碑.
+5.1	Verb form (終止形 finite)	ə	(f)	present finite	現在		U+1903E	𙀾	present-finite -ə (f) = glyph 敛 J192.02 (appendix 敛; feminine pair of 东 a). Distinct from plural ə=余(U+190B1) and the bie-ə ending=弋/乇	
+5.1	Verb form (終止形 finite)	ra	(m)	present finite	現在		U+18FD2	𘿒	present-finite -ra = glyph 夬 J155.01 (〔義〕動詞詞綴·'寫''造'; e.g. ra-a 寫, ra-bie 造). Other /ra/: 查(J032)=tai-ra 寺, 夵(J109)=tur-ra 柱	
+5.1	Verb form (終止形 finite)	rə	(f)	present finite	現在		U+190D1	𙃑		
+5.1	Verb form (終止形 finite)	xa	(m)	past finite	過去		U+18F1D	𘼝	verb past-finite /xa/ = glyph 用 J094.01 (ala-xa 敗 marked 動詞過去形). Distinct from noun-suffix /xa/=甲 and from 嵐=汗, 何/扬=river names	
+5.1	Verb form (終止形 finite)	xə	(f)	past finite	過去		U+18FA4	𘾤	> U+18FA4 (叟), the xə sign (appendix uses 叟 for xə as both noun-suffix and verb past-finite)	
+5.1	Verb form (形動詞 adjectival)	ru	m./f.	present adjectival-verb	現在		U+18E3F	𘸿	unresolved here: appendix 形動詞 present = 丈 ru; the 3 /xu/ candidates are content words (在=軟勁 J040, 尚=桃/周 J111, J156) — the present-adjectival ending is 丈 (not a /xu/ sign). Left flagged	
+5.1	Verb form (形動詞 adjectival)	buru	m./f.	present adjectival-verb	現在		U+19055	𙁕	present adjectival-verb -buru = glyph 伐/戈 J202.02 (same deverbal suffix as row 33). Other /buru/: 庠(J190)=失	
+5.1	Verb form (終止形 finite)	xi	(m)	past finite (2nd line of the past column)	過去 (sign 屏)		U+18EAE	𘺮	> U+18EAE (屛/屏) J053.03, the çi sign (same as noun-suffix çi). Other /çi/: 盂(J015)	Row assignment changed in pass 2 (was 形動詞 past). In the table on appendix p.4, xi/xo sit on the third line of the 終止形 block; the 形動詞形 line holds xai/xei, 副動詞形 holds bie, 分詞 holds fi, fi, bie, 動名詞 holds xai/xei. The text says past 形動詞 forms also serve as past finite and as verbal nouns.
+5.1	Verb form (終止形 finite)	xo	after o	past finite (2nd line of the past column)	過去		U+18FD0	𘿐	> U+18FD0 (叏) J154.01, the xo sign (same as noun-suffix xo)	Was 形動詞 past; see row 66.
+5.1	Verb form (副動詞 converb)	mai	(m)	present converb; also present participle (分詞)	現在		U+190B5	𙂵		
+5.1	Verb form (副動詞 converb)	mei	(f)	present converb; also present participle (分詞)	現在		U+18E78	𘹸	converb -mei (f) = glyph 右 J037.02 (bur-je-mei, guri-mei 遷; pairs with 矢 mai). Other /mei/: 龙(J035)=蛇, 嬲(J102)=項	
+5.1	Verb form (形動詞 adjectival)	xai	(m)	past adjectival-verb	過去		U+190FE	𙃾	past converb -xai = glyph 足 J255.05 (ra-xai 寫的, dʒa-Sa-xai 功績, ta-ku-ra-xai). Other /xai/: 尢(J257)=xai-ta 榆	Was 副動詞 past; see row 66.
+5.1	Verb form (形動詞 adjectival)	xei	(f)	past adjectival-verb	過去		U+18E52	𘹒		Was 副動詞 past; see row 66.
+5.1	Verb form (分詞 participle)	fi	(m)	past participle	過去		U+18F63	𘽣	past participle -fi = glyph 米 J117.02 (fi-bun; appendix 米). Appendix also lists 平 J121.07 (=筆; dʒa-ʃï-fi 分付) as a 2nd /fi/ participle sign	Appendix lists two fi signs (米, 平) plus bie in the past 分詞 line.
+5.1	Verb form (副動詞 converb / 分詞)	bie	(m)	past converb; also past participle	過去		U+18F91	𘾑	past participle/converb -bie = glyph 更 J132.03 (same 'have/exist' sign; bie-mei 有). Distinct from finite -bie=老(U+18ED0)	
+5.1	Verb form (動名詞 verbal noun)	xai		past verbal noun	過去		U+190FE	𙃾	> U+190FE (足), same xai sign (past verbal noun; ili-ʃou-xai 設)	
+5.1	Verb form (動名詞 verbal noun)	xei		past verbal noun	過去		U+18E52	𘹒		
+5.3	Noun→verb suffix	la	m.	forms verb stem from noun	名詞詞干 + la = 動詞詞干		U+18E76	𘹶		
+5.3	Noun→verb suffix	lə	f.	forms verb stem from noun	名詞詞干 + lə = 動詞詞干		U+19077	𙁷	noun→verb suffix lə (f) = glyph 伐 J210.01 (〔文〕名詞詞干+伐=動詞詞干; bəgi-lə 官, turi-lə 外). Feminine of la(丈,U+18E76); also the lə in la.lə/dala/ou-lə-wə. Other /lə/: 芄(J268)=市, 花(J272)=依例	
+5.3	Noun→verb (example)	udʒu		leader 首領 (N)	base noun		U+18EA3	𘺣		
+5.3	Noun→verb (example)	udʒu lu xai		to lead 為首 (V)	udʒu + lu + xai		U+18EA3 U+18E76 U+190FE	𘺣𘹶𙃾	multi-sign; udʒu U+18EA3	Middle sign is 友, the la sign (U+18E76, J035.07), though the appendix romanizes it lu here; cf. antʃu-un la-xai 織金 (p.224). 足 xai = row 70.
+5.3	Noun→verb (example)	xada		mountain peak 山峰、上峰 (N)	base noun		U+18E4D	𘹍	xada '山峰' = glyph 予 J024.02 (〔義〕峯; xada-la-mai 管領). Other /xada/: 寿(J064)=誠	
+5.3	Noun→verb (example)	xada la mai		to manage 管理 (V)	xada + la + mai		U+18E4D U+18E76 U+190B5	𘹍𘹶𙂵	multi-sign; la U+18E76, mai U+190B5	予 xada + 友 la + 矢 mai.
+5.3	Noun→verb (example)	atʃu-un		gold 金 (N)	base noun; antʃu U+190A4		U+190A4 U+18EC8	𙂤𘻈		Second sign 土 un (row 5) added; body p.224: 斥土 antʃu-un 金.
+5.3	Noun→verb (example)	atʃun lu buru		gold-made 金製 (V)	antʃu + lu + buru		U+190A4 U+18EC8 U+18E76 U+19055	𙂤𘻈𘹶𙁕	multi-sign	斥 antʃu + 土 un + 友 la (romanized lu) + 戈 buru (row 34).
+5.3	Noun→verb (example)	dalba		side 傍 (N)	base noun		U+18EC1	𘻁		
+5.3	Noun→verb (example)	dalba la		at the side 在傍 (V)	dalba + la		U+18EC1 U+18E76	𘻁𘹶	multi-sign; dalba U+18EC1, la U+18E76	干 dalba + 友 la.
+5.3	Noun→verb (example)	nəku-r		friend 朋友 (N)	base noun		U+18FA0 U+18EC7	𘾠𘻇		Second sign 竿 r (row 12) added.
+5.3	Noun→verb (example)	nəku lə mai		to befriend 結交 (V)	nəku + lə + mai		U+18FA0 U+19077 U+190B5	𘾠𙁷𙂵	multi-sign; nəku U+18FA0, mai U+190B5	叟 nəku + 伐 lə + 矢 mai.
+5.3	Noun→verb (example)	du(b)ə ə		end 末端 (N)	base noun		U+190AA U+18F2D	𙂪𘼭	multi-sign	尾 = J227.02 duwə (U+190AA). The second sign is plain 史 bə (U+18F2D, J095.02), not the ə(wə) sign: Jin p.228 reads 尾史 duwə-bə 季、末、終.
+5.3	Noun→verb (example)	du(b)ə lə		to exhaust 盡 (V)	du(b)ə + lə		U+190AA U+19077	𙂪𙁷	multi-sign	Jin p.228: 尾伐 duwə-lə 盡.
+6	Aux (命令 imperative)	(none)		no fixed suffix (個別少數有)	没有一定規律					
+6	Aux (自動 intransitive)	lu		action from self (發自本身)			U+18EA8	𘺨	intransitive-aux -lu = glyph 又/厈 J051.04 (bandi-lu 生, ili-lu 立, dondi-lu 聞). Other /lu/: 马(J045)=爐, 亚(J075)=隆安府	
+6	Aux (他動 transitive)	ʃou		action from outside (來自外力)			U+18ECE	𘻎		
+6	Aux (被動/使動 pass./caus.)	bu	bu(bo) m.	passive/causative (被動/使動)			U+18EE9	𘻩	passive/causative bu (masc) = glyph 叏 J074.02 (〔文〕接陽性音後, per the 击 entry's note; bu-ru 示/併)	
+6	Aux (被動/使動 pass./caus.)	bu	f.	passive/causative			U+18E6A	𘹪	passive/causative bu (fem) = glyph 击 J031.04 (〔文〕被動/使動助動詞·接陰性音後; 複合 buma=击bu+右mei)	
+6	Aux (所及 applicative)	la.lə	m.	marks reach of action (所及)			U+1918E	𙆎	la (U+18E76) / lə (3 cand)	Single sign 斧 = J299.06 (wa), not la + lə. Jin p.286 [文]: 所及助動詞 are 斧 wa (after yang vowels) and 冬 (after yin vowels, row 96). The appendix reads it la.lə.
+6	Aux (所及 applicative)	wə	f.	marks reach of action			U+1915B	𙅛		
+6	Aux (同動 cooperative)	du		joint action (共同動作)			U+19148	𙅈	同動 (cooperative) du = glyph 井/丼 J280.02 (i-sxun-du 相, əm-la i-ɕyen-du 互相). Distinct from locative du=羊(U+19167) and 指定 du=叏(U+18E8D)	
+6	Aux (同動 cooperative)	duru		joint action			U+18FAC	𘾬		
+6	Aux (可能 potential)	tʃu		possible/can (可能、可以)			U+19106	𙄆	potential-aux tʃu = glyph 乩 J258.03 (tʃu-uŋ, ma-tʃu 葡萄, giru-tʃu). Other 'tsu' cand U+1907B actually reads Kar (唱探)	
+6	Aux (進行 progressive)	tʃa		ongoing/continuous action (開展/連續)			U+18FFF	𘿿	progressive-aux tʃa = glyph 右 J172.04 (xa-tʃa-bie 息, aŋ-tʃa-bie 進; a different 右-sign from converb mei=右 U+18E78). Other /tʃa/: 光(J105)=sa-tʃa 監	Category is 進行助動詞 in the appendix (was 運行), rows 100-105. The example sa-tʃa cited in column J means 盔 'helmet' in the index, not 監 (corrected in Sheet4).
+6	Aux (進行 progressive)	tʃə		ongoing/continuous action			U+18EE8	𘻨	progressive-aux tʃə = glyph 平 J073.04 (appendix 平). Other /tʃə/: 車(J130)=tʃə-xar 正	
+6	Aux (進行 progressive)	dʒa		ongoing/continuous action			U+18ED2	𘻒	progressive-aux dʒa = glyph 志 J066.03 (〔文〕進行助動詞·開展/連續動作; dʒa-sa-mai 董治, dʒa-bie 驛)	
+6	Aux (進行 progressive)	dʒə		ongoing/continuous action			U+18F6A	𘽪	progressive-aux dʒə = glyph 旻 J119.01 (dʒə-ku 苗, ur-un-dʒə-mei 使喜悦). Other /dʒə/: 矢(J193)=dʒə-tʃə 遭	
+6	Aux (進行 progressive)	ʃa		ongoing/continuous action			U+18FEA	𘿪	progressive-aux ʃa = glyph 灸 J163.04 (appendix 灸). The other two /ʃa/ signs include the pronoun ʃa (盉, you-pl)	
+6	Aux (進行 progressive)	ʃə		ongoing/continuous action			U+18FF7	𘿷		
+6	Aux (否定 negative)	guai y		not (非)			U+19057 U+18ED4	𙁗𘻔	guai not in Sheet2 + y (5 cand)	Same signs as row 36: 光 goi/guai (J203.03) + 枣 y (J068.02); Jin p.203 光枣 goi-y 非.
+6	Aux (否定 negative)	ei wə		not (不)	2 signs: ei + wə		U+1909C U+18F33	𙂜𘼳	ei U+1909C + wə U+1915B	牛 ei + the ə(wə) sign of row 26; Jin p.221 writes this ei-(w)ə 不.
+6	Aux (否定 negative)	ei xə		not yet/never (不曾)	2 signs: ei + xə		U+1909C U+18FA4	𙂜𘾤	ei U+1909C + xə (2 cand)	牛 ei + 叟 xə (row 63).
+6	Aux (否定 negative)	ei gisa		cannot (不可)	2 signs: ei + gisa		U+1909C U+19051	𙂜𙁑	ei U+1909C + gisa U+19051	牛 ei + 朱 gisa (row 116).
+6	Aux (否定 negative)	usu wei		not yet (未)	2 signs: usu + wei		U+1902E U+18FE7	𙀮𘿧	usu (2 cand) + wei (3 cand)	烏 = J187.03 (Jin reads əs/us, Unicode əs) + 丞 wei = J163.01; index dən-də-usu-wei 未能 (pp.163, 281), dala usu-wei 未備.
+6	Aux (深入 intensive)	dala		degree/'all the way' (直到)	2 signs: da + la		U+1900D U+18E76	𙀍𘹶	multi-sign; la U+18E76	甬 da = J176.01 (p.177 [文]: 甬(da) vs 甬(tɕiɛn); 朱甬友 iʃï dala 直到) + 友 la.
+6	Aux (深入 intensive)	tala		degree/'all the way'	2 signs: ta + la		U+18F48 U+18E76	𘽈𘹶	multi-sign; la U+18E76	帯 ta (row 25) + 友 la; p.177 notes the 永寧寺碑 writes 朱帯友 for iʃï-dala.
+6	Aux (深入 intensive)	tolo		degree/'all the way'	2 signs: to + lo		U+1914E U+18F7D	𙅎𘽽	multi-sign	Jin p.283 [文]: 犮早 to-lo 深入助動詞, 直到. 犮 = J282.06 (do or to) + 早 lo = J125.01.
+6	Aux (指向 directive)	ʃï	m.	marks object of action; ~Ch 之			U+18EC3	𘻃	directive-aux /ʃï/ = glyph 盂 J170.05 (appendix 盂). Distinct from plural ʃï=苑(U+18F1A)	Appendix marks ʃï with (n), not m., and gives no gender for sun.
+6	Aux (指向 directive)	sun	f.	marks object of action			U+18FC5	𘿅	directive-aux sun = glyph 圭 J150.02 (〔文〕動詞變化的語尾; dondi-sun 聽, tom-sun-mei 收; pairs with ʃï=盂). Other /sun/: 父(J246)=寸 inch. (appendix glyph read '父' ≈ this 圭 sign)	
+6	Aux (感歎 exclamative)	gisa		exclamation (呀!啊!)			U+19051	𙁑		
+6	Aux (感歎 exclamative)	gai		exclamation (哉!啊!)			U+18FDF	𘿟		
+6	Aux (感歎 exclamative)	o		exclamation (呵!)			U+18F8F	𘾏	exclamative o (appendix 中, 啊!): the 5 /o/ candidates are mostly content words — 卓(J174)=石 wəxə, 床(J227)=婿, 弔(J131). The 中-shaped exclamative particle isn't clearly matched — left flagged	
+6	Aux (時間 temporal)	(see 5.1)		marks tense (現在/未來/過去)	參看 動詞時態					
+6	Aux (複合 compound)	buma	bu + mai (m) / bu + mei (f)	compound aux	matched via 'bumə'		U+18FBF	𘾿		Column D of rows 120-123 showed #NAME? (the '=' compositions were parsed as formulas); replaced with the appendix's compositions as text.
+6	Aux (複合 compound)	buriɛn	buriɛn (buria?): bu + ra	compound aux	matched via 'buliɛn'; appendix unsure		U+18F6C	𘽬	reading uncertain (buriən/buria)	Glyph 弓 checked: body p.119 entry 119-04, read (buliɛn). The buriɛn/buria? doubt is the appendix's own.
+6	Aux (複合 compound)	burə	bu + rə	compound aux			U+18E05	𘸅		
+6	Aux (複合 compound)	buwi	bu + fi	compound aux			U+19107	𙄇		
+7	Suppl. aux (sə)	sə		root 'say'; → is/be/also (是/為/也)			U+190F2	𙃲	> U+190F2 (来/釆), same sign as plural sə; root 'say/是/也' (sə-ru 也, sə-buwi 是為, sə-xei 這樣說)	
+7	Suppl. aux (sə)	sə ru		also (也)	sə + ru		U+190F2 U+18E3F	𙃲𘸿	multi-sign; sə (4 cand), ru (2 cand)	ru = J020.05 丈 (U+18E3F). The appendix draws it in the 不 shape (U+18E3E, J020.03 luŋ); Jin p.20 calls 丈 a variant of 不 read ru, and p.19 writes 来丈 sə-ru 也.
+7	Suppl. aux (sə)	sə buru		what is said (說的是)	sə + buru		U+190F2 U+19055	𙃲𙁕	multi-sign	Both/all signs pinned (single Sheet2 sign for the reading, or the same glyph as a resolved row); glyph images checked against the appendix.
+7	Suppl. aux (sə)	sə xei		so says (這樣說)	sə + xei		U+190F2 U+18E52	𙃲𘹒	multi-sign; xei U+18E52	Both/all signs pinned (single Sheet2 sign for the reading, or the same glyph as a resolved row); glyph images checked against the appendix.
+7	Suppl. aux (sə)	sə buriɛn		say (說)	sə + buriən		U+190F2 U+18F6C	𙃲𘽬	multi-sign	Both/all signs pinned (single Sheet2 sign for the reading, or the same glyph as a resolved row); glyph images checked against the appendix.
+7	Suppl. aux (sə)	sə buwi		be/为 (為)	sə + buwi		U+190F2 U+19107	𙃲𙄇	multi-sign; buwi U+19107	Both/all signs pinned (single Sheet2 sign for the reading, or the same glyph as a resolved row); glyph images checked against the appendix.
+7	Suppl. aux (bie)	bie		root 'have/exist' (有/存在)	can take various suffixes		U+18F91	𘾑	suppl.aux bie 'have/exist' = glyph 更 J132.03 (bie-mei, bie-sui 有; 〔義〕有/存在). Distinct from finite -bie=老(U+18ED0)	
+7	Suppl. aux (bie)	bie mei		have (有)			U+18F91 U+18E78	𘾑𘹸	multi-sign; bie (2), mei (3)	Both/all signs pinned (single Sheet2 sign for the reading, or the same glyph as a resolved row); glyph images checked against the appendix.
+7	Suppl. aux (bie)	bie fu wə		have (有)			U+18F91 U+18E7B U+19005	𘾑𘹻𙀅	multi-sign	更 bie + 东 fu (J039.04) + 皁 wə (U+19005, as in wə-ə row 43). Matched by glyph image.
+7	Suppl. aux (bie)	bie fu wei		have (有)			U+18F91 U+190F3 U+18FE7	𘾑𙃳𘿧	multi-sign	更 bie + 来 fu (J252.01, a different fu sign) + 丞 wei (J163.01). Matched by glyph image.
+7	Suppl. aux (bie)	bie xei		had (有過的)			U+18F91 U+18E52	𘾑𘹒	multi-sign; xei U+18E52	Both/all signs pinned (single Sheet2 sign for the reading, or the same glyph as a resolved row); glyph images checked against the appendix.
+7	Suppl. aux (bie)	bie tʃï		you have (君有)			U+18F91 U+18FEC	𘾑𘿬	multi-sign	更 bie + 叓 tʃï = J165.03; index bie-tʃï-bal pp.132, 165, 189.
+7	Suppl. aux (bie)	bie buma		have (有)			U+18F91 U+18FBF	𘾑𘾿	multi-sign	Both/all signs pinned (single Sheet2 sign for the reading, or the same glyph as a resolved row); glyph images checked against the appendix.
+7	Suppl. aux (bie)	bie sui		have (有)			U+18F91 U+18E51	𘾑𘹑	multi-sign; sui U+18E51	Both/all signs pinned (single Sheet2 sign for the reading, or the same glyph as a resolved row); glyph images checked against the appendix.
+7	Suppl. aux (bie)	bie fu mei		have (有)			U+18F91 U+18E7B U+18E78	𘾑𘹻𘹸	multi-sign	更 bie + 东 fu (J039.04) + 右 mei.
+7	Suppl. aux (bie)	bie fumə		be at (在)			U+18F91 U+1914B	𘾑𙅋	multi-sign	Both/all signs pinned (single Sheet2 sign for the reading, or the same glyph as a resolved row); glyph images checked against the appendix.
+8	Adverb	nu nu		first (先)	2 signs		U+18F59 U+18F59	𘽙𘽙	multi-sign; nu (3 cand)	Gloss was 尤 'especially'; the appendix glyph is 先, and the index has nunu 先 (p.114). Sign 尚 = J114.03 (p.114: 尚尚 nu-nu 先).
+8	Adverb	i du		just/now (方、正)	2 signs	yes	U+18E18 U+19070	𘸘𙁰	multi-sign; i (5), du (4)	Still open: 再 i = U+18E18 (J010.05) is clear, but the second glyph 仗 is J208.01 = U+19070, which Jin reads bən 本, not du; the word is not in the index.
+8	Adverb	ba sa		again (再)	2 signs		U+18EB5 U+19027	𘺵𙀧	multi-sign; ba (4)	矛 ba = J056.04 + 庚 sa = J185.02; index ba-sa 再 pp.56, 185.
+8	Adverb	gəli		also/again (又)			U+18E24	𘸤		
+8	Adverb	gəmu		all (皆)			U+190D2	𙃒		
+8	Adverb	ərruje		must (必)	multi-sign (ər+ru+je)		U+18E84 U+18EC7 U+18F08	𘺄𘻇𘼈	not a single Sheet2 sign	床 ər (J041.08) + 竿 r (row 12) + 判 je (J085.07); Jin p.237: 床竿判 ər-ru-je 必. Matched by glyph image.
+8	Adverb	a sui		none (無)	2 signs		U+18E77 U+18E51	𘹷𘹑	multi-sign; sui U+18E51, a (3)	Both/all signs pinned (single Sheet2 sign for the reading, or the same glyph as a resolved row); glyph images checked against the appendix.
+8	Adverb	əʃï-in		not (不)	2 signs: əʃï + in		U+18F90 U+18F11	𘾐𘼑	multi-sign; əʃï U+18F90, in (2)	Both/all signs pinned (single Sheet2 sign for the reading, or the same glyph as a resolved row); glyph images checked against the appendix.
+8	Adverb	umə		do not (勿)			U+18E59	𘹙		
+8	Adverb	xon na		already (既)	2 signs		U+19026 U+18FCA	𙀦𘿊	multi-sign; na (2); 'xon' not in Sheet2	庄 = J184.02 (Jin and Unicode read xan; the appendix reads xon) + 走 na = J152.03. Matched by glyph image.
+8	Adverb	usu wei		not yet (未)	2 signs		U+1902E U+18FE7	𙀮𘿧	multi-sign; usu (2), wei (3)	Same signs as row 110.
+8	Adverb	ei ə		not (不)	2 signs		U+1909C U+18F33	𙂜𘼳	multi-sign; ei U+1909C, ə (7)	Same signs as row 107 (牛 ei + the ə(wə) sign).
+9	Conjunction	fu xar		moreover (尚有)	2 signs		U+18E7B U+190BB	𘹻𙂻	multi-sign; xar U+190BB, fu (3)	东 fu J039.04 + 全 xar J233.05; index fuxar 尚有 pp.39, 233.
+9	Conjunction	bu lu		and/also (併、亦)	2 signs		U+18EE9 U+18E3B	𘻩𘸻	multi-sign; lu (3), bu (9)	叏 bu (J074.02) + 叉 ru/lu (J019.05); Jin p.19: 叏叉 bu-ru 示, p.156: xu-sun bu-lu 盡力.
+9	Conjunction	? (叏)		with/by? (以?)	reading not given in source	yes			reading undetermined in source	Still open: the glyph looks like 叉 (U+18E3B, J019.05, read ru/lu), but the appendix gives no reading and the gloss is 以?, so I can't confirm it.
+9	Conjunction	bie tʃï bal		then (然則)	3 signs		U+18F91 U+18FEC U+19035	𘾑𘿬𙀵	multi-sign; bie (2), bal U+19035	更 bie + 叓 tʃï (J165.03) + 店 bal (J189.02); index bie-tʃï-bal 君要、然則 pp.132, 165, 189.
