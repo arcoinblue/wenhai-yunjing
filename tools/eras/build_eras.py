@@ -145,6 +145,7 @@ for did, (dn, reg, _) in dyn_name.items():
 def ref_month(year, mo, leap=False):
     return refcal.get((year, mo, leap))
 
+ALT_ADD = {('東晉', '太興'): ['大興']}   # spellings used in the 年號 sheet, so a search finds them
 DILA_FIX = {695: ('建始', 'DILA writes 始建; the era is 建始 (成帝, 32–29 BCE).')}
 
 def first_year(ms, S):
@@ -194,6 +195,8 @@ for eid, emp in q('select id, emperor_id from t_era order by id'):
         alt = [x for x in alt if not re.search('[가-힣]', x)]
         if ruler_ko and ruler_ko != ruler:
             rec['rko'] = ruler_ko
+    if (dn, zh_disp) in ALT_ADD:
+        alt = sorted(set(alt) | set(ALT_ADD[(dn, zh_disp)]))
     if fixnote:
         rec['note'] = fixnote
         alt = sorted(set(alt) | {zh})
@@ -401,6 +404,7 @@ kana = {}
 for item in open(os.path.join(SRC, 'jp_kana.txt'), encoding='utf-8').read().strip().split('|'):
     n, k = item.split(' ', 1)
     kana.setdefault(n, k)
+    kana.setdefault(n.replace('斎', '斉'), k)     # the sheet writes 斎衡 for 斉衡 (齊衡)
 reg_of = {v['id']: v['g'] for v in polities.values()}
 for r in eras:
     if reg_of[r['p']] == 'jp' and r['t'] == 'era':

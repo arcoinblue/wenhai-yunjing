@@ -10,6 +10,7 @@
 #views .vbtn.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
 .legend .sw { display: inline-block; width: 26px; height: 12px; vertical-align: -1px; margin-right: 6px; background: var(--fill); border: 1px solid var(--ink-3); }
+.legend .sw.main { background: #e4e0d4; border-color: var(--ink); border-top-width: 2px; }
 .legend .sw.regnal { background: var(--white); border-style: dashed; }
 .legend .sw.rival { background: var(--white); border-color: var(--hair); }
 .legend .sw.yr { background: repeating-linear-gradient(90deg, var(--fill) 0 4px, var(--white) 4px 6px); }
@@ -23,7 +24,15 @@
 /* ------------------------------------------------------------ timeline ---- */
 #tl { flex: 1; min-height: 0; overflow: auto; position: relative; background: var(--white); }
 .tlin { position: relative; }
-.axis { position: sticky; top: 0; height: 24px; z-index: 6; background: var(--paper); border-bottom: 1px solid var(--line); cursor: pointer; }
+.axis { position: sticky; top: 0; height: 46px; z-index: 6; background: var(--paper); border-bottom: 1px solid var(--line); }
+.axis .ticks { position: relative; height: 24px; cursor: pointer; }
+.axis .periods { position: relative; height: 22px; border-top: 1px solid var(--hair); }
+.axis .periods span { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--ink-3); overflow: clip; white-space: nowrap;
+  font: 600 12px/21px var(--cjk); color: var(--ink); background: var(--white); }
+.axis .periods b { position: sticky; left: 0; padding: 0 5px; font-weight: 600; }
+.axis .periods span:nth-child(even) { background: var(--fill); }
+.axis .ylab { position: absolute; top: 2px; transform: translateX(-50%); padding: 1px 6px; font-size: 11px; line-height: 16px; background: var(--accent);
+  color: var(--white); pointer-events: none; white-space: nowrap; z-index: 2; }
 .axis .tick { position: absolute; top: 5px; transform: translateX(-50%); font-size: 11px; color: var(--ink-3); white-space: nowrap;
   font-variant-numeric: tabular-nums; }
 .axis .tick.maj { color: var(--ink); }
@@ -33,22 +42,23 @@
 .rhead { position: absolute; left: 0; right: 0; height: 18px; border-top: 1px solid var(--line); z-index: 3; pointer-events: none; }
 .rhead span { position: sticky; left: 0; display: inline-block; padding: 1px 8px; font: 600 var(--fs-xs)/16px var(--serif);
   background: var(--ink); color: var(--paper); }
-.pol { position: absolute; height: 33px; border-top: 1px solid var(--ink-3); background: rgba(243, 242, 237, .55); }
+.pol { position: absolute; height: 36px; border-top: 1px solid var(--ink-3); background: rgba(243, 242, 237, .55); }
 .pol.rival { border-top: 1px dotted var(--ink-3); background: transparent; }
-.pol > span { position: sticky; left: 0; display: inline-block; max-width: 100%; overflow: hidden; padding: 0 4px; font: 11px/13px var(--cjk);
-  color: var(--ink-2); white-space: nowrap; }
+.pol.main { border-top: 2px solid var(--ink); background: rgba(232, 229, 220, .6); }
+.pol > span { position: sticky; left: 0; display: inline-block; padding: 0 4px; font: 12px/15px var(--cjk);
+  color: var(--ink); white-space: nowrap; background: rgba(253, 253, 251, .9); }
+.pol.main > span { font-weight: 700; }
 .era { position: absolute; height: 17px; display: block; overflow: hidden; white-space: nowrap; padding: 0 3px;
   font: 12px/15px var(--cjk); color: var(--ink); background: var(--fill); border: 1px solid var(--ink-3); cursor: pointer; }
 .era + .era { border-left-color: var(--ink); }
 .era:hover { text-decoration: none; background: var(--wash); border-color: var(--accent); z-index: 2; }
-.era.regnal { background: var(--white); border-style: dashed; color: var(--ink-2); }
-.era.rival { background: var(--white); border-color: var(--hair); color: var(--ink-2); }
+.era.main { background: #e4e0d4; border-color: var(--ink); }
+.era.regnal { background: var(--white); border-style: dashed; }
+.era.rival { background: var(--white); border-color: var(--ink-3); }
 .era.yr { background-image: repeating-linear-gradient(90deg, transparent 0 4px, rgba(255, 255, 255, .7) 4px 6px); }
 .era.dim { opacity: .22; }
 .era.hit { background: var(--wash); border-color: var(--accent); color: var(--accent-2); z-index: 2; }
 .era.on { background: var(--accent); border-color: var(--accent); color: var(--white); z-index: 3; }
-.cursor { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--accent); pointer-events: none; z-index: 7; height: 100%; }
-.cursor span { position: sticky; top: 0; display: inline-block; margin-left: 3px; padding: 0 4px; font-size: 11px; background: var(--accent); color: var(--white); }
 
 /* ------------------------------------------------------------ year view ---- */
 .yhead { flex: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 24px; border-bottom: 1px solid var(--line); background: var(--paper); }
