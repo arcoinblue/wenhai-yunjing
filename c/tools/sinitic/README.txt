@@ -12,3 +12,8 @@ Steps (work/ is untracked; put the GeoMapData_CN province/city files in work/geo
   mapshaper work/sinitic.geojson -simplify 5% keep-shapes -clean -rename-layers c \
     -o format=topojson quantization=1e5 ../../data/sinitic/cn.topo.json
 ctx.topo.json (neighbouring countries, ocean, rivers, lakes, borders) is clipped from Natural Earth.
+  python3 coast.py       → ../../data/sinitic/coast.json  coastline: China's from the outer county edges facing the sea,
+                           Natural Earth's elsewhere (run after cn.topo.json or ctx.topo.json change)
+  python3 s2t.py         → ../../data/sinitic/s2t.json    繁體 table (OpenCC s2tw + place-name corrections in OVR;
+                           run after the data or the page's Chinese text changes; pip install opencc)
+The minority layer is built in minority/ (see minority/README.txt); its dialect envelopes by minority/dia_env.py.

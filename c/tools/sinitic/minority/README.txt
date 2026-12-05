@@ -39,6 +39,9 @@ m16.py    C1-16 苗语 (湘西 / 黔东 / 川黔滇 by hue; south of 25°N in �
           merge.py also works out the colours (a band of hues per family, set apart from neighbours).
 merge.py  python3 merge.py ../../../data/sinitic/minority.json c2-3.json C2-10.json C2-11.json C1-18.json C2-7.json C2-8.json C2-1.json C1-3.json C2-2.json C2-4.json C2-5.json C2-6.json C2-9.json C1-22.json C1-11.json C1-5.json C1-23.json C1-16.json C1-26.json
           joins the plates by language and draws the dotted envelopes (a closing of ~27 km on a 600 m grid)
+dia_env.py  python3 dia_env.py ../../../data/sinitic/minority.json   (after merge.py)
+          one envelope per dialect (denv) for the languages drawn by dialect, the same closing around that dialect's
+          areas only; point symbols carry no dialect and are left out
 
 The plate scripts are the working scripts as run, with paths and colour ranges written in.
 Known gaps: C2-3 哈萨克语 (in the legend, no area found), inset A not used; C2-10 尔龚语 (its fill cannot be
