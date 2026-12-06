@@ -15,16 +15,8 @@ html.lights .kss-page { --k-ph: #2e6b39; --k-m: #946510; --k-all: #2f5a96; --k-u
 .kss-page .btn.pri { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 .kss-page .controls .opts input { accent-color: var(--accent); }
 .loading { display: inline-block; margin-left: 12px; }
-.controls h1 .prov { font: 400 var(--fs-xs)/1 var(--serif); color: var(--warn); border: 1px solid currentColor;
-  border-radius: var(--r); padding: 2px 5px; vertical-align: 3px; margin-left: 4px; }
 
 /* write / parse switch (as on the Manchu page) */
-.views { display: inline-flex; margin: 0 0 12px; }
-.views button { font: 600 var(--fs-s) var(--serif); padding: 4px 16px; border: 1px solid var(--ink-3); background: var(--white); color: var(--ink-2); cursor: pointer; margin-left: -1px; }
-.views button:first-child { border-radius: var(--r) 0 0 var(--r); margin-left: 0; }
-.views button:last-child { border-radius: 0 var(--r) var(--r) 0; }
-.views button:hover { color: var(--ink); }
-.views button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); position: relative; }
 body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 
 /* typing shortcuts */

@@ -21,8 +21,13 @@ table.ch td.hc { text-align: center; } table.ch td.hr { text-align: right; } tab
 table.ch td.vc { vertical-align: middle; } table.ch td.vt { vertical-align: top; }
 table.ch td.rot { writing-mode: vertical-rl; white-space: nowrap; }
 /* a filled cell keeps the sheet's colour, and dark ink on it unless the sheet says otherwise */
-table.ch td.bg { color: #1d1c1a; }
+table.ch td.bg { background: var(--bg); color: #1d1c1a; }
 table.ch td.bg.dk { color: #f2efe6; }
+table.ch .ink { color: inherit; }
+/* unlit: the sheet's fills sunk into the dark paper, as on the Old Chinese pages, with the page's own ink on them,
+   so the chart reads as tinted paper instead of a pasted spreadsheet. With the lights on, the sheet's own colours. */
+html:not(.lights) .side-c table.ch td.bg:not(.blk) { background: color-mix(in srgb, var(--bg) 40%, var(--paper)); color: var(--ink); }
+html:not(.lights) .side-c table.ch td.bg.dk:not(.blk) { background: color-mix(in srgb, var(--bg) 70%, var(--paper)); }
 /* a black cell of the sheet: hatched, so that it does not pass for an empty cell on the dark paper */
 table.ch td.bg.blk { background-image: repeating-linear-gradient(45deg, transparent 0 5px, rgba(255, 255, 255, .13) 5px 6px); }
 .ch-more { margin: -6px 0 8px; font-size: var(--fs-xs); color: var(--ink-2); }

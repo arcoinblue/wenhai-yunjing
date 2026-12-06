@@ -166,10 +166,6 @@ h4.ph .n { font-size: var(--fs-s); margin-left: 6px; }
 }
 
 /* ---- overview tabs ---- */
-.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--hair); margin: 6px 0 14px; }
-.tabs a { padding: 6px 12px 5px; color: var(--ink-2); border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.tabs a:hover { color: var(--ink); text-decoration: none; }
-.tabs a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
 
 /* ---- map ---- */
 .mapbar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 8px; font-size: var(--fs-s); }

@@ -91,12 +91,7 @@ button.pk.off:hover { border-color: var(--hair-2); }
 .ln .val.gloss { font-size: var(--fs-s); }
 
 .inbar { margin-top: 18px; }
-.modes { display: flex; gap: 0; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
-.modes button { font-size: var(--fs-s); padding: 3px 12px; border: 1px solid var(--hair); background: var(--white); cursor: pointer; margin-left: -1px; }
-.modes button:first-child { border-radius: var(--r) 0 0 var(--r); margin-left: 0; }
-.modes button:nth-child(4) { border-radius: 0 var(--r) var(--r) 0; }
-.modes button:hover { color: var(--ink); position: relative; border-color: var(--ink-3); }
-.modes button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); position: relative; }
+.modes { display: flex; margin-bottom: 8px; }   /* the segmented control itself is in site.css */
 .modes .hint { margin-left: auto; font-size: var(--fs-xs); color: var(--ink-2); }
 .results { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; max-height: 236px; overflow-y: auto; align-content: flex-start; }
 .results .note { font-size: var(--fs-xs); color: var(--ink-2); width: 100%; }
@@ -112,13 +107,7 @@ button.pk.off:hover { border-color: var(--hair-2); }
 .drafts { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
 .drafts select { width: auto; max-width: 150px; padding: 3px 6px; }
 
-/* write / parse switch */
-.views { display: inline-flex; margin: 0 0 12px; }
-.views button { font: 600 var(--fs-s) var(--serif); padding: 4px 16px; border: 1px solid var(--ink-3); background: var(--white); color: var(--ink-2); cursor: pointer; margin-left: -1px; }
-.views button:first-child { border-radius: var(--r) 0 0 var(--r); margin-left: 0; }
-.views button:last-child { border-radius: 0 var(--r) var(--r) 0; }
-.views button:hover { color: var(--ink); }
-.views button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); position: relative; }
+/* write / parse switch: .views in site.css */
 body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 
 /* parsing */

@@ -80,6 +80,17 @@
     window.addEventListener('scroll', hide, true);
   }
 
-  function start() { setup(); showCurrent(); keys(); taps(); }
+  /* a header nav wider than the window (side C has nine pages): mark it so site.css fades its cut-off edge,
+     until it is scrolled to the end */
+  function navHint() {
+    var n = document.querySelector('.site nav');
+    if (!n) return;
+    var mark = function () { n.classList.toggle('more', n.scrollWidth > n.clientWidth + 1 && n.scrollLeft + n.clientWidth < n.scrollWidth - 4); };
+    mark();
+    window.addEventListener('resize', mark);
+    n.addEventListener('scroll', mark, { passive: true });
+  }
+
+  function start() { setup(); showCurrent(); keys(); taps(); navHint(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
