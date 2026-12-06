@@ -128,7 +128,7 @@
   function setVB(v) { vb = v; svg.setAttribute('viewBox', v.map(n => n.toFixed(3)).join(' ')); sizeMarks(); }
   function scale() { const r = svg.getBoundingClientRect(); return Math.min(r.width / vb[2], r.height / vb[3]) || 1; }
   function sizeMarks() {
-    const sc = scale(), w = vb[2], s = (w > 300 ? 0.66 : w > 60 ? 0.8 : 1) / sc;
+    const sc = scale(), w = vb[2], s = (w > 300 ? 0.5 : w > 150 ? 0.55 : w > 60 ? 0.75 : 1) / sc;
     $$('#gM .mk').forEach(g => g.setAttribute('transform', `translate(${g.dataset.x} ${g.dataset.y}) scale(${s.toFixed(4)})`));
     const fs = px => (px / sc).toFixed(3) + 'px', sw = (3 / sc).toFixed(3);
     $$('#gL text.rl').forEach(t => { t.style.fontSize = fs(t.classList.contains('lv0') ? 15 : 13); t.style.strokeWidth = sw;

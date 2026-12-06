@@ -258,3 +258,13 @@ table.fnd .tg-s { margin: 0; }
 .cc-p .dp { margin-left: 4px; font-size: var(--fs-xs); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ov th[title] { cursor: help; text-decoration: underline dotted var(--ink-3); text-underline-offset: 3px; }
 .ov td.src { min-width: 8.5em; }
+
+/* headline guess (two-syllable nouns) and the any-shape guess beside it */
+.lh-sys { text-align: right; }
+.lh-sys small { display: block; margin-top: 3px; font-size: var(--fs-xs); color: var(--ink-2); }
+.anys { display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; font-size: var(--fs-xs); color: var(--ink-2); cursor: help; white-space: nowrap; }
+.anys .sl { font-size: 12px; min-width: 1.7em; line-height: 1.5; opacity: .85; }
+.ov td.as { border-left: 1px solid var(--hair-2); white-space: nowrap; opacity: .8; }
+.ov td.as .sl { font-size: 12px; min-width: 1.7em; line-height: 1.5; }
+.ov td.hs { white-space: nowrap; }
+.maptip .anys { margin: 2px 0 0; }

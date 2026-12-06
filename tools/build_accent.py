@@ -88,7 +88,7 @@ def index_work(w):
     (series -> reflexes for proto 2σ·2μ), drawn as pitch circles in the overview."""
     x = {k: w[k] for k in ('id', 'src', 'sys', 'pairs', 'nouns', 'matched', 'note')}
     c2 = next((c for c in w['corr'] if c['ps'] == '2σ2μ'), None)
-    if c2: x['c2'] = {'sys': c2['sys'], 'n': c2['n'], 'cls': c2['cls']}
+    if c2: x['c2'] = {'sys': c2['sys'], 'n': c2['n'], 'cls': c2['cls'], 'pairs': [p[0] for p in c2['pairs']]}   # the headline guess
     return x
 
 def gname(g):
