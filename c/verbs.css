@@ -47,7 +47,7 @@ table { border-collapse: collapse; width: 100%; }
 .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .scroll .para { min-width: 560px; }
 .para th, .para td { border-bottom: 1px solid var(--hair-2); padding: 7px 8px; text-align: left; vertical-align: top; }
-.para thead th { border-bottom: 1px solid var(--line); font: 600 var(--fs-xs) var(--serif); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.para thead th { border-bottom: 1px solid var(--line); font: 600 var(--fs-xs) var(--serif); color: var(--ink-2); }
 .para td.src { font-size: var(--fs-s); white-space: nowrap; }
 .para td.src a { color: var(--ink-2); }
 .f { display: inline-block; margin: 0 10px 2px 0; }

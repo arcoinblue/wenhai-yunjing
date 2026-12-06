@@ -21,12 +21,6 @@
 .abc .k b { color: var(--accent-2); font-weight: 600; }
 
 /* write / parse switch */
-.views { display: inline-flex; margin: 0 0 12px; }
-.views button { font: 600 var(--fs-s) var(--serif); padding: 4px 16px; border: 1px solid var(--ink-3); background: var(--white); color: var(--ink-2); cursor: pointer; margin-left: -1px; }
-.views button:first-child { border-radius: var(--r) 0 0 var(--r); margin-left: 0; }
-.views button:last-child { border-radius: 0 var(--r) var(--r) 0; }
-.views button:hover { color: var(--ink); }
-.views button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); position: relative; }
 body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 
 /* text boxes */

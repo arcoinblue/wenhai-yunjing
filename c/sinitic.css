@@ -60,11 +60,11 @@ html.lights .side-c { --sn-nm: #e1e4e8; --sn-land: #f6f5f1; --sn-river: #4b93cf;
 .sn .pills { position: absolute; left: 12px; top: 12px; right: 60px; z-index: 4; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
 .sn .pills[hidden] { display: none; }
 .sn .pill { pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 2px 2px 2px 10px;
-  background: var(--white); border: 1px solid var(--hair); border-radius: 999px; font: var(--fs-xs)/1.5 var(--serif); color: var(--ink);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .25); cursor: default; }
+  background: var(--white); border: 1px solid var(--hair); border-radius: var(--r); font: var(--fs-xs)/1.5 var(--serif); color: var(--ink);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, .18); cursor: default; }
 .sn .pill .t { color: var(--ink-3); }
 .sn .pill .v { font-family: var(--cjk); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sn .pill button, .sn .map-panel .x { flex: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: none;
+.sn .pill button, .sn .map-panel .x { flex: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: var(--r); background: none;
   color: var(--ink-2); font: 17px/1 var(--serif); cursor: pointer; }
 .sn .pill button:hover, .sn .map-panel .x:hover { background: var(--wash); color: var(--ink); }
 .sn .pill button:focus-visible, .sn .map-panel .x:focus-visible, .sn .lect.dia:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }

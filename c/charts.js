@@ -28,7 +28,8 @@
   function run(o) {
     var n = el(o.sup ? 'sup' : o.sub ? 'sub' : 'span', null, o.t);
     styled(n, o);
-    if (o.c) n.style.color = o.c;
+    /* a near-black run is the sheet's default ink: let it follow the page (light on the unlit side) */
+    if (o.c) { if (dark(o.c)) n.className = 'ink'; else n.style.color = o.c; }
     return n;
   }
 
@@ -43,9 +44,10 @@
     else if (o.sup || o.sub) inner.appendChild(el(o.sup ? 'sup' : 'sub', null, text));
     else inner.textContent = text;
     styled(td, o);
-    if (o.bg) { td.style.background = o.bg; cls.push('bg'); if (dark(o.bg)) cls.push('dk'); if (/^#0[0-9a-f]0[0-9a-f]0[0-9a-f]$/i.test(o.bg)) cls.push('blk'); }
-    /* a text colour from the sheet is only safe on the sheet's own fill: on an unfilled cell the page may be dark */
-    if (o.c && (o.bg || o.c !== '#ffffff')) td.style.color = o.c;
+    /* the fill goes in --bg: charts.css shows it as is with the lights on, and sinks it into the dark paper without */
+    if (o.bg) { td.style.setProperty('--bg', o.bg); cls.push('bg'); if (dark(o.bg)) cls.push('dk'); if (/^#0[0-9a-f]0[0-9a-f]0[0-9a-f]$/i.test(o.bg)) cls.push('blk'); }
+    /* a text colour from the sheet: near-black is the sheet's default ink and follows the page; others are kept */
+    if (o.c && !dark(o.c) && (o.bg || o.c !== '#ffffff')) td.style.color = o.c;
     if (o.h) cls.push('h' + o.h);
     else if (text && /^[-+]?[\d.,]+%?$/.test(text)) cls.push('hr');
     if (o.va) cls.push('v' + o.va);

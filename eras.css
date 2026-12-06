@@ -4,10 +4,8 @@
 .eras-page #emain { padding: 0; display: flex; flex-direction: column; min-height: 0; }
 .eras-page #q { font-family: var(--cjk); }
 
-#views { display: flex; gap: 4px; }
-#views .vbtn { flex: 1; font-size: var(--fs-s); padding: 4px 0; border: 1px solid var(--hair); border-radius: var(--r); background: var(--white); cursor: pointer; }
-#views .vbtn:hover { border-color: var(--ink-3); }
-#views .vbtn.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+#views.seg { display: flex; }   /* the segmented control is in site.css; here it fills the column */
+#views .vbtn { flex: 1; padding-left: 0; padding-right: 0; }
 
 .legend .sw { display: inline-block; width: 26px; height: 12px; vertical-align: -1px; margin-right: 6px; background: var(--fill); border: 1px solid var(--ink-3); }
 .legend .sw.main { background: #e4e0d4; border-color: var(--ink); border-top-width: 2px; }
@@ -137,3 +135,4 @@ table.mon { border-collapse: collapse; width: 100%; margin: 2px 0 6px 12px; }
   .dform { margin-left: 0; width: 100%; }
   table.ltab { margin: 0 8px 30px; }
 }
+#views.seg { margin: 10px 0 12px; }

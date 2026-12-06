@@ -2,7 +2,7 @@
 .ongrid { border-collapse: collapse; }
 .ongrid thead th { font: italic var(--fs-s) var(--serif); color: var(--ink-2); padding: 2px 4px; position: sticky; top: 0; background: var(--paper); z-index: 2; }
 .ongrid th.ini { font: italic 600 16px var(--serif); text-align: right; padding: 0 8px 0 0; white-space: nowrap; }
-.ongrid tr.place th { text-align: left; font: 600 var(--fs-xs) var(--serif); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); padding: 12px 0 2px; }
+.ongrid tr.place th { text-align: left; font: 600 var(--fs-s) var(--serif); color: var(--ink-2); padding: 12px 0 2px; }
 .ongrid td { padding: 2px; vertical-align: top; }
 .ongrid .sep { border-left: 1px solid var(--hair); padding-left: 6px; }
 .quad { display: grid; grid-template-columns: 30px 30px; grid-template-rows: 24px 24px; gap: 1px; }
@@ -75,3 +75,4 @@
 .pmsub { font-style: italic; }
 .on-page #legend { clear: both; }
 .quad .pmq { white-space: nowrap; overflow: hidden; letter-spacing: -.02em; }
+.ongrid tr.place th::first-letter { text-transform: uppercase; }

@@ -195,8 +195,7 @@ a.slip:hover { transform: rotateY(180deg); text-decoration: none; box-shadow: -3
 .contents a:hover .t { color: var(--accent); }
 .contents .t { font: 600 var(--fs-l)/1.4 var(--serif); }
 .contents .t .zh { font-family: var(--cjk); font-weight: 400; color: var(--ink-2); margin-left: 6px; font-size: var(--fs); }
-.contents .t .prov { font: 400 var(--fs-xs)/1 var(--serif); color: var(--warn); border: 1px solid currentColor;
-  border-radius: var(--r); padding: 2px 5px; vertical-align: 3px; margin-left: 8px; }
+.contents .t .prov { margin-left: 8px; }
 .contents .d { grid-column: 2; font-size: var(--fs-s); color: var(--ink-2); margin-top: 2px; }
 .home .colophon { margin-top: 18px; font-size: var(--fs-xs); color: var(--ink-3); }
 @media (max-width: 640px) {
@@ -237,3 +236,35 @@ a.slip:hover { transform: rotateY(180deg); text-decoration: none; box-shadow: -3
     mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 20px; }
   .controls { padding-bottom: 6px; }
 }
+
+/* ------------------------------------------------------- shared controls ---- */
+/* "provisional": one tag for every page or link whose content is not checked yet */
+.prov { display: inline-block; font: 400 var(--fs-xs)/1 var(--serif); color: var(--warn); border: 1px solid currentColor;
+  border-radius: var(--r); padding: 2px 5px; vertical-align: 3px; margin-left: 4px; white-space: nowrap; }
+
+/* one segmented control for every switch between views or modes: Write | Parse, Timeline | Year | List,
+   the radical search modes. The chosen segment is filled with ink. */
+.seg, .views, .modes { display: inline-flex; flex-wrap: wrap; align-items: center; }
+.views { margin: 0 0 12px; }
+.seg > button, .views > button, .modes > button { font: var(--fs-s)/1.35 var(--serif); padding: 4px 14px; margin: 0 0 0 -1px;
+  border: 1px solid var(--hair); border-radius: 0; background: var(--white); color: var(--ink-2); cursor: pointer; }
+.seg > button:first-of-type, .views > button:first-of-type, .modes > button:first-of-type { margin-left: 0; border-radius: var(--r) 0 0 var(--r); }
+.seg > button:last-of-type, .views > button:last-of-type, .modes > button:last-of-type { border-radius: 0 var(--r) var(--r) 0; }
+.seg > button:only-of-type, .views > button:only-of-type, .modes > button:only-of-type { border-radius: var(--r); }
+.seg > button:hover, .views > button:hover, .modes > button:hover { color: var(--ink); border-color: var(--ink-3); position: relative; }
+.seg > button.on, .views > button.on, .modes > button.on {
+  background: var(--ink); color: var(--paper); border-color: var(--ink); position: relative; z-index: 1; }
+/* a toggle group (several can be on, as the kana fields): an "on" segment is tinted, not filled */
+.seg > button[aria-pressed="true"] { background: var(--wash); color: var(--ink); }
+.seg > button:focus-visible, .views > button:focus-visible, .modes > button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; z-index: 2; }
+
+/* one tab row for the pages of a section (side B accent pages, kana notation) */
+.tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--hair); margin: 6px 0 14px; }
+.tabs a { padding: 6px 12px 5px; color: var(--ink-2); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a:hover { color: var(--ink); text-decoration: none; }
+.tabs a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* a header nav wider than the window (shell.js marks it): fade its right edge so the cut-off links read as more to come */
+.site nav.more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 20px; }
+
