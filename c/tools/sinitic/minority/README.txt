@@ -64,3 +64,23 @@ Every plate with point symbols was viewed enlarged with the first-pass symbols d
   symrest.py  C2-2 (新疆), C2-9 (贵州): finder + corrections; C2-4 (广西): white symbols, read by eye
 C2-3, C2-5 and C2-10 were right as first read. Still open: a handful of 德昂语 and 纳西语 symbols that touch each other,
 and anything a plate prints as a pale symbol on a pale area.
+
+Audit of false areas (audit/)
+-----------------------------
+Every plate was placed again and each language's areas laid over the scan (enlarged crops, checked by eye, with
+colour, paper and border measures to find candidates). 525 areas that the atlas does not draw for their language were
+removed, and 11 were moved to the right language; audit/false_areas.json lists them by index (indices before the step),
+audit/apply.py applies it and redraws the envelopes, then dia_env.py redraws the dialect envelopes.
+What the false areas were:
+  - borders and lines: province borders, pink county borders and rivers read as a fill colour (佤语 and 壮语 on the
+    family plates C1-26 and C1-11, 彝语 on C1-22, 苗语 on C1-16, 维吾尔语 on C1-5, 傈僳语 and 白语 on C2-7);
+  - place-name labels: the white boxes behind labels read as a pale legend colour (苗语 on C1-16, 瑶语 on C2-8, 维吾尔语);
+  - plain paper read as a pale fill: 苗语 south of 25°N on C2-8 (53 areas, the pale pink grid blurs to paper white);
+  - halos round another language's areas: 傈僳语 rings round the 苗语 grid in north-east 云南, 白语 rings round 彝语 and 苗语;
+  - the wrong language: on C2-2 the plain pale-blue 蒙古语 areas (和布克赛尔, 温泉, 博乐, 精河, 尼勒克, 新源, 和静, 和硕)
+    had been read as 柯尔克孜语 (whose areas are hatched): moved to 蒙古语; 哈萨克语 in 库车, 新和, 沙雅, 伽师, 疏勒 and 巴楚
+    is the plain 维吾尔语 tint, not the hatched 哈萨克语 (removed); 哈尼语 in 宾川, 永平, 祥云 and 漾濞 is 白语 country;
+    yellow 瑶语 at 贵州 / 省 on C2-9 was the red province name;
+  - a few scan stains (one 布朗语 area near 普洱, one 彝语 area) and the 黎语 / 临高语 slivers on the 海南 coast.
+Not changed: missing areas (the atlas draws more than the layer has, e.g. 柯尔克孜语 and 哈萨克语 hatching, 苗语 in
+southern 云南, 瑶语 in 广东); areas placed a little off but on the right spot.
