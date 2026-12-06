@@ -357,7 +357,7 @@ function rhymeCard(r) {
     <dt>Wenhai</dt><dd>${names || '—'}</dd>
     <dt>Grades</dt><dd>${gr}</dd>
     <dt>Characters</dt><dd>${R.n} in Miyake's database</dd></dl>
-    <a class="cmp" href="rhymes.html#r=${r}">Compare reconstructions of rhyme ${r} ›</a></div>`;
+    <a class="cmp" href="rhymes.html#r=${r}">Compare reconstructions of rhyme ${r}</a></div>`;
 }
 
 // ---- search -------------------------------------------------------------

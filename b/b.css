@@ -24,7 +24,8 @@
 /* header: brand + a way back to the Wenhai */
 .side-b .site .brand .zh { font-family: var(--cjk); }
 .side-b .site .brand .en { font-style: italic; }
-.other-side { margin-left: auto; align-self: center; font: 600 var(--fs-s) var(--cjk); color: var(--ink-2);
-  border: 1px solid var(--hair); border-radius: var(--r); padding: 3px 9px; white-space: nowrap; }
-.other-side:hover { color: var(--ink); border-color: var(--ink-3); text-decoration: none; }
-@media (max-width: 900px) { .other-side { height: auto; } }
+/* the way back to the Wenhai: one more column at the end of the header, after a 界行 */
+.other-side { margin-left: auto; display: flex; align-items: center; padding: 0 16px; font: 600 var(--fs-s) var(--cjk);
+  color: var(--ink-2); border-left: 1px solid var(--hair); white-space: nowrap; }
+.other-side:hover { color: var(--ink); background: var(--fill); text-decoration: none; }
+@media (max-width: 900px) { .other-side { height: 42px; } }
