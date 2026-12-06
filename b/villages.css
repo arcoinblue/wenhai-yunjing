@@ -73,7 +73,7 @@ h2.pg .n { font-size: var(--fs-s); color: var(--ink-3); font-weight: 400; margin
 #vmap text.ml { font-weight: 600; }
 #vmap text.vl { fill: var(--ink-2); }
 
-.mapkey { position: absolute; left: 10px; bottom: 10px; display: grid; gap: 2px; padding: 6px 10px; background: rgba(248, 250, 253, .94);
+.mapkey { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 2px; padding: 6px 10px; background: rgba(248, 250, 253, .94);
   border: 1px solid var(--hair); font-size: var(--fs-xs); max-width: 260px; }
 .mapkey span { display: flex; align-items: center; gap: 6px; }
 .mapkey svg { width: 16px; height: 13px; overflow: visible; flex: none; }

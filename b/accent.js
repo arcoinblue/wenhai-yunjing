@@ -13,6 +13,7 @@
   let MAP = null, WORDS = null;
 
   // ---------- small pieces ----------
+  const bestWork = l => l.works.reduce((a, b) => (b.nouns > a.nouns ? b : a));
   const lab = l => `<span class="sl s-${LO.includes(l) ? l : 'x'}">${esc(l)}</span>`;
   function sys(s) {
     s = String(s || '?');
@@ -33,7 +34,9 @@
   // the 2-syllable correspondences of a source: one cell per series; a merged class spans its series
   function c2cells(w) {
     if (!w.c2) return '<td class="c2 na" colspan="3">—</td>';
-    const cls = w.c2.cls, ent = ['A', 'B', 'C'].map(x => cls.find(c => c.l === x) || cls.find(c => c.l.includes(x)) || null);
+    // the entry (single or merged class) that holds the largest share of the series' words, not the first one that names it
+    const share = c => +(c.rx[0][1].match(/(\d+)%/) || [0, 0])[1];
+    const cls = w.c2.cls, ent = ['A', 'B', 'C'].map(x => cls.filter(c => c.l.includes(x)).sort((a, b) => share(b) - share(a))[0] || null);
     const cell = (e, x) => {
       if (!e) return '<span class="s-none">—</span>';
       const t = `${e.l}: ` + e.rx.map(r => `${r[0]} (${r[1].replace('・', ', ')})`).join(' · ');
@@ -50,6 +53,13 @@
     return out;
   }
   const split = p => { const i = p.lastIndexOf(' '); return i < 0 ? [p, ''] : [p.slice(0, i), p.slice(i + 1)]; };
+  // two pairs merged and the third distinct cannot all be true: one of the three verdicts is wrong (usually too few words)
+  const base = v => String(v || '').replace('?', '');
+  const clash = pairs => { const b = pairs.map(base); return b.filter(x => x === 'merged').length === 2 && b.includes('distinct'); };
+  const clashTag = pairs => clash(pairs) ? '<span class="clash" title="Two pairs come out merged and the third distinct. That cannot all be true: one verdict is wrong, usually for want of words.">verdicts do not add up</span>' : '';
+  // proto forms are cut short in the data: end at the last whole piece
+  const tidy = t => String(t || '').split('; ').map(x => { const o = (x.match(/（/g) || []).length, c = (x.match(/）/g) || []).length; return o > c ? x.replace(/[（。][^（）。]*$/, '') + '…' : x; }).join('; ');
+  const sameSys = l => new Set(l.works.map(w => String(w.sys).replace('?', ''))).size === 1;
 
   // ---------- address ----------
   function readHash() {
@@ -82,7 +92,7 @@
       i.lects.push({ ...l, name });
     }
     const item = (l, label, sub) => `<a class="li${sub ? ' sub' : ''}" href="#l=${esc(l.code)}" data-l="${esc(l.code)}" data-q="${esc(`${l.grp} ${l.place} ${l.code}`.toLowerCase())}">
-      <span class="li-n">${label}</span>${sys(l.works[0].sys)}</a>`;
+      <span class="li-n">${label}${sameSys(l) ? '' : '<span class="dis" title="The sources for this lect give different guesses; the one with the most nouns is shown.">≠</span>'}</span>${sys(bestWork(l).sys)}</a>`;
     $('#lects').innerHTML = `<a class="li all" href="#" data-l="">All lects<span class="n">${IDX.lects.length}</span></a>` + langs.map(g => `<div class="lg"><div class="lg-h">${esc(g.name)}</div>
       ${g.isls.map(i => i.lects.length === 1
         ? item(i.lects[0], `${esc(i.name)}${i.lects[0].name && i.lects[0].name + '島' !== i.name ? ` <small>${esc(i.lects[0].name)}</small>` : ''}`)
@@ -113,11 +123,11 @@
       return `${g}<tr data-go="l=${esc(l.code)}${l.works.length > 1 ? `&s=${esc(w.id)}` : ''}">
         <td class="lect">${i ? '' : `<a href="#l=${esc(l.code)}">${esc(name || isl)}</a>${name ? `<span class="isl">${esc(isl)}</span>` : ''}`}</td>
         <td class="src">${esc(w.src)}</td><td class="n">${num(w.nouns)}</td><td class="n">${num(w.matched)}</td>
-        <td>${sys(w.sys)}</td>${c2cells(w)}${w.pairs.map(v => `<td>${verdict(v)}</td>`).join('')}</tr>`;
+        <td>${sys(w.sys)}${clash(w.pairs) ? '<span class="clash sm" title="Two pairs come out merged and the third distinct: one verdict is wrong, usually for want of words.">!</span>' : ''}</td>${c2cells(w)}${w.pairs.map(v => `<td>${verdict(v)}</td>`).join('')}</tr>`;
     })).join('');
     $('#ovBody').innerHTML = `<p class="muted lede">Choose a lect to see its accent groups by word length, the nouns in each group, and which of the series A, B and C the groups keep apart. Below, the guess for every source, with the pitch pattern each series of two-syllable nouns (proto 2σ·2μ) most often has: a pattern spanning two columns is shared by both series. Hover over a pattern for the source's notation and the other reflexes.</p>
       <table class="ov"><thead><tr class="h1"><th colspan="5"></th><th colspan="3" class="c2g">two-syllable nouns <span class="n">*2σ·2μ</span></th><th colspan="3"></th></tr>
-      <tr><th>Lect</th><th>Source</th><th class="n">Nouns</th><th class="n">Matched</th><th>Guess</th>${['A', 'B', 'C'].map(x => `<th class="c2h">${lab(x)}</th>`).join('')}${PAIRS.map(p => `<th>${p}</th>`).join('')}</tr></thead>
+      <tr><th>Lect</th><th>Source</th><th class="n" title="Nouns of the source within the scope (at most 3 syllables and 4 morae)">Nouns</th><th class="n" title="Nouns matched to a proto form with a known series; only these are used for the guess">Matched</th><th title="Which of the series A, B and C the source keeps apart. A pair counts as distinct if it is distinct for any proto shape, so the guess can show more distinctions than any one word length has.">Guess</th>${['A', 'B', 'C'].map(x => `<th class="c2h">${lab(x)}</th>`).join('')}${PAIRS.map(p => `<th>${p}</th>`).join('')}</tr></thead>
       <tbody>${rows}</tbody></table>
       <p class="muted foot">Left out (fewer than ${IDX.min} nouns): ${IDX.left_out.map(x => `${esc(x[1])} (${esc(x[2])}, ${x[3]})`).join(' · ')}.</p>`;
   }
@@ -136,7 +146,6 @@
     return { 'A/B/C': 'abc3', 'AB/C': 'ab', 'A/BC': 'bc', 'AC/B': 'ac', 'B/AC': 'ac', 'ABC': 'one' }[b] || 'unk';
   };
   const PAIRK = v => ({ distinct: 'pd', 'distinct?': 'pd q', merged: 'pm', 'merged?': 'pm q', unclear: 'pu' }[v] || 'pn');
-  const bestWork = l => l.works.reduce((a, b) => (b.nouns > a.nouns ? b : a));
   const PRESETS = [['All', 122.9, 24.0, 130.15, 28.62], ['Amami', 128.3, 26.95, 130.12, 28.6], ['Okinawa', 126.62, 26.08, 128.4, 27.12],
     ['Miyako', 124.6, 24.6, 125.5, 24.97], ['Yaeyama', 122.9, 23.98, 124.4, 24.62], ['喜界島', 129.9, 28.262, 130.05, 28.39],
     ['沖永良部', 128.5, 27.33, 128.72, 27.45], ['久米島', 126.68, 26.29, 126.86, 26.41], ['石垣島', 124.05, 24.3, 124.33, 24.6]];
@@ -237,7 +246,7 @@
     return `<div class="corr">${w.corr.map(c => `<div class="cc">
       <div class="cc-h"><span class="cc-ps" title="Proto shape">*${shape(c.ps)}</span>${sys(c.sys)}
         <span class="cc-n">${c.n} words · A ${c.ns[0]} · B ${c.ns[1]} · C ${c.ns[2]}</span></div>
-      <div class="cc-p">${c.pairs.map((p, i) => `<span><span class="cc-pl">${PAIRS[i]}</span>${verdict(p[0], p[1])}${lenTag(p[1])}</span>`).join('')}</div>
+      <div class="cc-p">${c.pairs.map((p, i) => `<span><span class="cc-pl">${PAIRS[i]}</span>${verdict(p[0], p[1])}${p[1] ? `<span class="dp">${esc(p[1].split(', ').slice(0, 2).join(' '))}</span>` : ''}${lenTag(p[1])}</span>`).join('')}${clashTag(c.pairs.map(p => p[0]))}</div>
       <table class="cc-t">${c.cls.map(x => `<tr><td>${lab(x.l)}</td><td class="arr">→</td><td>${x.rx.slice(0, 4).map(r => {
         const [sh, pc] = r[1].split('・');
         return `<span class="rx">${pitch(r[0], w.note, { n: syl(sh), m: mor(sh), id: w.id, raw: true })}<small>${shape(sh)} · ${esc(pc || '')}</small></span>`;
@@ -247,7 +256,7 @@
   function word(x) {
     const [kana, roma, gloss, ser, title, bad] = x;
     const s = ser ? (ser.length === 1 ? ser : 'm') : 'n';
-    return `<li class="w" data-s="${s}" data-k="${esc((kana || roma) + '|' + gloss)}"><span class="wk" lang="ja">${esc(kana || roma)}</span>${kana && roma ? `<span class="wr">${esc(roma)}</span>` : ''}${gloss ? `<span class="wg" lang="ja">${esc(gloss)}</span>` : ''}${ser ? `<span class="tg-s t-${s}${bad ? ' bad' : ''}" title="${esc(title || '')}">${esc(ser)}</span>` : ''}</li>`;
+    return `<li class="w" data-s="${s}" data-k="${esc((kana || roma) + '|' + gloss)}"><span class="wk" lang="ja">${esc(kana || roma)}</span>${kana && roma ? `<span class="wr">${esc(roma)}</span>` : ''}${gloss ? `<span class="wg" lang="ja">${esc(gloss)}</span>` : ''}${ser ? `<span class="tg-s t-${s}${bad ? ' bad' : ''}" title="${esc(tidy(title))}">${esc(ser)}</span>` : ''}</li>`;
   }
   function group(g, w, b) {
     let names;
@@ -290,7 +299,7 @@
         <div class="muted">${esc(L.grp)} · <span class="mono">${esc(L.code)}</span></div></div>
         <div class="lh-sys" title="Guess for this source">${sys(w.sys)}</div></div>
       ${L.works.length > 1 ? `<nav class="srcs">${L.works.map(x => `<a href="#l=${esc(L.code)}&s=${esc(x.id)}"${x === w ? ' aria-current="page"' : ''}>${esc(x.src)} <span class="n">${num(x.nouns)}</span></a>`).join('')}</nav>` : ''}
-      <div class="facts">${w.pairs.map((v, i) => `<span><span class="fl">${PAIRS[i]}</span>${verdict(v)}</span>`).join('')}
+      <div class="facts">${w.pairs.map((v, i) => `<span><span class="fl">${PAIRS[i]}</span>${verdict(v)}</span>`).join('')}${clashTag(w.pairs)}
         <span><span class="fl">Nouns</span><b>${num(w.nouns)}</b></span><span><span class="fl">Matched</span><b>${num(w.matched)}</b></span></div>
       <details class="cite"><summary>${esc(w.src)} <span class="mono">${esc(w.id)}</span></summary>
         <ul>${w.refs.map(r => `<li>${esc(r)}</li>`).join('')}</ul>${w.note ? `<p>Notation: ${esc(w.note)}</p>` : ''}</details>

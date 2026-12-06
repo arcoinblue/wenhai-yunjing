@@ -6,8 +6,8 @@
 <title>Noun accent groups · xoj mjun</title>
 <meta name="description" content="Noun accent groups of the Ryukyuan lects by word length, the nouns in them, and which of the series A, B and C each lect keeps apart.">
 <link rel="stylesheet" href="../site.css?v=36">
-<link rel="stylesheet" href="b.css?v=3">
-<link rel="stylesheet" href="accent.css?v=6">
+<link rel="stylesheet" href="b.css?v=4">
+<link rel="stylesheet" href="accent.css?v=7">
 <link rel="icon" href="data:,">
 </head>
 <body class="shell side-b accent-page">
@@ -39,7 +39,7 @@
       <p><b>Series.</b> Each noun was matched against UniCog (Proto-Ryukyuan) and 類別語彙. The tag after a word is its own series; hover over it for the matched proto form. A tag with a yellow ring is a word whose series is in none of its group's names. A proto form is a candidate when the first consonants can correspond, the length fits, and the gloss agrees with it in meaning (the same word as written, or two spellings of one JMdict entry); a shared reading alone does not count, so 蚊帳 no longer meets 茅. Wrong matches still happen, and make real distinctions look weaker.</p>
 <p><b>By length.</b> Two series that differ only in the length of their words, not in the pattern or its melody, are marked. Vowel length that goes with a series is found on Kakeroma, Tokunoshima and Okinawa only (de Boer 2010, <i>The historical development of Japanese tone</i>, 9.4.2): there the distinction stands (<i>by length</i>, 首里 B and C). Elsewhere it is doubtful and the verdict is taken down one step (<i>length only</i>).</p>
 <p><b>Conditioned reflexes.</b> Where the reflex of one series depends on the sounds of the word (a glottalized initial, a devoiced vowel, the final vowel), the lect page says so under the correspondences (今帰仁 C lengthens before a final a). The verdicts do not use it.</p>
-      <p><b>Merged or distinct.</b> For each proto shape and each pair of series, the two distributions over the lect's groups (shape + pattern) are compared (d = total variation distance, permutation test). <b>distinct</b>: p &lt; 0.01 and d at least 0.20 above chance; <b>distinct?</b>: p &lt; 0.05 and 0.12 above; <b>merged</b>: p ≥ 0.10, no excess, both series ≥ 15 words; <b>merged?</b>: the same with ≥ 10; otherwise <b>unclear</b>. Overall, a pair is distinct if it is distinct for some proto shape and merged if merged for every proto shape that could be judged.</p>
+      <p><b>Merged or distinct.</b> For each proto shape and each pair of series, the two distributions over the lect's groups (shape + pattern) are compared (d = total variation distance: 0 when the two series spread over the groups alike, 1 when they share no group; p = how often a difference that large turns up when the series labels are shuffled). A <i>merged</i> verdict only says no difference was found, which is weak when a series has few words. Two pairs merged and the third distinct cannot all be true; such sets are marked <i>verdicts do not add up</i>. <b>distinct</b>: p &lt; 0.01 and d at least 0.20 above chance; <b>distinct?</b>: p &lt; 0.05 and 0.12 above; <b>merged</b>: p ≥ 0.10, no excess, both series ≥ 15 words; <b>merged?</b>: the same with ≥ 10; otherwise <b>unclear</b>. Overall, a pair is distinct if it is distinct for some proto shape and merged if merged for every proto shape that could be judged.</p>
       <p><b>Group names.</b> Within one proto shape a group is named after the series with the highest share of its words and any series reaching 60 % of that share (40–60 %: “+ part of”). A group can take words from several proto shapes, so it can carry several names, each with the proto shape it holds for (← *2σ·2μ).</p>
     </details>
     <div class="legend" id="legend"></div>
@@ -47,7 +47,7 @@
   <main id="accMain"><p class="muted">Loading…</p></main>
 </div>
 <script src="pitch.js?v=2"></script>
-<script src="accent.js?v=7"></script>
+<script src="accent.js?v=8"></script>
 <script src="../shell.js?v=3"></script>
 </body>
 </html>

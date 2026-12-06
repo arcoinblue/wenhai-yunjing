@@ -166,3 +166,6 @@ table.sh { margin: 8px 0 4px; }
   .gscroll > table.grid { min-width: 620px; }
   .mg .row { grid-template-columns: 1fr; }
 }
+
+/* a regular reflex that fewer than half of the class has */
+.gc .bd.few { color: var(--sA); border-color: var(--sA); cursor: help; }
