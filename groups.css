@@ -56,4 +56,4 @@ h2.sechead { font: 600 var(--fs-xl)/1.2 var(--serif); max-width: 1200px; margin:
 .gong { font: var(--fs-xs)/1.5 var(--serif); color: var(--ok); border: 1px solid currentColor; border-radius: var(--r); padding: 0 5px; margin-left: 6px; vertical-align: 2px; }
 .lk .lab.kind { color: var(--ink); font-family: var(--serif); }
 .lk .lab.kind.weak { color: var(--ink-3); }
-.lk .lab.ev .tg { font-size: 15px; }
+.lk .lab.ev .tg { font-size: calc(15px * var(--fz)); }

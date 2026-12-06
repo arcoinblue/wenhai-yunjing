@@ -23,7 +23,7 @@ table.pt { width: 100%; border-collapse: collapse; border-top: 2px solid var(--l
 .pt td.r { font-family: var(--ipa); font-size: var(--fs); white-space: nowrap; }
 .pt td.r.mb, .pt td.r.miy { color: var(--ink-2); }
 .pt td.gl { line-height: 1.35; overflow-wrap: anywhere; }
-.pt td.gl .stm { color: var(--ink-3); font-size: 11px; }
+.pt td.gl .stm { color: var(--ink-3); font-size: calc(11px * var(--fz)); }
 .pt td.ref { font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; width: 1%; font-variant-numeric: tabular-nums; }
 .pt td.ref.wh { color: var(--ink); }
 .pt .none { color: var(--empty); }

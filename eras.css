@@ -26,28 +26,28 @@
 .axis .ticks { position: relative; height: 24px; cursor: pointer; }
 .axis .periods { position: relative; height: 22px; border-top: 1px solid var(--hair); }
 .axis .periods span { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--ink-3); overflow: clip; white-space: nowrap;
-  font: 600 12px/21px var(--cjk); color: var(--ink); background: var(--white); }
+  font: 600 calc(12px * var(--fz))/21px var(--cjk); color: var(--ink); background: var(--white); }
 .axis .periods b { position: sticky; left: 0; padding: 0 5px; font-weight: 600; }
 .axis .periods span:nth-child(even) { background: var(--fill); }
-.axis .ylab { position: absolute; top: 2px; transform: translateX(-50%); padding: 1px 6px; font-size: 11px; line-height: 16px; background: var(--accent);
+.axis .ylab { position: absolute; top: 2px; transform: translateX(-50%); padding: 1px 6px; font-size: calc(11px * var(--fz)); line-height: 16px; background: var(--accent);
   color: var(--white); pointer-events: none; white-space: nowrap; z-index: 2; }
-.axis .tick { position: absolute; top: 5px; transform: translateX(-50%); font-size: 11px; color: var(--ink-3); white-space: nowrap;
+.axis .tick { position: absolute; top: 5px; transform: translateX(-50%); font-size: calc(11px * var(--fz)); color: var(--ink-3); white-space: nowrap;
   font-variant-numeric: tabular-nums; }
 .axis .tick.maj { color: var(--ink); }
 .grid { position: absolute; inset: 0; pointer-events: none; }
 .grid .gl { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--hair-2); font-size: 0; }
 .grid .gl.maj { border-left-color: var(--hair); }
 .rhead { position: absolute; left: 0; right: 0; height: 18px; border-top: 1px solid var(--line); z-index: 3; pointer-events: none; }
-.rhead span { position: sticky; left: 0; display: inline-block; padding: 1px 8px; font: 600 var(--fs-xs)/16px var(--serif);
+.rhead span { position: sticky; left: 0; display: inline-block; padding: 1px 8px; font: 600 var(--fs-xs)/calc(16px * var(--fz)) var(--serif);
   background: var(--ink); color: var(--paper); }
 .pol { position: absolute; height: 36px; border-top: 1px solid var(--ink-3); background: rgba(243, 242, 237, .55); }
 .pol.rival { border-top: 1px dotted var(--ink-3); background: transparent; }
 .pol.main { border-top: 2px solid var(--ink); background: rgba(232, 229, 220, .6); }
-.pol > span { position: sticky; left: 0; display: inline-block; padding: 0 4px; font: 12px/15px var(--cjk);
+.pol > span { position: sticky; left: 0; display: inline-block; padding: 0 4px; font: calc(12px * var(--fz))/15px var(--cjk);
   color: var(--ink); white-space: nowrap; background: rgba(253, 253, 251, .9); }
 .pol.main > span { font-weight: 700; }
 .era { position: absolute; height: 17px; display: block; overflow: hidden; white-space: nowrap; padding: 0 3px;
-  font: 12px/15px var(--cjk); color: var(--ink); background: var(--fill); border: 1px solid var(--ink-3); cursor: pointer; }
+  font: calc(12px * var(--fz))/15px var(--cjk); color: var(--ink); background: var(--fill); border: 1px solid var(--ink-3); cursor: pointer; }
 .era + .era { border-left-color: var(--ink); }
 .era:hover { text-decoration: none; background: var(--wash); border-color: var(--accent); z-index: 2; }
 .era.main { background: #e4e0d4; border-color: var(--ink); }
@@ -90,7 +90,7 @@ table.ltab { border-collapse: collapse; margin: 0 18px 40px; font-size: var(--fs
 .ltab tr[data-i]:hover td { background: var(--fill); }
 .ltab tr.on td { background: var(--wash); }
 .ltab td.en { font-size: var(--fs); }
-.ltab td.en .tg { font-size: 15px; color: var(--ink-2); }
+.ltab td.en .tg { font-size: calc(15px * var(--fz)); color: var(--ink-2); }
 .ltab td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ltab td.rd { color: var(--ink-2); font-size: var(--fs-xs); }
 .ltab tr.regnal td.en { color: var(--ink-2); }

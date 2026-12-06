@@ -65,6 +65,10 @@ html.lights .side-c a.slip:hover { box-shadow: -3px 3px 0 rgba(29, 28, 26, .08);
 .lightswitch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .side-c .site .lightswitch { margin-left: auto; margin-right: 14px; }
 .side-c .site .lightswitch + .other-side { margin-left: 0; }
+/* after the Display menu (display.js), which takes the free space of the header */
+.side-c .site .display + .lightswitch { margin-left: 14px; }
+@media (min-width: 901px) { .side-c .site nav a { padding: 0 10px; } .side-c .site .display > summary { padding: 0 12px; } }
+.side-c.home .display.corner { top: 20px; right: 56px; }
 .side-c.home .lightswitch { position: fixed; top: 18px; right: 20px; }
 
 /* Khitan Small Script (c/khitan.html), for the contents line of the front page */
@@ -102,6 +106,6 @@ html.lights .side-c a.slip:hover { box-shadow: -3px 3px 0 rgba(29, 28, 26, .08);
 .side-c .tiles .g.kss-t { font-family: "Tile kss", "Noto Serif Khitan Small Script", serif; font-size: 20px; }
 .side-c .tiles .g.jur-t { font-family: "Tile jur", serif; font-size: 24px; }
 .side-c .tiles .t { font: 600 var(--fs-s)/1.25 var(--serif); }
-.side-c .tiles .prov { position: absolute; top: 6px; right: 7px; margin: 0; font-size: 11px; }
+.side-c .tiles .prov { position: absolute; top: 6px; right: 7px; margin: 0; font-size: calc(11px * var(--fz)); }
 .side-c .tiles .d { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 640px) { .side-c .tiles a { aspect-ratio: auto; min-height: 108px; } }

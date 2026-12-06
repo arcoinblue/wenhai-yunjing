@@ -103,9 +103,9 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 .pc:hover { background: var(--fill); }
 .pc.sel { border-color: var(--accent); background: var(--wash); }
 .pc .t { font: 22px/1.25 var(--kss); }
-.pc .n { font: 11px var(--mono); color: var(--ink-3); }
-.pc .r { font: 13.5px var(--serif); white-space: nowrap; }
-.pc .g { font-size: 11px; color: var(--kc, var(--bad)); white-space: nowrap; }
+.pc .n { font: calc(11px * var(--fz)) var(--mono); color: var(--ink-3); }
+.pc .r { font: calc(13.5px * var(--fz)) var(--serif); white-space: nowrap; }
+.pc .g { font-size: calc(11px * var(--fz)); color: var(--kc, var(--bad)); white-space: nowrap; }
 .pc.bad .r { color: var(--bad); }
 .pc.auto .r { text-decoration: underline dotted var(--warn); }
 .pnote { font-size: var(--fs-xs); color: var(--ink-2); font-style: italic; }
@@ -114,7 +114,7 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 .pdet { margin-top: 18px; }
 .pdet h3 { font: 600 var(--fs) var(--serif); margin: 16px 0 6px; padding-top: 10px; border-top: 1px solid var(--hair); }
 .dtop { display: flex; gap: 6px; align-items: center; min-height: 24px; }
-.dclose { margin-left: auto; font-size: 15px; line-height: 1; padding: 2px 8px; }
+.dclose { margin-left: auto; font-size: calc(15px * var(--fz)); line-height: 1; padding: 2px 8px; }
 .dh { display: flex; gap: 22px; align-items: flex-start; padding: 4px 0 8px; }
 .dt { font: 64px/1.1 var(--kss); min-width: 80px; text-align: center; }
 .dinfo { flex: 1; min-width: 0; font-size: var(--fs); line-height: 1.6; }
@@ -140,4 +140,4 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
   border-radius: 2px; background: var(--fill); color: var(--ink); cursor: pointer; font: inherit; min-width: 0; }
 .pk:hover { border-color: var(--ink-3); border-bottom-color: var(--kc); }
 .pk .kt { font-size: 21px; line-height: 1.2; }
-.pk .pr { font-size: 11px; color: var(--ink-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk .pr { font-size: calc(11px * var(--fz)); color: var(--ink-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
