@@ -6,7 +6,7 @@ Wenhai entries and the MB reconstruction come from Mathieu Beaudouin, *The Digit
 Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character meanings (English / Chinese):
 *Tangut characters by group* v2.0.
 
-**Site:** https://arcoinblue.github.io/wenhai-yunjing/
+**Site:** https://mjun-xoj.com/
 
 - 39 charts, ordered by 攝; each chart has four sections: 平開 (tone 1, no -w-), 平合 (tone 1, -w-),
   上開 (tone 2, no -w-), 上合 (tone 2, -w-), each with three 等 rows set by GHC's medials (一: no i/j, 二: -i-, 三: -j-).
@@ -118,6 +118,8 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
 - `pages/`: Wenhai page images, one per folio side (2400 px, grayscale); sides with no surviving text have none
 - `fonts.js`: Tangut font switch
 - `fonts/WenhaiSerif-*.woff2`: Latin, IPA and Cyrillic text face, a subset of Charis 7.000 by SIL Global, renamed as the SIL Open Font License requires for modified versions (see `fonts/Charis-OFL.txt`)
+- `fonts/WenhaiGentle-*.woff2`, `fonts/WenhaiSans-*.woff2`: the other text faces of the Display menu, subsets (same characters) of Gentium Plus 6.101 and Andika 6.101 by SIL International, renamed as the SIL Open Font License requires for modified versions (see `fonts/GentiumPlus-OFL.txt`, `fonts/Andika-OFL.txt`)
+- `display.js`: the Display settings shared by every page: text size (three steps), and the Latin/IPA, Han and Japanese fonts. Han and Japanese web fonts are loaded from Google Fonts, and only when a reader chooses one; the default is the system font. The choice is kept in the browser (`wyj-display`).
 - `fonts/NotoSerifTangut.woff2`: Noto Serif Tangut, all Tangut characters (SIL Open Font License 1.1)
 - `fonts/BabelStoneTangutWenhai.ttf`: BabelStone Tangut Wenhai v1.002 by Andrew West, unmodified (SIL Open Font License 1.1, see `fonts/BabelStoneTangutWenhai-OFL.txt`)
 

@@ -43,7 +43,7 @@ ol.src li { display: grid; grid-template-columns: 38px 1fr; gap: 0 8px; padding:
 ol.src .y { font: var(--fs-xs)/1.9 var(--mono); color: var(--ink-2); }
 ol.src .t { font-weight: 600; }
 ol.src .a, ol.src .in { color: var(--ink-2); font-size: var(--fs-xs); }
-ol.src .tg { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 2px; font-size: 11px; }
+ol.src .tg { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 2px; font-size: calc(11px * var(--fz)); }
 ol.src .tg span { border: 1px solid var(--hair); border-radius: 2px; padding: 0 4px; color: var(--ink-2); background: var(--white); }
 ol.src .tg .k { border-color: var(--accent); color: var(--accent-2); }
 ol.src .tg .pl { border-style: dashed; }

@@ -4,7 +4,8 @@
    that starts closed on narrow screens. On wider screens the fold stays open and its summary is hidden,
    so nothing changes there. Elements are moved, not copied: their ids and listeners stay as they are. */
 (function () {
-  var mq = window.matchMedia('(max-width: 900px)');
+  /* the rhyme tables go to one column at 1100px (tables.css), the other pages at 900px */
+  var mq = window.matchMedia(document.body && document.body.classList.contains('tables-page') ? '(max-width: 1100px)' : '(max-width: 900px)');
   var KEEP = 'h1, .ctl, form, .stats, #stBest, nav#views, button.fold';
 
   function setup() {

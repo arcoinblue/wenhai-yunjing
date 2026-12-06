@@ -10,14 +10,14 @@
   color: var(--ink); border-radius: var(--r); font-family: var(--jp); cursor: pointer; }
 .mi:hover { background: var(--fill); text-decoration: none; }
 .mi.on { background: var(--wash); box-shadow: inset 2px 0 0 var(--accent); }
-.mi .nm small { color: var(--ink-2); font: italic 11px var(--serif); margin-left: 5px; }
-.mi .n { font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.mi .nm small { color: var(--ink-2); font: italic calc(11px * var(--fz)) var(--serif); margin-left: 5px; }
+.mi .n { font-size: calc(11px * var(--fz)); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .bar { grid-column: 1 / -1; display: flex; height: 4px; background: var(--hair-2); overflow: hidden; border-radius: 1px; }
 .bar i { display: block; height: 100%; }
 .b-old { background: var(--k-old); } .b-M { background: #4c5a6d; } .b-Y { background: var(--k-Y); }
 .b-y { background: var(--k-y); } .b-N { background: #c4ccd6; } .b-na { background: var(--k-na); }
 .b-az { background: var(--k-az); } .b-sk { background: #8fb39e; } .b-tw { background: var(--k-tw); }
-.mi .nm small.fm { font: 11px var(--jp); font-style: normal; }
+.mi .nm small.fm { font: calc(11px * var(--fz)) var(--jp); font-style: normal; }
 #vq { font-family: var(--jp); }
 
 /* ---- main ---- */
@@ -81,10 +81,10 @@ h2.pg .n { font-size: var(--fs-s); color: var(--ink-3); font-weight: 400; margin
 .mapkey .ttl { font-weight: 600; color: var(--ink-2); margin-bottom: 1px; }
 .maptip { position: absolute; z-index: 4; width: 250px; padding: 7px 10px; background: var(--white); border: 1px solid var(--line);
   box-shadow: 3px 3px 0 rgba(29, 28, 26, .08); font-size: var(--fs-s); pointer-events: none; font-family: var(--jp); line-height: 1.5; }
-.maptip b { font-size: 16px; }
+.maptip b { font-size: calc(16px * var(--fz)); }
 .maptip .sh { font: italic var(--fs-s) var(--serif); }
 .maptip .ln { color: var(--ink-2); font-size: var(--fs-xs); }
-.maptip .ps { color: var(--ink-3); font-size: 11px; margin-top: 2px; }
+.maptip .ps { color: var(--ink-3); font-size: calc(11px * var(--fz)); margin-top: 2px; }
 
 /* ---- table under the map ---- */
 #vt { margin-top: 18px; }

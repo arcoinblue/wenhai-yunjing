@@ -74,11 +74,11 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 .pch .t { font: 26px/1.25 var(--mnc); white-space: nowrap; color: var(--ink); }
 .dir-v .pch .t { writing-mode: vertical-lr; text-orientation: sideways; min-height: 1.3em; margin-bottom: 4px; }
 .hide-script .pch .t { display: none; }
-.pch .r { font: 14.5px var(--serif); white-space: nowrap; }
+.pch .r { font: calc(14.5px * var(--fz)) var(--serif); white-space: nowrap; }
 .pch .r i { font-style: normal; color: var(--ink-3); }
-.pch .g { font-size: 11.5px; line-height: 1.25; color: var(--ink-2); text-align: center; overflow-wrap: anywhere; max-height: 3.8em; overflow: hidden; }
+.pch .g { font-size: calc(11.5px * var(--fz)); line-height: 1.25; color: var(--ink-2); text-align: center; overflow-wrap: anywhere; max-height: 3.8em; overflow: hidden; }
 .pch.unk .r { color: var(--bad); } .pch.unk .g { font-style: italic; }
-.pch.alt::before { content: "•"; position: absolute; margin: -6px 0 0 -14px; font-size: 11px; color: var(--accent); }
+.pch.alt::before { content: "•"; position: absolute; margin: -6px 0 0 -14px; font-size: calc(11px * var(--fz)); color: var(--accent); }
 .pch.aff .t, .pch.aff .r, .pch.aff .g { color: var(--ink-2); }
 .pch.gw .r { color: var(--accent-2); }
 .wg { margin: 1px 4px 0; padding: 3px 4px 1px; border: 0; border-top: 1.5px solid var(--ink-3); background: transparent; font: var(--fs-xs)/1.25 var(--serif);
@@ -100,7 +100,7 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 .pdet h3 { font: 600 var(--fs) var(--serif); margin: 18px 0 6px; padding-top: 10px; border-top: 1px solid var(--hair); }
 .pdet h3 .sub { font-weight: 400; color: var(--ink-2); font-size: var(--fs-s); margin-left: 6px; }
 .dtop { display: flex; gap: 6px; align-items: center; min-height: 24px; }
-.dclose { margin-left: auto; font-size: 15px; line-height: 1; padding: 2px 8px; }
+.dclose { margin-left: auto; font-size: calc(15px * var(--fz)); line-height: 1; padding: 2px 8px; }
 .dh { display: flex; gap: 22px; align-items: flex-start; padding: 4px 0 8px; }
 .dt { font: 54px/1.2 var(--mnc); min-width: 70px; text-align: center; }
 .dir-v .dt { writing-mode: vertical-lr; text-orientation: sideways; max-height: 260px; }

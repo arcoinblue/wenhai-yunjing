@@ -17,16 +17,34 @@
   src: url("fonts/WenhaiSerif-Italic.woff2") format("woff2"); }
 @font-face { font-family: "Wenhai Serif"; font-weight: 600 700; font-style: normal; font-display: swap;
   src: url("fonts/WenhaiSerif-SemiBold.woff2") format("woff2"); }
+/* the other text faces of the Display menu (display.js), fetched only when chosen: renamed subsets, with the same
+   characters, of Gentium Plus 6.101 and Andika 6.101 (SIL OFL, fonts/GentiumPlus-OFL.txt, fonts/Andika-OFL.txt) */
+@font-face { font-family: "Wenhai Gentle"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/WenhaiGentle-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Wenhai Gentle"; font-weight: 400; font-style: italic; font-display: swap;
+  src: url("fonts/WenhaiGentle-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Wenhai Gentle"; font-weight: 600 700; font-style: normal; font-display: swap;
+  src: url("fonts/WenhaiGentle-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Wenhai Sans"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/WenhaiSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Wenhai Sans"; font-weight: 400; font-style: italic; font-display: swap;
+  src: url("fonts/WenhaiSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Wenhai Sans"; font-weight: 600 700; font-style: normal; font-display: swap;
+  src: url("fonts/WenhaiSans-Bold.woff2") format("woff2"); }
 
 :root {
-  /* type */
-  --cjk: "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU", "MingLiU", serif;
-  --serif: "Wenhai Serif", "Charis SIL", "Gentium Plus", "Noto Serif", var(--cjk);
+  /* type. --u-serif, --u-cjk, --u-jp and --fz are the reader's choices in the Display menu (display.js);
+     without a choice the first family of each list and a factor of 1 apply. */
+  --cjk: var(--u-cjk, "Noto Serif TC"), "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU", "MingLiU", serif;
+  --jp: var(--u-jp, "Noto Serif JP"), "Hiragino Mincho ProN", "Yu Mincho", var(--cjk);
+  --serif: var(--u-serif, "Wenhai Serif"), "Wenhai Serif", "Charis SIL", "Gentium Plus", "Noto Serif", var(--cjk);
   --ipa: var(--serif);
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
   --tg: "TangutWeb", "Tangut Yinchuan", "Noto Serif Tangut", var(--cjk);   /* set by the font switch */
   --tg-fixed: "TangutWeb", "Noto Serif Tangut", var(--cjk);                 /* never switched */
-  --fs-xs: 12px; --fs-s: 13.5px; --fs: 15px; --fs-l: 18px; --fs-xl: 24px;
+  --fz: 1;                  /* text-size factor */
+  --fs-xs: calc(12px * var(--fz)); --fs-s: calc(13.5px * var(--fz)); --fs: calc(15px * var(--fz));
+  --fs-l: calc(18px * var(--fz)); --fs-xl: calc(24px * var(--fz));
 
   /* colour */
   --paper: #fdfdfb;
@@ -47,7 +65,7 @@
   --bad: #a3321f; --bad-wash: #fbece8;
 
   --r: 3px;                  /* the only corner radius (controls) */
-  --side: 220px;
+  --side: calc(220px * var(--fz));
   --head: 46px;
 }
 
@@ -96,7 +114,7 @@ body.shell > .page { flex: 1; min-height: 0; }
 .display > summary { list-style: none; cursor: pointer; font-size: var(--fs-s); color: var(--ink-2); display: flex; align-items: center;
   padding: 0 16px; border-left: 1px solid var(--hair); white-space: nowrap; }
 .display > summary::-webkit-details-marker { display: none; }
-.display > summary::after { content: " ▾"; font-size: 10px; }
+.display > summary::after { content: " ▾"; font-size: calc(10px * var(--fz)); }
 .display > summary:hover, .display[open] > summary { color: var(--ink); background: var(--fill); }
 .display .menu { position: absolute; top: calc(100% + 5px); right: 8px; width: 260px; padding: 4px 14px 10px;
   background: var(--white); border: 1px solid var(--line); box-shadow: 3px 3px 0 rgba(29, 28, 26, .08); }
@@ -135,7 +153,7 @@ input[type=search] { font-family: var(--tg); }
 .btn.pri:hover { background: #000; }
 .btn.sm { font-size: var(--fs-xs); padding: 2px 8px; }
 .btn:disabled { opacity: .4; cursor: default; }
-.kbd { font: 11px var(--mono); border: 1px solid var(--hair); border-bottom-width: 2px; border-radius: var(--r);
+.kbd { font: calc(11px * var(--fz)) var(--mono); border: 1px solid var(--hair); border-bottom-width: 2px; border-radius: var(--r);
   padding: 0 4px; background: var(--white); color: var(--ink-2); }
 .btn.pri .kbd { background: transparent; color: inherit; border-color: rgba(255, 255, 255, .4); }
 
@@ -169,6 +187,14 @@ input[type=search] { font-family: var(--tg); }
   .controls { border-right: 0; border-bottom: 1px solid var(--hair); }
 }
 .menu .opts:first-child { border-top: 0; }
+/* the Display menu's shared settings (display.js): text size and the Latin, Han and Japanese fonts */
+.display .menu { max-height: calc(100vh - var(--head) - 16px); overflow-y: auto; font-size: var(--fs-s); z-index: 40; }
+.display .menu .side-note { margin: 2px 0 0; }
+.display ~ .other-side { margin-left: 0; }
+/* on a home page there is no header: the menu sits in the top corner */
+.display.corner { position: absolute; top: 10px; right: 14px; margin: 0; z-index: 30; }
+.display.corner > summary { padding: 5px 10px; border-left: 0; border-radius: var(--r); }
+.display.corner .menu { right: 0; }
 
 /* two-column pages: controls + content (pairs, rhymes, practice, write) */
 .page.split { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); }
@@ -190,7 +216,7 @@ body.home { min-height: 100%; }
 a.slip { color: var(--ink); text-decoration: none; transition: transform .45s ease, box-shadow .2s; }
 a.slip:hover { transform: rotateY(180deg); text-decoration: none; box-shadow: -3px 3px 0 rgba(29, 28, 26, .08); }
 @media (prefers-reduced-motion: reduce) { a.slip { transition: none; } a.slip:hover { transform: none; } }
-.slip small { display: inline-block; font: 400 15px var(--cjk); letter-spacing: .15em; margin-top: 14px; color: var(--ink-2); }
+.slip small { display: inline-block; font: 400 calc(15px * var(--fz)) var(--cjk); letter-spacing: .15em; margin-top: 14px; color: var(--ink-2); }
 .home h1 { font: 400 34px/1.2 var(--serif); margin: 4px 0 8px; }
 .home .lede { color: var(--ink-2); margin: 0 0 30px; max-width: 34em; }
 /* The contents are set as a leaf of the Wenhai itself: inside a 四周雙邊 frame, each entry is a large headword
@@ -244,7 +270,7 @@ a.slip:hover { transform: rotateY(180deg); text-decoration: none; box-shadow: -3
 .opt-fold > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
   padding: 9px 0; font-weight: 600; font-size: var(--fs-s); }
 .opt-fold > summary::-webkit-details-marker { display: none; }
-.opt-fold > summary::after { content: "▾"; font-size: 11px; color: var(--ink-2); }
+.opt-fold > summary::after { content: "▾"; font-size: calc(11px * var(--fz)); color: var(--ink-2); }
 .opt-fold[open] > summary::after { content: "▴"; }
 .opt-fold.wide { border-top: 0; }
 .opt-fold.wide > summary { display: none; }
