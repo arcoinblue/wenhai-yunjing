@@ -198,6 +198,8 @@ Ryukyuan languages; its own slip (海文) leads back.
   `sources.json` from the sheet exported as xlsx: `python3 tools/dialects/sources.py <xlsx> b/data/dialects/meta.json
   <N03 municipalities geojson> b/data/dialects/sources.json`; its alias table (old provinces and regions per prefecture)
   is where to correct a placement. Bump `DV` in `b/dialects.js` after a rebuild.
+  When a row names both a municipality and a province or region, the municipality decides the area. The works from 2004
+  on (about 2,500) were collected from CiNii Research and added to the sheets in the same columns.
 
 ## Side C (`c/`)
 
