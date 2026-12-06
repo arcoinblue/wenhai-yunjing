@@ -115,8 +115,19 @@ def _strips(t):
         s = s2; out.append(s)
     return out
 
-def resolve_token(p, t):
+# Names that are something else in the title: 江戸 as an era (江戸時代庄内方言), 南部 as 'southern' (九州西南部方言), 中津 inside 中津軽郡.
+ERA = re.compile(r'江戸(時代|期|前期|中期|後期|末期)')
+NANBU = re.compile(r'(?<![東西中北])南部')
+LONGER = {'中津': ('中津軽', '中津川')}
+def misread(p, c, title):
+    if not title or c not in title: return False
+    if c == '江戸': return not ERA.sub('', title).count('江戸')
+    if c == '南部' and p in ('青森', '岩手'): return not NANBU.search(title) or bool(DROP.search(title)) or bool(re.search('九州|四国|関東|近畿|中国地方|北陸', title))
+    if c in LONGER: return not re.sub('|'.join(LONGER[c]), '', title).count(c)
+    return False
+def resolve_token(p, t, title=''):
     for c in candidates(t):
+        if misread(p, c, title): continue
         if c in A.get(p, {}): return A[p][c], 'a'
         if c in M[p] and c not in BAD: return M[p][c], 'm'
     return None, None
@@ -151,13 +162,17 @@ for sheet, kind in [('辞書・語彙集・方言集', 'D'), ('辞書関連文�
         title = s(d['書名・論文名'])
         toks = [t for t in re.split(r'[・、,／/\s]+', place) if t]
         if not prefs: stat['okinawa/none'] += 1; continue
-        if toks and all(DROP.search(t) for t in toks) or DROP.search(title) and not any(resolve_token(p, t)[0] for p in prefs for t in toks):
+        if toks and all(DROP.search(t) for t in toks) or DROP.search(title) and not any(resolve_token(p, t, title)[0] for p in prefs for t in toks):
             if prefs == ['鹿児島'] or prefs == ['東京'] and re.search('小笠原|父島|母島', place + title): stat['amami/ogasawara'] += 1; continue
+        if len(prefs) > 1:      # a prefecture named only through a misread token (江戸 as an era -> 東京) goes when another is there
+            mis = [p for p in prefs if any(misread(p, c, title) and (c in A.get(p, {}) or c in M[p]) for t in toks for c in candidates(t))
+                   and not any(resolve_token(p, t, title)[0] for t in toks)]
+            if len(mis) < len(prefs): prefs = [p for p in prefs if p not in mis]
         place_out = []
         for p in prefs:
             ks = set(); lvl = None; person = False
             for t in toks:
-                r, l = resolve_token(p, t)
+                r, l = resolve_token(p, t, title)
                 c = candidates(t)[-1] if candidates(t) else t
                 if r and re.search(re.escape(c) + PERSON, title) and len(re.findall(re.escape(c), title)) == 1:
                     person = True; continue

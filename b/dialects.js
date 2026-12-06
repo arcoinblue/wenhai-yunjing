@@ -1,7 +1,7 @@
 // xoj mjun · Dialect areas of Japan. Data: data/dialects/ (areas.topo.json, meta.json, sources.json), built by tools/dialects/.
 // Address: dialects.html#a=<prefecture:area>&by=<L2|L1|L0|src>
 {
-const DV = '1';   // data version: bump when b/data/dialects/ is rebuilt
+const DV = '2';   // data version: bump when b/data/dialects/ is rebuilt
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const EN = { 東部方言: 'Eastern', 西部方言: 'Western', 九州方言: 'Kyūshū', 北海道方言: 'Hokkaidō', 東北方言: 'Tōhoku', 関東方言: 'Kantō', 東海東山方言: 'Tōkai-Tōsan',

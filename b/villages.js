@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const DV = '3';   // data version: bump when b/data/villages.json is rebuilt
+  const DV = '4';   // data version: bump when b/data/villages.json is rebuilt
   const KINDS = [['old', 'Old village'], ['M', 'Old village that took in yadui'], ['Y', 'Yadui 屋取'], ['y', 'Dependent yadui'],
     ['N', 'Recent village'], ['na', 'Village (no settlement data)'],
     ['az', 'Amami: 大字'], ['sk', 'Amami: settlement, not a 大字'], ['tw', 'Amami: newer town (町)']];

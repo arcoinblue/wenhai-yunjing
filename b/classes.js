@@ -6,7 +6,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = n => Number(n).toLocaleString('en');
   const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
-  const DV = '4';   // data version: bump when b/data/classes is rebuilt
+  const DV = '5';   // data version: bump when b/data/classes is rebuilt
   const MARKED = ['Tk', 'Kt', 'Kg'];
   let IDX, W, CL, LECT;
   let st = { view: 'grid', len: '2', c: '', l: '', a: '', b: '', q: '', only: '' };
@@ -300,10 +300,10 @@
     const C = IDX.cmp, m = C.matrix, max = Math.max(...m.m.flat());
     const tot = m.m.flat().reduce((s, x) => s + x, 0);
     const shade = v => v ? `background:color-mix(in srgb, var(--accent) ${Math.round(8 + 60 * v / max)}%, var(--paper))${v / max > .55 ? ';color:#fff' : ''}` : '';
-    const left = (o, w) => `${o.several || 0} ${w} nouns match headwords of different classes, ${o.none || 0} match none with a usable class`;
+    const left = (o, w) => `${o.unverified || 0} ${w} nouns match a headword only by sound (unverified, left out), ${o.several || 0} match headwords of different classes, ${o.none || 0} match none with a usable class`;
     $('#clsMain').innerHTML = `<div class="cl-in">
       <h2 class="pg">Compounds 2+2 <span class="n">${num(C.n)} words</span></h2>
-      <p class="muted lede">4-mora words that split into two 2-mora nouns of the list, by the classes of the two nouns. ${esc(left(C.left.first, 'first'))}; ${esc(left(C.left.second, 'second'))}. Click a number for the words.</p>
+      <p class="muted lede">4-mora words that split into two 2-mora nouns of the list, by the classes of the two nouns. A noun counts when its kanji is in the compound or its gloss agrees with the compound's. ${esc(left(C.left.first, 'first'))}; ${esc(left(C.left.second, 'second'))}. Click a number for the words.</p>
       <table class="mx"><thead><tr><th class="rh">First \\ second</th>${m.cls.map(c => `<th>${esc(c)}</th>`).join('')}<th>Total</th></tr></thead><tbody>
       ${m.cls.map((a, i) => `<tr><th class="rh">${esc(a)}</th>${m.m[i].map((v, j) => `<td class="${v ? '' : 'z'}${st.a === a && st.b === m.cls[j] ? ' on' : ''}" style="${shade(v)}" ${v ? `data-a="${esc(a)}" data-b="${esc(m.cls[j])}"` : ''}>${v}</td>`).join('')}<td class="t" data-a="${esc(a)}" data-b="">${m.m[i].reduce((s, x) => s + x, 0)}</td></tr>`).join('')}
       <tr class="t"><th class="rh">Total</th>${m.cls.map((b, j) => `<td data-a="" data-b="${esc(b)}">${m.m.reduce((s, r) => s + r[j], 0)}</td>`).join('')}<td>${tot}</td></tr></tbody></table>
