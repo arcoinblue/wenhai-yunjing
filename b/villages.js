@@ -21,8 +21,9 @@
     tw: '<rect class="f" x="-3.2" y="-3.2" width="6.4" height="6.4"/>',
   };
   const icon = k => `<svg viewBox="-8 -8 16 16" aria-hidden="true"><g class="mk k-${k}">${SHAPE[k]}</g></svg>`;
-  const ACC = { 0: 'class 0 (⓪)', 1: 'class 1 (①)', var: 'heard both ways', cmp: 'marked word by word', x: 'form not known', '': 'no mark' };
+  const ACC = { 0: 'class 0 (⓪)', 1: 'class 1 (①)', var: 'heard both ways', cmp: 'marked word by word', x: 'not known', '': 'no mark' };
   const ac = a => `<i class="ac ac-${a}" title="Accent: ${esc(ACC[a])}"></i>`;
+  const shf = s => String(s || '').replace(/(^|\s)x$/, '').trim();   // the sheet writes x for a form or an accent that is not known
   const REGS_AM = ['奄美大島', '喜界島', '徳之島', '沖永良部島', '与論島'];
   const BINS = [[0, 's0', '0'], [0.1, 's1', 'under 10 %'], [0.25, 's2', '10–25 %'], [0.4, 's3', '25–40 %'], [2, 's4', '40 % or more']];
   const bin = s => s == null ? 'sx' : s === 0 ? 's0' : BINS.find(b => s < b[0])[1];
@@ -196,7 +197,7 @@
       <div class="ps">Position: ${esc(posTxt(v))}</div>`;
     const relTxt = v.cls === 'y' && rel ? `, of ${esc(rel.kanji || rel.kana)}` : '';
     return `<div><b>${esc(v.kanji || v.kana)}</b> ${v.kanji ? esc(v.kana) : ''}</div>
-      <div><span class="sh">${esc(v.shuri || '—')}</span>${ac(v.acc)}</div>
+      <div><span class="sh">${esc(shf(v.shuri) || '—')}</span>${shf(v.shuri) ? ac(v.acc) : ''}</div>
       <div class="ln">${esc(KL[v.cls])}${relTxt}</div>
       <div class="ln">${esc(m.name)} · ${esc(m.region)}${v.isl !== '沖縄本島' ? ` · ${esc(v.isl)}` : ''}</div>
       ${v.note && !(v.cls === 'y' && rel) ? `<div class="ln">備考: ${esc(v.note)}</div>` : ''}
@@ -241,7 +242,7 @@
     return `<tr data-r="${v.row}">${withM ? `<td class="jp">${esc(MI[v.m].name)}</td>` : `<td class="no">${esc(v.no)}</td>`}
       <td class="kd">${icon(v.cls)} ${esc(KL[v.cls].replace(/ 屋取$/, '').replace(/^Amami: /, ''))}</td>
       <td class="nm">${esc(v.kanji || '')}</td><td class="jp">${esc(v.kana)}</td>
-      ${v.adm ? `<td class="jp">${esc(v.adm)}</td>` : `<td class="sh">${esc(v.shuri)}${v.shuri ? ac(v.acc) : ''}</td>`}<td class="jp">${note}</td>
+      ${v.adm ? `<td class="jp">${esc(v.adm)}</td>` : `<td class="sh">${esc(shf(v.shuri))}${shf(v.shuri) ? ac(v.acc) : ''}</td>`}<td class="jp">${note}</td>
       <td class="jp">${showIsl(v) ? esc(v.isl) : ''}</td><td class="ps">${esc(posTxt(v))}</td></tr>`;
   }
   function table(hl) {

@@ -28,3 +28,9 @@
   border: 1px solid var(--hair); border-radius: var(--r); padding: 3px 9px; white-space: nowrap; }
 .other-side:hover { color: var(--ink); border-color: var(--ink-3); text-decoration: none; }
 @media (max-width: 900px) { .other-side { height: auto; } }
+
+/* small print one step up on side B, and the About notes as short titled paragraphs */
+.side-b { --fs-xs: 12.5px; }
+.side-b .about { font-size: var(--fs-s); line-height: 1.6; }
+.side-b .about p { margin: 12px 0 0; }
+.side-b .about p > b:first-child { display: block; margin-bottom: 2px; font-size: var(--fs-xs); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); }

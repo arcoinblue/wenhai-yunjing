@@ -123,7 +123,7 @@
       const sum = `regular ${r}${cd ? ` · regular by a rule ${cd}` : ''} · variants ${vr} · not regular ${ir}${srcNote(cell, true)}${cell.bydef ? '\n' + cell.bydef : ''}`;
       const shown = reg.filter(p => !p.includes(' / ')).slice(0, 2);
       const g = (shown.length ? shown : reg.slice(0, 1)).map(p => glyph(p, `regular: ${reg.join(', ')}\n${sum}\n${distTitle(cell)}`)).join(' ');
-      return `<div class="gc" title="${esc(sum)}">${g}<span class="meter"><i style="width:${100 * r / cell.n}%"></i><i class="cond" style="width:${100 * cd / cell.n}%"></i></span><span class="pct">${pct(r + cd, cell.n)}%</span><span class="of">${num(cell.n)}</span>${cell.bydef ? '<span class="bd">by def.</span>' : ''}</div>`;
+      return `<div class="gc" title="${esc(sum)}">${g}<span class="meter"><i style="width:${100 * r / cell.n}%"></i><i class="cond" style="width:${100 * cd / cell.n}%"></i></span><span class="pct">${pct(r + cd, cell.n)}%</span><span class="of">${num(cell.n)}</span>${cell.bydef ? '<span class="bd">by def.</span>' : ''}${(r + cd) * 2 < cell.n ? '<span class="bd few" title="Fewer than half of the words of the class have the reflex marked as regular.">under half</span>' : ''}</div>`;
     }
     const cls = cell.unk ? 'unk' : 'plain';
     return `<div class="gc ${cls}">${glyph(top[0], distTitle(cell))}${cell.unk ? '<span class="q">?</span>' : ''}<span class="pct">${pct(top[1], cell.n)}%</span><span class="of">${num(cell.n)}</span></div>`;
