@@ -1,5 +1,7 @@
 /* 文海 / The Tangut Wenhai: shared base for every page.
-   Ink on paper, hairline rules, one accent (vermilion, as in a corrector's 朱筆). */
+   The site is set like a woodblock-printed book: frames are 四周雙邊 (a heavy rule with a thin one inside),
+   rows and columns are divided by 界行, the current page is a 墨釘 (a block left in solid ink), and the
+   header carries the 魚尾 of a 版心. Ink on paper; vermilion (朱筆) only for links and the corrector's marks. */
 
 @font-face {
   font-family: "TangutWeb";
@@ -72,26 +74,31 @@ td:focus-visible, tr:focus-visible { outline-offset: -2px; }
 body.shell { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 body.shell > .page { flex: 1; min-height: 0; }
 
-.site { flex: none; display: flex; align-items: stretch; gap: 22px; height: var(--head); padding: 0 18px;
-  border-bottom: 1px solid var(--line); background: var(--paper); position: relative; z-index: 20; }
-.site .brand { display: flex; align-items: center; gap: 8px; color: var(--ink); white-space: nowrap; }
+.site { flex: none; display: flex; align-items: stretch; gap: 0; height: var(--head); padding: 0 0 0 18px;
+  border-bottom: 2px solid var(--line); box-shadow: 0 2px 0 var(--paper), 0 3px 0 var(--line);
+  background: var(--paper); position: relative; z-index: 20; }
+.site .brand { display: flex; align-items: center; gap: 8px; padding-right: 14px; color: var(--ink); white-space: nowrap; }
 .site .brand:hover { text-decoration: none; }
 .site .brand .zh { font: 600 21px/1 var(--cjk); letter-spacing: .06em; }
 .site .brand .en { font-size: var(--fs-s); color: var(--ink-2); }
-.site nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-.site nav a { display: flex; align-items: center; padding: 0 10px; font-size: var(--fs-s); color: var(--ink-2);
-  white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
-.site nav a:hover { color: var(--ink); text-decoration: none; }
-.site nav a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
+/* the 魚尾 (fish tail) of the 版心, turned on its side: it closes the title and points at the pages */
+.site .brand::after { content: ""; flex: none; width: 11px; height: 15px; margin-left: 6px; background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 55% 50%, 100% 100%, 0 100%); }
+/* the pages as columns between 界行; the current one is a 墨釘, solid ink with the name cut out of it */
+.site nav { display: flex; overflow-x: auto; scrollbar-width: none; border-left: 1px solid var(--hair); }
+.site nav a { display: flex; align-items: center; padding: 0 13px; font-size: var(--fs-s); color: var(--ink-2);
+  white-space: nowrap; border-right: 1px solid var(--hair); }
+.site nav a:hover { color: var(--ink); background: var(--fill); text-decoration: none; }
+.site nav a[aria-current] { color: var(--paper); background: var(--ink); border-right-color: var(--ink); }
 
 /* Display menu: Tangut font, meanings */
-.display { margin-left: auto; position: relative; display: flex; align-items: center; }
-.display > summary { list-style: none; cursor: pointer; font-size: var(--fs-s); color: var(--ink-2);
-  padding: 4px 10px; border: 1px solid var(--hair); border-radius: var(--r); white-space: nowrap; }
+.display { margin-left: auto; position: relative; display: flex; align-items: stretch; }
+.display > summary { list-style: none; cursor: pointer; font-size: var(--fs-s); color: var(--ink-2); display: flex; align-items: center;
+  padding: 0 16px; border-left: 1px solid var(--hair); white-space: nowrap; }
 .display > summary::-webkit-details-marker { display: none; }
 .display > summary::after { content: " ▾"; font-size: 10px; }
-.display > summary:hover, .display[open] > summary { color: var(--ink); border-color: var(--ink-3); }
-.display .menu { position: absolute; top: calc(100% + 6px); right: 0; width: 260px; padding: 4px 14px 10px;
+.display > summary:hover, .display[open] > summary { color: var(--ink); background: var(--fill); }
+.display .menu { position: absolute; top: calc(100% + 5px); right: 8px; width: 260px; padding: 4px 14px 10px;
   background: var(--white); border: 1px solid var(--line); box-shadow: 3px 3px 0 rgba(29, 28, 26, .08); }
 
 /* ------------------------------------------------------- controls column ---- */
@@ -154,11 +161,11 @@ input[type=search] { font-family: var(--tg); }
 /* ------------------------------------------------------------- small screens ---- */
 @media (max-width: 900px) {
   body.shell { height: auto; overflow: visible; display: block; }
-  .site { height: auto; flex-wrap: wrap; gap: 0 14px; padding: 8px 12px 0; }
-  .site .brand { height: 34px; }
-  .site nav { order: 3; width: 100%; margin: 0 -10px; }
-  .site nav a { padding: 8px 10px; }
-  .display { margin-left: auto; height: 34px; }
+  .site { height: auto; flex-wrap: wrap; gap: 0; padding: 0 0 0 12px; }
+  .site .brand { height: 42px; }
+  .site nav { order: 3; width: calc(100% + 12px); margin: 0 0 0 -12px; border-left: 0; border-top: 1px solid var(--hair); }
+  .site nav a { padding: 9px 12px; }
+  .display { margin-left: auto; height: 42px; }
   .controls { border-right: 0; border-bottom: 1px solid var(--hair); }
 }
 .menu .opts:first-child { border-top: 0; }
@@ -186,30 +193,41 @@ a.slip:hover { transform: rotateY(180deg); text-decoration: none; box-shadow: -3
 .slip small { display: inline-block; font: 400 15px var(--cjk); letter-spacing: .15em; margin-top: 14px; color: var(--ink-2); }
 .home h1 { font: 400 34px/1.2 var(--serif); margin: 4px 0 8px; }
 .home .lede { color: var(--ink-2); margin: 0 0 30px; max-width: 34em; }
-.contents { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--line); counter-reset: c; }
-.contents li { counter-increment: c; border-bottom: 1px solid var(--hair); }
-.contents li:last-child { border-bottom: 1px solid var(--line); }
-.contents a { display: grid; grid-template-columns: 28px 1fr; gap: 0 10px; padding: 12px 0; color: var(--ink); }
-.contents a::before { content: counter(c); font: var(--fs-s)/1.9 var(--serif); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+/* The contents are set as a leaf of the Wenhai itself: inside a 四周雙邊 frame, each entry is a large headword
+   followed by its 雙行小注, two lines of small annotation (the page's name, then what is on it),
+   and the entries are divided by 界行. The headword column is as wide as the widest headword (subgrid). */
+.contents { list-style: none; margin: 0; padding: 8px 18px; display: grid; grid-template-columns: max-content minmax(0, 1fr);
+  border: 2px solid var(--line); outline: 1px solid var(--line); outline-offset: -6px; background: var(--paper); }
+.contents li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; border-bottom: 1px solid var(--hair); }
+.contents li:last-child { border-bottom: 0; }
+.contents a { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 22px; align-items: center;
+  padding: 13px 0; color: var(--ink); }
 .contents a:hover { text-decoration: none; }
-.contents a:hover .t { color: var(--accent); }
-.contents .t { font: 600 var(--fs-l)/1.4 var(--serif); }
-.contents .t .zh { font-family: var(--cjk); font-weight: 400; color: var(--ink-2); margin-left: 6px; font-size: var(--fs); }
+.contents .hw { font: 400 30px/1 var(--cjk); letter-spacing: .04em; white-space: nowrap; }
+.contents .hw.sm { font-size: 22px; line-height: 1.25; }
+.contents .note { display: grid; gap: 1px; border-left: 1px solid var(--hair); padding-left: 18px; }
+.contents a:hover .hw, .contents a:focus-visible .hw { color: var(--accent); }
+.contents a:hover .t, .contents a:focus-visible .t { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.contents .t { font: 600 var(--fs)/1.35 var(--serif); }
 .contents .t .prov { margin-left: 8px; }
-.contents .d { grid-column: 2; font-size: var(--fs-s); color: var(--ink-2); margin-top: 2px; }
+.contents .d { font-size: var(--fs-s); line-height: 1.4; color: var(--ink-2); }
 .home .colophon { margin-top: 18px; font-size: var(--fs-xs); color: var(--ink-3); }
 @media (max-width: 640px) {
   .home-in { grid-template-columns: 1fr; padding-top: 32px; }
   .slip { writing-mode: horizontal-tb; justify-self: start; font-size: 32px; padding: 12px 18px; margin-bottom: 20px; }
   .slip small { margin: 0 0 0 10px; }
+  .contents { padding: 6px 14px; }
+  .contents a { grid-template-columns: 1fr; gap: 6px 0; }
+  .contents .hw { font-size: 24px; }
+  .contents .note { border-left: 0; padding-left: 0; }
 }
 
 /* ------------------------------------------------- the door to side C ---- */
 /* Below the front page's contents: a door drawn in the slip's double rule; it opens on hover onto side C's dark paper. */
 .threshold { display: flex; justify-content: center; padding: 58vh 0 14vh; }
 .door { position: relative; display: block; width: 92px; height: 164px; border: 2px solid var(--line); border-bottom-width: 5px;
-  background: #13151b; perspective: 700px; }
-.door::before { content: ""; position: absolute; inset: 5px; border: 1px solid #3a3d45;
+  background: #121a2a; perspective: 700px; }
+.door::before { content: ""; position: absolute; inset: 5px; border: 1px solid #2f3a52;
   background: radial-gradient(ellipse at 50% 100%, rgba(214, 165, 72, .28), transparent 70%); }
 .door-leaf { position: absolute; inset: 4px; background: var(--white); border: 1px solid var(--line);
   transform-origin: left center; transition: transform .7s cubic-bezier(.3, .7, .3, 1); backface-visibility: hidden; }
@@ -239,8 +257,10 @@ a.slip:hover { transform: rotateY(180deg); text-decoration: none; box-shadow: -3
 
 /* ------------------------------------------------------- shared controls ---- */
 /* "provisional": one tag for every page or link whose content is not checked yet */
-.prov { display: inline-block; font: 400 var(--fs-xs)/1 var(--serif); color: var(--warn); border: 1px solid currentColor;
-  border-radius: var(--r); padding: 2px 5px; vertical-align: 3px; margin-left: 4px; white-space: nowrap; }
+/* set as a corrector's note in red ink, not a badge */
+.prov { display: inline-block; font: italic 400 var(--fs-s)/1 var(--serif); color: var(--accent); vertical-align: 1px;
+  margin-left: 4px; white-space: nowrap; }
+.prov::before { content: "○ "; font-style: normal; font-size: .8em; vertical-align: 1px; }
 
 /* one segmented control for every switch between views or modes: Write | Parse, Timeline | Year | List,
    the radical search modes. The chosen segment is filled with ink. */
