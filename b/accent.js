@@ -5,7 +5,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = n => Number(n).toLocaleString('en');
-  const DV = '5';   // data version: bump when b/data/accent is rebuilt, so browsers fetch the new files
+  const DV = '7';   // data version: bump when b/data/accent is rebuilt, so browsers fetch the new files
   const LO = ['A', 'B', 'C', 'AB', 'AC', 'BC', 'ABC'];
   const PAIRS = ['A–B', 'A–C', 'B–C'];
   let IDX = null; const cache = new Map();
@@ -17,7 +17,7 @@
   const lab = l => `<span class="sl s-${LO.includes(l) ? l : 'x'}">${esc(l)}</span>`;
   function sys(s) {
     s = String(s || '?');
-    if (s === '?') return '<span class="sys-q" title="Too few matched words for a guess">?</span>';
+    if (s === '?') return '<span class="sys-q" title="No clear guess: too few matched words, or verdicts that do not settle it">?</span>';
     const q = s.endsWith('?');
     return `<span class="sys">${s.replace(/\?$/, '').split(' / ').map(x => lab(x.trim())).join('<span class="sys-sep">/</span>')}${q ? '<span class="sys-q" title="One pair is uncertain">?</span>' : ''}</span>`;
   }
@@ -53,13 +53,31 @@
     return out;
   }
   const split = p => { const i = p.lastIndexOf(' '); return i < 0 ? [p, ''] : [p.slice(0, i), p.slice(i + 1)]; };
+  // the headline guess of a source is its system in two-syllable nouns (proto 2σ·2μ), the shape with the most words and the one
+  // the series are defined on; the guess over every proto shape ('any shape') stands beside it. w: an index or a lect source.
+  function head(w) {
+    const c = w.c2 || (w.corr || []).find(x => x.ps === '2σ2μ');
+    if (!c) return { sys: w.sys, pairs: w.pairs, two: false };
+    const pairs = c.pairs.map(p => Array.isArray(p) ? p[0] : p), b = pairs.map(base);
+    // one pair unclear and the other two distinct: go by where most words of the two series are. If both sit in one merged
+    // class (the pattern the overview draws across both columns), the guess is that merger, with a question mark.
+    let s = c.sys; const u = b.indexOf('unclear');
+    if (u >= 0 && b.filter(x => x === 'distinct').length === 2) {
+      const [x, y] = [['A', 'B'], ['A', 'C'], ['B', 'C']][u], share = e => +(e.rx[0][1].match(/(\d+)%/) || [0, 0])[1];
+      const top = z => c.cls.filter(e => e.l.includes(z)).sort((p, q) => share(q) - share(p))[0];
+      const tx = top(x), ty = top(y), z = 'ABC'.replace(x, '').replace(y, '');
+      s = tx && tx === ty && tx.l === x + y ? [z, x + y].sort((p, q) => p[0] < q[0] ? -1 : 1).join(' / ') + '?' : 'A / B / C?';
+    }
+    return { sys: s, pairs, two: true };
+  }
+  const anyTag = w => { const h = head(w); return h.two && base(h.sys) !== base(w.sys) ? `<span class="anys" title="Counting a pair as distinct when it is distinct for any proto shape. Different lengths can keep different pairs apart, so this can show more distinctions than any one word length has.">any shape ${sys(w.sys)}</span>` : ''; };
   // two pairs merged and the third distinct cannot all be true: one of the three verdicts is wrong (usually too few words)
   const base = v => String(v || '').replace('?', '');
   const clash = pairs => { const b = pairs.map(base); return b.filter(x => x === 'merged').length === 2 && b.includes('distinct'); };
   const clashTag = pairs => clash(pairs) ? '<span class="clash" title="Two pairs come out merged and the third distinct. That cannot all be true: one verdict is wrong, usually for want of words.">verdicts do not add up</span>' : '';
   // proto forms are cut short in the data: end at the last whole piece
   const tidy = t => String(t || '').split('; ').map(x => { const o = (x.match(/（/g) || []).length, c = (x.match(/）/g) || []).length; return o > c ? x.replace(/[（。][^（）。]*$/, '') + '…' : x; }).join('; ');
-  const sameSys = l => new Set(l.works.map(w => String(w.sys).replace('?', ''))).size === 1;
+  const sameSys = l => new Set(l.works.map(w => base(head(w).sys))).size === 1;
 
   // ---------- address ----------
   function readHash() {
@@ -92,7 +110,7 @@
       i.lects.push({ ...l, name });
     }
     const item = (l, label, sub) => `<a class="li${sub ? ' sub' : ''}" href="#l=${esc(l.code)}" data-l="${esc(l.code)}" data-q="${esc(`${l.grp} ${l.place} ${l.code}`.toLowerCase())}">
-      <span class="li-n">${label}${sameSys(l) ? '' : '<span class="dis" title="The sources for this lect give different guesses; the one with the most nouns is shown.">≠</span>'}</span>${sys(bestWork(l).sys)}</a>`;
+      <span class="li-n">${label}${sameSys(l) ? '' : '<span class="dis" title="The sources for this lect give different guesses; the one with the most nouns is shown.">≠</span>'}</span>${sys(head(bestWork(l)).sys)}</a>`;
     $('#lects').innerHTML = `<a class="li all" href="#" data-l="">All lects<span class="n">${IDX.lects.length}</span></a>` + langs.map(g => `<div class="lg"><div class="lg-h">${esc(g.name)}</div>
       ${g.isls.map(i => i.lects.length === 1
         ? item(i.lects[0], `${esc(i.name)}${i.lects[0].name && i.lects[0].name + '島' !== i.name ? ` <small>${esc(i.lects[0].name)}</small>` : ''}`)
@@ -119,15 +137,16 @@
     let last = '';
     const rows = IDX.lects.flatMap(l => l.works.map((w, i) => {
       const [isl, name] = split(l.place);
-      const g = l.grp !== last ? `<tr class="g"><th colspan="11">${esc(last = l.grp)}</th></tr>` : '';
+      const g = l.grp !== last ? `<tr class="g"><th colspan="12">${esc(last = l.grp)}</th></tr>` : '';
+      const h = head(w);
       return `${g}<tr data-go="l=${esc(l.code)}${l.works.length > 1 ? `&s=${esc(w.id)}` : ''}">
         <td class="lect">${i ? '' : `<a href="#l=${esc(l.code)}">${esc(name || isl)}</a>${name ? `<span class="isl">${esc(isl)}</span>` : ''}`}</td>
         <td class="src">${esc(w.src)}</td><td class="n">${num(w.nouns)}</td><td class="n">${num(w.matched)}</td>
-        <td>${sys(w.sys)}${clash(w.pairs) ? '<span class="clash sm" title="Two pairs come out merged and the third distinct: one verdict is wrong, usually for want of words.">!</span>' : ''}</td>${c2cells(w)}${w.pairs.map(v => `<td>${verdict(v)}</td>`).join('')}</tr>`;
+        <td class="hs">${sys(h.sys)}${clash(h.pairs) ? '<span class="clash sm" title="Two pairs come out merged and the third distinct: one verdict is wrong, usually for want of words.">!</span>' : ''}</td>${c2cells(w)}${h.pairs.map(v => `<td>${verdict(v)}</td>`).join('')}<td class="as">${h.two ? sys(w.sys) : '<span class="s-none" title="No two-syllable figures for this source: the guess shown is the one over every shape">—</span>'}</td></tr>`;
     })).join('');
-    $('#ovBody').innerHTML = `<p class="muted lede">Choose a lect to see its accent groups by word length, the nouns in each group, and which of the series A, B and C the groups keep apart. Below, the guess for every source, with the pitch pattern each series of two-syllable nouns (proto 2σ·2μ) most often has: a pattern spanning two columns is shared by both series. Hover over a pattern for the source's notation and the other reflexes.</p>
-      <table class="ov"><thead><tr class="h1"><th colspan="5"></th><th colspan="3" class="c2g">two-syllable nouns <span class="n">*2σ·2μ</span></th><th colspan="3"></th></tr>
-      <tr><th>Lect</th><th>Source</th><th class="n" title="Nouns of the source within the scope (at most 3 syllables and 4 morae)">Nouns</th><th class="n" title="Nouns matched to a proto form with a known series; only these are used for the guess">Matched</th><th title="Which of the series A, B and C the source keeps apart. A pair counts as distinct if it is distinct for any proto shape, so the guess can show more distinctions than any one word length has.">Guess</th>${['A', 'B', 'C'].map(x => `<th class="c2h">${lab(x)}</th>`).join('')}${PAIRS.map(p => `<th>${p}</th>`).join('')}</tr></thead>
+    $('#ovBody').innerHTML = `<p class="muted lede">Choose a lect to see its accent groups by word length, the nouns in each group, and which of the series A, B and C the groups keep apart. Below, the guess for every source from its two-syllable nouns (proto 2σ·2μ), with the pitch pattern each series most often has: a pattern spanning two columns is shared by both series. The last column counts a pair as distinct when any word length keeps it apart. Hover over a pattern for the source's notation and the other reflexes.</p>
+      <table class="ov"><thead><tr class="h1"><th colspan="4"></th><th colspan="7" class="c2g">two-syllable nouns <span class="n">*2σ·2μ</span></th><th></th></tr>
+      <tr><th>Lect</th><th>Source</th><th class="n" title="Nouns of the source within the scope (at most 3 syllables and 4 morae)">Nouns</th><th class="n" title="Nouns matched to a proto form with a known series; only these are used for the guess">Matched</th><th title="Which of the series A, B and C the source keeps apart in two-syllable nouns">Guess</th>${['A', 'B', 'C'].map(x => `<th class="c2h">${lab(x)}</th>`).join('')}${PAIRS.map(p => `<th>${p}</th>`).join('')}<th title="The guess when a pair counts as distinct if it is distinct for any proto shape. It can show more distinctions than any one word length has.">Any shape</th></tr></thead>
       <tbody>${rows}</tbody></table>
       <p class="muted foot">Left out (fewer than ${IDX.min} nouns): ${IDX.left_out.map(x => `${esc(x[1])} (${esc(x[2])}, ${x[3]})`).join(' · ')}.</p>`;
   }
@@ -160,7 +179,7 @@
         <path class="land" d="${MAP.d}"/><g id="dots"></g><g id="labels"></g></svg>
         <div class="maptip" id="mapTip" hidden></div>
         <div class="mapkey" id="mapKey"></div></div>
-      <p class="muted foot">Points are approximate (village or island centre). For a lect with several sources the one with the most nouns is shown; hover for all. Wheel or pinch to zoom, drag to move. Coastlines: ${esc(MAP.source)}.</p>`;
+      <p class="muted foot">Guesses are for two-syllable nouns. Points are approximate (village or island centre). For a lect with several sources the one with the most nouns is shown; hover for all. Wheel or pinch to zoom, drag to move. Coastlines: ${esc(MAP.source)}.</p>`;
     const svg = $('#map'); let vb = MAP.view.slice();
     const setVB = v => { vb = v; svg.setAttribute('viewBox', v.join(' ')); sizeMarks(); };
     function sizeMarks() {
@@ -169,12 +188,12 @@
       const show = sc > 9;
       $$('#labels text', svg).forEach(t => { t.style.fontSize = (12 / sc) + 'px'; t.setAttribute('dx', 8 / sc); t.setAttribute('dy', 4 / sc); t.style.display = show ? '' : 'none'; t.style.strokeWidth = 3 / sc; });
     }
-    const cls = l => by === 'sys' ? 'm-' + SYSCLS(bestWork(l).sys) + (String(bestWork(l).sys).endsWith('?') ? ' q' : '') : PAIRK(bestWork(l).pairs[+by]);
+    const cls = l => { const h = head(bestWork(l)); return by === 'sys' ? 'm-' + SYSCLS(h.sys) + (String(h.sys).endsWith('?') && h.sys !== '?' ? ' q' : '') : PAIRK(h.pairs[+by]); };
     $('#dots').innerHTML = IDX.lects.filter(l => l.pt).map(l => { const [x, y] = P(l.pt); return `<circle cx="${x}" cy="${y}" r="5" class="${cls(l)}" data-l="${esc(l.code)}"/>`; }).join('');
     $('#labels').innerHTML = IDX.lects.filter(l => l.pt).map(l => { const [x, y] = P(l.pt), [isl, n] = split(l.place); return `<text x="${x}" y="${y}">${esc(n || isl)}</text>`; }).join('');
     const sw = (c, t) => `<span><svg viewBox="-7 -7 14 14"><circle r="5" class="${c}"/></svg>${t}</span>`;
     $('#mapKey').innerHTML = by === 'sys'
-      ? sw('m-abc3', 'A / B / C') + sw('m-ab', 'AB / C') + sw('m-bc', 'A / BC') + sw('m-ac', 'AC / B') + sw('m-one', 'ABC') + sw('m-unk', 'too few words') + sw('m-abc3 q', 'one pair uncertain')
+      ? sw('m-abc3', 'A / B / C') + sw('m-ab', 'AB / C') + sw('m-bc', 'A / BC') + sw('m-ac', 'AC / B') + sw('m-one', 'ABC') + sw('m-unk', 'no clear guess') + sw('m-abc3 q', 'one pair uncertain')
       : sw('pd', 'distinct') + sw('pd q', 'distinct?') + sw('pm', 'merged') + sw('pm q', 'merged?') + sw('pu', 'unclear') + sw('pn', 'no data');
     $('#mapBy').addEventListener('change', e => { st.mc = e.target.value; writeHash(); mapView(); });
     // zoom presets, wheel, drag
@@ -192,7 +211,7 @@
     const tip = $('#mapTip');
     svg.addEventListener('pointerover', e => { const c = e.target.closest('circle[data-l]'); if (!c) return;
       const l = IDX.lects.find(x => x.code === c.dataset.l), [isl, n] = split(l.place);
-      tip.innerHTML = `<b>${esc(n || isl)}</b>${n ? ` <span class="muted">${esc(isl)}</span>` : ''}${l.works.map(w => `<div class="tw"><span class="n">${esc(w.src)}</span> ${sys(w.sys)}<div>${w.pairs.map((v, i) => `<span class="fl">${PAIRS[i]}</span> ${verdict(v)}`).join(' ')}</div></div>`).join('')}`;
+      tip.innerHTML = `<b>${esc(n || isl)}</b>${n ? ` <span class="muted">${esc(isl)}</span>` : ''}${l.works.map(w => `<div class="tw"><span class="n">${esc(w.src)}</span> ${sys(head(w).sys)}<div>${head(w).pairs.map((v, i) => `<span class="fl">${PAIRS[i]}</span> ${verdict(v)}`).join(' ')}</div>${anyTag(w)}</div>`).join('')}`;
       const r = $('.mapbox').getBoundingClientRect(), cr = c.getBoundingClientRect();
       tip.hidden = false; tip.style.left = Math.min(r.width - 250, cr.right - r.left + 8) + 'px'; tip.style.top = (cr.top - r.top + 8) + 'px'; });
     svg.addEventListener('pointerout', e => { if (e.target.closest('circle')) tip.hidden = true; });
@@ -283,7 +302,7 @@
     let L;
     try { L = await lectData(st.l); }
     catch (e) { cache.delete(st.l); $('#accMain').innerHTML = '<p class="muted">Could not load this lect’s data. Reload the page to try again.</p>'; return; }
-    const w = L.works.find(x => x.id === st.s) || L.works[0];
+    const w = L.works.find(x => x.id === st.s) || L.works[0], h = head(w);
     const blocks = w.blocks.filter(b => b.s > 0);
     const key = b => `${b.s}-${b.m}`;
     const sum = b => b.g.reduce((n, g) => n + g.n, 0);
@@ -297,9 +316,9 @@
     $('#accMain').innerHTML = `<div class="lect-in">
       <div class="lh"><div><h2 class="pg">${esc(name || isl)}${name ? `<span class="isl">${esc(isl)}</span>` : ''}</h2>
         <div class="muted">${esc(L.grp)} · <span class="mono">${esc(L.code)}</span></div></div>
-        <div class="lh-sys" title="Guess for this source">${sys(w.sys)}</div></div>
+        <div class="lh-sys" title="Guess for this source${h.two ? ', from its two-syllable nouns' : ''}">${sys(h.sys)}${h.two ? '<small>two-syllable nouns</small>' : ''}</div></div>
       ${L.works.length > 1 ? `<nav class="srcs">${L.works.map(x => `<a href="#l=${esc(L.code)}&s=${esc(x.id)}"${x === w ? ' aria-current="page"' : ''}>${esc(x.src)} <span class="n">${num(x.nouns)}</span></a>`).join('')}</nav>` : ''}
-      <div class="facts">${w.pairs.map((v, i) => `<span><span class="fl">${PAIRS[i]}</span>${verdict(v)}</span>`).join('')}${clashTag(w.pairs)}
+      <div class="facts">${h.pairs.map((v, i) => `<span><span class="fl">${PAIRS[i]}</span>${verdict(v)}</span>`).join('')}${clashTag(h.pairs)}${anyTag(w)}
         <span><span class="fl">Nouns</span><b>${num(w.nouns)}</b></span><span><span class="fl">Matched</span><b>${num(w.matched)}</b></span></div>
       <details class="cite"><summary>${esc(w.src)} <span class="mono">${esc(w.id)}</span></summary>
         <ul>${w.refs.map(r => `<li>${esc(r)}</li>`).join('')}</ul>${w.note ? `<p>Notation: ${esc(w.note)}</p>` : ''}</details>
