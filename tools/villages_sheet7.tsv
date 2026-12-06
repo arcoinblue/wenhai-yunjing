@@ -220,30 +220,30 @@ row	間切	no	類	漢字	かな	首里	備考	lat	lng	match	check
 217	金武	13		松田	まつだ	kuca 0		26.5049	127.9844	exact	
 218	金武	14	y	大久保	おおくぼ	ookubo 0				no match	leave out
 219	*			中頭方	なかがみ	nakugamihoo 0					
-220	*			読谷座	よみたんざ	juntanz̧a 0	中頭				
-221	読谷座	1		渡具知	とぐち	tuguci 1		26.36824	127.73875	exact	
-222	読谷座	2		古堅	ふるげん	hurugin 0		26.36746	127.7483	exact	
-223	読谷座	3		比謝	ひじゃ	hwiza 1		26.37877	127.75377	exact	
-224	読谷座	4	Y	比謝矼	ひじゃばし	hwizabasi 0		26.37012	127.75569	exact	
-225	読谷座	5		大湾	おおわん	uuwan 0		26.37469	127.74712	exact	
-226	読谷座	6	Y	牧原	まきばる	makibaru 1		26.3739	127.76398	exact	
-227	読谷座	7	Y	長田	ながた	naata, nagata 0		26.38804	127.76793	kanji from kana: 長田	checked
-228	読谷座	8		伊良皆	いらみな	iranmja, iranna 0		26.38727	127.75445	exact	
-229	読谷座	9	Y	大木	おおき	ooki 0		26.38227	127.74594	exact	
-230	読谷座	10		楚辺	そべ	subi 1		26.38212	127.736	exact	
-231	読谷座	11	Y	都屋	とや	tuja 1		26.39113	127.72596	exact	
-232	読谷座	12		波平	なみひら	hanza 0		26.40114	127.72548	kanji from kana: 波平	checked
-233	読谷座	13		上地	うえち	ʔwiici 1		26.40463	127.73743	kanji from kana: 上地	checked
-234	読谷座	14		座喜味	ざきみ	z̧acimi 0		26.40325	127.74747	exact	
-235	読谷座	15		喜名	きな	cinaa 0		26.40101	127.76689	exact	
-236	読谷座	16	Y	親志	おやし	ʔweezi 0		26.41541	127.77343	kanji from kana: 親志	checked
-237	読谷座	17		高志保	たかしほ	takasiQpu 0	宇座	26.40961	127.72666	exact	
-238	読谷座	18		長浜	ながはま	nagahama 0		26.41629	127.73834	exact	
-239	読谷座	19		瀬名波	せなは	şinahwa 0		26.42577	127.72918	exact	
-240	読谷座	20		儀間	ぎま	ziima 0		26.41743	127.7185	exact	
-241	読谷座	21		宇座	うざ	uz̧a 0		26.43286	127.72175	exact	
-242	読谷座	22		渡慶次	とけし	tukisi 0	宇座	26.41969	127.72595	exact	
-243	読谷座	23	y		かびら	kabira 0				no kanji	leave out
+220	*			読谷山	よみたんざ	juntanz̧a 0	中頭				
+221	読谷山	1		渡具知	とぐち	tuguci 1		26.36824	127.73875	exact	
+222	読谷山	2		古堅	ふるげん	hurugin 0		26.36746	127.7483	exact	
+223	読谷山	3		比謝	ひじゃ	hwiza 1		26.37877	127.75377	exact	
+224	読谷山	4	Y	比謝矼	ひじゃばし	hwizabasi 0		26.37012	127.75569	exact	
+225	読谷山	5		大湾	おおわん	uuwan 0		26.37469	127.74712	exact	
+226	読谷山	6	Y	牧原	まきばる	makibaru 1		26.3739	127.76398	exact	
+227	読谷山	7	Y	長田	ながた	naata, nagata 0		26.38804	127.76793	kanji from kana: 長田	checked
+228	読谷山	8		伊良皆	いらみな	iranmja, iranna 0		26.38727	127.75445	exact	
+229	読谷山	9	Y	大木	おおき	ooki 0		26.38227	127.74594	exact	
+230	読谷山	10		楚辺	そべ	subi 1		26.38212	127.736	exact	
+231	読谷山	11	Y	都屋	とや	tuja 1		26.39113	127.72596	exact	
+232	読谷山	12		波平	なみひら	hanza 0		26.40114	127.72548	kanji from kana: 波平	checked
+233	読谷山	13		上地	うえち	ʔwiici 1		26.40463	127.73743	kanji from kana: 上地	checked
+234	読谷山	14		座喜味	ざきみ	z̧acimi 0		26.40325	127.74747	exact	
+235	読谷山	15		喜名	きな	cinaa 0		26.40101	127.76689	exact	
+236	読谷山	16	Y	親志	おやし	ʔweezi 0		26.41541	127.77343	kanji from kana: 親志	checked
+237	読谷山	17		高志保	たかしほ	takasiQpu 0	宇座	26.40961	127.72666	exact	
+238	読谷山	18		長浜	ながはま	nagahama 0		26.41629	127.73834	exact	
+239	読谷山	19		瀬名波	せなは	şinahwa 0		26.42577	127.72918	exact	
+240	読谷山	20		儀間	ぎま	ziima 0		26.41743	127.7185	exact	
+241	読谷山	21		宇座	うざ	uz̧a 0		26.43286	127.72175	exact	
+242	読谷山	22		渡慶次	とけし	tukisi 0	宇座	26.41969	127.72595	exact	
+243	読谷山	23	y		かびら	kabira 0				no kanji	leave out
 244	*			北谷	ちゃたん	catan 0	中頭				
 245	北谷	1	Y	北前	きたまえ	kitamae 0		26.29838	127.76895	exact	
 246	北谷	2		北谷	ちゃたん	catan 0		26.30382	127.76837	exact	

@@ -19,12 +19,14 @@ is set apart as well.
   python3 -I tools/build_classes.py MartinCorrected_final.xlsx b/data/classes
   python3 -I tools/build_classes.py --from-json b/data/classes b/data/classes
 The second form redoes the analysis from the built words.json and index.json (same words, same marks,
-same 2+2 statistics) when the sheet has not changed. The first needs openpyxl (pip install openpyxl).
+same 2+2 statistics) when the sheet has not changed; with --full <rows of the '1-4' tab as JSON> the 2+2 nouns
+are matched again. The first needs openpyxl (pip install openpyxl).
 """
 import sys, json, re, os, argparse, collections, datetime
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--from-json', action='store_true', help='read a built data folder instead of the .xlsx')
+ap.add_argument('--full', help="with --from-json: the rows of the '1-4' tab (JSON list of rows, data rows only), to redo the 2+2 matching")
 ap.add_argument('xlsx'); ap.add_argument('out')
 a = ap.parse_args()
 if a.from_json:
@@ -406,26 +408,81 @@ for eid, etitle, efn in ENVS:
     screen.append(row)
 
 # ---------- 2+2 compounds: the classes of the two nouns ----------
-if a.from_json:
+# A noun of the compound is a headword of the full list with the same kana (the second may match with rendaku).
+# Kana alone finds homophones (harusame: same 'shark'), so a headword counts only when it is checked:
+#   k  its kanji is the first / last kanji of the compound (variant characters folded), or
+#   g  a word of its gloss is in the compound's gloss, when no kanji agrees.
+# Headwords found but not checked give 'unverified'; these compounds are left out of the statistics.
+ITAI = {'娵': '嫁', '蟬': '蝉', '舟': '船', '鉾': '矛', '頰': '頬', '壷': '壺', '鷄': '鶏', '嶋': '島', '嶌': '島', '邊': '辺', '邉': '辺', '濱': '浜', '澤': '沢',
+        '櫻': '桜', '龜': '亀', '稻': '稲', '國': '国', '眞': '真', '黑': '黒', '靑': '青', '餠': '餅', '繩': '縄', '麥': '麦', '髮': '髪', '齒': '歯', '莖': '茎',
+        '蟲': '虫', '聲': '声', '鹽': '塩', '藏': '蔵', '瀧': '滝', '燈': '灯', '嶽': '岳', '峯': '峰', '嶺': '峰', '菓': '果', '杜': '森', '苧': '麻', '羽根': '羽'}
+KJ = r'㐀-鿿豈-﫿々'
+def nk(s): return ''.join(ITAI.get(c, c) for c in s)
+def cores(kanji):
+    """the kanji spellings of a headword, without okurigana: '合い' -> '合', '泡・淡' -> '泡', '淡'"""
+    out = []
+    for v in re.split(r'[・／/,、\s]+', kanji or ''):
+        m = re.match(f'[{KJ}]+', v)
+        if m: out.append(nk(m.group(0)))
+    return out
+STOP = set('''with from that this than then when where which what kind sort some other also used made like such into over under very much many more most only just being have make makes thing things something someone person people place time times small little large great part parts piece one\'s ones'''.split())
+def toks(gl):
+    gl = re.sub(r'\([^)]*=[^)]*\)|/[^/]*/', ' ', gl.lower())
+    return {t for t in re.findall(r'[a-z]{4,}', gl) if t not in STOP}
+def gl_ok(part_gloss, word_gloss):
+    wt = re.findall(r'[a-z]+', word_gloss.lower())
+    for t in toks(part_gloss):
+        stem = t[:-1] if t.endswith('s') and len(t) > 4 else t
+        if any(x == t or x.startswith(stem) and len(x) - len(stem) <= 3 for x in wt): return True
+    return False
+
+def match(word, idx):
+    """word: dict(id, kanji, kana4 as [ka, kb], gloss); idx: kana -> [dict(id, kanji, gloss, cls_raw)]
+    -> [ka, c1, g1, kb, c2, g2, rendaku, how1, how2]; how: k kanji, g gloss, '' not checked"""
+    ka, kb = word['ka'], word['kb']; K = nk(word['kanji'] or ''); Kc = re.sub(f'[^{KJ}]+$', '', K)
+    has_kj = bool(re.search(f'[{KJ}]', K))
+    A = [x for x in idx.get(ka, []) if x['id'] != word['id']]
+    B = [x for x in idx.get(kb, []) if x['id'] != word['id']]
+    kd = (DEV[kb[0]] + kb[1:]) if kb and kb[0] in DEV else None
+    rd = 0
+    if not B and kd:
+        B = [x for x in idx.get(kd, []) if x['id'] != word['id']]; rd = int(bool(B))
+    def pick(C, side):
+        if not C: return 'none', '', ''
+        kv = []
+        if has_kj:
+            for x in C:
+                for c in cores(x['kanji']):
+                    if side == 0 and K.startswith(c) and len(K) > len(c): kv.append(x); break
+                    if side == 1 and (Kc.endswith(c) and len(Kc) > len(c) or Kc.endswith('々') and Kc[:-1] == c): kv.append(x); break
+        how = 'k'
+        S = kv
+        if not S:
+            S = [x for x in C if x['gloss'] and gl_ok(x['gloss'], word['gloss'])]; how = 'g'
+        if not S: return 'unverified', C[0]['gloss'], ''
+        cs = {norm_class(x['cls_raw'])[0] for x in S}; cs.discard(None)
+        cl = cs.pop() if len(cs) == 1 else ('several' if cs else 'none')
+        best = next((x for x in S if norm_class(x['cls_raw'])[0] == cl), S[0])
+        return cl, (best['kanji'] + ' ' if best['kanji'] else '') + best['gloss'], how
+    c1, g1, h1 = pick(A, 0); c2, g2, h2 = pick(B, 1)
+    return [ka, c1, g1, kb, c2, g2, rd, h1, h2]
+
+FULLROWS = None
+if not a.from_json: FULLROWS = FULL
+elif a.full: FULLROWS = [[sval(x) for x in r] for r in json.load(open(a.full)) if r]
+if FULLROWS is None:
     cmp = OLD['cmp']
 else:
     idx = collections.defaultdict(list)
-    for r in FULL:
+    for r in FULLROWS:
+        e = dict(id=g(r, COL['id']), kanji=g(r, COL['kanji']), gloss=g(r, COL['gloss']), cls_raw=g(r, COL['cls']))
         for f in [g(r, COL['kana'])] + [x.strip() for x in g(r, COL['kvar']).split('/') if x.strip()]:
-            if f: idx[f].append(r)
-    def part(rows):
-        cs = {norm_class(g(r, COL['cls']))[0] for r in rows}; cs.discard(None)
-        cl = cs.pop() if len(cs) == 1 else ('several' if cs else 'none')
-        return cl, g(rows[0], COL['gloss']) if rows else ''
-    OK = lambda c: c not in ('several', 'none')
+            if f: idx[f].append(e)
+    OK = lambda c: c not in ('several', 'none', 'unverified')
     for w in words:
         if w['tab'] != 'c': continue
-        r = w['r']; m = morae(g(r, COL['kana'])); ka, kb = ''.join(m[:2]), ''.join(m[2:])
-        A = [x for x in idx.get(ka, []) if x[0] != r[0]]; B = [x for x in idx.get(kb, []) if x[0] != r[0]]
-        kd = (DEV[kb[0]] + kb[1:]) if kb and kb[0] in DEV else None
-        Br = [x for x in idx.get(kd, []) if x[0] != r[0]] if kd else []
-        c1, g1 = part(A); c2, g2 = part(B or Br)
-        w['parts'] = [ka, c1, g1, kb, c2, g2, int(not B and bool(Br))]
+        r = w['r']; m = morae(g(r, COL['kana']))
+        w['parts'] = match(dict(id=r[0], kanji=g(r, COL['kanji']), gloss=g(r, COL['gloss']), ka=''.join(m[:2]), kb=''.join(m[2:])), idx)
     cw = [w for w in words if w['tab'] == 'c']
     cmp = {'n': len(cw), 'left': {'first': collections.Counter(w['parts'][1] for w in cw if not OK(w['parts'][1])),
                                    'second': collections.Counter(w['parts'][4] for w in cw if not OK(w['parts'][4]))}}
