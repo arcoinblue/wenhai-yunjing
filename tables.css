@@ -115,6 +115,23 @@ table.mem .rdiff { display: block; font-size: calc(11px * var(--fz)); color: var
 .rhyme-big { font-size: 44px; width: 62px; height: 62px; cursor: default; }
 .card a.cmp { display: block; margin: 4px 0 10px; font-size: var(--fs-s); }
 
+/* fanqie chains */
+td.c.inchain { background: var(--wash); }
+td.c.inchain::after { content: ""; position: absolute; left: 3px; bottom: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.chmark { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
+dd.chains { line-height: 1.6; }
+dd.chains .ck { display: inline-block; min-width: 3.6em; color: var(--ink-2); font-size: var(--fs-xs); }
+a.chn { font-variant-numeric: tabular-nums; }
+.fqpart.fqgo { cursor: pointer; }
+.fqpart.fqgo:hover .tg { color: var(--accent); }
+.cnote { font-size: var(--fs-xs); line-height: 1.4; margin-top: 2px; }
+dd.junc { font-size: var(--fs-s); line-height: 1.5; }
+table.mem.chain th { white-space: nowrap; }
+table.mem.chain tr.go { cursor: pointer; }
+table.mem.chain tr.go:hover td { background: var(--fill); }
+table.mem.chain td.ipa { line-height: 1.3; }
+table.mem.chain td.fq2 { font-size: 17px; width: auto; color: var(--ink-2); }
+
 /* ---------------------------------------------------- Wenhai page viewer ---- */
 a.wpos { color: inherit; text-decoration: underline dotted; text-underline-offset: 2px; cursor: zoom-in; }
 a.wpos:hover { color: var(--accent); text-decoration-style: solid; }

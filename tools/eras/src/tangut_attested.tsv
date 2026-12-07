@@ -1,0 +1,19 @@
+# Tangut forms of Western Xia era names that a text or a coin attests. One row per form and witness.
+# kind: text = written with a year in a dated text; coin = a coin legend read without dispute;
+#       coin? = a coin legend whose reading or attribution to this era is disputed.
+# The text rows were checked against the transcriptions in data/corpus.json (the form is followed there by the
+# year); the coin rows follow Andrew West, "Tangut Coins" (BabelStone Blog, 2007, Unicode update 2017).
+# Era forms known only from unsourced lists are not entered.
+era	tangut	kind	witness	note	url
+大安	𘜶𗵐	text	Liangzhou stele (1094), line 17	大安二年	https://wikisource.org/wiki/𗴂𗹭𗂧𘜶𘍞𗃛𗉔𗿣𗿷𗽔𘗣𗗙𘐆𘝞
+大安	𘜶𗵐	coin	大安寶錢 𘜶𗵐𘏨𘔭 (West 2007)		https://www.babelstone.co.uk/Blog/2007/01/tangut-coins.html
+天安禮定	𘓺𗪚𗅲𗧯	text	Liangzhou stele (1094), line 17	天安禮定二年	https://wikisource.org/wiki/𗴂𗹭𗂧𘜶𘍞𗃛𗉔𗿣𗿷𗽔𘗣𗗙𘐆𘝞
+天祐民安	𘓺𗼕𘂀𗴴	text	Liangzhou stele (1094), lines 17 and 68	天祐民安甲戌五年	https://wikisource.org/wiki/𗴂𗹭𗂧𘜶𘍞𗃛𗉔𗿣𗿷𗽔𘗣𗗙𘐆𘝞
+乾祐	𘀗𘑨	text	Ode on Monthly Pleasures, colophon	乾祐乙巳十六年 (1185)	https://wikisource.org/wiki/𗼑𗼑𗫉𗊱
+乾祐	𘀗𘑨	text	Newly Assembled Precious Dual Maxims, lines 732–733	乾祐丙申七年 (1176), 乾祐丁未十八年 (1187)	https://wikisource.org/wiki/𗆧𗰖𗬻𘜼𘋥𘝿
+乾祐	𘀗𘑨	coin	乾祐寶錢 𘀗𘑨𘏨𘔭 (West 2007)		https://www.babelstone.co.uk/Blog/2007/01/tangut-coins.html
+天慶	𘓺𘅝	coin	天慶寶錢 𘓺𘅝𘏨𘔭 (West 2007)		https://www.babelstone.co.uk/Blog/2007/01/tangut-coins.html
+福聖承道	𗼃𗼕	coin?	𗼃𗼕𘏨𘔭 read 福聖寶錢 (West 2007)	West finds neither reading convincing; the same coin is also read 稟德 𗣼𗧯	https://www.babelstone.co.uk/Blog/2007/01/tangut-coins.html
+福聖承道	𗣼𗧯	coin?	𗣼𗧯𘏨𘔭 read 稟德寶錢 (West 2007)	the other reading of the same coin; West thinks its first character closer to 𗣼 than to 𗼃	https://www.babelstone.co.uk/Blog/2007/01/tangut-coins.html
+貞觀	𗣼𘝯	coin?	𗣼𘝯𘏨𘔭 (West 2007)	literally 德觀; West is not convinced the legend is the era 貞觀	https://www.babelstone.co.uk/Blog/2007/01/tangut-coins.html
+正德	𗣼𘇚	coin?	𗣼𘇚𘏨𘔭 (West 2007)	literally 德治; one specimen; West does not accept the step to 正德	https://www.babelstone.co.uk/Blog/2007/01/tangut-coins.html

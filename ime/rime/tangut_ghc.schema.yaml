@@ -14,7 +14,7 @@
 schema:
   schema_id: tangut_ghc
   name: "西夏 GHC"
-  version: "1.0"
+  version: "1.1"
   author:
     - "Readings: Gong Hwang-cherng"
     - "Data: arcoinblue/wenhai-yunjing"

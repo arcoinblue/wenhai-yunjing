@@ -107,6 +107,11 @@ table.ltab { border-collapse: collapse; margin: 0 18px 40px; font-size: var(--fs
 .tgw { margin: 4px 0; }
 .tgw .tg { font-size: 26px; color: var(--ink); margin-right: 8px; }
 .tgw .ipa { font-family: var(--ipa); }
+.tgw { padding-bottom: 4px; }
+.tgev { font-size: var(--fs-xs); line-height: 1.5; margin-left: 2px; }
+.tgev .evk { display: inline-block; padding: 0 5px; border: 1px solid var(--hair); border-radius: var(--r); background: var(--white); color: var(--ink-2); margin-right: 3px; }
+.tgev .evk.q { border-style: dashed; }
+.tgw .tgev .tg { font-size: calc(16px * var(--fz)); margin-right: 0; color: inherit; }
 table.rv { border-collapse: collapse; width: 100%; font-size: var(--fs-s); margin-top: 10px; }
 .rv td { padding: 3px 6px 3px 0; border-bottom: 1px solid var(--hair-2); vertical-align: top; }
 .rv td.l { font-size: var(--fs-xs); color: var(--ink-2); white-space: nowrap; width: 1%; padding-right: 12px; }

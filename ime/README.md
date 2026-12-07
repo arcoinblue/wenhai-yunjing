@@ -87,4 +87,7 @@ Rime learns from what you pick, so characters you use often move up.
 ## Rebuilding
 
 `ime/build.py` makes everything in `ime/rime/` from `data/tangut.json` and the templates in `ime/templates/`.
+Candidates are ordered by weight: for a character, the number of dictionary words it is part of plus the number of
+times it occurs in the freely licensed texts of `data/freq.json` (Wikisource, MiCA, Solonin & Arakawa 2024; about
+37,000 characters, see the main README); for a word, how often it occurs there. Since version 1.1.
 `ime/package.sh` rebuilds and makes `ime/dist/rime-tangut-<version>.zip` with the font.

@@ -8,7 +8,7 @@
 schema:
   schema_id: tangut_downes_reduced
   name: "西夏 Downes 寬"
-  version: "1.0"
+  version: "1.1"
   author:
     - "Codes: Alan Downes, Xixia Dictionaries (2008)"
     - "Data: arcoinblue/wenhai-yunjing"

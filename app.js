@@ -43,6 +43,7 @@ const MGRADE = { 1: 'I', 2: 'II', 3: 'III', 4: 'IV' };
 const BLOCKEN = { plain: 'plain', tense: 'tense', r: 'retroflex', long: 'long', longr: 'long retroflex', misc: 'other' };
 
 let D = null, cur = 1, sel = null, charIndex = null;
+let CH = null, chainGroups = null;   // fanqie chains (data/chains.json), and the 小韻 of each chain
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const chars = s => Array.from(s || '');
@@ -74,8 +75,12 @@ fetch('data/wenhai.json?v=19').then(r => r.json()).then(d => {
   $('#q').oninput = search;
   window.onhashchange = fromHash;
   $('#panelBody').addEventListener('click', e => {
-    const a = e.target.closest('[data-pos]'); if (!a) return;
-    e.preventDefault(); openPage(a.dataset.pos);
+    const k = e.target.closest('[data-chain]');
+    if (k) { e.preventDefault(); sel = { type: 'chain', id: k.dataset.chain }; setHash(); render(); showPanel(); $('#panel').scrollTop = 0; return; }
+    const a = e.target.closest('[data-pos]');
+    if (a) { e.preventDefault(); openPage(a.dataset.pos); return; }
+    const t = e.target.closest('[data-go]');
+    if (t) { const g = D.groups[t.dataset.go]; if (g && g.chart) go(g.chart, { type: 'cell', key: `${g.sec}-${g.deng}-${g.col}` }); }
   });
   initPageView();
   document.addEventListener('keydown', e => {
@@ -86,6 +91,7 @@ fetch('data/wenhai.json?v=19').then(r => r.json()).then(d => {
     if (e.key === 'ArrowRight' || e.key === 'n') go(cur + 1);
   });
   fromHash();
+  loadChains();
 }, () => {
   $('#main').innerHTML = '<p class="muted" style="padding:18px 22px">Could not load data/wenhai.json. Reload the page to try again.</p>';
   $('#panelBody').innerHTML = '';
@@ -117,7 +123,8 @@ function fromHash() {
   const c = Math.min(Math.max(+p.get('c') || 1, 1), D.charts.length);
   cur = c;
   sel = p.get('s') ? { type: 'cell', key: p.get('s') } : p.get('r') ? { type: 'row', key: p.get('r') } : null;
-  if (sel) {                                     // an address that names no cell or row of the chart: no selection
+  if (!sel && p.get('k')) sel = { type: 'chain', id: p.get('k') };   // tables.html#k=I-07: a fanqie chain
+  if (sel && sel.type !== 'chain') {                                     // an address that names no cell or row of the chart: no selection
     const m = /^([1-4])-([1-3])(?:-(\w+))?$/.exec(sel.key);
     if (!m || (sel.type === 'cell' ? !COLMAP[m[3]] : m[3] != null)) sel = null;
   }
@@ -128,12 +135,12 @@ function fromHash() {
 }
 function setHash() {
   const p = new URLSearchParams({ c: cur });
-  if (sel) p.set(sel.type === 'cell' ? 's' : 'r', sel.key);
+  if (sel) sel.type === 'chain' ? p.set('k', sel.id) : p.set(sel.type === 'cell' ? 's' : 'r', sel.key);
   history.replaceState(null, '', '#' + p.toString());
 }
 function go(n, s = null) {
   if (n < 1 || n > D.charts.length) return;
-  cur = n; sel = s;
+  cur = n; sel = s || (sel && sel.type === 'chain' ? sel : null);   // a chain stays selected while paging through the charts
   $('#chartSel').value = n;
   setHash(); render(); showPanel();
 }
@@ -153,6 +160,7 @@ function render() {
   const C = D.charts[cur - 1];
   const fq = $('#optFanqie').checked, gh = $('#optGhc').checked, mb = $('#optMb').checked,
     rd = $('#optMiyake').checked, rf = $('#optFinal').checked;
+  const inChain = sel && sel.type === 'chain' && chainGroups && chainGroups[sel.id] ? new Set(chainGroups[sel.id]) : null;
   const T = [];
   // header row 1: nav + 九音 names
   T.push('<thead><tr>');
@@ -195,6 +203,7 @@ function render() {
         if (any) cls.push('has');
         if (any && D.groups[ids[0]].nw) cls.push('nwc');
         if (sel && sel.type === 'cell' && sel.key === key) cls.push('sel');
+        if (inChain && ids.some(id => inChain.has(id))) cls.push('inchain');
         let inner;
         if (any) {
           const g = D.groups[ids[0]];
@@ -265,7 +274,8 @@ function fanqieHTML(f) {
   if (!f) return '<span class="none">—</span>';
   return chars(f.replace(/\s/g, '')).map(c => {
     const r = c === '𘈖' ? '反' : (c === '□' ? '' : readingOf(c));
-    return `<span class="fqpart"><span class="tg">${esc(c)}</span><small>${esc(r)}</small></span>`;
+    const own = c !== '𘈖' && charIndex[c] && charIndex[c].find(h => D.groups[h.id].chart);
+    return `<span class="fqpart${own ? ' fqgo' : ''}"${own ? ` data-go="${own.id}" title="Go to the 小韻 of this speller"` : ''}><span class="tg">${esc(c)}</span><small>${esc(r)}</small></span>`;
   }).join('');
 }
 function rhymeLine(g) {
@@ -297,6 +307,7 @@ function cardHTML(id, idx, total) {
         ${gloss(rep) ? `<br><span class="hgl">${esc(gloss(rep))}</span>` : ''}</div></div>
     <dl class="kv">
       ${g.nw ? '' : `<dt>Fanqie</dt><dd>${fanqieHTML(g.fanqie)}</dd>`}
+      ${g.nw ? '' : chainsLine(g)}
       <dt>Rhyme</dt><dd>${rhymeLine(g)}</dd>
       <dt>GHC</dt><dd>${esc(g.ghc)}</dd>
       ${g.nw ? '' : `<dt>MB</dt><dd>${esc(g.mb)}</dd>`}
@@ -307,6 +318,80 @@ function cardHTML(id, idx, total) {
       <tbody>${rows}</tbody></table>` : ''}
     ${g.flag ? `<div class="flag">⚠ ${esc(g.flag)}</div>` : ''}
   </div>`;
+}
+// ---- fanqie chains (Beaudouin, The Digital Wenhai 1.2) ----------------------
+// A chain is a set of characters that the Wenhai's fanqie tie together: by their upper spellers (same initial)
+// or their lower spellers (same rhyme). A 小韻 belongs to the chains of its characters.
+function loadChains() {
+  fetch('data/chains.json?v=1').then(r => r.json()).then(c => {
+    CH = c; chainGroups = {};
+    for (const [id, g] of Object.entries(D.groups)) {
+      if (g.nw) continue;
+      for (const m of g.m) {
+        const h = CH.h[m.pos]; if (!h) continue;
+        for (const k of [h[0], h[1]]) if (k) { const a = (chainGroups[k] ||= []); if (!a.includes(+id)) a.push(+id); }
+      }
+    }
+    if (sel) { render(); showPanel(); }
+  }).catch(() => { /* the tables work without the chains */ });
+}
+const chainKind = id => (CH && CH.rhy[id] ? 'rhy' : 'ini');
+function chainsOf(g) {             // [[initial chains], [rhyme chains]] of a 小韻
+  const a = [new Set(), new Set()];
+  if (CH) for (const m of g.m) { const h = CH.h[m.pos]; if (h) { if (h[0]) a[0].add(h[0]); if (h[1]) a[1].add(h[1]); } }
+  return a.map(x => [...x]);
+}
+function chainLink(id) {
+  const n = (chainGroups[id] || []).length, c = CH.ini[id] || CH.rhy[id];
+  return `<a href="#k=${esc(id)}" class="chn" data-chain="${esc(id)}" title="Every 小韻 of this chain">${esc(id)}</a> <span class="muted">${n} 小韻${c && c.x ? ' · crosses' : ''}</span>`;
+}
+function chainsLine(g) {
+  if (!CH) return '';
+  const [ini, rhy] = chainsOf(g);
+  const none = '<span class="muted" title="No readable speller ties this entry to a chain">unresolved</span>';
+  return `<dt>Chains</dt><dd class="chains"><div><span class="ck">initial</span> ${ini.length ? ini.map(chainLink).join(', ') : none}</div>
+    <div><span class="ck">rhyme</span> ${rhy.length ? rhy.map(chainLink).join(', ') : none}</div></dd>`;
+}
+function tally(list) {            // [[value, count], ...] most frequent first
+  const m = new Map(); list.forEach(v => m.set(v, (m.get(v) || 0) + 1));
+  return [...m].sort((a, b) => b[1] - a[1]);
+}
+function chainPanel(id) {
+  if (!CH) return '<p class="placeholder">Loading the fanqie chains…</p>';
+  const kind = chainKind(id), c = CH[kind][id], ids = chainGroups[id] || [];
+  if (!c) return '<p class="placeholder">No such chain.</p>';
+  const gs = ids.map(i => [i, D.groups[i]]);
+  const spellerCh = ch => `<span class="fqpart${charIndex[ch] ? ' fqgo' : ''}"${charIndex[ch] ? ` data-go="${charIndex[ch][0].id}"` : ''}><span class="tg">${esc(ch)}</span><small>${esc(readingOf(ch))}</small></span>`;
+  let head, sub, agree;
+  if (kind === 'ini') {
+    const cls = c.ty.split('+');
+    head = `Initial chain ${esc(id)}`;
+    sub = cls.map(k => CLASSES[k] ? `${k}. <span class="tg">${esc(CLASSES[k].tg)}</span> ${CLASSES[k].zh}` : esc(k)).join(' + ') +
+      (c.x ? ' · <b>crosses 同音 classes</b>' : '');
+    agree = tally(gs.map(([, g]) => g.col ? COLMAP[g.col][3] : '?'));
+  } else {
+    head = `Rhyme chain ${esc(id)}`;
+    sub = `Wenhai rhyme${c.lv.length > 1 ? 's' : ''} ${c.lv.map(esc).join(', ')}` + (c.x ? ' · <b>crosses rhymes</b>' : '');
+    agree = tally(gs.map(([, g]) => g.gf ? '-' + g.gf : '?'));
+  }
+  const rows = gs.map(([i, g]) => `<tr data-go="${i}" class="${g.chart ? 'go' : ''}"><td class="tg">${esc(g.rep)}</td>
+      <td class="ipa">${esc(g.ghc)}<br><span class="muted">${esc(g.mb)}</span></td>
+      <td class="tg fq2">${esc(speller(g.fanqie || ''))}</td>
+      <td class="lfw">${g.chart ? `chart ${g.chart}<br>${SECTIONS[g.sec]} ${DENG[g.deng]}` : 'not placed'}</td><td class="n">${g.m.length}</td></tr>`).join('');
+  return `<div class="slot-h">${head}</div>
+    <div class="slot-sub">${sub}<br>${c.n} characters in ${ids.length} 小韻 · anchor <span class="tg">${esc(c.a)}</span>${inChart(ids)}</div>
+    <div class="card"><dl class="kv">
+      ${kind === 'ini' ? `<dt>Upper spellers</dt><dd>${chars(c.up).map(spellerCh).join('') || '—'}</dd>` : ''}
+      <dt>${kind === 'ini' ? 'Initials' : 'GHC finals'}</dt><dd>${agree.map(([v, n]) => `<b>${esc(v)}</b> <span class="muted">${n}</span>`).join(' · ')}
+        <div class="muted cnote">${kind === 'ini' ? 'the initial each 小韻 is placed under in the tables (after Miyake)' : 'the GHC final of each 小韻'}</div></dd>
+      ${c.j ? `<dt>Junctions</dt><dd class="junc">${esc(c.j).split('; ').join('<br>')}</dd>` : ''}
+    </dl>
+    <table class="mem chain"><thead><tr><th>小韻</th><th>GHC · MB</th><th>Speller</th><th>Place</th><th title="characters">字</th></tr></thead><tbody>${rows}</tbody></table>
+    <p class="muted cnote">Chains: Mathieu Beaudouin, <a href="${esc(CH.src.url)}" target="_blank" rel="noopener"><i>The Digital Wenhai</i></a>, version ${esc(CH.src.version)} (${esc(CH.src.licence)}).</p></div>`;
+}
+function inChart(ids) {
+  const n = ids.filter(i => D.groups[i].chart === cur).length;
+  return n ? ` · <span class="chmark"></span> ${n} in this chart` : '';
 }
 function slotTitle(s, d, k) {
   const c = COLMAP[k], K = CLASSES[c[1]];
@@ -324,6 +409,7 @@ function showPanel() {
       '<p class="placeholder">Click a character in the chart to see its 小韻.<br>Click a row name (roundel) for the rhyme of that row.</p>';
     return;
   }
+  if (sel.type === 'chain') { P.innerHTML = chainPanel(sel.id); return; }
   if (sel.type === 'cell') {
     const [s, d, k] = sel.key.split('-');
     const ids = cellIds(C, sel.key);

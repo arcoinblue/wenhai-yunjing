@@ -172,10 +172,72 @@ class Graphic:
         s = sum(self.idf[k] for k in sh)
         m = min(self.tot[a], self.tot[b]) or 1
         # report the maximal shared pieces only (drop runs contained in a reported block/run)
-        pieces = sorted({k[1] for k in sh if k[0] == 'R'}, key=lambda x: -len(x))
+        pieces = sorted({k[1] for k in sh if k[0] == 'R'}, key=lambda x: (-len(x), x))
         keep = []
         for p in pieces:
             if not any(p in q for q in keep): keep.append(p)
+        return round(min(1.0, s / m), 3), keep
+
+# ---- structure (BabelStone Tangut IDS) --------------------------------------------------------------
+# A second, stricter view of the character: the description of a character is a tree of 755 components, where a
+# Downes code is a string of 176 radicals. Two characters share structure when their trees share a subtree (an
+# arrangement of two or more components in the same order under the same operator). Weighted by rarity, as a
+# share of the smaller character, like Graphic; single components are in that total but do not score.
+IDS_OPS = '⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻'
+def ids_tree(s):
+    """Lenient: an operator short of parts takes what there is; extra parts hang off the root."""
+    a, i = list(s), 0
+    def node():
+        nonlocal i
+        c = a[i]; i += 1
+        if c not in IDS_OPS: return c
+        k, n = [], (3 if c in '⿲⿳' else 2)
+        while n > 0 and i < len(a): k.append(node()); n -= 1
+        return (c, tuple(k))
+    t = node()
+    if i < len(a):
+        if isinstance(t, str): t = ('', (t,))
+        k = list(t[1])
+        while i < len(a): k.append(node())
+        t = (t[0], tuple(k))
+    return t
+
+def ids_str(t): return t if isinstance(t, str) else t[0] + ''.join(ids_str(k) for k in t[1])
+
+def ids_features(s):
+    feats = set()
+    def walk(t):
+        if isinstance(t, str): feats.add(('1', t)); return
+        feats.add(('R', ids_str(t)))
+        for k in t[1]: walk(k)
+    walk(ids_tree(s))
+    return feats
+
+class Structure:
+    def __init__(self, C, path=None):
+        path = path or ROOT / 'data/ids.json'
+        ids = json.loads(Path(path).read_text())['ids']
+        self.F = {c: ids_features(ids[c]) for c in C if c in ids}
+        df = collections.Counter()
+        for f in self.F.values(): df.update(f)
+        n = len(self.F)
+        self.idf = {k: math.log(n / v) * (0.3 if k[0] == '1' else 1.0) for k, v in df.items()}
+        self.tot = {c: sum(self.idf[k] for k in f) for c, f in self.F.items()}
+
+    def rel(self, a, b):
+        if a not in self.F or b not in self.F: return 0.0, []
+        sh = self.F[a] & self.F[b]
+        # only shared arrangements score: a lone shared component is what the radical codes already count,
+        # and adding it here would count the same evidence twice
+        s = sum(self.idf[k] for k in sh if k[0] == 'R')
+        if not s: return 0.0, []
+        m = min(self.tot[a], self.tot[b]) or 1
+        # the maximal shared subtrees, and shared components outside them
+        trees = sorted({k[1] for k in sh if k[0] == 'R'}, key=lambda x: (-len(x), x))
+        keep = []
+        for p in trees:
+            if not any(p in q for q in keep): keep.append(p)
+        keep += sorted(k[1] for k in sh if k[0] == '1' and not any(k[1] in q for q in keep))
         return round(min(1.0, s / m), 3), keep
 
 # ---- meaning relation ------------------------------------------------------------------------------------

@@ -6,7 +6,7 @@
 <title>Radical code practice · 文海 / The Tangut Wenhai</title>
 <meta name="description" content="Practise Tangut radical codes: see a character and type its code (Downes’s recursive radical method).">
 <link rel="stylesheet" href="site.css?v=38">
-<link rel="stylesheet" href="tg.css?v=35">
+<link rel="stylesheet" href="tg.css?v=36">
 <link rel="stylesheet" href="img/rad.css?v=1">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <script src="display.js?v=1"></script>
@@ -38,6 +38,8 @@
       <legend>Characters</legend>
       <label class="blk"><input type="radio" name="pool" value="all" checked> all with a code (6,000)</label>
       <label class="blk"><input type="radio" name="pool" value="wh"> in the Wenhai only</label>
+      <label class="blk pool-f" hidden><input type="radio" name="pool" value="f300"> the 300 commonest in texts <span class="side-note" id="f300n"></span></label>
+      <label class="blk pool-f" hidden><input type="radio" name="pool" value="f1000"> the 1,000 commonest <span class="side-note" id="f1000n"></span></label>
       <label class="blk"><input type="radio" name="pool" value="missed"> ones I missed</label>
     </fieldset>
     <fieldset class="opts">
@@ -65,6 +67,7 @@
       <summary>About</summary>
       <p>Each character's code lists its radicals from top left to bottom right; hyphens separate the structural parts. Codes, the 176 radicals and their pictures are from Alan Downes, <i>Xixia Dictionaries</i> (supplement to <i>The Xixia Writing System</i>, 2008), as included in the Tangut Character Dictionary v2.2; readings and meanings are from the same dictionary.</p>
       <p>Keys: <span class="kbd">Enter</span> check, then next · <span class="kbd">Tab</span> one more radical as a hint · <span class="kbd">Esc</span> show the answer.</p>
+      <p>“Commonest in texts” counts characters in about 37,000 characters of freely licensed transcriptions: Wikisource (twelve texts, CC BY-SA 4.0), the Mi Corpus Annotation Group corpus (two texts, CC BY 4.0) and Solonin &amp; Arakawa, <i>Bodhicaryāvatāra in Tangut Translation</i>, chapter 2 (2024, CC BY 4.0); mostly Buddhist texts and maxims.</p>
       <p>Your score and missed characters are kept in this browser only.</p>
     </details>
   </aside>
@@ -73,8 +76,8 @@
     <div class="pcard" id="card"><p class="muted">Loading…</p></div>
   </main>
 </div>
-<script src="tg-common.js?v=31"></script>
-<script src="practice.js?v=31"></script>
+<script src="tg-common.js?v=32"></script>
+<script src="practice.js?v=32"></script>
 <script type="module" src="fonts.js?v=30"></script>
 <script src="shell.js?v=4"></script>
 </body>

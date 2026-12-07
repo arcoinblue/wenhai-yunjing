@@ -14,7 +14,7 @@ import json, re, unicodedata, os, collections, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, 'rime')
-VERSION = '1.0'
+VERSION = '1.1'
 
 D = json.load(open(os.path.join(ROOT, 'data', 'tangut.json'), encoding='utf-8'))
 CH, WORDS, RADS, GROUPS = D['ch'], D['w'], D['rad'], D['grp']
@@ -55,15 +55,27 @@ def ascii_ghc(r):
 
 
 # ---------------------------------------------------------------- weights
-# No frequency list exists; a character's weight is how many dictionary words it is part of.
+# A character's weight is how many dictionary words it is part of, plus how often it occurs in the freely
+# licensed texts of data/freq.json (tools/build_corpus.py: Wikisource, MiCA, Solonin & Arakawa 2024; about 37,000
+# characters, mostly Buddhist texts and maxims). The two counts have nearly the same total, so they are simply
+# added. A word's weight grows with the number of times it occurs in those texts.
 use = collections.Counter()
 for w in WORDS:
     for c in set(w):
         use[c] += 1
+try:
+    FREQ = json.load(open(os.path.join(ROOT, 'data', 'freq.json'), encoding='utf-8'))
+except FileNotFoundError:
+    FREQ = {'c': {}, 'w': {}}
+    print('data/freq.json not found: weights from the dictionary alone', file=sys.stderr)
 
 
 def cweight(c):
-    return 10 + use[c]
+    return 10 + use[c] + FREQ['c'].get(c, 0)
+
+
+def wweight(w):
+    return 20 + 2 * FREQ['w'].get(w, 0)
 
 
 def radicals(code):
@@ -135,7 +147,7 @@ for w, (g, gx, en, zh) in WORDS.items():
     if (w, code) in seen:
         continue
     seen.add((w, code))
-    ghc_rows.append((w, code, 20))
+    ghc_rows.append((w, code, wweight(w)))
 with open(os.path.join(OUT, 'tangut_ghc.dict.yaml'), 'w', encoding='utf-8', newline='\n') as f:
     f.write(HEADER.format(
         title='Tangut by Gong Hwang-cherng (GHC) reading',

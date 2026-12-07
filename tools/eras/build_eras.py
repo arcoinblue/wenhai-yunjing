@@ -8,6 +8,8 @@
   * the site author's Google Sheet 年號 (pre-Qin reign years, the Nihon shoki reign years before 593,
     kana readings), read on 2026-12-05 (src/user_sheet.json, src/jp_kana.txt).
   * the Tangut dictionary already on this site (data/tangut.json) for Tangut spellings of era names.
+  * src/tangut_attested.tsv: Tangut forms of Western Xia eras that a dated text or a coin attests, each with
+    its witness (checked against the texts in data/corpus.json; coins after Andrew West, "Tangut Coins", 2007).
 
 Writes data/eras.json (eras, polities, search variants) and data/eracal.json (months of every DILA era).
 
@@ -468,6 +470,30 @@ for word, v in tg.items():
     c = best[1]
     c.setdefault('tg', []).append({'w': word, 'ghc': v[0], 'h': 1} if homo else {'w': word, 'ghc': v[0]})
     tg_links.append((word, nm, hint, pname[c['p']], c['r'], homo))
+
+# ---------------------------------------------------------------- attested Tangut forms of Western Xia eras
+# r['ta'] = [{w: form, ghc: reading put together from the characters, ev: [[kind, witness, note, url], ...]}]
+tg_ch = json.load(open(os.path.join(ROOT, 'data', 'tangut.json'), encoding='utf-8'))['ch']
+wx_name = lambda s: s.replace('佑', '祐').replace('甯', '寧')       # DILA writes 天佑民安, 乾佑, 延嗣甯國
+wx = defaultdict(list)
+for r in eras:
+    if r['t'] == 'era' and pname[r['p']] == '西夏':
+        wx[wx_name(r['n'])].append(r)
+attested = 0
+for line in open(os.path.join(SRC, 'tangut_attested.tsv'), encoding='utf-8'):
+    if line.startswith('#') or line.startswith('era\t') or not line.strip():
+        continue
+    name, form, kind, witness, note, url = (line.rstrip('\n').split('\t') + [''] * 6)[:6]
+    assert kind in ('text', 'coin', 'coin?'), line
+    assert len(wx[name]) == 1, ('not one Western Xia era of this name', name)
+    r = wx[name][0]
+    ghc = '.'.join((tg_ch[c][3][0][0] if c in tg_ch and tg_ch[c][3] else '?') for c in form)
+    e = next((x for x in r.setdefault('ta', []) if x['w'] == form), None)
+    if e is None:
+        e = {'w': form, 'ghc': ghc, 'ev': []}; r['ta'].append(e)
+    e['ev'].append([kind, witness, note, url])
+    attested += 1
+print('attested Tangut forms:', attested, 'witnesses for', sum(1 for v in wx.values() for r in v if 'ta' in r), 'eras')
 
 # ---------------------------------------------------------------- corrections from the sheet's "era fixes" tab
 # src/fixes.json: [[key, field, value, note], ...]; key is the era's "k" (shown on the page). Fields: name, ruler,

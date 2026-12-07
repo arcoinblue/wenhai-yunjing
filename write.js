@@ -401,6 +401,96 @@
     for (const [id, g] of Object.entries(d.groups)) if (g2c[id]) g.m.forEach(m => { if (!CELL.has(m.c)) CELL.set(m.c, g2c[id]); });
     return CELL;
   }
+  // ---- structure: ideographic description sequences (BabelStone Tangut IDS, public domain) ------------------
+  // A description is a tree: an operator (⿰ left-right, ⿱ top-bottom, ⿲ ⿳ in three, ⿴…⿻ enclosing or overlaid)
+  // over components or smaller trees. Every subtree is indexed, so a part can be a single component or a whole
+  // arrangement of components.
+  let IDS = null, SUB = null, idsWait = null;
+  const AR3 = '⿲⿳', OPS = '⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻';
+  function idsTree(str) {             // lenient: an operator short of parts takes what there is; extra parts hang off the root
+    const a = [...str]; let i = 0;
+    const node = () => {
+      const c = a[i++];
+      if (!OPS.includes(c)) return c;
+      const k = [];
+      for (let n = AR3.includes(c) ? 3 : 2; n > 0 && i < a.length; n--) k.push(node());
+      return { op: c, k };
+    };
+    let t = node();
+    if (i < a.length) { if (typeof t === 'string') t = { op: '', k: [t] }; while (i < a.length) t.k.push(node()); }
+    return t;
+  }
+  const idsStr = t => typeof t === 'string' ? t : t.op + t.k.map(idsStr).join('');
+  function idsNodes(t, depth = 0, out = []) {    // every node below the root, in reading order, once each
+    if (typeof t === 'string') return out;
+    for (const k of t.k) {
+      const key = idsStr(k);
+      if (!out.some(x => x.key === key)) out.push({ key, depth, leaf: typeof k === 'string' });
+      idsNodes(k, depth + 1, out);
+    }
+    return out;
+  }
+  function loadIds() {
+    return idsWait ||= fetch('data/ids.json?v=1').then(r => r.json()).then(d => {
+      SUB = new Map();
+      for (const [c, str] of Object.entries(d.ids)) {
+        const t = idsTree(str), seen = new Set([idsStr(t)]);
+        const walk = n => { const k = idsStr(n); if (!seen.has(k)) { seen.add(k); (SUB.get(k) || SUB.set(k, []).get(k)).push(c); } if (typeof n !== 'string') n.k.forEach(walk); };
+        if (typeof t !== 'string') t.k.forEach(walk);
+        (SUB.get('=' + idsStr(t)) || SUB.set('=' + idsStr(t), []).get('=' + idsStr(t))).push(c);
+      }
+      IDS = d;
+    });
+  }
+  function structure(c) {
+    if (!IDS) return '';
+    const str = IDS.ids[c];
+    if (!str) return '<h3>Structure</h3><p class="muted">No description of this character in BabelStone Tangut IDS.</p>';
+    const t = idsTree(str), whole = idsStr(t);
+    const inside = (SUB.get(whole) || []).filter(x => x !== c), twins = (SUB.get('=' + whole) || []).filter(x => x !== c);
+    const btn = x => S.byChar.has(x) ? chBtn(x) : `<span class="dch off" title="not in the dictionary">${esc(x)}</span>`;
+    const rows = idsNodes(t).map(n => {
+      const L = (SUB.get(n.key) || []).filter(x => x !== c);
+      return `<div class="dpart ids" style="--d:${n.depth}"><div class="dline"><span class="idsp${n.leaf ? '' : ' tree'}">${esc(n.key)}</span>` +
+        ` <span class="side-note in">${n.leaf ? 'component' : 'arrangement'} · ${L.length ? `in ${L.length} other character${L.length === 1 ? '' : 's'}` : 'only in this character'}</span></div>` +
+        (L.length ? `<div class="dchs">${more('i:' + n.key, L, 40, btn)}</div>` : '') + '</div>';
+    }).join('');
+    return `<h3>Structure <span class="side-note in">how the character is built, after BabelStone Tangut IDS${IDS.irregular.includes(c) ? '; this description is irregular in the source' : ''}</span></h3>
+      <div class="dcode"><span class="idsp tree big">${esc(str)}</span></div>` +
+      (twins.length ? `<div class="dline"><span class="dlab">Same structure</span><span class="dchs">${twins.map(btn).join('')}</span></div>` : '') +
+      (inside.length ? `<div class="dline"><span class="dlab">Whole, inside</span><span class="dchs">${more('i:=', inside, 40, btn)}</span></div>` : '') + rows;
+  }
+  // ---- the texts (data/corpus.json: Wikisource, MiCA, Solonin & Arakawa 2024; see tools/build_corpus.py) --------
+  let CORPUS = null, corpusWait = null, LINES_OF = null;
+  function loadCorpus() {
+    return corpusWait ||= fetch('data/corpus.json?v=1').then(r => r.json()).then(d => {
+      LINES_OF = new Map();
+      d.lines.forEach((l, i) => new Set(l[2]).forEach(c => { if (c.codePointAt(0) >= 0x17000) (LINES_OF.get(c) || LINES_OF.set(c, []).get(c)).push(i); }));
+      CORPUS = d;
+    });
+  }
+  const linesWith = t => { const cs = [...t]; return (LINES_OF.get(cs[0]) || []).filter(i => cs.length === 1 || CORPUS.lines[i][2].includes(t)); };
+  function inTexts(t) {
+    const n = TG.fq(t), one = [...t].length === 1;
+    if (!TG.F.n) return '';
+    const head = `<h3>In the texts <span class="side-note in">${TG.F.n.toLocaleString('en')} characters of freely licensed transcriptions</span></h3>`;
+    if (!n) return head + `<p class="muted">Not found in these texts.</p>`;
+    const rank = one ? TG.F.rank.get(t) : 0;
+    let h = head + `<p class="dfreq"><b>${n.toLocaleString('en')}</b> time${n === 1 ? '' : 's'}` +
+      (one ? ` · ${(n / TG.F.n * 1000).toFixed(n / TG.F.n >= .001 ? 1 : 2)} per thousand · no. ${rank} of ${TG.F.c.size} by frequency` : '') + '</p>';
+    if (!CORPUS) return h + '<p class="muted">Loading the texts…</p>';
+    const len = i => { const n = [...CORPUS.lines[i][2]].length; return n < 6 ? 500 + n : n; };   // short, whole lines first
+    const L = linesWith(t).sort((a, b) => len(a) - len(b) || a - b), by = new Map();
+    L.forEach(i => by.set(CORPUS.lines[i][0], (by.get(CORPUS.lines[i][0]) || 0) + 1));
+    h += `<div class="dsrc">${[...by].sort((a, b) => b[1] - a[1]).map(([s, k]) => `<span>${esc(CORPUS.src[s].short)} <span class="side-note in">${k} line${k === 1 ? '' : 's'}</span></span>`).join('')}</div>`;
+    const mark = s => esc(s).split(esc(t)).join(`<mark>${esc(t)}</mark>`);
+    h += '<div class="dlines">' + more('x:' + t, L, 6, i => {
+      const [s, lab, text, en] = CORPUS.lines[i];
+      return `<button type="button" class="dln" data-line="${i}" title="Parse this line"><span class="t">${mark(text)}</span>` +
+        `<span class="w">${esc(CORPUS.src[s].short)}${lab ? ' · ' + esc(lab) : ''}${en ? ` · <i>${esc(en)}</i>` : ''}</span></button>`;
+    }) + '</div>';
+    return h;
+  }
   const chBtn = (c, extra = '') => `<button type="button" class="dch" data-go="${esc(c)}" title="${esc(TG.meaningOf(c, 0, lang()))}">${esc(c)}${extra}</button>`;
   const wordBtn = w => `<button type="button" class="dw" data-gow="${esc(w.t)}" title="${esc(lang() === 'zh' ? w.zh || w.en : w.en || w.zh)}">` +
     `<span class="t">${esc(w.t)}</span><span class="r">${esc(TG.readingOf(w.t, 0, ST.sys) || '')}</span><span class="g">${esc(short(lang() === 'zh' ? w.zh || w.en : w.en || w.zh))}</span></button>`;
@@ -440,6 +530,8 @@
       (psel.ext ? '<span class="side-note dnote">not in your text</span>' : '') +
       '<button type="button" class="btn sm dclose" data-a="close" title="Close">×</button>';
     el.innerHTML = `<div class="dtop">${top}</div>` + (kind === 'v' || kind === 'p' ? verbDet(u) : kind === 'w' ? wordDet(t, u) : charDet(t, u, ri));
+    if (kind === 'c' && !IDS) { const was = psel; loadIds().then(() => { if (psel === was) detail(); }).catch(() => {}); }
+    if ((kind === 'c' || kind === 'w') && !CORPUS) { const was = psel; Promise.all([TG.loadFreq(), loadCorpus()]).then(() => { if (psel === was) detail(); }).catch(() => {}); }
     // fill in the rhyme-table links once known
     if (kind === 'c' && S.byChar.get(t)?.wh) cells().then(M => {
       const k = M.get(t), a = el.querySelector('[data-tab]'), p = el.querySelector('a.dpos');
@@ -486,7 +578,7 @@
       <h3>Characters</h3><table class="dtab"><tbody>${cs.map((c, j) => {
         const ri = riInWord(t, j), ch = S.byChar.get(c);
         return `<tr><td>${chBtn(c)}</td><td class="ipa">${esc(ch ? TG.readingOf(c, ri, ST.sys) || '–' : '?')}</td><td class="mono code">${esc(ch?.code || '')}</td><td>${esc(ch ? TG.meaningOf(c, ri, L1) : 'not in the dictionary')}</td></tr>`;
-      }).join('')}</tbody></table>${u ? coverList(u.s, u.e, u) : ''}`;
+      }).join('')}</tbody></table>${inTexts(t)}${u ? coverList(u.s, u.e, u) : ''}`;
   }
   const SLOT = { p: 'prefix', r: 'root', l: 'light verb', a: 'auxiliary', s: 'suffix', h: 'host', e: 'enclitic' };
   function verbDet(u) {
@@ -542,7 +634,7 @@
     const p0 = u ? u.s + (psel.j || 0) : 0;
     const inV = vx ? `<p class="dinv">In the ${u.k === 'v' ? 'verb' : 'phrase'} <button type="button" class="btn sm" data-a="upverb"><span class="tg">${esc(utext(u))}</span></button> as the ${SLOT[vx.m.role]}${vx.gram ? `: <span class="gram">${esc(vx.g)}</span> <span class="side-note in">${esc(vx.m.d)}</span>` : ''}</p>` : '';
     return `<div class="dh"><span class="dt">${esc(c)}</span><div class="dinfo">${inV}${vx && vx.gram ? '' : gramNote(c)}${reads}${links}</div></div>${psel.j == null ? actions(u) : ''}
-      <h3>Radical code</h3>${code}${words}${u ? coverList(p0, p0 + 1, u) : ''}`;
+      <h3>Radical code</h3>${code}${structure(c)}${inTexts(c)}${words}${u ? coverList(p0, p0 + 1, u) : ''}`;
   }
 
   // ---- editing the split -------------------------------------------------------------------------------------
@@ -573,6 +665,7 @@
     if (d.go) return go({ ext: 'c', t: d.go });
     if (d.gow) return go({ ext: 'w', t: d.gow });
     if (d.more) { pmore[d.more] = true; detail(); return; }
+    if (d.line != null && CORPUS) { const t = CORPUS.lines[+d.line][2]; $('#ptext').value = t; setText(t); $('#ptext').scrollIntoView({ block: 'nearest' }); return; }
     if (d.cov) { const [a, z] = d.cov.split(',').map(Number); useWord(a, z); return; }
     if (d.ri != null && u) {
       if (isBlock(u)) { const x = vChars(u)[psel.j]; if (x && x.m.k === 'c') u.m.find(m => m.s === x.m.s).ri = +d.ri; }
@@ -617,6 +710,23 @@
   let pt = null;
   $('#ptext').addEventListener('input', e => { clearTimeout(pt); pt = setTimeout(() => setText(e.target.value), 180); });
   $('#pClear').onclick = () => { $('#ptext').value = ''; setText(''); $('#ptext').focus(); };
+  // a passage of one of the texts, as something real to parse
+  const PASSAGE = 12;                                // lines at a time
+  let pass = null;                                   // { s: source index, at: first line shown }
+  function showPassage() {
+    const L = CORPUS.lines.map((l, i) => [l, i]).filter(([l]) => l[0] === pass.s);
+    if (pass.at >= L.length) pass.at = 0;
+    const part = L.slice(pass.at, pass.at + PASSAGE), t = part.map(([l]) => l[2]).join('\n'), S0 = CORPUS.src[pass.s];
+    $('#ptext').value = t; setText(t);
+    $('#pSrc').hidden = false;
+    $('#pSrc').innerHTML = `<b>${esc(S0.title)}</b>${S0.tg ? ` <span class="tg">${esc(S0.tg)}</span>` : ''} · lines ${pass.at + 1}–${pass.at + part.length} of ${L.length}` +
+      (L.length > PASSAGE ? ` <button type="button" class="btn sm" id="pMore">${pass.at + PASSAGE >= L.length ? 'from the start' : 'next lines'}</button>` : '') +
+      ` · <a href="${esc(S0.url)}" target="_blank" rel="noopener">${esc(S0.by)}</a>, ${esc(S0.licence)}`;
+  }
+  $('#pSrc').addEventListener('click', e => { if (e.target.id === 'pMore') { pass.at += PASSAGE; showPassage(); } });
+  TG.loadFreq().then(F => F.src.forEach(([name, , chars], i) => $('#pText').add(new Option(`${name} (${chars.toLocaleString('en')} characters)`, i)))).catch(() => { $('#pText').hidden = true; });
+  $('#pText').onchange = e => { if (e.target.value === '') return; pass = { s: +e.target.value, at: 0 }; loadCorpus().then(showPassage); e.target.value = ''; };
+  $('#ptext').addEventListener('input', () => { $('#pSrc').hidden = true; });
   $('#pFromDraft').onclick = () => {
     const U = draft().units; let s = 0;
     const units = U.map(u => { const n = [...u.t].length, o = { s, e: s + n, k: n > 1 ? 'w' : 'c', ri: u.ri || 0 }; s += n; return o; });
