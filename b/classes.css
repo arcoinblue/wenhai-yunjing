@@ -15,6 +15,15 @@
 /* ---- pitch glyphs ---- */
 .pg-g { display: inline-flex; align-items: center; gap: 3px; vertical-align: middle; color: var(--ink); }
 .pg-g svg { display: block; overflow: visible; }
+.pg-g .pl { font: 500 calc(12px * var(--fz)) var(--mono, ui-monospace, monospace); letter-spacing: .04em; white-space: nowrap; }
+.legend .note { margin-top: 10px; gap: 4px 8px; flex-wrap: wrap; }
+.legend .seg, .legend .seg button { white-space: nowrap; }
+.legend .seg { flex: none; }
+.legend .note .nl { color: var(--ink-2); flex: 0 0 100%; }
+.legend .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.legend .seg button { font: inherit; font-size: var(--fs-xs); padding: 2px 8px; border: 0; border-left: 1px solid var(--hair); background: none; color: var(--ink-2); cursor: pointer; }
+.legend .seg button:first-child { border-left: 0; }
+.legend .seg button.on { background: var(--ink); color: var(--paper); }
 .pg-g .vs { color: var(--ink-3); font-size: calc(11px * var(--fz)); }
 .pg-g .sl { font-size: calc(11px * var(--fz)); min-width: 1.7em; line-height: 1.5; }
 .pg-t { display: inline-block; max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle;

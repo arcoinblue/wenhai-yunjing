@@ -6,7 +6,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = n => Number(n).toLocaleString('en');
   const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
-  const DV = '6';   // data version: bump when b/data/classes is rebuilt
+  const DV = '7';   // data version: bump when b/data/classes is rebuilt
   const MARKED = ['Tk', 'Kt', 'Kg'];   // lects of the shape screen and the 2+2 statistics
   let REGL = MARKED;                    // lects with regular reflexes (index.json: regl)
   let IDX, W, CL, LECT;
@@ -16,9 +16,29 @@
   // ---------- pitch glyphs ----------
   // H/L one dot per mora, R/F a rising/falling stroke; after '-' in Tōkyō the particle (hollow dot);
   // 'HL-HL' (Kyōto 2:4) two phrases. Kagoshima A/B use the series chips of the accent groups page.
+  // Notation (sidebar, kept in localStorage): c contours, l the letters themselves (HHL, LH-L), o circles as on the
+  // accent groups page (● high, ○ low, half and half for a rise or fall; the particle smaller).
+  const NOTES = [['c', 'Contours'], ['l', 'H / L'], ['o', '●○']];
+  let NOTE = 'c';
+  try { const v = localStorage.getItem('xm-notation'); if (NOTES.some(x => x[0] === v)) NOTE = v; } catch (e) { /* defaults */ }
+  function circles(p) {
+    const parts = p.split('-'), rest = parts.slice(1).join('');
+    let x = 1, s = '';
+    const dot = (ch, r) => {
+      const cx = x + r, cy = 9, id = ch === 'R' || ch === 'F';
+      s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${ch === 'H' ? 'currentColor' : 'var(--paper)'}" stroke="currentColor" stroke-width="1.2"/>`;
+      if (id) s += `<path d="M${cx},${cy - r} A${r},${r} 0 0 ${ch === 'R' ? 1 : 0} ${cx},${cy + r} Z" fill="currentColor"/>`;   // R: right half high; F: left half high
+      x += 2 * r + 2;
+    };
+    for (const ch of parts[0]) dot(ch, 4.5);
+    if (rest) { x += 3; for (const ch of rest) dot(ch, rest.length === 1 ? 3 : 4.5); }
+    return `<svg width="${x}" height="18" viewBox="0 0 ${x} 18" aria-hidden="true">${s}</svg>`;
+  }
   const Y = { H: 3, L: 15 }, STEP = 12;
   function one(p) {
     if (/^[AB]$/.test(p)) return `<span class="sl s-${p}">${p}</span>`;
+    if (NOTE === 'l') return `<span class="pl">${esc(p)}</span>`;
+    if (NOTE === 'o') return circles(p);
     const parts = p.split('-');
     let x = 4, s = '', prev = null;
     const seg = (w, phrase) => {
@@ -98,7 +118,14 @@
       <div class="lr"><span class="gc unk">${glyph('LH-L')}</span>regular reflex unknown</div>
       <div class="lr"><span class="gc plain">${glyph('HHH')}</span>most common (counts only)</div>
       <div class="lr">${glyph('LH-H')} particle after the dash</div>
-      <div class="lr">${glyph('A')} ${glyph('B')} Kagoshima A / B</div>`;
+      <div class="lr">${glyph('A')} ${glyph('B')} Kagoshima A / B</div>
+      <div class="lr note"><span class="nl">Patterns</span><span class="seg">${NOTES.map(([k, t]) => `<button type="button" data-note="${k}"${NOTE === k ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"'}>${t}</button>`).join('')}</span></div>`;
+    $$('#legend [data-note]').forEach(b => b.addEventListener('click', () => {
+      NOTE = b.dataset.note;
+      try { localStorage.setItem('xm-notation', NOTE); } catch (e) { /* not kept */ }
+      const y = $('#clsMain').scrollTop;
+      sidebar(); render(); $('#clsMain').scrollTop = y;
+    }));
   }
   function markSidebar() {
     $$('#views a').forEach(a => a.classList.toggle('on',
