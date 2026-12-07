@@ -193,6 +193,12 @@ Ryukyuan languages; its own slip (海文) leads back.
   (tabs '1-4 filtered', '1-4 compounds 2+2', '1-4', and 'Class reflexes', whose green and yellow reflex cells mark
   the regular reflexes and the classes whose regular reflex is unknown). Rebuild after changing the sheet, and bump
   `DV` in `b/classes.js`. `--from-json b/data/classes` redoes the analysis from the built data without the sheet.
+- **Tone shifts** (`b/tones.html`, provisional): the mainland Japanese tone systems side by side at one of 13 moments,
+  after Part I of de Boer 2010, *The historical development of Japanese tone*. One table in circle notation; a column
+  spans the systems that have not split off from it yet (Kagoshima, Gairin, Chūrin, Nairin, Noto, Tarui, Kyōto, Kōchi).
+  Cells changed at the moment are tinted, merged classes are marked. The data are written by hand in `b/tones.js`
+  (`S` states, `M` moments); some cells are worked out from the book's rules (see the page's About). Link:
+  `b/tones.html#m=<1-13>`.
 - **Villages and yadui** (`b/villages.html`): the villages (村) of each 間切 of Okinawa, Miyako and Yaeyama on a map,
   with their Shuri names and accent marks (沖縄語辞典) and, for Okinawa, the kind of settlement (The Linguistic Atlas
   of the Pacific Area): old villages, yadui (屋取), dependent yadui (joined to their village), recent villages and old
