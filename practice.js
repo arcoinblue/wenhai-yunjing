@@ -10,6 +10,13 @@
   try { await TG.load(); }
   catch (e) { $('#card').innerHTML = '<p class="muted">Could not load data/tangut.json. Reload the page to try again.</p>'; return; }
   const coded = S.chars.filter(c => c.k);
+  // the commonest characters of the freely licensed texts (data/freq.json): pools f300 and f1000
+  TG.loadFreq().then(F => {
+    document.querySelectorAll('.pool-f').forEach(l => { l.hidden = false; });
+    const cover = k => { let n = 0, i = 0; for (const v of F.c.values()) { if (i++ >= k) break; n += v; } return Math.round(n / F.n * 100); };
+    $('#f300n').textContent = `${cover(300)}% of running text`; $('#f1000n').textContent = `${cover(1000)}%`;
+    if (P.pool === 'f300' || P.pool === 'f1000') { setRadio('pool', P.pool); next(); }
+  }).catch(() => {});
 
   // ---- options ----------------------------------------------------------------------------------
   const setRadio = (n, v) => { const i = document.querySelector(`input[name=${n}][value="${v}"]`); if (i) i.checked = true; };
@@ -24,6 +31,7 @@
   function pool() {
     let a = P.pool === 'missed' ? P.missed.map(c => S.byChar.get(c)).filter(Boolean) : coded;
     if (P.pool === 'wh') a = a.filter(c => c.wh);
+    if (P.pool === 'f300' || P.pool === 'f1000') { const k = P.pool === 'f300' ? 300 : 1000; if (TG.F.n) a = a.filter(c => (TG.F.rank.get(c.c) || 1e9) <= k); }
     const n = c => c.sy.length;
     if (P.len === 's') a = a.filter(c => n(c) <= 4);
     else if (P.len === 'm') a = a.filter(c => n(c) >= 5 && n(c) <= 6);
@@ -53,7 +61,7 @@
         <div class="pc-char" title="${ch.c}">${ch.c}</div>
         <div class="pc-info">
           <div id="info" ${P.info ? '' : 'hidden'}><div class="ghc">${esc(reads)}</div><div>${esc(mean) || '<span class="meta">no meaning recorded</span>'}</div></div>
-          <div class="meta">${ch.sy.length} radical${ch.sy.length > 1 ? 's' : ''}${parts > 1 ? ` in ${parts} parts` : ''}${ch.wh ? ` · Wenhai ${esc(ch.wh)}` : ''}</div>
+          <div class="meta">${ch.sy.length} radical${ch.sy.length > 1 ? 's' : ''}${parts > 1 ? ` in ${parts} parts` : ''}${ch.wh ? ` · Wenhai ${esc(ch.wh)}` : ''}${TG.F.rank.has(ch.c) ? ` · no. ${TG.F.rank.get(ch.c)} in the texts` : ''}</div>
         </div>
       </div>
       <div class="pc-code"><input id="code" class="codebox" aria-label="Radical code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type the code, e.g. maca-nali"></div>

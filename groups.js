@@ -1,4 +1,4 @@
-// Character groups: characters related by sound (GHC alternations), character (Downes codes) and meaning.
+// Character groups: characters related by sound (GHC alternations), character (Downes codes and IDS structure) and meaning.
 // Data: data/groups.json, built by tools/build_groups.py
 (() => {
   const $ = s => document.querySelector(s);
@@ -29,8 +29,8 @@
       ({ i, c, ghc, mb, miy, en, zh, pos, lfw, code, she, rh, cell, plain: plain(ghc) }));
     CH.forEach(x => byChar.set(x.c, x));
     linksOf = CH.map(() => []);
-    D.L = d.links.map(([a, b, p, pl, g, gp, m, mk, mev, ok], i) => {
-      const l = { i, a, b, p, pl, g, gp: gp ? gp.split('|') : [], m, mk, mev, ok: !!ok };
+    D.L = d.links.map(([a, b, p, pl, g, gp, m, mk, mev, ok, gd, gi, ip], i) => {
+      const l = { i, a, b, p, pl, g, gp: gp ? gp.split('|') : [], m, mk, mev, ok: !!ok, gd: gd ?? g, gi: gi || 0, ip: ip ? ip.split('|') : [] };
       linksOf[a].push(l); linksOf[b].push(l);
       return l;
     });
@@ -90,7 +90,8 @@
   function linkCells(l, other) {
     const thG = D.th.g;
     const sound = `<td class="lk snd">${bar(l.p, true)}<span class="lab">${esc(l.pl)}</span></td>`;
-    const chr = `<td class="lk chr">${bar(l.g, l.g >= thG)}${l.gp.length ? `<span class="lab mono">${l.gp.map(esc).join(', ')}</span>` : ''}</td>`;
+    const chr = `<td class="lk chr">${bar(l.g, l.g >= thG)}${l.gp.length ? `<span class="lab mono" title="shared radical runs (Downes codes): ${l.gd.toFixed(2)}">${l.gp.map(esc).join(', ')}</span>` : ''}` +
+      `${l.gi ? `<span class="lab ids" title="shared structure (BabelStone IDS): ${l.gi.toFixed(2)}">${l.ip.map(esc).join(' ')}</span>` : ''}</td>`;
     const ev = l.mev ? `<span class="lab ev${/[\u{16FE0}-\u{18AFF}]/u.test(l.mev) ? ' tgev' : ''}">${tgText(l.mev)}</span>` : '';
     const mng = `<td class="lk mng">${bar(l.m, l.ok)}${l.mk ? `<span class="lab kind${l.ok ? '' : ' weak'}">${esc(l.mk)}</span>` : ''}${ev}</td>`;
     return sound + chr + mng;
@@ -226,6 +227,6 @@
   let t = null;
   $('#q').oninput = () => { clearTimeout(t); t = setTimeout(() => { shown = PAGE; render(); }, 200); };
   window.onhashchange = () => { if (/(^#|&)ch=/.test(location.hash)) { render(); $('#gmain').scrollTop = 0; } };
-  fetch('data/groups.json?v=5').then(r => r.json()).then(d => { prep(d); render(); })
+  fetch('data/groups.json?v=6').then(r => r.json()).then(d => { prep(d); render(); })
     .catch(e => { console.error(e); $('#gmain').innerHTML = '<p class="muted">Could not load data/groups.json.</p>'; });
 })();

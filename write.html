@@ -6,7 +6,7 @@
 <title>Write Tangut · 文海 / The Tangut Wenhai</title>
 <meta name="description" content="Write Tangut by radical code, reading or meaning, with the reading and gloss under each word; or paste Tangut text to have it parsed.">
 <link rel="stylesheet" href="site.css?v=38">
-<link rel="stylesheet" href="tg.css?v=35">
+<link rel="stylesheet" href="tg.css?v=36">
 <link rel="stylesheet" href="img/rad.css?v=1">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <script src="display.js?v=1"></script>
@@ -71,6 +71,7 @@
       <p><b>Radicals</b>: type a code (hyphens optional) or click radicals in the table; characters whose code, or one of its parts, starts that way are listed. <b>Reading</b>: GHC in plain letters, with or without tone (<i>dzjwo2</i>, <i>dzjwo</i>; ɨ/ə as i, e or y; several syllables for a word). <b>Meaning</b>: English or Chinese. <b>Tangut</b>: paste text; it is split into dictionary words.</p>
       <p><span class="kbd">Enter</span> adds the highlighted result at the cursor · <span class="kbd">↑</span><span class="kbd">↓</span> choose · with the box empty, <span class="kbd">←</span><span class="kbd">→</span> move the cursor and <span class="kbd">⌫</span> deletes · <span class="kbd">Alt</span>+<span class="kbd">1</span>–<span class="kbd">4</span> switch search. In the sentence: click to place the cursor, drag to reorder, <span class="kbd">Shift</span>+<span class="kbd">←</span><span class="kbd">→</span> moves a word, ① ② switches between a character's readings, double-click a gloss to write your own.</p>
       <p><b>Parse</b> (the switch above the sentence): paste Tangut text, a passage or one character. It is split into dictionary words (longest first); under each word are its characters with their own readings and meanings. Click a word or a character for everything about it: all readings, the Wenhai position and page, the radical code and its parts, characters sharing a part, and dictionary words with the character. From there, split a word, join it with the next one, or choose another dictionary word that covers the character. <b>Verbs</b> (double rule under the block): a root with the prefixes and suffixes of the verbal template is one block, glossed morpheme by morpheme (<span class="gram">PFV:IN</span>-compose-<span class="gram">CAUS</span>): orientation preverbs, negation, modals, root, person, future, inferential, testimonial, after Mathieu Beaudouin's <i>Grammar of Tangut</i> (ch. 21–27). It is found from those affixes, so it is a guess: click it to see each morpheme, split it up, or make a verb from a character yourself. Copulas and existential verbs count as verbs on their own, and the auxiliaries “can”, “want” join the verb before its person suffix. <b>Enclitics</b> (dotted rule): case markers, the topic, the plural, nominalisers and sentence-final enclitics lean on the word before them, glossed person-<span class="gram">PL</span>=<span class="gram">ERG</span>; other grammatical words (postpositions, pronouns, demonstratives, conjunctions) show their label, and the details panel says what the grammar says of them, with the section. <b>Copy link</b> gives a link that opens the same text.</p>
+      <p><b>Structure</b> (in a character's details): the character as a tree of components, after Andrew West's BabelStone Tangut IDS (public domain), with the other characters that have each component, and each arrangement of components, in the same form. Components are always set in Noto Serif Tangut. <b>In the texts</b>: how often the character or word occurs in about 37,000 characters of freely licensed transcriptions, and the lines it stands in; click a line to parse it. <b>A text…</b> loads a passage of one of those texts. The texts: Wikisource (twelve texts, CC BY-SA 4.0), the Mi Corpus Annotation Group corpus (two texts, CC BY 4.0) and Solonin &amp; Arakawa, <i>Bodhicaryāvatāra in Tangut Translation</i>, chapter 2 (2024, CC BY 4.0), as assembled by <a href="https://github.com/mkpoli/tangut-input" target="_blank" rel="noopener">mkpoli/tangut-input</a>; mostly Buddhist texts and maxims, so the counts say little about other kinds of writing. Among equally good matches, reading and meaning search list the commoner first.</p>
       <p>Characters, words, readings (GHC, GX, Miyake), meanings and radical codes are from the Tangut Character Dictionary v2.2 (codes: Alan Downes, <i>Xixia Dictionaries</i>, 2008); MB readings from Mathieu Beaudouin's <i>Digital Wenhai</i>. Drafts are kept in this browser only.</p>
     </details>
   </aside>
@@ -106,8 +107,10 @@
         <button type="button" class="btn sm" id="pToDraft" title="Open this text, as split here, as a new draft in the writer">Open in the writer</button>
         <button type="button" class="btn sm" id="pLink">Copy link</button>
         <button type="button" class="btn sm" id="pClear">Clear</button>
+        <select id="pText" class="psel" aria-label="Load a passage from a text" title="Load a passage of a Tangut text to parse"><option value="">A text…</option></select>
         <span class="hint" id="pcount"></span>
       </div>
+      <div class="psrc side-note" id="pSrc" hidden></div>
       <div class="parsed" id="parsed" aria-label="Parsed text"></div>
       <div class="lines">
         <div class="ln"><span class="lab">Tangut</span><span class="val tgv" data-k="T"></span><button type="button" class="btn sm" data-copy="T">Copy</button></div>
@@ -119,10 +122,10 @@
     </div>
   </main>
 </div>
-<script src="tg-common.js?v=31"></script>
+<script src="tg-common.js?v=32"></script>
 <script src="tg-gram.js?v=1"></script>
 <script src="tg-verb.js?v=2"></script>
-<script src="write.js?v=34"></script>
+<script src="write.js?v=35"></script>
 <script type="module" src="fonts.js?v=30"></script>
 <script src="shell.js?v=4"></script>
 </body>

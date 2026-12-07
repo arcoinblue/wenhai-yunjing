@@ -130,7 +130,7 @@
     if (e.kana && kanaPlain(e.kana).includes(qn)) return true;
     if (e.ko && e.ko.some(k => k.includes(qn))) return true;
     if (e.rko && e.rko.includes(qn)) return true;
-    if (e.tg && e.tg.some(t => t.w.includes(qn))) return true;
+    if (tgForms(e).some(w => w.includes(qn))) return true;
     return false;
   }
   // what the search box asks for
@@ -155,7 +155,7 @@
     if (!st.regs.has(p.g)) return false;
     if (!st.rival && p.k === 'rival') return false;
     if (!st.regnal && e.t !== 'era') return false;
-    if (st.tg && !e.tg) return false;
+    if (st.tg && !e.tg && !e.ta) return false;
     return true;
   }
   function searchSet() {
@@ -338,7 +338,7 @@
         <button type="button" class="btn sm" id="csv">Download CSV</button></div>
       <table class="ltab"><thead><tr><th>Era</th><th>State</th><th>Ruler</th><th>元年</th><th>Start</th><th>End</th><th>Readings</th><th>Source</th></tr></thead>
       <tbody>${shown.map(e => `<tr data-i="${e.i}" class="${e.t !== 'era' ? 'regnal' : ''}">
-        <td class="cjk en">${esc(label(e))}${e.tg ? ` <span class="tg">${esc(e.tg[0].w)}</span>` : ''}</td><td class="cjk">${esc(P[e.p].n)}</td><td class="cjk">${esc(e.r || '')}</td>
+        <td class="cjk en">${esc(label(e))}${tgForms(e).length ? ` <span class="tg">${esc(tgForms(e)[0])}</span>` : ''}</td><td class="cjk">${esc(P[e.p].n)}</td><td class="cjk">${esc(e.r || '')}</td>
         <td class="num">${e.y0 != null ? esc(yr(e.y0)) : '?'}</td><td class="num">${esc(fmtJD(e.s, e.sp))}</td><td class="num">${esc(fmtJD(e.e, e.ep))}</td>
         <td class="rd">${esc([e.py, kanaPlain(e.kana), (e.ko || []).join(', ')].filter(Boolean).join(' · '))}</td><td class="muted2">${esc(srcName(e))}</td></tr>`).join('')}</tbody></table>`;
     $('#csv').onclick = () => {
@@ -363,6 +363,12 @@
     renderPanel(e);
     if (e.src === 'DILA' && !CAL) { await loadCal(); if (st.e === e.k) renderPanel(e); }
   }
+  // the Tangut forms of an era: attested without dispute first, then the dictionary's, then disputed readings
+  function tgForms(e) {
+    const sure = (e.ta || []).filter(t => t.ev.some(v => v[0] !== 'coin?')).map(t => t.w);
+    const rest = (e.ta || []).filter(t => !t.ev.some(v => v[0] !== 'coin?')).map(t => t.w);
+    return [...new Set([...sure, ...(e.tg || []).map(t => t.w), ...rest])];
+  }
   function renderPanel(e) {
     const p = P[e.p];
     const same = E.filter(x => x !== e && norm(x.n) === norm(e.n) && x.t === 'era');
@@ -383,8 +389,17 @@
       yearsHtml = `<h3>Years</h3><table class="cal"><tbody>${Array.from({ length: nYears }, (_, k) =>
         `<tr><td class="cjk">${esc(label(e))}${zhNum(k + 1)}年</td><td class="gz cjk">${ganzhiYear(e.y0 + k)}</td><td class="num">${yr(e.y0 + k)}</td><td></td></tr>`).join('')}</tbody></table>`;
     }
-    const tg = (e.tg || []).map(t => `<div class="tgw"><a class="tg" href="write.html#p=${encodeURIComponent(t.w)}" title="Open in Write (parse)">${esc(t.w)}</a>
-      <span class="ipa">${esc(t.ghc)}</span>${t.h ? ' <span class="muted2">(the dictionary gives it as a homophone of this era name)</span>' : ''}</div>`).join('');
+    // Tangut: the dictionary's spelling, and the forms a dated text or a coin attests (tools/eras/src/tangut_attested.tsv)
+    const tgt = x => esc(x).replace(/[\u{17000}-\u{18AFF}]+/gu, m => `<span class="tg">${m}</span>`);
+    const EV = { text: 'text', coin: 'coin', 'coin?': 'coin, disputed' }, isXia = p.n === '西夏';
+    const forms = new Map();
+    (e.tg || []).forEach(t => forms.set(t.w, { ...t, dict: true, ev: [] }));
+    (e.ta || []).forEach(t => { const f = forms.get(t.w); if (f) f.ev = t.ev; else forms.set(t.w, { ...t }); });
+    const tg = [...forms.values()].map(t => `<div class="tgw"><a class="tg" href="write.html#p=${encodeURIComponent(t.w)}" title="Open in Write (parse)">${esc(t.w)}</a>
+      <span class="ipa">${esc(t.ghc)}</span>${t.h ? ' <span class="muted2">(the dictionary gives it as a homophone of this era name)</span>' : ''}
+      ${isXia && t.dict && !t.ev.length ? '<div class="tgev muted2">dictionary only: no dated text or coin on record here</div>' : ''}
+      ${t.ev.map(([k, w, n, u]) => `<div class="tgev"><span class="evk${k === 'coin?' ? ' q' : ''}">${EV[k]}</span> ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${tgt(w)}</a>` : tgt(w)}${n ? ` <span class="muted2 cjk">${tgt(n)}</span>` : ''}</div>`).join('')}
+      ${!t.dict ? '<div class="tgev muted2">not an entry of the dictionary</div>' : ''}</div>`).join('');
     const reads = [e.py && ['Pinyin', esc(e.py)], e.kana && ['Kana', esc(e.kana)], e.ko && e.ko.length && ['Korean', esc(e.ko.join(', '))]].filter(Boolean);
     $('#ebody').innerHTML = `
       <div class="eh cjk">${esc(label(e))}${label(e) !== e.n ? ` <span class="muted2">${esc(e.n)}</span>` : ''}</div>
@@ -507,7 +522,7 @@
     window.addEventListener('hashchange', () => { readHash(); $('#q').value = st.q; render(); const e = E.find(x => x.k === st.e); if (e) openEra(e, false); });
   }
 
-  fetch('data/eras.json?v=1').then(r => r.json()).then(d => {
+  fetch('data/eras.json?v=2').then(r => r.json()).then(d => {
     D = d; VMAP = d.vmap || {};
     P = d.polities.map(([n, g, k, alt]) => ({ n, g, k, alt }));
     E = d.eras;

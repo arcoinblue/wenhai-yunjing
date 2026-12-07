@@ -31,6 +31,19 @@ window.TG = (() => {
     return S;
   }
 
+  // ---- frequency in the freely licensed texts (data/freq.json, tools/build_corpus.py) ----------
+  // Loaded after the dictionary and only ever a refinement: every page works before it arrives.
+  const F = { n: 0, c: new Map(), w: new Map(), rank: new Map(), src: [], ready: null };
+  function loadFreq() {
+    return F.ready ||= fetch('data/freq.json?v=1').then(r => r.json()).then(d => {
+      F.n = d.n; F.src = d.src;
+      Object.entries(d.c).forEach(([c, n], i) => { F.c.set(c, n); F.rank.set(c, i + 1); });
+      Object.entries(d.w).forEach(([w, n]) => F.w.set(w, n));
+      return F;
+    });
+  }
+  const fq = t => F.c.get(t) || F.w.get(t) || 0;       // occurrences of a character or a word
+
   // ---- readings and meanings -------------------------------------------------------------------
   // systems: ghc, gx, miy, mb.  Words have GHC and GX; other systems are put together from the characters.
   function readingOf(t, ri = 0, sys = 'ghc') {
@@ -134,7 +147,7 @@ window.TG = (() => {
     const out = [];
     for (const ch of S.chars) ch.reads.forEach((r, ri) => { const s = score(r[0]); if (s < 9) out.push({ t: ch.c, ri, s, len: 1 }); });
     for (const w of S.words) { const s = score(w.g); if (s < 9) out.push({ t: w.t, ri: 0, s: s + 0.5, len: w.t.length }); }
-    out.sort((a, b) => a.s - b.s || a.len - b.len);
+    out.sort((a, b) => a.s - b.s || a.len - b.len || fq(b.t) - fq(a.t));   // equally good matches: the commoner first
     return out.slice(0, limit);
   }
   function meaningSearch(q, { limit = 120, l = lang() } = {}) {
@@ -153,7 +166,7 @@ window.TG = (() => {
     const out = [];
     for (const ch of S.chars) ch.reads.forEach((r, ri) => { const s = score(r[3], r[4]); if (s < 9) out.push({ t: ch.c, ri, s, len: 1 }); });
     for (const w of S.words) { const s = score(w.en, w.zh); if (s < 9) out.push({ t: w.t, ri: 0, s: s + 0.5, len: w.t.length }); }
-    out.sort((a, b) => a.s - b.s || a.len - b.len);
+    out.sort((a, b) => a.s - b.s || a.len - b.len || fq(b.t) - fq(a.t));
     return out.slice(0, limit);
   }
   // Tangut text -> units, longest dictionary word first
@@ -205,5 +218,5 @@ window.TG = (() => {
   const undoSyl = q => q.endsWith('-') ? q.slice(0, -1) : q.replace(/[^aeiou\-]*[aeiou]*$/, '');
 
   return { esc, syls, load, S, store, save, lang, readingOf, meaningOf, parseCode, codeSearch, live, readingSearch, meaningSearch,
-    splitText, radImg, codePics, picker, undoSyl, CAT };
+    splitText, radImg, codePics, picker, undoSyl, CAT, F, loadFreq, fq };
 })();

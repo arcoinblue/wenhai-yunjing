@@ -229,3 +229,24 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
   .dh { gap: 12px; }
   .dtab td, .dtab th { padding-right: 7px; }
 }
+
+/* structure (IDS): components are always set in Noto Serif Tangut, the one bundled face that has them all */
+.idsp { font-family: var(--tg-fixed); font-size: 24px; line-height: 1.15; padding: 0 5px; border: 1px solid var(--hair); border-radius: var(--r); background: var(--white); }
+.idsp.tree { letter-spacing: 1px; }
+.idsp.big { font-size: 28px; padding: 2px 8px; }
+.dpart.ids { padding-left: calc(var(--d, 0) * 16px); }
+.dch.off { cursor: default; color: var(--ink-3); border-style: dashed; }
+
+/* the texts: frequency, lines that have the character, and the passage picker */
+.psel { font-size: var(--fs-xs); padding: 3px 6px; border: 1px solid var(--hair); border-radius: var(--r); background: var(--white); max-width: 15em; }
+.psrc { margin: -4px 0 10px; line-height: 1.6; }
+.psrc .tg { font-size: calc(16px * var(--fz)); }
+.dfreq { margin: 2px 0 6px; }
+.dsrc { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: var(--fs-s); margin-bottom: 8px; }
+.dlines { display: flex; flex-direction: column; gap: 4px; align-items: stretch; }
+.dln { display: block; text-align: left; padding: 5px 9px 6px; border: 1px solid var(--hair); border-radius: var(--r); background: var(--white); cursor: pointer; color: var(--ink); }
+.dln:hover { border-color: var(--ink); }
+.dln .t { display: block; font-family: var(--tg); font-size: 21px; line-height: 1.35; overflow-wrap: anywhere; }
+.dln .t mark { background: var(--wash); color: inherit; box-shadow: inset 0 -2px 0 var(--accent); }
+.dln .w { display: block; font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.4; }
+.dlines .dmore { align-self: flex-start; }

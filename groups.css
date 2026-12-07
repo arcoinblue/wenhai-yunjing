@@ -30,6 +30,7 @@ table.lt { margin-top: 4px; }
 .pt td.lk { font-size: var(--fs-xs); vertical-align: top; padding-top: 6px; }
 .lk .lab { display: block; color: var(--ink-2); margin-top: 2px; line-height: 1.35; font-family: var(--ipa); }
 .lk .lab.mono { font-family: var(--mono); }
+.lk .lab.ids { font-family: var(--tg-fixed); font-size: calc(16px * var(--fz)); color: var(--ink); letter-spacing: 1px; }
 .bar { display: inline-block; width: 54px; height: 6px; background: var(--hair-2); vertical-align: 1px; margin-right: 5px; }
 .bar i { display: block; height: 100%; background: var(--ink-3); }
 .bar.on i { background: var(--ink); }

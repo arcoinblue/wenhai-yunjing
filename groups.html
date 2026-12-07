@@ -7,7 +7,7 @@
 <meta name="description" content="Tangut characters related by sound (Gong’s alternations), meaning and shared radical blocks. Generated automatically; provisional.">
 <link rel="stylesheet" href="site.css?v=38">
 <link rel="stylesheet" href="pairs.css?v=30">
-<link rel="stylesheet" href="groups.css?v=5">
+<link rel="stylesheet" href="groups.css?v=6">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <script src="display.js?v=1"></script>
 </head>
@@ -64,7 +64,7 @@
       <summary>About</summary>
       <p>Pairs of characters are compared by three criteria, in this order: sound decides which pairs are compared at all, meaning decides which of them are linked, and character raises the score of a link (it is not required, since only about half of the attested verb stem pairs share a radical run). The other two settings require all three, or group by sound and character alone, which mostly brings out series of characters sharing a component and a reading.</p>
       <p><b>1. Sound</b> (GHC readings; Gong Hwang-cherng, “Phonological Alternations in Tangut”, 1988; a pair is only compared further when this holds). Initials: the same, or alternating as in Gong: voiced ~ voiceless aspirated (b ~ pʰ, l ~ lʰ, ɣ ~ x) or unaspirated ~ aspirated (p ~ pʰ). Finals: the same rhyme; or another rhyme of the same 攝: a change of grade (medial), of length, or of cycle (lax ~ tense ~ rhotic); or a change of 攝 found in Gong's examples or the verb stem pairs (<span id="altList"></span>), weighing more when the very same two rhymes are attested (shown as R.<i>x</i> ~ R.<i>y</i>). Tone and -w- may also differ. Each change lowers the weight.</p>
-      <p><b>2. Character</b> (Downes's radical codes): the runs of two or more radicals the two codes share inside a block (a hyphen-separated part), weighted by how rare each run is, as a share of the smaller code; single shared radicals count a little. Shared runs are <mark class="gp">marked</mark> in the codes.</p>
+      <p><b>2. Character</b> (Downes's radical codes, and the character's structure): the runs of two or more radicals the two codes share inside a block (a hyphen-separated part), weighted by how rare each run is, as a share of the smaller code; single shared radicals count a little. Shared runs are <mark class="gp">marked</mark> in the codes. A second description adds to it: the structure of the character in Andrew West's BabelStone Tangut IDS (public domain), where two characters share structure when the same components stand in the same arrangement (shown as the shared piece, such as ⿰ and its two components). It is far stricter than the codes and finds some pairs they miss; the two scores <i>a</i> and <i>b</i> combine as 1 − (1 − <i>a</i>)(1 − <i>b</i>), so a pair without shared structure keeps its code score.</p>
       <p><b>3. Meaning</b>, by levels of evidence. <i>Strong</i>: the same English sense; a WordNet synonym; the same Chinese word (glosses split into words); a synonym compound (the two characters form a dictionary word meaning what one of them means). <i>Medium</i>, counted only when something else agrees (the Chinese glosses, the two characters forming a compound, parallel compounds such as AX = BX, or shared compound partners): a WordNet broader/narrower term, or close ConceptNet Numberbatch embeddings for words WordNet does not know. <i>Weak</i>: embeddings alone, which never make a link but are shown. A match on a later sense, or in a gloss with many senses, counts less. Transcription notes, surnames and “name of a …” glosses are not senses; compounds that are names are not used.</p>
       <p>A link counts for character at ≥ <span id="thr"></span>. Groups are formed from the strongest links first; two groups are joined only when every pair across them is phonetically related and at least half of those pairs are links of the chosen kind. A group's strength is its weakest link: the best link of its least well attached member.</p>
       <p>Characters are the 5,934 placed in the rhyme tables (Wenhai and non-Wenhai). Built by <span class="mono">tools/build_groups.py</span>.</p>
@@ -73,7 +73,7 @@
 
   <main id="gmain"><p class="muted">Loading…</p></main>
 </div>
-<script src="groups.js?v=5"></script>
+<script src="groups.js?v=6"></script>
 <script type="module" src="fonts.js?v=30"></script>
 <script src="shell.js?v=4"></script>
 </body>

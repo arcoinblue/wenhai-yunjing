@@ -12,8 +12,16 @@ Python packages: numpy, nltk (with the WordNet corpus) and jieba.
    rhyme, or alternate within one 攝 (grade / medial, short ~ long, or across the three cycles lax ~ tense ~
    rhotic), or alternate between two 攝 as in Gong (1988, tools/gong1988.json) or the verb stem pairs (the exact
    rhyme pair attested weighs more); tone and -w- may differ. Each change lowers the weight.
-2. Graphic: Downes's radical codes; shared runs of two or more radicals inside a block (hyphen-separated part),
-   single radicals counting 0.3, each weighted by rarity (idf), as a share of the smaller character.
+2. Graphic, from two descriptions of the character:
+   (a) Downes's radical codes; shared runs of two or more radicals inside a block (hyphen-separated part),
+       single radicals counting 0.3, each weighted by rarity (idf), as a share of the smaller character;
+   (b) BabelStone Tangut IDS (data/ids.json, tools/build_ids.py); shared subtrees of the two descriptions
+       (two or more components in the same arrangement), weighted the same way. A lone shared component does
+       not score here: the codes already count it. It is much the stricter of the two: about 0.1% of the
+       phonetically related pairs reach 0.3 on it, against 2% on the codes, and it is some four times as
+       concentrated among the pairs that are linked by meaning.
+   The score is 1 - (1 - a)(1 - b): either description can make the link, agreement raises it, and a pair with
+   no shared structure keeps its code score.
 3. Meaning: levels of evidence (see groups_lib.Meaning): the same English sense, a WordNet synonym, the same Chinese
    word (glosses segmented with jieba), a synonym compound or parallel compounds among the dictionary's words; a
    WordNet broader/narrower term or close embeddings (ConceptNet Numberbatch 17.06) only when the Chinese glosses
@@ -86,14 +94,18 @@ def main():
         for a, b in itertools.combinations(L, 2):
             r = phon_rel(C[a], C[b], ALT)
             if r: cand[frozenset((a, b))] = (a, b, r)
-    G, M = Graphic(C), Meaning(C, T, nb)
+    G, I, M = Graphic(C), Structure(C), Meaning(C, T, nb)
     links = []
     for k, (a, b, (pw, pl)) in cand.items():
-        g, gp = G.rel(a, b)
+        gd, gp = G.rel(a, b)
+        gi, ip = I.rel(a, b)
+        g = round(1 - (1 - gd) * (1 - gi), 3)
         mr = M.rel(a, b)
         if g >= KEEP_G or mr['ok'] or mr['e'] >= KEEP_E or 'compound' in mr['kind']:
-            links.append(dict(a=a, b=b, p=pw, pl=pl, g=g, gp=gp, m=mr['m'], mk=mr['kind'], mev=mr['ev'], ok=mr['ok'], cat=category(pl)))
+            links.append(dict(a=a, b=b, p=pw, pl=pl, g=g, gd=gd, gi=gi, ip=ip, gp=gp, m=mr['m'], mk=mr['kind'], mev=mr['ev'], ok=mr['ok'], cat=category(pl)))
     print('phonetic pairs', len(cand), 'links kept', len(links), 'meaning links', sum(l['ok'] for l in links))
+    print('shape: codes >=', TG, sum(l['gd'] >= TG for l in links), '| IDS >=', TG, sum(l['gi'] >= TG for l in links),
+          '| both', sum(l['gd'] >= TG and l['gi'] >= TG for l in links), '| combined', sum(l['g'] >= TG for l in links))
     print(collections.Counter(l['mk'].split(' + ')[0].split(' · ')[0] for l in links if l['ok']))
 
     def related(x, y): return frozenset((x, y)) in cand
@@ -141,13 +153,13 @@ def main():
         print(key, len(out), 'groups,', sum(len(g['m']) for g in out), 'characters; largest', [len(g['m']) for g in out[:5]])
 
     data = dict(
-        note='Built by tools/build_groups.py. Phonetic relation after Gong Hwang-cherng; graphic from Downes radical codes; meaning from ConceptNet Numberbatch 17.06.',
+        note='Built by tools/build_groups.py. Phonetic relation after Gong Hwang-cherng; graphic from Downes radical codes and BabelStone Tangut IDS; meaning from ConceptNet Numberbatch 17.06.',
         th=dict(g=TG),
         cats=CATS,
         alt=[[f"-{SHE_VOWEL[a]} ~ -{SHE_VOWEL[b]}", sorted(ABL[(a, b)])] for a, b in sorted(ABL)],
         she=[s['label'] for s in R['she']],
         chars=[[c, C[c]['ghc'], C[c]['mb'], C[c]['miy'], C[c]['en'], C[c]['zh'], C[c]['pos'], C[c]['lfw'], C[c]['code'], C[c]['she'], C[c]['rh'], cell(W, C[c])] for c in chars],
-        links=[[ix[l['a']], ix[l['b']], l['p'], ' · '.join(l['pl']), l['g'], '|'.join(l['gp']), l['m'], l['mk'], l['mev'], int(l['ok'])] for l in links],
+        links=[[ix[l['a']], ix[l['b']], l['p'], ' · '.join(l['pl']), l['g'], '|'.join(l['gp']), l['m'], l['mk'], l['mev'], int(l['ok']), l['gd'], l['gi'], '|'.join(l['ip'])] for l in links],
         modes=modes,
     )
     (ROOT / 'data/groups.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))

@@ -17,6 +17,12 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
 - Click a Wenhai position (e.g. `93.121`) to open that page of the Wenhai: transcription on the left, facsimile
   half-folio on the right, with zoom, pan and page turning. Images: `pages/<folio>-<side>.jpg` (e.g. `05-1`, `M02-1`).
 - Click a row roundel for rhyme details. Search by character, reading, Li Fanwen number or Wenhai position.
+- **Fanqie chains**: each 小韻 names its initial chain and its rhyme chain (the characters tied together by their upper
+  or lower spellers). A chain opens with all its 小韻, their spellers and the initials or GHC finals they are given
+  here, and its cells are dotted in the charts; chains that cross 同音 classes or rhymes are marked. A speller in a
+  fanqie leads to its own 小韻. From Mathieu Beaudouin, *The Digital Wenhai*, version 1.2: Phonology (Zenodo,
+  DOI 10.5281/zenodo.23956653, CC BY 4.0): 173 initial and 321 rhyme chains over all 3,085 head positions.
+  Link: `tables.html#k=<chain>` (e.g. `I-07`, `R-087`).
 - Links are shareable: `tables.html#c=<chart>&s=<section>-<grade>-<initial>` (older links to the site root with the same
   `#c=…` are forwarded to `tables.html`).
 - **Verb stem pairs** (`pairs.html`): every character marked [ᴀ] or [ʙ] in *Tangut characters by group* v2.0, paired
@@ -33,8 +39,8 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
 
 - **Radical code practice** (`practice.html`): a Tangut character is shown and you type its radical code
   (Alan Downes's recursive radical method, top left to bottom right; hyphens optional), with a clickable radical
-  table, hints, a score and a list of missed characters to practise again. Options: all characters or Wenhai
-  characters only, code length, and accepting *reduced* radicals (a radical from the same group counts, for codes
+  table, hints, a score and a list of missed characters to practise again. Options: all characters, Wenhai
+  characters only or the 300 / 1,000 commonest in the texts (see Write), code length, and accepting *reduced* radicals (a radical from the same group counts, for codes
   of two or more radicals; groups as on the dictionary site).
 - **Write Tangut** (`write.html`): build sentences by radical code (with the radical table; reduced search
   optional), GHC reading, English / Chinese meaning, or pasted Tangut text (split into dictionary words). Each word
@@ -44,7 +50,10 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   meanings beneath it. Click a word or character for all its readings, its Wenhai position (opens the page scan in the
   rhyme tables, `tables.html#pos=<position>`) and rhyme-table cell, its radical code with the radical pictures, each
   part of the code with the other characters that contain it, characters with the same code, and the dictionary words
-  that contain it. The split can be changed (split a word, join with a neighbour, or pick another dictionary word that
+  that contain it, its **structure** (the character as a tree of components after BabelStone Tangut IDS, with the
+  other characters that share each component or each arrangement of components) and where it stands **in the texts**
+  (count, rank, and the lines themselves; a line can be parsed in turn). *A text…* loads a passage of one of the
+  texts. The split can be changed (split a word, join with a neighbour, or pick another dictionary word that
   covers a character), sent to the writer as a new draft, or shared as a link (`write.html#p=<text>`).
   **Verbs** (`tg-verb.js`, option *group verbs*): a verb root with the prefixes and suffixes of the Tangut verbal
   template becomes one block with a morpheme-by-morpheme gloss (`PFV:IN-compose-CAUS`): the series-1 and series-2
@@ -65,12 +74,21 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   interrogatives, quantifiers, conjunctions and numerals are listed too: the details panel gives what the grammar says
   of each, with the section. On the grammar's examples 94% of the attached enclitics match its glossing.
 
+- **The texts** (`data/corpus.json`, `data/freq.json`): 14 Tangut texts under free licences, 2,060 lines and 37,313
+  characters: twelve from Wikisource (CC BY-SA 4.0, Wikisource contributors), two from the Mi Corpus Annotation Group
+  (CC BY 4.0) and chapter 2 of Solonin & Arakawa's *Bodhicaryāvatāra in Tangut Translation* (2024, CC BY 4.0), as
+  assembled by [mkpoli/tangut-input](https://github.com/mkpoli/tangut-input); `data/corpus.json` as a whole is
+  CC BY-SA 4.0. That project's Lausanne Corpus texts are left out (no licence; its permission is not ours). The counts
+  order equally good search results, set the candidate weights of the Rime schemas (`ime/`) and define the practice
+  pools; they come mostly from Buddhist texts and maxims.
+
 - **Character groups** (`groups.html`, provisional: generated automatically, not checked by hand): characters grouped by (1) sound, (2) character and (3) meaning. Sound is a
   gate after Gong Hwang-cherng's *Phonological Alternations in Tangut* (1988): the same initial, or voiced ~ voiceless
   aspirated, or unaspirated ~ aspirated; the same rhyme, or a change of grade, length or cycle (lax ~ tense ~ rhotic)
   within one 攝, or a change of 攝 found in Gong's examples (`tools/gong1988.json`: the rhyme numbers of his 286
   examples) or the verb stem pairs; tone and -w- may differ. Character: shared runs of radicals inside the blocks of Downes's codes, weighted
-  by rarity. Meaning, by levels of evidence: the same English sense, a WordNet synonym, the same Chinese word (glosses
+  by rarity, and shared structure in BabelStone Tangut IDS (the same components in the same arrangement; far stricter,
+  it finds pairs the codes miss; the two scores a and b combine as 1 − (1 − a)(1 − b)). Meaning, by levels of evidence: the same English sense, a WordNet synonym, the same Chinese word (glosses
   segmented with jieba) or a synonym compound among the dictionary's words; a WordNet broader/narrower term or close
   ConceptNet Numberbatch 17.06 embeddings only when the Chinese glosses or the compounds agree; embeddings alone never
   make a link; later senses and long glosses count less. Groups are arranged by their main alternation (Gong's order:
@@ -85,7 +103,8 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   sortable list with CSV download. Search takes an era name in traditional, simplified or Japanese characters, pinyin,
   kana or hangul, a ruler or state, an era year (`建武3`, `光緒甲午`), a year (`-140` = 141 BCE) or a date
   (`1868-10-23`). The panel of an era gives its dates, 元年, readings, Tangut spelling (from the Tangut dictionary, with
-  a link to Write), other eras of the same name, and its calendar year by year and month by month.
+  a link to Write; for Western Xia eras also what attests it: a dated text or a coin legend,
+  `tools/eras/src/tangut_attested.tsv`), other eras of the same name, and its calendar year by year and month by month.
   Chinese, Japanese and Korean eras and their lunar months (to the day) are from the DILA Time Authority Database
   (CC BY-SA 3.0); Vietnam and what DILA lacks are from the Chinese Wikipedia lists (CC BY-SA 4.0), dated by the
   Chinese calendar; Shang/Zhou reign years, the Nihon shoki reigns before 593 and kana readings are from the site
@@ -113,6 +132,11 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
 - `data/tangut.json`: all 6,175 characters and 18,042 words of the Tangut Character Dictionary v2.2 (readings, meanings,
   radical codes, Wenhai positions; MB readings from the Digital Wenhai), the 176 radicals and the reduced groups;
   `img/rad/*.png`: the radical pictures from the same dictionary (the pages load them as one sprite, `img/rad.png` + `img/rad.css`, built by `tools/build_rad_sprite.py`)
+- `data/chains.json`: the fanqie chains (`tools/build_chains.py`); `data/ids.json`: the IDS of 6,135 characters
+  (`tools/build_ids.py`; BabelStone Tangut IDS by Andrew West, public domain); `data/corpus.json`, `data/freq.json`:
+  the texts and the counts (`tools/build_corpus.py`). Each of the three scripts reads a file of
+  [mkpoli/tangut-input](https://github.com/mkpoli/tangut-input) (its code is MIT; the data keep their own licences,
+  named above) and says which in its first lines.
 - `groups.html`, `groups.css`, `groups.js`, `data/groups.json`: the character groups page and its data;
   `tools/build_groups.py`, `tools/groups_lib.py`, `tools/gong1988.json`: the build (needs Numberbatch 17.06 en/zh rows, see the script)
 - `pages/`: Wenhai page images, one per folio side (2400 px, grayscale); sides with no surviving text have none
