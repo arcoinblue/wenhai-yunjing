@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../site.css?v=38">
 <link rel="stylesheet" href="c.css?v=10">
 <script src="light.js?v=1"></script>
-<link rel="stylesheet" href="manchu.css?v=4">
+<link rel="stylesheet" href="manchu.css?v=5">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <script src="../display.js?v=1"></script>
 </head>
@@ -33,6 +33,14 @@
 <div class="page split">
   <aside class="controls">
     <h1 id="ttl">Write Manchu</h1>
+
+    <fieldset class="opts">
+      <legend>Language</legend>
+      <div class="row">
+        <label><input type="radio" name="tongue" value="mnc" checked> Manchu</label>
+        <label><input type="radio" name="tongue" value="mng"> Mongolian</label>
+      </div>
+    </fieldset>
 
     <fieldset class="opts">
       <legend>Script</legend>
@@ -67,8 +75,9 @@
     <fieldset class="opts w-only">
       <legend>Typing</legend>
       <table class="abc" id="abc" aria-label="Letters"></table>
-      <div class="side-note">Möllendorff romanization. <b>v</b> = ū, <b>x</b> = š (ū, š may also be typed). <b>-i</b> after a word ending in a consonant writes the genitive apart (cinuhūn-i). <span class="kbd">,</span> <span class="kbd">.</span> give ᠈ ᠉. Loanword letters: <b>k' g' h' ts' dz</b>, <b>ž</b> (or <b>z</b>), and <b>sy c'y jy</b> with the vowel <span class="mnc">ᡟ</span>.</div>
-      <label class="blk"><input type="checkbox" id="optSugg" checked> suggest words</label>
+      <div class="side-note mng-only">Manchu-style romanization that follows the letters, not the sounds. <b>a</b> = a/e, <b>u</b> = o/u, <b>v</b> = ö/ü. Velars: <b>q</b> back k (qa qu), <b>g</b> back γ (ga gu), <b>k</b> front k/g (ka kv), and <b>ki</b> before i in any word. A word with k, v or a typed e is written with front shapes; other words with back shapes. <b>c</b> = č, <b>j</b> = ǰ, <b>x</b> = š. Hyphen: <b>qar-a</b> writes the detached final vowel, <b>kar-tvr</b> a suffix apart. Loanword letters: <b>k' h p f w dz ts' ž</b>.</div>
+      <div class="side-note mnc-only">Möllendorff romanization. <b>v</b> = ū, <b>x</b> = š (ū, š may also be typed). <b>-i</b> after a word ending in a consonant writes the genitive apart (cinuhūn-i). <span class="kbd">,</span> <span class="kbd">.</span> give ᠈ ᠉. Loanword letters: <b>k' g' h' ts' dz</b>, <b>ž</b> (or <b>z</b>), and <b>sy c'y jy</b> with the vowel <span class="mnc">ᡟ</span>.</div>
+      <label class="blk mnc-only"><input type="checkbox" id="optSugg" checked> suggest words</label>
     </fieldset>
 
     <details class="about">
@@ -82,22 +91,22 @@
   </aside>
 
   <main id="pmain">
-    <div class="views" id="views" role="tablist" aria-label="Mode">
+    <div class="views mnc-only" id="views" role="tablist" aria-label="Mode">
       <button type="button" role="tab" data-v="write" class="on">Write</button><button type="button" role="tab" data-v="parse">Parse</button>
     </div>
-    <span class="loading muted" id="loading">Loading the dictionary…</span>
+    <span class="loading muted mnc-only" id="loading">Loading the dictionary…</span>
 
     <div id="vWrite">
       <textarea id="wtext" aria-label="Manchu in Möllendorff romanization" class="wtext" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Type romanization: manju gisun, abka-i fejergi, v = ū, x = š"></textarea>
       <div class="sugg" id="sugg" aria-live="polite"></div>
       <div class="sheet" id="wout" aria-label="Manchu script"><span class="empty">The script appears here.</span></div>
       <div class="lines">
-        <div class="ln"><span class="lab">Manchu</span><span class="val mnc-line" data-k="S"></span><button type="button" class="btn sm" data-copy="S">Copy</button></div>
-        <div class="ln"><span class="lab">Möllendorff</span><span class="val" data-k="R"></span><button type="button" class="btn sm" data-copy="R">Copy</button></div>
+        <div class="ln"><span class="lab" id="labS">Manchu</span><span class="val mnc-line" data-k="S"></span><button type="button" class="btn sm" data-copy="S">Copy</button></div>
+        <div class="ln"><span class="lab" id="labR">Möllendorff</span><span class="val" data-k="R"></span><button type="button" class="btn sm" data-copy="R">Copy</button></div>
         <div class="ln"><span class="lab"></span><span class="val side-note copied"></span><button type="button" class="btn sm" data-copy="all">Copy all</button></div>
       </div>
       <div class="pbar">
-        <button type="button" class="btn sm pri" id="wParse">Parse this</button>
+        <button type="button" class="btn sm pri mnc-only" id="wParse">Parse this</button>
         <button type="button" class="btn sm" id="wLink">Copy link</button>
         <button type="button" class="btn sm" id="wClear">Clear</button>
         <span class="hint" id="wcount"></span>
@@ -126,7 +135,8 @@
   </main>
 </div>
 <script src="mnc.js?v=4"></script>
-<script src="manchu.js?v=4"></script>
+<script src="mng.js?v=1"></script>
+<script src="manchu.js?v=5"></script>
 <script src="../shell.js?v=4"></script>
 </body>
 </html>
