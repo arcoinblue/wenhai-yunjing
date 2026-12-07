@@ -76,6 +76,7 @@ def norm_class(s):
     t = re.split(r'\s*[<>=]', t)[0].strip().lstrip('*').replace('\\/', '/').replace('4,1', '4.1')
     t = re.sub(r'^(\d\.\d+)a/b$', r'\1x', t)
     if re.fullmatch(r'\d\.x', t): return None, 'N.x'
+    if t in ('3.5', '3.7'): return None, 'no a / b subclass'    # 3.5 and 3.7 without a, b or a/b: left out
     if re.fullmatch(r'\d\.\d+[abx]?', t): return t, None
     if t in ('-', ''): return None, 'unclassified'
     return None, 'compound formula or several classes'
