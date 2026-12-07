@@ -22,6 +22,7 @@
 
 /* write / parse switch */
 body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
+body.mong .mnc-only, body:not(.mong) .mng-only { display: none !important; }
 
 /* text boxes */
 .wtext, .ptext { width: 100%; font: 19px/1.45 var(--serif); padding: 8px 10px; border: 1px solid var(--ink-3); border-radius: var(--r);

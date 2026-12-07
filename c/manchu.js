@@ -3,9 +3,9 @@
   'use strict';
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const M = window.MNC;
+  const M = window.MNC, G = window.MNG;
   const KEY = 'side-c-manchu';
-  const ST = Object.assign({ view: 'write', dir: 'v', font: 'noto', lang: 'ko', phr: true, verbs: true, clit: true, sugg: true, w: '', p: '' },
+  const ST = Object.assign({ view: 'write', dir: 'v', font: 'noto', lang: 'ko', phr: true, verbs: true, clit: true, sugg: true, w: '', wm: '', p: '', tongue: 'mnc' },
     (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
   const BOOKS = { dq: ['大淸全書', '1683'], mm: ['滿蒙文鑑', '1717'], zd: ['御製增訂淸文鑑', '1771'], sh: ['三合切音淸文鑑', '1780'],
@@ -32,7 +32,14 @@
   applyDisplay();
 
   // letters of the alphabet, for typing
-  (function abc() {
+  const mong = () => ST.tongue === 'mng';
+  function drawAbc() {
+    if (mong()) {
+      const L = [['a', 'a/e'], ['i'], ['u', 'o/u'], ['v', 'ö/ü'], ['qa'], ['qu'], ['ga'], ['gu'], ['ki'], ['ka'], ['kv'], ['n'], ['ng'], ['b'], ['p'], ['s'], ['š', 'x'], ['t'], ['d'], ['l'], ['m'], ['c'], ['j'], ['y'], ['r'], ['w'], ['h'], ["k'"], ['f'], ['dz'], ["ts'"], ['ž', 'z']];
+      let h = '';
+      for (let i = 0; i < L.length; i += 4) h += '<tr>' + L.slice(i, i + 4).map(([l, k]) => `<td class="s">${G.wordToScript(l)}</td><td class="k">${l}${k ? ` <b>${k}</b>` : ''}</td>`).join('') + '</tr>';
+      $('#abc').innerHTML = h; return;
+    }
     const L = [['a'], ['e'], ['i'], ['o'], ['u'], ['ū', 'v'], ['n'], ['ng'], ['k'], ['g'], ['h'], ['b'], ['p'], ['s'], ['š', 'x'], ['t'], ['d'], ['l'], ['m'], ['c'], ['j'], ['y'], ['r'], ['f'], ['w'],
       ["k'"], ["g'"], ["h'"], ["ts'"], ['dz'], ['ž', 'z'], ['sy'], ["c'y"], ['jy']];
     const scr = l => M.wordToScript(l).s;
@@ -41,7 +48,15 @@
       h += '<tr>' + L.slice(i, i + 4).map(([l, k]) => `<td class="s">${scr(l)}</td><td class="k">${l}${k ? ` <b>${k}</b>` : ''}</td>`).join('') + '</tr>';
     }
     $('#abc').innerHTML = h;
-  })();
+  }
+  function applyTongue() {
+    document.body.classList.toggle('mong', mong());
+    $('#labS').textContent = mong() ? 'Mongolian' : 'Manchu';
+    $('#labR').textContent = mong() ? 'Romanization' : 'Möllendorff';
+    wt.placeholder = mong() ? 'Type romanization: munggul, qar-a, kala, kvmvn (a = a/e, u = o/u, v = ö/ü)' : 'Type romanization: manju gisun, abka-i fejergi, v = ū, x = š';
+    wt.setAttribute('aria-label', mong() ? 'Mongolian in romanization' : 'Manchu in Möllendorff romanization');
+    drawAbc();
+  }
 
   // ---------------------------------------------------------------- dictionary --------
   const ENT = {};
@@ -89,26 +104,26 @@
       if (m[1]) {
         words++;
         let cur = '';
-        for (const [u, l, ok] of M.segs(m[1])) {
+        for (const [u, l, ok] of (mong() ? G : M).segs(m[1])) {
           if (ok) { cur += u; continue; }
           if (cur) { h += esc(cur); S += cur; cur = ''; }
           bad++; h += `<span class="bad">${esc(l)}</span>`; S += l;
         }
         if (cur) { h += esc(cur); S += cur; }
-      } else if (m[2]) { const u = m[2] === ',' || m[2] === ';' ? '\u1808' : '\u1809'; h += u; S += u; }
+      } else if (m[2]) { const u = mong() ? G.PUNCT[m[2]] : m[2] === ',' || m[2] === ';' ? '\u1808' : '\u1809'; h += u; S += u; }
       else { h += esc(m[3]); S += m[3]; }
     }
     $('#wout').innerHTML = text.trim() ? h : '<span class="empty">The script appears here.</span>';
     setLines('#vWrite', { S, R: romanLine(text) });
     $('#wcount').textContent = words ? words + (words === 1 ? ' word' : ' words') + (bad ? ` · ${bad} letter${bad > 1 ? 's' : ''} not in the alphabet` : '') : '';
-    ST.w = text; save();
+    ST[mong() ? 'wm' : 'w'] = text; save();
   }
   function romanLine(text) {
     let h = '';
     const re = /([A-Za-zÀ-žūšžŪŠŽ'’ʼ῾ʻ\u0304\u030C-]+)|([^A-Za-zÀ-žūšžŪŠŽ'’ʼ῾ʻ\u0304\u030C-]+)/g; let m;
     while ((m = re.exec(text))) {
       if (m[2]) { h += esc(m[2]); continue; }
-      h += M.segs(m[1]).map(([u, l, ok]) => ok ? esc(l) : `<span class="bad">${esc(l)}</span>`).join('');
+      h += (mong() ? G : M).segs(m[1]).map(([u, l, ok]) => ok ? esc(l) : `<span class="bad">${esc(l)}</span>`).join('');
     }
     return h;
   }
@@ -122,7 +137,7 @@
   let suggList = [];
   function suggest() {
     const box = $('#sugg');
-    if (!ROWS || ST.view !== 'write') { box.innerHTML = ''; return; }
+    if (!ROWS || ST.view !== 'write' || mong()) { box.innerHTML = ''; return; }
     const cw = curWord();
     let h = '';
     const whole = M.norm(cw.whole);
@@ -149,11 +164,11 @@
   wt.addEventListener('keyup', e => { if (/Arrow|Home|End/.test(e.key)) suggest(); });
   wt.addEventListener('click', suggest);
   wt.addEventListener('keydown', e => {
-    if (e.key === 'Tab' && !e.shiftKey && suggList.length && curWord().before) { e.preventDefault(); takeSugg(0); }
+    if (e.key === 'Tab' && !e.shiftKey && !mong() && suggList.length && curWord().before) { e.preventDefault(); takeSugg(0); }
   });
   $('#wParse').onclick = () => { $('#ptext').value = wt.value; picks = {}; setView('parse'); runParse(); };
   $('#wClear').onclick = () => { wt.value = ''; drawWrite(); suggest(); wt.focus(); };
-  $('#wLink').onclick = () => copyText(location.origin + location.pathname + '#w=' + encodeURIComponent(wt.value), 'Link copied');
+  $('#wLink').onclick = () => copyText(location.origin + location.pathname + (mong() ? '#m=' : '#w=') + encodeURIComponent(wt.value), 'Link copied');
 
   // ---------------------------------------------------------------- lines, copy -------
   function setLines(root, o) {
@@ -337,25 +352,31 @@
 
   // ---------------------------------------------------------------- views -------------
   function setView(v) {
-    ST.view = v === 'parse' ? 'parse' : 'write'; save();
+    ST.view = v === 'parse' && !mong() ? 'parse' : 'write'; save();
     const p = ST.view === 'parse';
     document.body.classList.toggle('parsing', p);
     $('#vWrite').hidden = p; $('#vParse').hidden = !p;
     $$('#views button').forEach(b => b.classList.toggle('on', b.dataset.v === ST.view));
-    $('#ttl').textContent = p ? 'Parse Manchu' : 'Write Manchu';
+    $('#ttl').textContent = mong() ? 'Write Mongolian' : p ? 'Parse Manchu' : 'Write Manchu';
     if (p) runParse(); else suggest();
   }
   $$('#views button').forEach(b => b.onclick = () => setView(b.dataset.v));
 
   // ---------------------------------------------------------------- start -------------
   (function fromHash() {
-    const m = location.hash.match(/^#([wp])=(.*)$/s);
+    const m = location.hash.match(/^#([wpm])=(.*)$/s);
     if (!m) return;
     let v; try { v = decodeURIComponent(m[2]); } catch (e) { return; }   // a malformed % escape: ignore the address
-    if (m[1] === 'w') { ST.w = v; ST.view = 'write'; } else { ST.p = v; ST.view = 'parse'; }
+    if (m[1] === 'm') { ST.wm = v; ST.tongue = 'mng'; ST.view = 'write'; } else if (m[1] === 'w') { ST.w = v; ST.tongue = 'mnc'; ST.view = 'write'; } else { ST.p = v; ST.view = 'parse'; }
     history.replaceState(null, '', location.pathname + location.search);
   })();
-  wt.value = ST.w || ''; pt.value = ST.p || '';
+  $$('input[name=tongue]').forEach(i => {
+    i.checked = i.value === ST.tongue;
+    i.onchange = () => { ST.tongue = i.value; save(); applyTongue(); wt.value = ST[mong() ? 'wm' : 'w'] || ''; drawWrite(); setView('write'); };
+  });
+  if (mong()) ST.view = 'write';
+  applyTongue();
+  wt.value = ST[mong() ? 'wm' : 'w'] || ''; pt.value = ST.p || '';
   drawWrite();
   setView(ST.view);
   fetch('data/mnc/lex.json').then(r => r.json()).then(d => {
