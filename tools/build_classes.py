@@ -1,7 +1,7 @@
 """xoj mjun (b/): data for the accent classes page (b/classes.html), from Martin's word list.
 
 Reads an .xlsx download of the MartinCorrected_final Google Sheet and writes
-  <out>/index.json   the class grid (Myōgi-shō, Tōkyō, Kyōto, Kagoshima), the regular reflexes,
+  <out>/index.json   the class grid (Myōgi-shō, Tōkyō, Kyōto, Kōchi, Kagoshima), the regular reflexes,
                      the mergers they imply, and the 2+2 compound statistics
   <out>/words.json   every word of '1-4 filtered' and '1-4 compounds 2+2' with its reflexes
 
@@ -27,6 +27,7 @@ import sys, json, re, os, argparse, collections, datetime
 ap = argparse.ArgumentParser()
 ap.add_argument('--from-json', action='store_true', help='read a built data folder instead of the .xlsx')
 ap.add_argument('--full', help="with --from-json: the rows of the '1-4' tab (JSON list of rows, data rows only), to redo the 2+2 matching")
+ap.add_argument('--kochi', help='tools/kochi_classes.tsv (from tools/build_kochi.py): the Kōchi reflexes; with --from-json and no --kochi the built ones are kept')
 ap.add_argument('xlsx'); ap.add_argument('out')
 a = ap.parse_args()
 if a.from_json:
@@ -51,8 +52,14 @@ def rows_of(name, first=4):
 
 g = lambda r, i: r[i] if len(r) > i else ''
 COL = dict(id=0, cls=2, kanji=3, kana=4, kvar=5, w=6, gloss=7, Mg=13, Tk=14, Kt=15, Kg=16)
-LECTS = ['Mg', 'Tk', 'Kt', 'Kg']
-MARKED = ['Tk', 'Kt', 'Kg']
+LECTS = ['Mg', 'Tk', 'Kt', 'Kc', 'Kg']
+MARKED = ['Tk', 'Kt', 'Kg']           # marked in the sheet; also the lects of the shape screen and the 2+2 statistics
+REGL = ['Tk', 'Kt', 'Kc', 'Kg']       # lects with regular reflexes
+# Kōchi (Hirayama & Ueno 2020) is not in the sheet: its reflexes come from tools/kochi_classes.tsv and its regular
+# reflexes are set here. 1-mora classes are counts only (too few words); None = regular reflex unknown.
+KC_REG = {'2.1': 'HH', '2.2': 'HL', '2.3': 'HL', '2.4': 'LH', '2.5': 'LF',
+          '3.1': 'HHH', '3.2': None, '3.3': None, '3.4': 'HHL', '3.5a': None, '3.5b': 'HLL', '3.5x': 'HLL',
+          '3.6': 'LHH', '3.7a': 'LHL', '3.7b': 'LHL', '3.7x': 'LHL'}
 
 # ---------- word class ----------
 MERGE = re.compile(r'(^|[^0-9.])([23]\.2)[abx](\\/[ab]|/[ab])?([^a-z]|$)')
@@ -79,7 +86,7 @@ def ckey(c):
 
 # ---------- reflexes ----------
 TOK = {'Tk': re.compile(r'^[HL]+-[HL]$'), 'Kt': re.compile(r'^(?:[HLRF]+(?:-L)?|HL-HL)$'),
-       'Kg': re.compile(r'^[AB]$'), 'Mg': re.compile(r'^[HLRF]+$')}
+       'Kg': re.compile(r'^[AB]$'), 'Mg': re.compile(r'^[HLRF]+$'), 'Kc': re.compile(r'^[HLRF]+$')}
 def vsort(out): return ' / '.join(sorted(out, key=lambda s: (len(s), s))) if out else None
 def norm_reflex(v, lect):
     """A reflex cell -> its pattern(s) ('LH-L', 'HH / HL', 'A'), or None if x, queried or unreadable.
@@ -142,16 +149,27 @@ if a.from_json:
 else:
     F = [('f', r, 0) for r in rows_of('1-4 filtered')]; C = [('c', r, 0) for r in rows_of('1-4 compounds 2+2')]
     FULL = rows_of('1-4')
+KC = {}                                   # id -> (accent-marked kana, pattern)
+if a.kochi:
+    for ln in open(a.kochi).read().splitlines()[1:]:
+        f = ln.split('\t')
+        if len(f) >= 5: KC[f[0]] = (f[3], f[4])
+elif a.from_json and 'Kc' in oc:
+    KC = {o[oc['id']]: (o[oc['Kc']], o[oc['Kc_n']]) for o in OLDW['w'] if o[oc['Kc_n']]}
 words, excl = [], collections.Counter()
 for tab, r, parts in F + C:
     c, why = norm_class(g(r, COL['cls']))
     if why: excl[why] += 1
-    w = dict(r=r, tab=tab, cls=c, n={l: norm_reflex(g(r, COL[l]), l) for l in LECTS})
+    kc = KC.get(g(r, COL['id']), ('', ''))
+    w = dict(r=r, tab=tab, cls=c, kc=kc[0], n={l: (kc[1] or None) if l == 'Kc' else norm_reflex(g(r, COL[l]), l) for l in LECTS})
     if parts: w['parts'] = parts
     words.append(w)
 
 # marks: a green Tk / Kt / Kg reflex cell of 'Class reflexes' is a regular reflex, a yellow one an unknown
-marks = {l: collections.defaultdict(lambda: {'reg': [], 'unk': False}) for l in MARKED}
+marks = {l: collections.defaultdict(lambda: {'reg': [], 'unk': False}) for l in REGL}
+for c, p in KC_REG.items():
+    if p: marks['Kc'][c]['reg'] = [p]
+    else: marks['Kc'][c]['unk'] = True
 if a.from_json:
     for k in OLD['classes']:
         for l in MARKED:
@@ -259,7 +277,7 @@ def judge(w, l, v=None):
     L = ckey(c)[0]
     vs = v.split(' / ')
     if any(plen(p, l) not in (None, L) for p in vs): return ('odd', '')
-    mk = marks[l].get(c) if l in MARKED and L < 4 else None
+    mk = marks[l].get(c) if l in REGL and L < 4 else None
     reg = mk['reg'] if mk and mk['reg'] else None
     if not reg: return ('unk', '')
     if v in reg: return ('reg', '')
@@ -314,7 +332,7 @@ for c in sorted(ncls, key=ckey):
     for l in LECTS:
         cnt = by[c][l]
         cell = {'n': sum(cnt.values()), 'pats': sorted(cnt.items(), key=lambda x: (-x[1], x[0]))}
-        if l in MARKED and ckey(c)[0] < 4:       # 4-mora classes: counts only, no expected reflex
+        if l in REGL and ckey(c)[0] < 4:       # 4-mora classes: counts only, no expected reflex
             mk = marks[l].get(c)
             if mk and mk['reg']:
                 cell['reg'] = mk['reg']
@@ -339,7 +357,7 @@ for c in sorted(ncls, key=ckey):
 merge = {}
 for L in (1, 2, 3):
     merge[L] = {}
-    for l in MARKED:
+    for l in REGL:
         grp, unk = collections.OrderedDict(), []
         for k in classes:
             if k['len'] != L: continue
@@ -501,16 +519,17 @@ else:
 # ---------- write ----------
 index = {'built': datetime.date.today().isoformat(),
          'lects': [{'k': 'Mg', 'name': 'Myōgi-shō', 'jp': '名義抄'}, {'k': 'Tk', 'name': 'Tōkyō', 'jp': '東京'},
-                   {'k': 'Kt', 'name': 'Kyōto', 'jp': '京都'}, {'k': 'Kg', 'name': 'Kagoshima', 'jp': '鹿児島'}],
+                   {'k': 'Kt', 'name': 'Kyōto', 'jp': '京都'}, {'k': 'Kc', 'name': 'Kōchi', 'jp': '高知'},
+                   {'k': 'Kg', 'name': 'Kagoshima', 'jp': '鹿児島'}],
+         'regl': REGL, 'kochi': sum(1 for w in words if w['n']['Kc']),
          'counts': {'filtered': len(F), 'compounds': len(C), 'classified': sum(ncls.values()), 'left': excl},
          'classes': classes, 'merge': merge, 'shape': shape, 'screen': screen, 'sources': SRCN, 'cmp': cmp}
-WCOLS = ['id', 'kanji', 'kana', 'martin', 'gloss', 'class_raw', 'class', 'tab', 'Mg', 'Tk', 'Kt', 'Kg',
-         'Mg_n', 'Tk_n', 'Kt_n', 'Kg_n', 'parts', 'Mg_s', 'Tk_s', 'Kt_s', 'Kg_s', 'why', 'Kt_src']
+WCOLS = ['id', 'kanji', 'kana', 'martin', 'gloss', 'class_raw', 'class', 'tab'] + LECTS + [l + '_n' for l in LECTS] + ['parts'] + [l + '_s' for l in LECTS] + ['why', 'Kt_src']
 W = []
 for w in words:
     r = w['r']
     W.append([g(r, COL['id']), g(r, COL['kanji']), g(r, COL['kana']), g(r, COL['w']), g(r, COL['gloss']),
-              g(r, COL['cls']), w['cls'] or '', w['tab']] + [g(r, COL[l]) for l in LECTS]
+              g(r, COL['cls']), w['cls'] or '', w['tab']] + [w['kc'] if l == 'Kc' else g(r, COL[l]) for l in LECTS]
              + [w['n'][l] or '' for l in LECTS] + [w.get('parts', 0)] + [w['st'][l] for l in LECTS]
              + [' '.join(f'{l}:{w["why"][l]}' for l in LECTS if w['why'][l]),
                 ' '.join(f'{k}:{w["src"][k]}:{w["srcst"][k]}' for k in 'UH') if w.get('src') else ''])

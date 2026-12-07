@@ -146,12 +146,12 @@ Ryukyuan languages; its own slip (海文) leads back.
   elsewhere; de Boer 2010, 9.4.2), and notes reflexes of one series that depend on the sounds of the word.
 - Data: `b/data/accent/` built by `tools/build_accent.py` from the analysis HTML (琉球諸語_名詞アクセント系列対応_3_7.html);
   `b/data/ryukyu-land.json` by `tools/build_ryukyu_map.py`.
-- **Accent classes** (`b/classes.html`): Martin's word classes (類別語彙) and their reflexes in Myōgi-shō, Tōkyō, Kyōto
-  and Kagoshima, drawn as pitch contours. Views: a **class grid** per word length (the regular reflex of each class
+- **Accent classes** (`b/classes.html`): Martin's word classes (類別語彙) and their reflexes in Myōgi-shō, Tōkyō, Kyōto,
+  Kōchi and Kagoshima, drawn as pitch contours. Views: a **class grid** per word length (the regular reflex of each class
   and the share of its words that have it; 4-mora classes as counts only) with the **mergers** it implies; a **class
   page** (every pattern per lect and every word, exceptions shaded); **Compounds 2+2** (by the classes of the two
   nouns); **Find a word**; **Shape of the word** (`#view=shape`). Links: `b/classes.html#len=<n>`,
-  `#c=<class>&l=<Tk|Kt|Kg>`, `#view=cmp&a=<class>&b=<class>`, `#view=find&q=…`.
+  `#c=<class>&l=<Tk|Kt|Kc|Kg>`, `#view=cmp&a=<class>&b=<class>`, `#view=find&q=…`.
 - Shape of the word: a word whose present shape does not allow the regular reflex is not an exception when it has the
   pattern expected instead. Two Tōkyō rules (`RULES` in `tools/build_classes.py`, after de Boer 2010, 0.6.1): the
   accent leaves the second half of a long syllable (kai 2.3 HL-L, sakai 3.4 LHL-L) and a devoiced first mora (hitotu
@@ -161,6 +161,10 @@ Ryukyuan languages; its own slip (海文) leads back.
 - Kyōto: HHL counts as the older form of regular HLL; cells where Umegaki [U] and Hirayama [H] differ are shown
   per source, with the regular share according to each. Classes defined by the reflex they are scored on (3.5a/b and
   3.7a/b in Tōkyō, 2.5 in Kyōto) are marked *by def.*
+- Kōchi (平山輝男・上野智子 2020『高知県のことば』): not in the sheet. `tools/build_kochi.py` turns the Kōchi word
+  list (.xlsx) into `tools/kochi_classes.tsv` (words of Martin's list with the same kana and agreeing kanji; prenasal
+  ン is not a mora), which `tools/build_classes.py --kochi` adds as the Kc column. Its regular reflexes are `KC_REG`
+  in `tools/build_classes.py`.
 - Data: `b/data/classes/` built by `tools/build_classes.py` from an .xlsx download of the MartinCorrected_final sheet
   (tabs '1-4 filtered', '1-4 compounds 2+2', '1-4', and 'Class reflexes', whose green and yellow reflex cells mark
   the regular reflexes and the classes whose regular reflex is unknown). Rebuild after changing the sheet, and bump
