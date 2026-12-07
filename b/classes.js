@@ -6,8 +6,9 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const num = n => Number(n).toLocaleString('en');
   const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
-  const DV = '5';   // data version: bump when b/data/classes is rebuilt
-  const MARKED = ['Tk', 'Kt', 'Kg'];
+  const DV = '6';   // data version: bump when b/data/classes is rebuilt
+  const MARKED = ['Tk', 'Kt', 'Kg'];   // lects of the shape screen and the 2+2 statistics
+  let REGL = MARKED;                    // lects with regular reflexes (index.json: regl)
   let IDX, W, CL, LECT;
   let st = { view: 'grid', len: '2', c: '', l: '', a: '', b: '', q: '', only: '' };
   let RULE = {};
@@ -147,7 +148,7 @@
     const m = IDX.merge[L]; if (!m) return '';
     const n = c => CL.get(c)?.n || 0;
     return `<div class="mg"><h3>Mergers</h3><p class="muted">Classes that share their main regular reflex. Box widths follow the number of words.</p>
-      ${MARKED.map(l => `<div class="row"><span class="lab">${esc(lect(l).name)}<span class="jp">${esc(lect(l).jp)}</span></span><div class="grps">${m[l].map(([p, cs]) => {
+      ${REGL.filter(l => m[l] && m[l].length).map(l => `<div class="row"><span class="lab">${esc(lect(l).name)}<span class="jp">${esc(lect(l).jp)}</span></span><div class="grps">${m[l].map(([p, cs]) => {
         const w = cs.reduce((s, c) => s + n(c), 0);
         return `<div class="grp${p === '?' ? ' q' : ''}" style="flex:${Math.max(w, 8)} 1 0" title="${p === '?' ? 'regular reflex unknown' : esc(p)}">${p === '?' ? '<span class="q">?</span>' : glyph(p)}
           <div class="cs">${cs.map(c => `<a href="#c=${esc(c)}&l=${l}">${esc(c)}</a>`).join('')}</div></div>`;
@@ -176,7 +177,7 @@
       <div class="dh"><h2>${esc(k.c)}</h2><span class="n">${num(k.n)} words</span>
         <span style="margin-left:auto;display:flex;gap:6px">${nav(same[i - 1], '‹')}<a class="btn sm" href="#len=${L}">${L}-mora grid</a>${nav(same[i + 1], '›')}</span></div>
       <div class="dists">${IDX.lects.map(x => distHTML(k, x.k)).join('')}</div>
-      <div class="wbar"><label>Sort by <select id="wSort"><option value="">kana</option>${MARKED.map(l => `<option value="${l}"${st.l === l ? ' selected' : ''}>${esc(lect(l).name)}: regular first</option>`).join('')}</select></label>
+      <div class="wbar"><label>Sort by <select id="wSort"><option value="">kana</option>${REGL.map(l => `<option value="${l}"${st.l === l ? ' selected' : ''}>${esc(lect(l).name)}: regular first</option>`).join('')}</select></label>
         <label>Show <select id="wOnly">${[['', 'all words'], ['irr', 'not regular there'], ['cond', 'regular by a rule'], ['var', 'variants, one of them regular'], ['odd', 'another length than the class']]
           .map(([v, t]) => `<option value="${v}"${st.only === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>
       <div id="wOut"></div></div>`;
@@ -184,7 +185,7 @@
       const l = $('#wSort').value, only = $('#wOnly').value;
       st.only = only;
       let rows = ws.slice();
-      const ls = l ? [l] : MARKED;       // without a lect chosen, the filter looks at all three
+      const ls = l ? [l] : REGL;         // without a lect chosen, the filter looks at all of them
       if (only) rows = rows.filter(w => ls.some(x => wstate(w, x) === only));
       const ord = { reg: 0, cond: 1, var: 2, irr: 3, odd: 4, unk: 5, '': 6 };
       rows.sort((a, b) => (l ? ord[wstate(a, l)] - ord[wstate(b, l)] : 0) || a.kana.localeCompare(b.kana, 'ja'));
@@ -347,7 +348,7 @@
     $('#clsMain').scrollTop = 0;
   }
   Promise.all([fetch('data/classes/index.json?v=' + DV).then(r => r.json()), fetch('data/classes/words.json?v=' + DV).then(r => r.json())]).then(([idx, wd]) => {
-    IDX = idx; LECT = Object.fromEntries(idx.lects.map(x => [x.k, x]));
+    IDX = idx; LECT = Object.fromEntries(idx.lects.map(x => [x.k, x])); REGL = idx.regl || MARKED;
     CL = new Map(idx.classes.map(k => [k.c, k]));
     RULE = Object.fromEntries(idx.shape.map(r => [r.id, r]));
     W = wd.w.map(r => {
