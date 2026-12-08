@@ -45,13 +45,13 @@ table.chart{border-collapse:separate;border-spacing:5px}
 .chart tbody th{font-family:var(--ipa);font-size:calc(14px * var(--fz));text-align:right;padding-right:6px;white-space:nowrap;position:sticky;left:0;background:var(--paper);z-index:1}
 .chart tbody th small{display:block;font-family:var(--mono);font-size:calc(11px * var(--fz))}
 .chart td{padding:0}
-.empty{width:88px;height:92px;display:flex;align-items:center;justify-content:center;color:var(--empty);font-family:var(--kana);font-size:calc(16px * var(--fz))}
+.empty{width:calc(88px * var(--fz, 1));height:calc(92px * var(--fz, 1));display:flex;align-items:center;justify-content:center;color:var(--empty);font-family:var(--kana);font-size:calc(16px * var(--fz))}
 
 .flowrow{margin:0 0 16px}
 .flowrow h3{font-size:calc(12px * var(--fz));font-weight:500;color:var(--muted);letter-spacing:.05em;margin:0 0 6px 4px}
 .flowrow .blocks{display:flex;flex-wrap:wrap;gap:5px}
 
-.block{width:88px;height:92px;background:var(--card);border:1px solid var(--k-line);border-radius:var(--r);position:relative;cursor:pointer;
+.block{width:calc(88px * var(--fz, 1));height:calc(92px * var(--fz, 1));background:var(--card);border:1px solid var(--k-line);border-radius:var(--r);position:relative;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;padding:13px 3px 5px;font:inherit;color:inherit;
   transition:opacity .15s,border-color .15s}
 .block:hover{border-color:var(--sea)}
@@ -61,7 +61,7 @@ table.chart{border-collapse:separate;border-spacing:5px}
 .block.none .kana{color:var(--muted)}
 .block .code{position:absolute;top:3px;left:5px;font-family:var(--mono);font-size:calc(11px * var(--fz));color:var(--muted)}
 .block .n{position:absolute;top:3px;right:5px;font-size:calc(11px * var(--fz));color:var(--muted)}
-.block .kana{font-family:var(--kana);font-size:23px;line-height:1.1;white-space:nowrap}
+.block .kana{font-family:var(--kana);font-size:calc(23px * var(--fz, 1));line-height:1.1;white-space:nowrap}
 .block .roma{font-size:calc(12.5px * var(--fz));margin-top:3px}
 .block .ipa{font-family:var(--ipa);font-size:calc(12.5px * var(--fz));color:var(--muted)}
 .hide-code .block .code,.hide-roma .block .roma,.hide-ipa .block .ipa,.hide-code .block .n{display:none}

@@ -1,5 +1,5 @@
 /* Noun accent groups (b/accent.html) */
-.accent-page { --side: 236px; }
+.accent-page { --side: calc(236px * var(--fz, 1)); }
 
 /* ---- labels ---- */
 .sl { display: inline-block; min-width: 2em; padding: 0 .38em; text-align: center; font: 600 calc(12px * var(--fz))/1.6 var(--serif);

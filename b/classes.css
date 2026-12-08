@@ -1,5 +1,5 @@
 /* Accent classes (b/classes.html). Uses accent.css for the shared pieces (.sl series chips, .tabs, .ov tables, .findbar). */
-.classes-page { --side: 220px;
+.classes-page { --side: calc(220px * var(--fz, 1));
   --reg: #3f6b1d; --reg-wash: #e9f1e0; --unk: #9a7414; --unk-wash: #f7f0d9; --irr: #b9614a; --irr-wash: #f8e7e2;
   --cond: #1f6f74; --cond-wash: #dceeee; --var: #b7a56a; }
 .controls h1 .sub { font-family: var(--jp); font-size: var(--fs-s); margin-left: 4px; }
