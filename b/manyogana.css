@@ -1,0 +1,163 @@
+/* Man'yōgana (b/manyogana.html): Characters and Words show the pages of the ONCOJ man'yōgana dictionary
+   (classes under .mg), the Middle Chinese tab is three tables of square one-character cells (table.mgt). */
+.manyo-page { --side: 250px; --aoj: #2e6b39; --aoj-wash: #ebf4ec; --nsk: #6c4a8c; --nsk-wash: #f3eef8; --on: #1c4a82; --kun: #98680f; }
+.controls h1 .sub { font-family: var(--jp); font-size: var(--fs-s); margin-left: 4px; }
+.manyo-page #views { flex-wrap: nowrap; } .manyo-page #views > button { padding: 4px 9px; white-space: nowrap; }
+.manyo-page input[type=search] { font-family: var(--jp); }
+#mgApp[data-tab="c"] .tab-w, #mgApp[data-tab="c"] .tab-m,
+#mgApp[data-tab="w"] .tab-c, #mgApp[data-tab="w"] .tab-m,
+#mgApp[data-tab="m"] .tab-c, #mgApp[data-tab="m"] .tab-w { display: none; }
+.opts .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-right: 6px; }
+.opts .sw.aoj { background: var(--aoj); } .opts .sw.nsk { background: var(--nsk); }
+.opts label .nm { float: right; font-variant-numeric: tabular-nums; }
+#mgMain h2 { font: 600 var(--fs)/1.3 var(--serif); margin: 22px 0 8px; }
+#mgMain .stats { font-size: var(--fs-s); color: var(--ink-2); margin: 0 0 10px; }
+.back { display: inline-block; margin: 0 0 12px; font-size: var(--fs-s); }
+
+/* ---- character tiles ---- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 4px; }
+.tiles a { display: flex; flex-direction: column; align-items: center; padding: 5px 2px 4px; border: 1px solid var(--hair); background: var(--white);
+  color: var(--ink); border-radius: var(--r); min-width: 0; }
+.tiles a:hover { border-color: var(--line); text-decoration: none; }
+.tiles .g { font: 400 calc(24px * var(--fz)) / 1.2 var(--jp); }
+.tiles .n { font-size: calc(10.5px * var(--fz)); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.tiles .v { font: italic calc(11px * var(--fz)) / 1.2 var(--serif); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tiles .v.on { color: var(--on); } .tiles .v.kun { color: var(--kun); }
+
+/* ---- word list ---- */
+table.wl { border-collapse: collapse; width: 100%; max-width: 860px; font-size: var(--fs-s); }
+table.wl td { padding: 3px 8px 3px 0; border-bottom: 1px solid var(--hair-2); vertical-align: baseline; }
+table.wl td.r a { font-style: italic; font-weight: 600; font-size: var(--fs); }
+table.wl td.p, table.wl td.n { color: var(--ink-3); font-size: var(--fs-xs); white-space: nowrap; }
+table.wl td.n { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---- Middle Chinese tables ---- */
+.mchips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; }
+.mchips button { border: 1px solid var(--hair); background: var(--white); border-radius: var(--r); padding: 2px 9px; cursor: pointer; font: var(--fs)/1.4 var(--jp); color: var(--ink); }
+.mchips button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.mchips button .n { font: var(--fs-xs) var(--serif); opacity: .7; margin-left: 4px; }
+.mchips .gap { width: 10px; }
+.mscroll { overflow: auto; border: 1px solid var(--line); background: var(--white); max-height: calc(100vh - var(--head) - 110px); display: inline-block; max-width: 100%; vertical-align: top; }
+table.mgt { border-collapse: separate; border-spacing: 0; font-size: var(--fs-s); }
+table.mgt th, table.mgt td { border-right: 1px solid var(--hair-2); border-bottom: 1px solid var(--hair-2); padding: 3px 6px; vertical-align: middle; }
+table.mgt thead th { position: sticky; top: 0; background: var(--fill); z-index: 2; border-bottom: 1px solid var(--line); font-weight: 600; white-space: nowrap; text-align: center; min-width: 38px; padding: 3px 2px; }
+table.mgt thead th .zh { font: 600 calc(16px * var(--fz)) / 1.2 var(--jp); display: block; }
+table.mgt thead th .sub { font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); }
+table.mgt tbody th { position: sticky; left: 0; background: var(--fill); z-index: 1; text-align: left; white-space: nowrap; font-weight: 600; border-right: 1px solid var(--line); }
+table.mgt tbody th .sub { font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); margin-left: 6px; font-variant-numeric: tabular-nums; }
+table.mgt tbody th .zh { font-family: var(--jp); margin-right: 6px; }
+table.mgt tr.brk > * { border-top: 1px solid var(--line); }
+table.mgt .cb { border-left: 1px solid var(--line); }
+table.mgt td.c, table.mgt td.e { width: 38px; min-width: 38px; max-width: 38px; height: 38px; padding: 0; text-align: center; position: relative; }
+table.mgt td.c { cursor: pointer; background: color-mix(in srgb, var(--accent) calc(var(--sh, 0) * 38%), var(--white)); }
+table.mgt td.c:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+table.mgt td.c.sel { box-shadow: inset 0 0 0 2px var(--line); }
+table.mgt td.c .ch { font: 400 21px/38px var(--jp); }
+table.mgt .ch.dim { opacity: .55; }
+table.mgt .ch.hit { background: #ffe9a8; box-shadow: 0 0 0 2px #ffe9a8; }
+table.mgt sup.k { position: absolute; top: 1px; right: 2px; font-size: 9px; line-height: 1; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+table.mgt.two td { white-space: normal; line-height: 1.9; }
+table.mgt.two .ch { font: 400 calc(16px * var(--fz)) / 1 var(--jp); }
+table.mgt.two .tot { font-size: var(--fs-xs); color: var(--ink-3); margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+/* ---- details of a cell: opens on the right when a cell is pressed ---- */
+#mgDetail { display: none; position: fixed; right: 0; top: 0; bottom: 0; width: min(340px, 92vw); z-index: 50; border-left: 1px solid var(--line);
+  padding: 16px; background: var(--white); overflow: auto; box-shadow: -8px 0 24px rgba(22, 32, 46, .12); font-size: var(--fs-s); }
+#mgDetail.open { display: block; }
+#mgDetail h3 { margin: 0 0 2px; font: 600 var(--fs-l)/1.3 var(--serif); }
+#mgDetail h3 .zh { font-family: var(--jp); }
+#mgDetail .sub { color: var(--ink-2); margin: 0 0 12px; }
+#mgDetail .x { float: right; width: 28px; height: 28px; padding: 0; }
+.mcard { border-top: 1px solid var(--hair); padding: 10px 0; display: grid; grid-template-columns: 44px 1fr; gap: 4px 10px; }
+.mcard .g { font: 400 34px/1 var(--jp); grid-row: 1 / 4; color: var(--ink); }
+.mcard .mc { font-style: italic; }
+.mcard .tag { font: var(--fs-xs) var(--jp); border: 1px solid var(--hair); padding: 0 4px; border-radius: var(--r); margin-left: 4px; font-style: normal; color: var(--ink-2); }
+.mcard .cls { color: var(--ink-2); } .mcard .cls span { font-family: var(--jp); color: var(--ink); }
+.mcard .vals { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.mcard .vals .v { white-space: nowrap; } .mcard .vals .v.cur b { background: var(--wash); padding: 0 3px; }
+.mcard .vals i { font-style: normal; font-variant-numeric: tabular-nums; font-size: var(--fs-xs); margin-left: 3px; }
+.mcard .vals i.g0 { color: var(--accent-2); } .mcard .vals i.g1 { color: var(--aoj); } .mcard .vals i.g2 { color: var(--nsk); }
+.mcard .vals .f { color: var(--ink-3); font-size: var(--fs-xs); }
+#mgDetail .key { font-size: var(--fs-xs); color: var(--ink-3); border-top: 1px solid var(--hair); padding-top: 8px; margin: 0; }
+
+/* ---- dictionary pages (characters and words) ---- */
+.mg { max-width: 820px; font-size: var(--fs-s); line-height: 1.5; }
+.mg + .mg { margin-top: 28px; }
+.mg a { color: inherit; border-bottom: 1px dotted var(--ink-3); }
+.mg a:hover { text-decoration: none; border-bottom-color: var(--accent); color: var(--accent-2); }
+.mg .hd { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-bottom: 8px; }
+.mg .hd .g { font: 400 calc(46px * var(--fz)) / 1 var(--jp); }
+.mg .hd .tot, .mg .sub { color: var(--ink-3); font-size: var(--fs-xs); }
+.mg .k { display: inline-block; font: var(--fs-xs) var(--jp); color: #fff; border-radius: var(--r); padding: 0 4px; margin-right: 2px; }
+.mg .k.on { background: var(--on); } .mg .k.kun { background: var(--kun); } .mg .k.unknown { background: var(--ink-3); }
+.mg .val { margin: 6px 0 10px; }
+.mg .vh { font-size: var(--fs); }
+.mg .vh .v { font-style: italic; font-weight: 600; }
+.mg .n { display: inline-block; min-width: 18px; font-size: calc(11px * var(--fz)); color: var(--ink-2); background: var(--fill); border-radius: 8px; padding: 0 6px; margin-left: 4px; text-align: center; font-variant-numeric: tabular-nums; }
+.mg .n.nsk { background: var(--nsk-wash); color: var(--nsk); } .mg .n.aoj { background: var(--aoj-wash); color: var(--aoj); }
+.mg .tag { font-size: calc(10.5px * var(--fz)); border-radius: var(--r); padding: 0 4px; margin-left: 5px; vertical-align: 1px; background: var(--fill); color: var(--ink-2); }
+.mg .tag.auto { background: #f7f0d9; color: #87661a; } .mg .tag.gy { font-family: var(--jp); } .mg .tag.kd { background: var(--aoj-wash); color: var(--aoj); }
+.mg .word { margin: 4px 0 4px 12px; }
+.mg .wh .w { font-style: italic; }
+.mg .gl { color: var(--ink-2); font-size: var(--fs-xs); }
+.mg ul.ex { list-style: none; margin: 2px 0; padding: 0; }
+.mg ul.ex li { padding: 1px 0 1px 10px; border-left: 2px solid var(--hair-2); }
+.mg .pid { display: inline-block; min-width: 76px; color: var(--ink-3); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.mg .ln { font: calc(16px * var(--fz)) var(--jp); margin-right: 6px; }
+.mg .rd { font-style: italic; color: var(--ink-2); }
+.mg .rd .nl, .mg .est .nl { color: var(--empty); }
+.mg b.hl { font-weight: 700; color: #b3361f; }
+.mg .ln b.hl { background: #f8e8e3; border-radius: 2px; }
+.mg .q { color: #b3361f; font-weight: 700; margin-left: 3px; }
+.mg details.more summary { cursor: pointer; color: var(--ink-3); font-size: var(--fs-xs); margin-left: 10px; }
+.mg details.more .ids { font-size: var(--fs-xs); color: var(--ink-3); margin: 2px 0 4px 12px; }
+.mg table { border-collapse: collapse; font-size: var(--fs-s); }
+.mg table.mc { margin: 4px 0 8px; width: 100%; }
+.mg table.mc td, .mg table.mc th { padding: 2px 6px; border-bottom: 1px solid var(--hair-2); text-align: left; }
+.mg table th { font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); text-align: left; }
+.mg table.mc tr.hit { background: var(--wash); }
+.mg .mcr { font-style: italic; }
+.mg.wordp .hd { display: block; }
+.mg.wordp .hd .rom { font-size: calc(28px * var(--fz)); font-style: italic; font-weight: 600; }
+.mg.wordp .hd .pos { color: var(--ink-3); font-size: var(--fs-xs); }
+.mg table.spt { width: 100%; table-layout: fixed; }
+.mg table.spt td { padding: 3px 6px; border-bottom: 1px solid var(--hair-2); vertical-align: middle; }
+.mg table.spt th:nth-child(1), .mg table.spt td.sp { width: 160px; }
+.mg table.spt th:nth-child(2), .mg table.spt td.pat { width: 76px; }
+.mg table.spt .sp { font: calc(18px * var(--fz)) var(--jp); white-space: nowrap; }
+.mg .sg { border: 0 !important; padding: 0 1px; }
+.mg .sg.on { color: var(--on); } .mg .sg.kun { color: var(--kun); } .mg .sg.lg { color: var(--empty); } .mg .sg.unknown { color: var(--ink); }
+.mg .sg.u { text-decoration: underline wavy #b3361f; text-underline-offset: 3px; }
+.mg .pat { color: var(--ink-3); font: var(--fs-xs) var(--jp); }
+.mg td.cnt, .mg th.cnt { text-align: right; color: var(--ink-2); width: 44px; font-variant-numeric: tabular-nums; }
+.mg td.ids { font-size: var(--fs-xs); color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mg .legend { display: block; border: 0; padding: 0; font-size: var(--fs-xs); color: var(--ink-3); margin: 2px 0 6px; }
+.mg details.sec { margin: 10px 0 4px; }
+.mg details.sec > summary { cursor: pointer; font-size: var(--fs); font-weight: 600; padding: 3px 0 3px 2px; border-bottom: 1px solid var(--hair); }
+.mg details.sec > summary .ssum, .mg details.sec > summary .fm { font-style: italic; }
+.mg details.sec > summary .ssum { font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); margin-left: 6px; }
+.mg details.sec[open] > summary { margin-bottom: 4px; }
+.mg details.nskbox, .mg details.aojbox { padding: 4px 10px 6px; margin: 16px 0 4px; }
+.mg details.nskbox { background: var(--nsk-wash); border-left: 3px solid var(--nsk); }
+.mg details.aojbox { background: var(--aoj-wash); border-left: 3px solid var(--aoj); }
+.mg.wordp details.nskbox, .mg.wordp details.aojbox { margin: 6px 0 4px; }
+.mg details.nskbox > summary, .mg details.aojbox > summary { cursor: pointer; }
+.mg .nskh, .mg .aojh { font-size: var(--fs-xs); font-weight: 600; letter-spacing: .04em; }
+.mg .nskh { color: var(--nsk); } .mg .aojh { color: var(--aoj); }
+.mg .prov { display: inline-block; font: normal calc(10.5px * var(--fz)) / 1.5 var(--serif); color: var(--aoj); background: #dcecdf; border-radius: var(--r); padding: 0 4px;
+  margin: 0 4px 0 0; min-width: 20px; text-align: center; vertical-align: 1px; }
+.mg .prov::before { content: none; }
+.mg .prov.TSOJ { background: var(--wash); color: var(--accent-2); } .mg .prov.UNP { background: var(--fill); color: var(--ink-2); }
+.mg .recon { font-size: var(--fs-xs); color: var(--aoj); margin: 0 0 2px 12px; }
+.mg td.provs { font-size: var(--fs-xs); line-height: 1.7; }
+.mg table.spt.aoj th:nth-child(4), .mg table.spt.aoj td.provs { width: 170px; }
+.mg td.provs sub { font-size: 9px; color: var(--aoj); margin-right: 3px; }
+.mg .est { margin: 0 0 2px 86px; font-size: var(--fs-xs); color: var(--aoj); }
+.mg .est .estl { font-size: 10px; margin-right: 3px; opacity: .8; }
+.mg .est .lgw { opacity: .6; }
+.mg.disamb ul { margin: 6px 0; padding-left: 20px; }
+@media (max-width: 900px) {
+  .mscroll { max-height: 80vh; }
+  .mg .est { margin-left: 12px; }
+  .mg table.spt th:nth-child(1), .mg table.spt td.sp { width: 110px; }
+}
