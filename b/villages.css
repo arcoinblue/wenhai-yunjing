@@ -1,5 +1,5 @@
 /* Villages and yadui (b/villages.html) */
-.villages-page { --side: 250px;
+.villages-page { --side: calc(250px * var(--fz, 1));
   --k-old: var(--ink); --k-Y: var(--accent); --k-y: #7ea3cf; --k-N: #8390a2; --k-na: #a9b4c2;
   --k-az: #4f7a63; --k-sk: #ffffff; --k-tw: #b9cdbf; }
 

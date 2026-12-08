@@ -180,7 +180,9 @@ input[type=search] { font-family: var(--tg); }
 @media (max-width: 900px) {
   body.shell { height: auto; overflow: visible; display: block; }
   .site { height: auto; flex-wrap: wrap; gap: 0; padding: 0 0 0 12px; }
-  .site .brand { height: 42px; }
+  /* the brand gives way first: with a large text size the name shortens, so the links never wrap to a second row */
+  .site .brand { height: 42px; flex: 1 1 0; min-width: 0; }
+  .site .brand .en { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .site nav { order: 3; width: calc(100% + 12px); margin: 0 0 0 -12px; border-left: 0; border-top: 1px solid var(--hair); }
   .site nav a { padding: 9px 12px; }
   .display { margin-left: auto; height: 42px; }

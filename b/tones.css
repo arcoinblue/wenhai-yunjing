@@ -41,3 +41,8 @@ table.tn { width: 100%; min-width: 860px; table-layout: fixed; border-collapse: 
 @media (prefers-reduced-motion: reduce) { .tn .new { animation: none; } }
 #key .pc-key { flex-wrap: nowrap; align-items: flex-start; line-height: 1.35; }
 #key .pc-key .pcs, #key .pc-key .sw { flex: none; margin-top: 3px; }
+/* phones: a system that still covers several of the eight slots is wider than the screen, and centred in it
+   its tones sit off-screen (at "One system" the table looked empty). Start such cells at their left edge. */
+@media (max-width: 900px) {
+  .tn :is(th, td):is([colspan="3"], [colspan="4"], [colspan="5"], [colspan="6"], [colspan="7"], [colspan="8"]) { text-align: left; padding-left: 28px; }
+}
