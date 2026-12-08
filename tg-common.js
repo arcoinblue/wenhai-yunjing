@@ -6,7 +6,13 @@ window.TG = (() => {
   const syls = s => (s.replace(/-/g, '').match(SYL) || []);
   const CAT = { h: 'horizontal', v: 'vertical', l: 'straight legs', c: 'curled tail', s: 'supported tail', d: 'head', u: 'unclassified' };
   let D = null;
-  const S = { chars: [], byChar: new Map(), words: [], byWord: new Map(), rad: [], radNames: new Set(), eq: new Map(), units: [] };
+  const S = { chars: [], byChar: new Map(), words: [], byWord: new Map(), rad: [], radNames: new Set(), eq: new Map(), rep: new Map(), units: [] };
+  // Letter code (provisional): one letter per radical. A radical is typed as its consonant; the five vowel
+  // letters stand for the few radicals that must be kept apart from the others of their consonant. This is the
+  // 26-key grouping that leaves the fewest characters with the same code (91% have a code of their own, at most
+  // 4 share one), found by greedy splitting of the 21 consonant classes over the 6,000 codes.
+  const LET = { ma: 'a', mi: 'a', mee: 'a', xe: 'e', xoo: 'e', xau: 'e', da: 'i', xi: 'o', xii: 'o', xo: 'o', xaa: 'o', xuu: 'o', wa: 'u', we: 'u' };
+  const letterOf = r => LET[r] || r[0];
 
   // ---- options shared with the other pages ------------------------------------------------
   const store = (key = 'wyj-opts') => { try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { return {}; } };
@@ -21,9 +27,12 @@ window.TG = (() => {
     S.rad.forEach(r => S.radNames.add(r.n));
     S.rad.forEach(r => S.eq.set(r.n, new Set([r.n])));
     D.grp.forEach(g => g.forEach(a => g.forEach(b => S.eq.get(a).add(b))));
+    S.rad.forEach(r => S.rep.set(r.n, r.n));
+    D.grp.forEach(g => g.forEach(a => S.rep.set(a, g[0])));          // a group's first radical stands for the group
     for (const [c, [code, wh, mb, reads]] of Object.entries(D.ch)) {
       const parts = code ? code.split('-') : [];
       const o = { c, code, wh, mb, reads, k: code.replace(/-/g, ''), sy: syls(code), parts, psy: parts.map(syls) };
+      o.lt = o.sy.map(letterOf).join(''); o.plt = o.psy.map(p => p.map(letterOf).join(''));
       S.chars.push(o); S.byChar.set(c, o);
     }
     S.chars.sort((a, b) => a.k < b.k ? -1 : a.k > b.k ? 1 : 0);
@@ -85,10 +94,55 @@ window.TG = (() => {
     }
     return !P.frag || E[n].startsWith(P.frag);
   }
-  function codeSearch(q, { reduced = false, limit = 200 } = {}) {
+  // Any order: the typed radicals are a handful, not a sequence; a character matches when it has them all
+  // (as many times as typed). With reduced, a radical counts as its group. Whole characters only.
+  const tally = a => { const m = new Map(); for (const x of a) m.set(x, (m.get(x) || 0) + 1); return m; };
+  function freeSearch(P, { red, letters, limit }) {
+    const key = letters ? (x => x) : red ? (x => S.rep.get(x) || x) : (x => x);
+    const need = tally(P.sy.map(key)), n = P.sy.length;
+    const full = [], next = new Set();
+    for (const ch of S.chars) {
+      if (!ch.k) continue;
+      const E = letters ? [...ch.lt] : ch.sy;
+      if (E.length < n + (P.frag ? 1 : 0)) continue;
+      const left = new Map(need); let rest = [];
+      for (const x of E) { const k = key(x), c = left.get(k); if (c) left.set(k, c - 1); else rest.push(x); }
+      let ok = true; for (const c of left.values()) if (c) { ok = false; break; }
+      if (!ok || (P.frag && !rest.some(x => x.startsWith(P.frag)))) continue;
+      full.push(ch);
+      if (!P.frag) rest.forEach(x => next.add(x));
+    }
+    full.sort((a, b) => (a.sy.length === n ? 0 : 1) - (b.sy.length === n ? 0 : 1) || a.sy.length - b.sy.length || fq(b.c) - fq(a.c) || (a.k < b.k ? -1 : 1));
+    return { list: full.slice(0, limit), total: full.length, next };
+  }
+  // Letter code, in order: a code or one of its parts starts with the typed letters.
+  function letterSearch(P, { limit }) {
+    const full = [], part = [], next = new Set(), n = P.k.length;
+    for (const ch of S.chars) {
+      if (!ch.k) continue;
+      let hit = false;
+      if (ch.lt.startsWith(P.k)) { full.push(ch); hit = true; if (ch.lt[n]) next.add(ch.lt[n]); }
+      if (ch.plt.length > 1) ch.plt.forEach(pl => { if (pl.startsWith(P.k)) { if (!hit) { part.push(ch); hit = true; } if (pl[n]) next.add(pl[n]); } });
+    }
+    const ord = (a, b) => (a.lt === P.k ? 0 : 1) - (b.lt === P.k ? 0 : 1) || a.sy.length - b.sy.length || fq(b.c) - fq(a.c) || (a.k < b.k ? -1 : 1);
+    full.sort(ord);
+    return { list: full.concat(part).slice(0, limit), total: full.length + part.length, next };
+  }
+  function codeSearch(q, { reduced = false, free = false, letters = false, limit = 200 } = {}) {
+    if (letters) {
+      const k = q.toLowerCase().replace(/[^a-z]/g, '');
+      const P = { k, sy: [...k], frag: '' };
+      if (!k) return { list: [], next: null, reduced: false, letters: true, P };
+      return { ...(free ? freeSearch(P, { letters: true, limit }) : letterSearch(P, { limit })), reduced: false, letters: true, free, P };
+    }
     const P = parseCode(q);
     if (!P || !P.k) return { list: [], next: null, reduced: false, P };
     const red = reduced && P.sy.length >= 2;
+    if (free) {
+      let res = freeSearch(P, { red, limit }), used = red;
+      if (red && !res.total) { res = freeSearch(P, { red: false, limit }); used = false; }
+      return { ...res, reduced: used, free: true, P };
+    }
     const run = r => {
       const full = [], part = [], next = new Set();
       for (const ch of S.chars) {
@@ -209,14 +263,17 @@ window.TG = (() => {
       else ({ dash: onDash, undo: onUndo, clear: onClear })[b.dataset.a]?.();
     });
     return {
-      dim(next, reduced) {
-        el.querySelectorAll('button.pk').forEach(b => b.classList.toggle('off', !live(b.dataset.r, next, reduced)));
+      dim(next, reduced, letters) {
+        el.querySelectorAll('button.pk').forEach(b => b.classList.toggle('off', letters ? !!next && !next.has(letterOf(b.dataset.r)) : !live(b.dataset.r, next, reduced)));
+      },
+      letters(on) {                       // show each radical's letter beside its name
+        el.querySelectorAll('button.pk').forEach(b => { b.lastElementChild.innerHTML = on ? `<b class="pk-l">${letterOf(b.dataset.r)}</b> ${b.dataset.r}` : b.dataset.r; });
       },
     };
   }
   // typed text helpers for the code box
   const undoSyl = q => q.endsWith('-') ? q.slice(0, -1) : q.replace(/[^aeiou\-]*[aeiou]*$/, '');
 
-  return { esc, syls, load, S, store, save, lang, readingOf, meaningOf, parseCode, codeSearch, live, readingSearch, meaningSearch,
+  return { esc, syls, load, S, store, save, lang, readingOf, meaningOf, parseCode, codeSearch, live, letterOf, readingSearch, meaningSearch,
     splitText, radImg, codePics, picker, undoSyl, CAT, F, loadFreq, fq };
 })();
