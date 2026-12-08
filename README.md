@@ -226,6 +226,22 @@ Ryukyuan languages; its own slip (海文) leads back.
   municipalities, 郡, old provinces or regions, and otherwise listed for the whole prefecture (filter by placement,
   dictionaries, accent, field or text). Colour by sub-group, group, East / West / Kyūshū or number of sources; find a
   municipality. Links: `b/dialects.html#a=<prefecture>:<area>&by=<L2|L1|L0|src>`.
+- **Man’yōgana** (`b/manyogana.html`): every use of a character as a phonogram (on-gana or kun-gana) in the
+  Oxford-NINJAL Corpus of Old Japanese, in three tabs. **Characters**: all 1,220 characters by number of uses; a
+  character opens its page (on-gana and kun-gana values, the Middle and Old Chinese readings, the words written with
+  it and up to ten lines for each, with 東歌·防人歌 and 日本書紀 apart), and a syllable in the corpus romanization
+  (`ku`, `kwi`) lists the characters that write it. **Words**: the 3,283 words with a phonetic spelling, found by
+  lemma, inflected form, English gloss or lemma ID, each with its table of spellings. **Middle Chinese**: the on-gana
+  only, as tables of square one-character cells: each Old Japanese syllable (a i e u o, kō before otsu) against the
+  16 攝 (those with no -m -n -ng -p -t -k first) or the 37 initials, the finals of one 攝 against the Old Japanese
+  vowels, and the initials against the consonants; a cell shows its most-used character and opens the list of all its
+  characters with their readings and counts. The texts counted (main, 東歌·防人歌, 日本書紀), uncertain alignments,
+  single uses and values outside Vovin's chart are switches. Data: `b/data/manyogana/`, built by
+  `tools/build_manyogana.py` from the project's ONCOJ man'yōgana dictionary (MDX; alignment corrections of
+  2026-12-08); alignment of character and syllable is automatic and uncertain matches are marked `?`. Sources: NINJAL
+  (2021) *Oxford-NINJAL Corpus of Old Japanese* (CC BY 4.0); Vovin (2021) *Man’yōshū Book 16*, chart 2; Baxter &
+  Sagart (2014); Guangyun readings through TshetUinh.js; Kupchik (2023) *Azuma Old Japanese*. Links:
+  `b/manyogana.html#c=<character>`, `#w=<word, form or lemma ID>`, `#m=<grid|finals|initials>[&s=<攝>]`.
 - Data: `b/data/dialects/` (`areas.topo.json`, `meta.json`, `sources.json`). The areas were built with
   `tools/dialects/` (`georef.py`, `field.py`: fit each source sheet to N03 2021 municipalities; `pipeline.py`,
   `assign.py`, `build.py`: segment the sheet, label areas from `cfg/seeds_*.json`, assign municipalities by majority and
