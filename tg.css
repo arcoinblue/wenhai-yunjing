@@ -254,4 +254,7 @@ body.parsing .w-only, body:not(.parsing) .p-only { display: none; }
 /* letter code (provisional) */
 .rlet { font: 600 calc(14px * var(--fz)) var(--mono); color: var(--accent); padding: 0 3px 0 1px; }
 .rmore { font: calc(10px * var(--fz)) var(--mono); color: var(--ink-3); padding-left: 2px; }
-button.pk span b.pk-l { color: var(--accent); font-weight: 600; }
+/* the radical table in letter code: one button per letter */
+.pk-grid.pk-letters { display: flex; flex-wrap: wrap; gap: 4px; align-items: stretch; }
+button.pk.pk-g { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2px 4px; width: auto; height: auto; max-width: 100%; padding: 3px 8px 3px 4px; text-align: left; }
+button.pk.pk-g b.pk-l { font: 600 calc(16px * var(--fz)) var(--mono); color: var(--accent); width: 22px; text-align: center; }
