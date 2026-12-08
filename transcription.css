@@ -1,0 +1,127 @@
+/* Chinese transcription (transcription.html): the layout of b/manyogana, on the Wenhai side.
+   Characters, Chinese and Words are lists and pages; the Middle Chinese tab is tables of square one-character cells (table.mgt). */
+.trans-page { --side: calc(280px * var(--fz, 1)); --on: #1c4a82; --kt: #8e2a17; --ks: #98680f; --ka: #5b5852; }
+.controls h1 .sub { font-family: var(--cjk); font-size: var(--fs-s); margin-left: 4px; white-space: nowrap; }
+.controls h1 .prov { font: 400 var(--fs-xs) var(--serif); color: var(--warn); background: var(--warn-wash); border-radius: var(--r); padding: 1px 5px; vertical-align: 2px; white-space: nowrap; }
+.trans-page #views { display: flex; flex-wrap: wrap; } .trans-page #views > button { flex: 1 1 auto; padding: 4px 6px; white-space: nowrap; }
+.trans-page .controls { overflow-x: hidden; }
+.trans-page .seg { display: flex; } .trans-page .seg > button { flex: 1 1 auto; padding: 4px 6px; }
+.trans-page input[type=search] { font-family: var(--tg); width: 100%; }
+#trApp[data-tab="c"] .tab-z, #trApp[data-tab="c"] .tab-w, #trApp[data-tab="c"] .tab-m,
+#trApp[data-tab="z"] .tab-c, #trApp[data-tab="z"] .tab-w, #trApp[data-tab="z"] .tab-m,
+#trApp[data-tab="w"] .tab-c, #trApp[data-tab="w"] .tab-z, #trApp[data-tab="w"] .tab-m,
+#trApp[data-tab="m"] .tab-c, #trApp[data-tab="m"] .tab-z, #trApp[data-tab="m"] .tab-w { display: none; }
+.opts label .nm { float: right; font-variant-numeric: tabular-nums; }
+#trMain h2 { font: 600 var(--fs)/1.3 var(--serif); margin: 22px 0 8px; }
+#trMain .stats { font-size: var(--fs-s); color: var(--ink-2); margin: 0 0 10px; }
+.back { display: inline-block; margin: 0 0 12px; font-size: var(--fs-s); }
+.tgc { font-family: var(--tg); } .zh { font-family: var(--cjk); }
+
+/* ---- tiles ---- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; }
+.tiles a { display: flex; flex-direction: column; align-items: center; padding: 5px 2px 4px; border: 1px solid var(--hair); background: var(--white);
+  color: var(--ink); border-radius: var(--r); min-width: 0; }
+.tiles a:hover { border-color: var(--line); text-decoration: none; }
+.tiles .g { font: 400 calc(26px * var(--fz)) / 1.2 var(--tg); }
+.tiles.zi .g { font-family: var(--cjk); }
+.tiles .v { font: italic calc(11.5px * var(--fz)) / 1.2 var(--serif); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.tiles .n { font-size: calc(10.5px * var(--fz)); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.tiles a.k-t { border-bottom: 2px solid var(--kt); } .tiles a.k-s { border-bottom: 2px solid var(--ks); }
+.keyline { font-size: var(--fs-xs); color: var(--ink-3); margin: 0 0 10px; }
+.keyline i { display: inline-block; width: 14px; height: 0; border-bottom: 2px solid; vertical-align: 3px; margin: 0 4px 0 10px; }
+.keyline i.t { border-color: var(--kt); } .keyline i.s { border-color: var(--ks); } .keyline i.a { border-color: var(--hair); }
+
+/* ---- a character's page ---- */
+.pg { max-width: 860px; font-size: var(--fs-s); line-height: 1.5; }
+.pg + .pg { margin-top: 30px; }
+.pg .hd { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 10px; }
+.pg .hd .g { font: 400 calc(54px * var(--fz)) / 1 var(--tg); }
+.pg.zi .hd .g { font-family: var(--cjk); }
+.pg .hd .rd { font-size: var(--fs-l); font-style: italic; font-weight: 600; }
+.pg .hd .sys { color: var(--ink-2); font-size: var(--fs-s); }
+.pg .hd .sys b { font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); margin-right: 3px; }
+.pg .hd .sys span { margin-right: 12px; font-style: italic; }
+.pg .cls { color: var(--ink-2); }
+.pg .cls a { margin-left: 8px; }
+.pg .gl { margin: 0 0 4px; } .pg .gl .zh { color: var(--ink-2); margin-left: 8px; }
+.pg .kd { display: inline-block; font-size: var(--fs-xs); color: #fff; border-radius: var(--r); padding: 0 5px; margin-right: 6px; }
+.pg .kd.t { background: var(--kt); } .pg .kd.s { background: var(--ks); } .pg .kd.a { background: var(--ka); }
+.pg table { border-collapse: collapse; font-size: var(--fs-s); width: 100%; }
+.pg table th { font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); text-align: left; padding: 2px 8px 2px 0; border-bottom: 1px solid var(--hair); }
+.pg table td { padding: 3px 8px 3px 0; border-bottom: 1px solid var(--hair-2); vertical-align: baseline; }
+.pg td.z a { font: calc(20px * var(--fz)) var(--cjk); color: var(--ink); }
+.pg td.z .t { font: var(--fs-s) var(--cjk); color: var(--ink-3); margin-left: 4px; }
+.pg td.t a { font: calc(22px * var(--fz)) var(--tg); color: var(--ink); }
+.pg td.mc { font-style: italic; }
+.pg td.cl .zh { color: var(--ink); } .pg td.cl { color: var(--ink-2); }
+.pg td.oth { font-size: var(--fs-xs); color: var(--ink-3); }
+.pg td.oth a { font: calc(17px * var(--fz)) var(--tg); color: var(--ink-2); margin-right: 2px; }
+.pg .q { color: var(--accent); font-weight: 700; margin-left: 3px; }
+.pg .tag { font-size: calc(10.5px * var(--fz)); border-radius: var(--r); padding: 0 4px; margin-left: 5px; background: var(--fill); color: var(--ink-2); font-style: normal; }
+.pg tr.used td.mc { font-weight: 600; }
+.pg tr.unused { color: var(--ink-3); }
+
+/* ---- word list ---- */
+table.wl { border-collapse: collapse; width: 100%; max-width: 900px; font-size: var(--fs-s); }
+table.wl td { padding: 3px 10px 3px 0; border-bottom: 1px solid var(--hair-2); vertical-align: baseline; }
+table.wl td.w { font: calc(20px * var(--fz)) var(--tg); white-space: nowrap; }
+table.wl td.w a { color: var(--ink); } table.wl td.w a.hl { color: var(--accent); }
+table.wl td.r { font-style: italic; white-space: nowrap; color: var(--ink-2); }
+table.wl td.zh { font-size: var(--fs); white-space: nowrap; } table.wl td.zh a { color: var(--ink); } table.wl td.zh a.hl { color: var(--accent); }
+
+/* ---- Middle Chinese tables ---- */
+.mchips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; }
+.mchips button { border: 1px solid var(--hair); background: var(--white); border-radius: var(--r); padding: 2px 9px; cursor: pointer; font: var(--fs)/1.4 var(--cjk); color: var(--ink); }
+.mchips button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.mchips button .n { font: var(--fs-xs) var(--serif); opacity: .7; margin-left: 4px; }
+.mchips .gap { width: 10px; }
+.mscroll { overflow: auto; border: 1px solid var(--line); background: var(--white); max-height: calc(100vh - var(--head) - 110px); display: inline-block; max-width: 100%; vertical-align: top; }
+table.mgt { border-collapse: separate; border-spacing: 0; font-size: var(--fs-s); }
+table.mgt th, table.mgt td { border-right: 1px solid var(--hair-2); border-bottom: 1px solid var(--hair-2); padding: 3px 6px; vertical-align: middle; }
+table.mgt thead th { position: sticky; top: 0; background: var(--fill); z-index: 2; border-bottom: 1px solid var(--line); font-weight: 600; white-space: nowrap; text-align: center; min-width: 40px; padding: 3px 2px; }
+table.mgt thead th .zh { font: 600 calc(16px * var(--fz)) / 1.2 var(--cjk); display: block; }
+table.mgt thead th .sub { display: block; font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); }
+table.mgt tbody th { position: sticky; left: 0; background: var(--fill); z-index: 1; text-align: left; white-space: nowrap; font-weight: 600; border-right: 1px solid var(--line); }
+table.mgt tbody th .sub { font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); margin-left: 6px; font-variant-numeric: tabular-nums; }
+table.mgt tbody th .zh { font-family: var(--cjk); margin-right: 6px; }
+table.mgt tbody th .no { display: inline-block; min-width: 26px; font-variant-numeric: tabular-nums; }
+table.mgt tbody th .she { font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); display: inline-block; min-width: 28px; }
+table.mgt tr.brk > * { border-top: 1px solid var(--line); }
+table.mgt .cb { border-left: 1px solid var(--line); }
+table.mgt td.c, table.mgt td.e { width: 40px; min-width: 40px; max-width: 40px; height: 40px; padding: 0; text-align: center; position: relative; }
+table.mgt td.c { cursor: pointer; background: color-mix(in srgb, var(--accent) calc(var(--sh, 0) * 38%), var(--white)); }
+table.mgt td.c:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+table.mgt td.c.sel { box-shadow: inset 0 0 0 2px var(--line); }
+table.mgt td.c .ch { font: 400 23px/40px var(--tg); }
+table.mgt .ch.hit { background: #ffe9a8; box-shadow: 0 0 0 2px #ffe9a8; }
+table.mgt sup.k { position: absolute; top: 1px; right: 2px; font-size: 9px; line-height: 1; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* ---- details of a cell ---- */
+#trDetail { display: none; position: fixed; right: 0; top: calc(var(--head) + 2px); bottom: 0; width: min(360px, 92vw); z-index: 50; border-left: 1px solid var(--line);
+  padding: 16px; background: var(--white); overflow: auto; box-shadow: -4px 0 0 rgba(29, 28, 26, .06); font-size: var(--fs-s); }
+@media (max-width: 900px) { #trDetail { top: 0; } }
+#trDetail.open { display: block; }
+#trDetail h3 { margin: 0 0 2px; font: 600 var(--fs-l)/1.3 var(--serif); }
+#trDetail h3 .zh { font-family: var(--cjk); }
+#trDetail .sub { color: var(--ink-2); margin: 0 0 12px; }
+#trDetail .x { float: right; width: 28px; height: 28px; padding: 0; }
+.mcard { border-top: 1px solid var(--hair); padding: 10px 0; display: grid; grid-template-columns: 46px 1fr; gap: 3px 10px; }
+.mcard .g { font: 400 36px/1 var(--tg); grid-row: 1 / 4; color: var(--ink); }
+.mcard .rd { font-style: italic; font-weight: 600; }
+.mcard .cls { color: var(--ink-2); }
+.mcard .zs { display: flex; flex-wrap: wrap; gap: 3px 10px; }
+.mcard .zs .v { white-space: nowrap; color: var(--ink-3); }
+.mcard .zs .v a { font: calc(17px * var(--fz)) var(--cjk); color: inherit; }
+.mcard .zs .v i { font-size: var(--fs-xs); margin-left: 2px; }
+.mcard .zs .v.cur { color: var(--ink); } .mcard .zs .v.cur a { background: var(--wash); padding: 0 2px; }
+.mcard .zs .f { color: var(--accent); font-size: var(--fs-xs); }
+#trDetail .key { font-size: var(--fs-xs); color: var(--ink-3); border-top: 1px solid var(--hair); padding-top: 8px; margin: 0; }
+@media (max-width: 900px) { .mscroll { max-height: 80vh; } }
+
+/* ---- ’Phags-pa (Menggu Ziyun spellings): Noto Sans PhagsPa, bundled (SIL OFL, fonts/NotoSansPhagsPa-OFL.txt) ---- */
+@font-face { font-family: "PhagsPaWeb"; src: local("Noto Sans PhagsPa"), url("fonts/NotoSansPhagsPa.woff2?v=1") format("woff2"); unicode-range: U+A840-A87F, U+1802-1803, U+1805; font-display: swap; }
+.pp { font-family: "PhagsPaWeb", "Noto Sans PhagsPa", "Microsoft PhagsPa", var(--serif); font-size: 1.15em; margin-right: 6px; font-style: normal; font-weight: 400; }
+.pg td.ph { white-space: nowrap; } .pg td.ph .pp { font-size: calc(19px * var(--fz)); }
+.pg .ipa { color: var(--ink-3); font-style: normal; font-size: var(--fs-xs); }
+table.mgt tbody th .pp { display: inline-block; min-width: 26px; }
+table.mgt thead th .zh + .sub { font-family: var(--cjk); }

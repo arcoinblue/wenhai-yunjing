@@ -138,6 +138,8 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   [mkpoli/tangut-input](https://github.com/mkpoli/tangut-input) (its code is MIT; the data keep their own licences,
   named above) and says which in its first lines.
 - `groups.html`, `groups.css`, `groups.js`, `data/groups.json`: the character groups page and its data;
+- `transcription.html`, `transcription.css`, `transcription.js`, `data/transcription.json`: the Chinese transcription page (provisional) and its data, built by
+  `tools/build_transcription.py` from the dictionary glosses and the Menggu Ziyun (`tools/menggu-ziyun/`, nk2028/menggu-ziyun-data, MIT);
   `tools/build_groups.py`, `tools/groups_lib.py`, `tools/gong1988.json`: the build (needs Numberbatch 17.06 en/zh rows, see the script)
 - `pages/`: Wenhai page images, one per folio side (2400 px, grayscale); sides with no surviving text have none
 - `fonts.js`: Tangut font switch
