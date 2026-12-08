@@ -3,7 +3,7 @@
   const { esc, syls, S } = TG;
   const $ = s => document.querySelector(s);
   const KEY = 'wyj-write';
-  const ST = Object.assign({ sys: 'ghc', reduced: false, picker: true, mode: 'code', cur: 'd1', drafts: [{ id: 'd1', name: 'Draft 1', units: [] }] }, TG.store(KEY));
+  const ST = Object.assign({ sys: 'ghc', reduced: false, free: false, letters: false, picker: true, mode: 'code', cur: 'd1', drafts: [{ id: 'd1', name: 'Draft 1', units: [] }] }, TG.store(KEY));
   if (!ST.drafts.length) ST.drafts = [{ id: 'd1', name: 'Draft 1', units: [] }];
   const save = () => TG.save(ST, KEY);
   const draft = () => ST.drafts.find(d => d.id === ST.cur) || ST.drafts[0];
@@ -20,6 +20,10 @@
   document.querySelectorAll('input[name=sys]').forEach(i => i.onchange = () => { ST.sys = i.value; save(); draw(); search(); if (ST.view === 'parse') drawParse(); });
   document.querySelectorAll('input[name=lang]').forEach(i => i.onchange = () => { TG.save({ lang: i.value }); draw(); search(); if (ST.view === 'parse') drawParse(); });
   $('#optReduced').onchange = e => { ST.reduced = e.target.checked; save(); search(); };
+  $('#optFree').checked = ST.free; $('#optLetters').checked = ST.letters;
+  $('#optFree').onchange = e => { ST.free = e.target.checked; save(); search(); };
+  const letterUI = () => { $('#optReduced').disabled = ST.letters; if (pk) pk.letters(ST.letters); if (ST.mode === 'code') $('#q').placeholder = codePH(); };
+  $('#optLetters').onchange = e => { ST.letters = e.target.checked; save(); $('#q').value = ''; letterUI(); search(); };
   $('#optPicker').onchange = e => { ST.picker = e.target.checked; save(); $('#pk').hidden = !(ST.picker && ST.mode === 'code'); };
 
   // ---- drafts --------------------------------------------------------------------------------------
@@ -147,10 +151,11 @@
 
   // ---- search ---------------------------------------------------------------------------------------------
   const PH = { code: 'radical code, e.g. maca-nali or macanali', read: 'GHC reading, e.g. dzjwo2, dzjwo, or mji1 ljwu2', mean: 'meaning in English or Chinese, e.g. snake, 蛇', text: 'paste Tangut text' };
+  const codePH = () => ST.letters ? 'letter code, e.g. acnl (= maca-nali)' : PH.code;
   function setMode(m) {
     ST.mode = m; save();
     document.querySelectorAll('#modes button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
-    $('#q').placeholder = PH[m];
+    $('#q').placeholder = m === 'code' ? codePH() : PH[m];
     $('#q').classList.toggle('mono', m === 'code');
     $('#pk').hidden = !(ST.picker && m === 'code');
     $('#prev').hidden = m !== 'code';
@@ -161,19 +166,19 @@
     const t = r.t, ch = S.byChar.get(t), u = { t, k: t.length > 1 || !ch ? 'w' : 'c', ri: r.ri || 0 };
     return `<button type="button" class="res ${i === sel ? 'sel' : ''}" data-i="${i}" title="${esc(TG.meaningOf(t, u.ri, lang()))}">
       <span class="t">${esc(t)}</span><span class="r">${esc(TG.readingOf(t, u.ri, ST.sys) || '–')}</span>
-      <span class="g">${esc(short(TG.meaningOf(t, u.ri, lang())))}</span>${ch && ST.mode === 'code' ? `<span class="k">${esc(ch.code)}</span>` : ''}</button>`;
+      <span class="g">${esc(short(TG.meaningOf(t, u.ri, lang())))}</span>${ch && ST.mode === 'code' ? `<span class="k">${ST.letters ? `<b>${esc(ch.lt)}</b> · ` : ''}${esc(ch.code)}</span>` : ''}</button>`;
   };
   function search() {
     const q = $('#q').value, m = /[\u{17000}-\u{18D8F}]/u.test(q) ? 'text' : ST.mode;
     let note = '', count = '';
     results = []; sel = 0;
     if (m === 'code') {
-      const r = TG.codeSearch(q, { reduced: ST.reduced, limit: 150 });
+      const r = TG.codeSearch(q, { reduced: ST.reduced, free: ST.free, letters: ST.letters, limit: 150 });
       results = r.list.map(c => ({ t: c.c, ri: 0 }));
-      if (pk) pk.dim(q.trim() && !r.P?.frag ? r.next : null, r.reduced);
+      if (pk) pk.dim(q.trim() && !r.P?.frag ? r.next : null, r.reduced, r.letters);
       preview(q);
       if (q.trim() && !r.P) note = 'A code is made of radical names: a consonant and its vowels (ma, caa, fea…).';
-      else if (q.trim()) count = `${r.total} character${r.total === 1 ? '' : 's'}${r.total > results.length ? ` (first ${results.length})` : ''}${r.reduced ? ' · reduced' : ''}`;
+      else if (q.trim()) count = `${r.total} character${r.total === 1 ? '' : 's'}${r.total > results.length ? ` (first ${results.length})` : ''}${r.reduced ? ' · reduced' : ''}${r.letters ? ' · letter code' : ''}${r.free ? ' · any order' : ''}`;
     } else if (m === 'read') { results = TG.readingSearch(q); if (q.trim()) count = `${results.length}${results.length >= 120 ? '+' : ''} found`; }
     else if (m === 'mean') { results = TG.meaningSearch(q, { l: /[㐀-鿿]/.test(q) ? 'zh' : 'en' }); if (q.trim()) count = `${results.length}${results.length >= 120 ? '+' : ''} found`; }
     else if (m === 'text') {
@@ -194,6 +199,13 @@
   function preview(q) {
     const v = q.toLowerCase().replace(/[^a-z\-]/g, '');
     if (!v) { $('#prev').innerHTML = ''; return; }
+    if (ST.letters) {                      // each letter: its commonest radicals, and how many more it stands for
+      $('#prev').innerHTML = [...v.replace(/-/g, '')].map(l => {
+        const rs = S.rad.filter(r => TG.letterOf(r.n) === l).sort((a, b) => b.cnt - a.cnt);
+        return `<span class="rpart" title="${l} = ${rs.map(r => r.n).join(' ')}"><span class="rlet">${l}</span>${rs.slice(0, 3).map(r => TG.radImg(r.n)).join('')}${rs.length > 3 ? `<span class="rmore">+${rs.length - 3}</span>` : ''}</span>`;
+      }).join('');
+      return;
+    }
     $('#prev').innerHTML = v.split('-').map(s => {
       const sy = syls(s), rest = s.slice(sy.join('').length);
       return `<span class="rpart">${sy.map(x => TG.radImg(x)).join('')}${rest ? `<span class="rbad" title="unfinished">${esc(rest)}…</span>` : ''}${!s ? '&nbsp;' : ''}</span>`;
@@ -774,10 +786,11 @@
   }
 
   pk = TG.picker($('#pk'), {
-    onPick: n => { q.value += n; search(); q.focus(); },
+    onPick: n => { q.value += ST.letters ? TG.letterOf(n) : n; search(); q.focus(); },
     onDash: () => { if (q.value && !q.value.endsWith('-')) q.value += '-'; search(); q.focus(); },
-    onUndo: () => { q.value = TG.undoSyl(q.value); search(); q.focus(); },
+    onUndo: () => { q.value = ST.letters ? q.value.slice(0, -1) : TG.undoSyl(q.value); search(); q.focus(); },
     onClear: () => { q.value = ''; search(); q.focus(); },
   });
+  letterUI();
   draw(); setMode(ST.mode || 'code'); setView(ST.view);
 })();

@@ -6,7 +6,7 @@
 <title>Write Tangut · 文海 / The Tangut Wenhai</title>
 <meta name="description" content="Write Tangut by radical code, reading or meaning, with the reading and gloss under each word; or paste Tangut text to have it parsed.">
 <link rel="stylesheet" href="site.css?v=38">
-<link rel="stylesheet" href="tg.css?v=36">
+<link rel="stylesheet" href="tg.css?v=37">
 <link rel="stylesheet" href="img/rad.css?v=1">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <script src="display.js?v=1"></script>
@@ -62,6 +62,10 @@
       <legend>Radical search</legend>
       <label class="blk"><input type="checkbox" id="optReduced"> reduced radicals</label>
       <div class="side-note">From two radicals on, each radical also stands for the others in its group (the dictionary site's groups).</div>
+      <label class="blk"><input type="checkbox" id="optFree"> any order</label>
+      <div class="side-note">The radicals you type are taken in any order: characters that have them all are listed.</div>
+      <label class="blk"><input type="checkbox" id="optLetters"> letter code <span class="side-note">provisional</span></label>
+      <div class="side-note">One letter per radical: its consonant, except a = ma mi mee · e = xe xoo xau · i = da · o = xi xii xo xaa xuu · u = wa we. 𗀀 maca-nali is <i>acnl</i>.</div>
       <label class="blk"><input type="checkbox" id="optPicker" checked> show the radical table</label>
     </fieldset>
 
@@ -122,10 +126,10 @@
     </div>
   </main>
 </div>
-<script src="tg-common.js?v=32"></script>
+<script src="tg-common.js?v=33"></script>
 <script src="tg-gram.js?v=1"></script>
 <script src="tg-verb.js?v=2"></script>
-<script src="write.js?v=35"></script>
+<script src="write.js?v=36"></script>
 <script type="module" src="fonts.js?v=30"></script>
 <script src="shell.js?v=4"></script>
 </body>
