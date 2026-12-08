@@ -250,12 +250,29 @@ window.TG = (() => {
     const vorder = n => n.replace(/^[^aeiou]+/, '');
     const VO = ['a', 'e', 'i', 'o', 'u'];
     const vk = v => (v.length > 1 ? 10 : 0) + VO.indexOf(v[0]) + (v.length > 1 ? VO.indexOf(v[1]) / 10 : 0);
-    let h = `<div class="pk-bar"><button type="button" data-a="dash" title="Next part (-)">– next part</button><button type="button" data-a="undo" title="Remove the last radical">⌫ undo</button><button type="button" data-a="clear">clear</button></div><div class="pk-grid">`;
-    Object.keys(byCons).sort().forEach(c => {
-      h += `<div class="pk-row"><span class="pk-c">${c}</span>` + byCons[c].sort((a, b) => vk(vorder(a.n)) - vk(vorder(b.n)))
-        .map(r => `<button type="button" class="pk" data-r="${r.n}" title="${r.n} · no. ${r.no} · ${CAT[r.cat]} · in ${r.cnt} characters"><i class="rsp" data-r="${r.n}"></i><span>${r.n}</span></button>`).join('') + '</div>';
-    });
-    el.innerHTML = h + '</div>';
+    const bar = `<div class="pk-bar"><button type="button" data-a="dash" title="Next part (-)">– next part</button><button type="button" data-a="undo" title="Remove the last radical">⌫ undo</button><button type="button" data-a="clear">clear</button></div>`;
+    function draw(letters) {
+      let h = bar + `<div class="pk-grid${letters ? ' pk-letters' : ''}">`;
+      if (letters) {
+        // letter code: one button per letter, holding all its radicals; commonest letter first, and
+        // within a letter the commonest radical first
+        const by = {};
+        S.rad.forEach(r => (by[letterOf(r.n)] = by[letterOf(r.n)] || []).push(r));
+        const sum = l => by[l].reduce((a, r) => a + r.cnt, 0);
+        Object.keys(by).sort((x, y) => sum(y) - sum(x)).forEach(l => {
+          const rs = by[l].sort((x, y) => y.cnt - x.cnt);
+          h += `<button type="button" class="pk pk-g" data-r="${rs[0].n}" title="${l} = ${rs.map(r => r.n).join(' ')} · in ${sum(l)} places"><b class="pk-l">${l}</b>` +
+            rs.map(r => `<i class="rsp" data-r="${r.n}" title="${r.n} · in ${r.cnt} characters"></i>`).join('') + '</button>';
+        });
+      } else {
+        Object.keys(byCons).sort().forEach(c => {
+          h += `<div class="pk-row"><span class="pk-c">${c}</span>` + byCons[c].sort((a, b) => vk(vorder(a.n)) - vk(vorder(b.n)))
+            .map(r => `<button type="button" class="pk" data-r="${r.n}" title="${r.n} · no. ${r.no} · ${CAT[r.cat]} · in ${r.cnt} characters"><i class="rsp" data-r="${r.n}"></i><span>${r.n}</span></button>`).join('') + '</div>';
+        });
+      }
+      el.innerHTML = h + '</div>';
+    }
+    draw(false);
     el.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); });   // keep focus in the box
     el.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b || b.classList.contains('off')) return;
@@ -266,9 +283,7 @@ window.TG = (() => {
       dim(next, reduced, letters) {
         el.querySelectorAll('button.pk').forEach(b => b.classList.toggle('off', letters ? !!next && !next.has(letterOf(b.dataset.r)) : !live(b.dataset.r, next, reduced)));
       },
-      letters(on) {                       // show each radical's letter beside its name
-        el.querySelectorAll('button.pk').forEach(b => { b.lastElementChild.innerHTML = on ? `<b class="pk-l">${letterOf(b.dataset.r)}</b> ${b.dataset.r}` : b.dataset.r; });
-      },
+      letters(on) { draw(!!on); },
     };
   }
   // typed text helpers for the code box
