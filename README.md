@@ -143,6 +143,7 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   `tools/build_groups.py`, `tools/groups_lib.py`, `tools/gong1988.json`: the build (needs Numberbatch 17.06 en/zh rows, see the script)
 - `pages/`: Wenhai page images, one per folio side (2400 px, grayscale); sides with no surviving text have none
 - `fonts.js`: Tangut font switch
+- `img/logo.svg`, `img/favicon.svg`, `img/favicon.png`, `img/apple-touch-icon.png`: the site's mark, based on Tangut characters. Logo design: 유제. It is the tab icon, the mark before the name in every header, and the seal in the home page's colophon
 - `fonts/WenhaiSerif-*.woff2`: Latin, IPA and Cyrillic text face, a subset of Charis 7.000 by SIL Global, renamed as the SIL Open Font License requires for modified versions (see `fonts/Charis-OFL.txt`)
 - `fonts/WenhaiGentle-*.woff2`, `fonts/WenhaiSans-*.woff2`: the other text faces of the Display menu, subsets (same characters) of Gentium Plus 6.101 and Andika 6.101 by SIL International, renamed as the SIL Open Font License requires for modified versions (see `fonts/GentiumPlus-OFL.txt`, `fonts/Andika-OFL.txt`)
 - `display.js`: the Display settings shared by every page: text size (three steps), and the Latin/IPA, Han and Japanese fonts. Han and Japanese web fonts are loaded from Google Fonts, and only when a reader chooses one; the default is the system font. The choice is kept in the browser (`wyj-display`).

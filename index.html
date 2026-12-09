@@ -14,8 +14,10 @@
   // Links to the rhyme tables used to point at the site root (#c=…&s=…): send them on.
   if (/(^#|&)(c|s)=/.test(location.hash)) location.replace('tables.html' + location.hash);
 </script>
-<link rel="stylesheet" href="site.css?v=39">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=40">
+<link rel="icon" href="img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="alternate icon" href="img/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <script src="display.js?v=1"></script>
 </head>
 <body class="home">
@@ -42,6 +44,7 @@
       <li><a href="eras.html"><span class="hw" lang="zh">年號</span><span class="note"><span class="t">Era names</span>
         <span class="d">The era names of China, Japan, Korea, Vietnam and their neighbours on one timeline, with lunar dates converted to the day.</span></span></a></li>
     </ol>
+    <p class="colophon"><span class="seal" role="img" aria-label="The site's mark"></span><span>Logo design: <span lang="ko">유제</span></span></p>
   </div>
 </main>
 <section class="threshold" aria-label="The Back Pile">
