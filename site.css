@@ -97,6 +97,10 @@ body.shell > .page { flex: 1; min-height: 0; }
   background: var(--paper); position: relative; z-index: 20; }
 .site .brand { display: flex; align-items: center; gap: 8px; padding-right: 14px; color: var(--ink); white-space: nowrap; }
 .site .brand:hover { text-decoration: none; }
+/* the site's mark (img/logo.svg, designed by 유제), drawn as a mask so it takes each side's ink */
+.site .brand::before, .seal { content: ""; flex: none; background: currentColor;
+  -webkit-mask: url("img/logo.svg") center / contain no-repeat; mask: url("img/logo.svg") center / contain no-repeat; }
+.site .brand::before { width: 22px; height: 22px; }
 .site .brand .zh { font: 600 21px/1 var(--cjk); letter-spacing: .06em; }
 .site .brand .en { font-size: var(--fs-s); color: var(--ink-2); }
 /* the 魚尾 (fish tail) of the 版心, turned on its side: it closes the title and points at the pages */
@@ -239,7 +243,10 @@ a.slip:hover { transform: rotateY(180deg); text-decoration: none; box-shadow: -3
 .contents .t { font: 600 var(--fs)/1.35 var(--serif); }
 .contents .t .prov { margin-left: 8px; }
 .contents .d { font-size: var(--fs-s); line-height: 1.4; color: var(--ink-2); }
-.home .colophon { margin-top: 18px; font-size: var(--fs-xs); color: var(--ink-3); }
+/* colophon: the mark stamped like a collector's seal, with its credit */
+.home .colophon { margin-top: 26px; display: flex; align-items: center; gap: 12px; font-size: var(--fs-xs); color: var(--ink-2); }
+.home .colophon .seal { display: block; width: 46px; height: 46px; color: var(--accent); }
+.home .colophon [lang="ko"] { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", var(--cjk); }
 @media (max-width: 640px) {
   .home-in { grid-template-columns: 1fr; padding-top: 32px; }
   .slip { writing-mode: horizontal-tb; justify-self: start; font-size: 32px; padding: 12px 18px; margin-bottom: 20px; }
