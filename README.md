@@ -82,21 +82,16 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   order equally good search results, set the candidate weights of the Rime schemas (`ime/`) and define the practice
   pools; they come mostly from Buddhist texts and maxims.
 
-- **Character groups** (`groups.html`, provisional: generated automatically, not checked by hand): characters grouped by (1) sound, (2) character and (3) meaning. Sound is a
-  gate after Gong Hwang-cherng's *Phonological Alternations in Tangut* (1988): the same initial, or voiced ~ voiceless
-  aspirated, or unaspirated ~ aspirated; the same rhyme, or a change of grade, length or cycle (lax ~ tense ~ rhotic)
-  within one 攝, or a change of 攝 found in Gong's examples (`tools/gong1988.json`: the rhyme numbers of his 286
-  examples) or the verb stem pairs; tone and -w- may differ. Character: shared runs of radicals inside the blocks of Downes's codes, weighted
-  by rarity, and shared structure in BabelStone Tangut IDS (the same components in the same arrangement; far stricter,
-  it finds pairs the codes miss; the two scores a and b combine as 1 − (1 − a)(1 − b)). Meaning, by levels of evidence: the same English sense, a WordNet synonym, the same Chinese word (glosses
-  segmented with jieba) or a synonym compound among the dictionary's words; a WordNet broader/narrower term or close
-  ConceptNet Numberbatch 17.06 embeddings only when the Chinese glosses or the compounds agree; embeddings alone never
-  make a link; later senses and long glosses count less. Groups are arranged by their main alternation (Gong's order:
-  initials, medials, finals, tones; homophone-only groups apart) and rated by their weakest link. Grouped by sound → meaning →
-  character by default (meaning required, shared radical runs raise the score), or all three required, or sound +
-  character, with every link shown, and a view of all links of one
-  character (`groups.html#ch=<character>`). Data built by `tools/build_groups.py`.
-
+- **Cognates** (`cognates.html`, provisional: matched automatically, not checked by hand): the Tangut words of two
+  cognate databases beside the words judged cognate with them: Lai & List (2023), *Lexical data for the historical
+  comparison of Rgyalrongic languages* (22 languages, cognates marked morpheme by morpheme), and Sagart, Jacques, Lai &
+  List (2019), *Sino-Tibetan Database of Lexical Cognates* (50 languages); both CC BY 4.0. Neither names the Tangut
+  character, so a word is matched by its reading and then its gloss: one character, several homophones, "gloss
+  differs" (the reading is in the dictionary but the gloss is worded differently: every character with the reading is
+  shown and marked uncertain) or "reading not found". Click a character for its cognates, the Rgyalrongic ones by
+  branch and the wider family folded under them. Links: `cognates.html#ch=<character>`, `#q=<search>`. Data built by
+  `tools/build_cognates.py` from the two CLDF datasets (`lexibank/lairgyalrong`, `lexibank/sagartst`); it also
+  writes a review sheet of every word that is not a clean match.
 - **Era names** (`eras.html`): the era names (年號) of China, Japan, Korea, Vietnam and their neighbours (柔然, 高昌,
   于闐, 吐蕃, 渤海, 南詔, 大理…), rival claimants and rebels, and years counted by reign, on one zoomable timeline packed by
   region, with a year view (every era in use in a year, or the lunar date of a given day in each calendar) and a
@@ -137,10 +132,9 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   the texts and the counts (`tools/build_corpus.py`). Each of the three scripts reads a file of
   [mkpoli/tangut-input](https://github.com/mkpoli/tangut-input) (its code is MIT; the data keep their own licences,
   named above) and says which in its first lines.
-- `groups.html`, `groups.css`, `groups.js`, `data/groups.json`: the character groups page and its data;
+- `cognates.html`, `cognates.css`, `cognates.js`, `data/cognates.json`: the cognates page (provisional) and its data, built by `tools/build_cognates.py`
 - `transcription.html`, `transcription.css`, `transcription.js`, `data/transcription.json`: the Chinese transcription page (provisional) and its data, built by
-  `tools/build_transcription.py` from the dictionary glosses and the Menggu Ziyun (`tools/menggu-ziyun/`, nk2028/menggu-ziyun-data, MIT);
-  `tools/build_groups.py`, `tools/groups_lib.py`, `tools/gong1988.json`: the build (needs Numberbatch 17.06 en/zh rows, see the script)
+  `tools/build_transcription.py` from the dictionary glosses and the Menggu Ziyun (`tools/menggu-ziyun/`, nk2028/menggu-ziyun-data, MIT)
 - `pages/`: Wenhai page images, one per folio side (2400 px, grayscale); sides with no surviving text have none
 - `fonts.js`: Tangut font switch
 - `img/logo.svg`, `img/favicon.svg`, `img/favicon.png`, `img/apple-touch-icon.png`: the site's mark, based on Tangut characters. Logo design: 유제. It is the tab icon, the mark before the name in every header, and the seal in the home page's colophon

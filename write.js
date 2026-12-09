@@ -624,8 +624,7 @@
       : '<p class="muted">No reading in the dictionary.</p>';
     const pos = ch.wh ? `<span><b>Wenhai</b> <a class="dpos" href="tables.html#pos=${encodeURIComponent(ch.wh)}" data-pos="${esc(ch.wh)}" title="Open this page of the Wenhai">${esc(ch.wh)}</a></span>` : '<span class="side-note in">Not in the Wenhai</span>';
     const links = `<div class="dlinks">${pos}${ch.mb ? sysRow('MB', ch.mb) : ''}` +
-      (ch.wh ? `<a data-tab="${esc(c)}" hidden>Rhyme tables</a>` : '') +
-      `<a href="groups.html#ch=${encodeURIComponent(c)}">Character groups</a></div>`;
+      (ch.wh ? `<a data-tab="${esc(c)}" hidden>Rhyme tables</a>` : '') + '</div>';
     // the code and its parts
     let code = '<p class="muted">No radical code.</p>';
     if (ch.code) {

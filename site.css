@@ -224,6 +224,10 @@ a.slip:hover { transform: rotateY(180deg); text-decoration: none; box-shadow: -3
 @media (prefers-reduced-motion: reduce) { a.slip { transition: none; } a.slip:hover { transform: none; } }
 .slip small { display: inline-block; font: 400 calc(15px * var(--fz)) var(--cjk); letter-spacing: .15em; margin-top: 14px; color: var(--ink-2); }
 .home h1 { font: 400 34px/1.2 var(--serif); margin: 4px 0 8px; }
+/* a page that stands apart from the Wenhai (the era names): a small link in the top corner */
+.home .aside-link { position: absolute; top: 12px; right: 112px; z-index: 30; font-size: var(--fs-s); color: var(--ink-2); }
+.home .aside-link [lang] { font-family: var(--cjk); margin-right: 3px; }
+.home .aside-link:hover, .home .aside-link:focus-visible { color: var(--accent); }
 .home .lede { color: var(--ink-2); margin: 0 0 30px; max-width: 34em; }
 /* The contents are set as a leaf of the Wenhai itself: inside a 四周雙邊 frame, each entry is a large headword
    followed by its 雙行小注, two lines of small annotation (the page's name, then what is on it),

@@ -1,0 +1,47 @@
+/* Cognates (cognates.html): the words of two cognate databases, and the cognates of the chosen character */
+
+#cmain { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); gap: 0 28px; align-items: start; }
+.ctable { min-width: 0; overflow-x: auto; }
+table.ct { width: 100%; border-collapse: collapse; border-top: 2px solid var(--line); border-bottom: 1px solid var(--line); font-size: var(--fs-s); }
+.ct th { font-weight: 600; font-size: var(--fs-xs); color: var(--ink-2); text-align: left; padding: 5px 8px 4px 0;
+  border-bottom: 1px solid var(--hair); white-space: nowrap; }
+.ct td { padding: 4px 8px 4px 0; vertical-align: middle; border-top: 1px solid var(--hair-2); }
+.ct td.fm { font-family: var(--ipa); font-size: var(--fs); white-space: nowrap; }
+.ct td.cs { min-width: 130px; }
+.ct .num { text-align: right; padding-right: 16px; font-variant-numeric: tabular-nums; }
+.ct td.ds { font-size: var(--fs-xs); color: var(--ink-3); white-space: nowrap; }
+.ct .more { font-size: var(--fs-xs); color: var(--ink-3); }
+
+.chb { font: 24px/1 var(--tg); color: var(--ink); background: none; border: 1px solid transparent; padding: 3px; cursor: pointer; }
+.chb:hover { border-color: var(--line); }
+.chb.unc { color: var(--ink-3); }
+.chb[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+
+/* how a word was matched to its character: the corrector's marks */
+.ctag { display: inline-block; font-size: var(--fs-xs); line-height: 1.35; padding: 0 5px; border: 1px solid var(--accent); color: var(--accent); white-space: nowrap; }
+.ctag.q { border-style: dashed; }
+.ctag.n { border-color: var(--ink-3); color: var(--ink-3); }
+
+#cpanel { position: sticky; top: 0; border-left: 1px solid var(--hair); padding: 0 0 0 22px; min-height: 200px; }
+#cpanel .big { font: 64px/1.1 var(--tg); }
+#cpanel .rd { font: var(--fs-l)/1.3 var(--ipa); }
+#cpanel .gl { color: var(--ink-2); }
+#cpanel h2 { font: 600 var(--fs-s)/1.3 var(--serif); margin: 18px 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--line); }
+#cpanel h2 small { font-weight: 400; color: var(--ink-3); margin-left: 6px; }
+.cent { margin: 8px 0 14px; }
+.cent .hd { font-size: var(--fs-s); color: var(--ink-2); margin-bottom: 3px; }
+.cent .hd b { color: var(--ink); font-weight: 600; }
+.cent .hd .fm { font-family: var(--ipa); }
+.cwarn { font-size: var(--fs-xs); line-height: 1.45; color: var(--accent); border-left: 2px dashed var(--accent); padding: 1px 0 1px 8px; margin: 3px 0 6px; }
+.cgrp { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 2px 8px; margin: 0; font-size: var(--fs-s); }
+.cgrp dt { color: var(--ink-3); font-size: var(--fs-xs); padding-top: 2px; }
+.cgrp dd { margin: 0; }
+.cf { display: inline-block; white-space: nowrap; margin-right: 10px; font-family: var(--ipa); }
+.cf i { font: normal var(--fs-xs) var(--serif); color: var(--ink-3); margin-left: 3px; }
+#cpanel details > summary { cursor: pointer; font-size: var(--fs-s); color: var(--ink-2); margin-top: 8px; }
+#cpanel details[open] > summary { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 1100px) {
+  #cmain { grid-template-columns: 1fr; }
+  #cpanel { position: static; order: -1; border-left: 0; border-bottom: 2px solid var(--line); padding: 0 0 14px; margin-bottom: 14px; min-height: 0; }
+}

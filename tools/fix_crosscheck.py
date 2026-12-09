@@ -15,7 +15,8 @@ import openpyxl
 usrc, xlsx = sys.argv[1:3]
 load = lambda f: json.load(open(f, encoding='utf-8'))
 def save(f, d): json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-TJ, W, G, TR = load('data/tangut.json'), load('data/wenhai.json'), load('data/groups.json'), load('data/transcription.json')
+TJ, W, TR = load('data/tangut.json'), load('data/wenhai.json'), load('data/transcription.json')
+G = {'chars': []}      # data/groups.json went with the character groups page (2026-12-09)
 T = TJ['ch']
 
 # ---- 1. disunified characters ---------------------------------------------------------------------------------
@@ -81,4 +82,4 @@ for x in TR['words']:
         if c in changes and syl[i] == changes[c][0]: syl[i] = changes[c][1]; ntr += 1
     x['ghc'] = '.'.join(syl)
 print(len(changes), 'readings;', nw, 'word syllables;', ntr, 'in transcription.json; left alone:', skipped)
-save('data/tangut.json', TJ); save('data/wenhai.json', W); save('data/groups.json', G); save('data/transcription.json', TR)
+save('data/tangut.json', TJ); save('data/wenhai.json', W); save('data/transcription.json', TR)
