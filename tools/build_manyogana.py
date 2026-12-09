@@ -11,7 +11,8 @@ Writes b/data/manyogana/:
     char/<hex>.html one page per character (on-gana / kun-gana sections, example lines), as in the dictionary
     word/<n>.json   word pages (spelling tables), 50 to a file, in the order of index.json "words"
 The dictionary pages are kept as HTML; their entry:// links become #c= (character), #w= (word), #m= (MC class).
-弖 is read as 氐 tej (端母, 蟹攝 -ej), not as 氐 trij.
+The Middle Chinese reading of each character is the one the dictionary marks (tr.hit); a character read through
+another form (売 via 賣, 弖 via 氐) carries that form as "via".
 """
 import sys, types, re, json, os, html, shutil, collections
 sys.modules.setdefault('lzo', types.ModuleType('lzo'))
@@ -51,13 +52,10 @@ def main(path):
     os.makedirs(os.path.join(OUT, 'char')); os.makedirs(os.path.join(OUT, 'word'))
 
     # ---- characters
-    cidx = []
+    cidx = []; via = {}
     for c, v in chars:
-        if c == '弖':   # the reading that matches te is 氐 tej
-            rows = re.findall(r'<tr(?: class="hit")?><td class="mcr">.*?</tr>', v, flags=re.S)
-            if len(rows) == 2 and 'tej' in rows[1]:
-                a = rows[0].replace('<tr class="hit">', '<tr>'); b = rows[1].replace('<tr>', '<tr class="hit">')
-                v = v.replace(rows[0] + rows[1], b + a)
+        vm = re.search(r'</table><div class="sub">via ([^<]+)</div>', v)
+        if vm: via[c] = vm.group(1)
         m = re.search(r'(\d+) uses · 東歌·防人歌 (\d+) · 日本書紀 (\d+)', v)
         vals = {'on': collections.Counter(), 'kun': collections.Counter(), 'unknown': collections.Counter()}
         for sm in re.finditer(r'<details class="sec (\w+)" open>(.*?)(?=<details class="sec |<details class="(?:aoj|nsk)box"|$)', v, flags=re.S):
@@ -106,7 +104,7 @@ def main(path):
                   for g, cell in enumerate((a, b, c)) for s in SP.finditer(cell)]
             row = {'c': ch, 'mc': html.unescape(r), 'gy': 1 if gy else 0, 'i': k[0], 'ib': ib, 's': she,
                    'f': re.sub(r'[XH]$', '', f), 't': tone, 'v': vs}
-            if ch == '弖': row.update(mc='tej', i='端', ib='t-', s='蟹', f='-ej', t='平', via='氐')
+            if ch in via: row['via'] = via[ch]
             mc.append(row)
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf8') as f:
         json.dump({'chars': cidx, 'words': widx, 'keys': keys, 'forms': forms, 'mc': mc, 'shard': SHARD}, f, ensure_ascii=False, separators=(',', ':'))
