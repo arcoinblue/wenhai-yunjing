@@ -31,7 +31,7 @@ op = gzip.open if src.endswith('.gz') else open
 for line in op(src, 'rt', encoding='utf-8'):
     if line.startswith('#') or not line.strip(): continue
     ch, d = line.rstrip('\n').split('\t')[:2]
-    if not 0x17000 <= ord(ch) <= 0x18CFF or 0x18800 <= ord(ch) <= 0x18AFF: continue
+    if not (0x17000 <= ord(ch) <= 0x187FF or 0x18D00 <= ord(ch) <= 0x18D7F): continue   # Tangut, Tangut Supplement
     if not all(c in ARITY or 0x17000 <= ord(c) <= 0x18DFF for c in d):
         bad.append((ch, d)); continue
     try:
