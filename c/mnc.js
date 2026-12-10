@@ -30,6 +30,7 @@
   function norm(s) {
     return s.normalize('NFC').toLowerCase().replace(APOS, "'")
       .replace(/v/g, 'ū').replace(/x/g, 'š')
+      .replace(/(^|[^d])z/g, '$1ž')          // Norman's z for the loan letter ž (zung 容 = žung); dz stays
       .replace(/ū/g, 'ū').replace(/š/g, 'š').replace(/ž/g, 'ž')
       .replace(/[ūû]/g, 'ū').replace(/[ŝ]/g, 'š');
   }
@@ -476,13 +477,13 @@
       s: 'a ai an ang ao e en eng i ong ou u uan ui un uo',
       y: 'a an ang ao e i in ing ong ou u uan ue un', w: 'a ai an ang ei en eng o u' };
     const INI = { '': [''], zh: ['j'], ch: ['c'], sh: ['š'], r: ['ž'], z: ['dz'], c: ["ts'", 'ts'], j: ['g', 'j'], q: ['k', 'c'], x: ['h', 's'] };
-    const Y = { a: ['ya'], an: ['yan'], ang: ['yang'], ao: ['yoo'], e: ['ye', 'iye'], i: ['i'], in: ['in'], ing: ['ing'], ong: ['yung'], ou: ['io', 'yeo'],
+    const Y = { a: ['ya'], an: ['yan'], ang: ['yang'], ao: ['yoo', 'yao'], e: ['ye', 'iye'], i: ['i'], in: ['in'], ing: ['ing'], ong: ['yung'], ou: ['io', 'yeo'],
       u: ['ioi', 'yu'], uan: ['yuwan'], ue: ['yuwei', 'yuwe', 'yo'], un: ['yūn', 'yun'] };
-    const W = { a: ['wa'], ai: ['wai'], an: ['wan'], ang: ['wang'], ei: ['wei'], en: ['wen'], eng: ['ung'], o: ['o', 'wo'], u: ['u'] };
+    const W = { a: ['wa'], ai: ['wai'], an: ['wan'], ang: ['wang'], ei: ['wei', 'ui'], en: ['wen'], eng: ['ung'], o: ['o', 'wo'], u: ['u'] };
     const APICAL = { zh: ['jy'], ch: ["c'y", 'cy'], sh: ['ši'], r: ['ži'], z: ['dzi', 'dz', 'dzy'], c: ["ts'i", 'tsi', "ts'y", 'tsy'], s: ['sy'] };
-    const PAL = { i: ['i'], ia: ['iya'], ian: ['iyan'], iang: ['iyang'], iao: ['iyoo'], ie: ['iye', 'iyai'], in: ['in'], ing: ['ing'], iong: ['iong', 'iyung'],
+    const PAL = { i: ['i'], ia: ['iya'], ian: ['iyan'], iang: ['iyang'], iao: ['iyoo', 'iyao'], ie: ['iye', 'iyai'], in: ['in'], ing: ['ing'], iong: ['iong', 'iyung'],
       iu: ['io'], u: ['ioi'], uan: ['iowan'], ue: ['iowei', 'iyo'], un: ['iyūn', 'iyun'] };
-    const FIN = { ao: ['oo', 'ao'], ou: ['eo'], ong: ['ung'], er: ['el'], ia: ['iya'], ian: ['iyan'], iang: ['iyang'], iao: ['iyoo'], ie: ['iye'], iu: ['io'],
+    const FIN = { ao: ['oo', 'ao'], ou: ['eo'], ong: ['ung'], er: ['el'], ia: ['iya'], ian: ['iyan'], iang: ['iyang'], iao: ['iyoo', 'iyao'], ie: ['iye'], iu: ['io'],
       ua: ['uwa'], uai: ['uwai'], uan: ['uwan'], uang: ['uwang'], uo: ['o', 'uwe'], 'ü': ['ioi'], 'üe': ['iowei', 'iyo'] };
     const map = new Map();
     const put = (mn, py) => { if (!map.has(mn)) map.set(mn, []); if (!map.get(mn).includes(py)) map.get(mn).push(py); };
@@ -612,6 +613,7 @@
     ['ni', 'Q', /fin|part/, 'interrogative / exclamatory particle written together (biheni)', 'IV.9, pp. 377–8'],
     ['na', 'Q', /fin|part/, 'interrogative particle written together (jihena)', 'IV.9, pp. 375–6'],
     ['n', 'Q', /neg/, 'ni reduced to -n after a negative (generakūn)', 'IV.9, p. 378'],
+    ['dere', 'PROB', /fin|part/, 'particle of supposition written together with the verb (ombidere)', 'IV.9, pp. 370–1'],
     ['kai', 'EMPH', /fin|part/, 'particle of certainty written together with the verb (ombikai, henduhebihekai)', 'IV.9, p. 369; Roth Li p. 266'],
     ['de', 'DAT', /part|ng/, 'participle + dative: when, as, if (bisirede, ohode)', 'IV.5.6.2, pp. 257–8'],
     ['be', 'ACC', /part|ng/, 'participle + accusative: the clause as object', 'IV.5.6.2, pp. 257–8'],
@@ -737,7 +739,9 @@
     for (const c of NCASE) {
       if (!(w.length > c[0].length + 1 && w.endsWith(c[0]))) continue;
       const b = w.slice(0, -c[0].length);
+      if (c[0] === 'i' && /n$/.test(b) && !/ng$/.test(b) && LEX.get(b)) tryN(b, [{ f: 'i', t: 'clit', lab: 'GEN', d: 'genitive written together after -n, where it is usually written apart (gurun i)', ref: c[3] }], 2.4);
       if (c[0] === 'i' && !VOW.test(b[b.length - 1])) continue;          // i joins only after a vowel
+      if (c[0] === 'ngge' && VOW.test(b[b.length - 1]) && !LEX.get(b)) tryN(b + 'n', [{ f: 'ngge', t: 'clit', lab: c[1], d: c[2] + '; a final -n drops before it (amuran → amurangge)', ref: c[3] }], 1.3);
       if (c[0] === 'ni' && !b.endsWith('ng')) continue;
       if (/^k[aeo]n$/.test(c[0]) && !LEX.get(b)) tryN(b + 'n', [{ f: c[0], t: 'der', lab: c[1], d: c[2] + '; a final -n drops before it (narhūn → narhūkan)', ref: c[3] }], 1.8);
       const mc = { f: c[0], t: c[0] === 'kan' || c[0] === 'ken' || c[0] === 'kon' ? 'der' : 'clit', lab: c[1], d: c[2], ref: c[3] };
@@ -838,7 +842,8 @@
         if (k >= 0) t.pick = k;
       }
       // an unknown word before seme / sembi / sere…: an ideophone (ler seme)
-      if (/^(UNK|ZH)$/.test(an(t).pos) && next && /^se(me|mbi|re|he|fi|ci)$/.test(next.w)) {
+      const seNext = x => x && /^se(me|mbi|re|he|fi|ci)$/.test(x.w);
+      if (/^(UNK|ZH)$/.test(an(t).pos) && next && (seNext(next) || next.w === t.w && seNext(T[i + 2]) || prev && prev.w === t.w && seNext(next))) {
         t.an.unshift({ key: 'i:' + t.w, lemma: LEX.has(t.w + ' seme') ? t.w + ' seme' : t.w, pos: 'IDEO', m: [{ f: t.w, t: 'root', lab: 'IDEO' }], s: 2,
           gram: { c: 'IDEO', g: 'IDEO', d: 'ideophone (sound or manner word), used with seme / sembi', ref: 'IV.7, pp. 334–44' } });
         t.pick = 0;
