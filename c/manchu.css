@@ -145,3 +145,12 @@ body.mong .mnc-only, body:not(.mong) .mng-only { display: none !important; }
   .dir-v .sheet { height: 260px; }
   .qwj { grid-template-columns: 1fr; }
 }
+
+/* example sentences from the Four Books and Five Classics */
+.sswj { margin: 6px 0 10px; }
+.sswj .exs { margin: 6px 0; padding-left: 10px; border-left: 2px solid var(--line, #ddd); }
+.sswj .exs .r { font-family: var(--serif); }
+.sswj .exs .r b { color: var(--accent); font-weight: 600; }
+.sswj .exs .zh { color: var(--ink-2); }
+.sswj .exs .src { font-size: .85em; color: var(--ink-2); }
+.sswj .exs .scan { margin-left: 4px; }

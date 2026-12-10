@@ -7,6 +7,10 @@
 const fs = require('fs'), path = require('path');
 const M = require(path.join(__dirname, '..', 'mnc.js'));
 M.init(require(path.join(__dirname, '..', 'data', 'mnc', 'lex.json')).w);
+// the page loads these too: proper names, and corpus counts that break ties
+for (const [f, init] of [['names.json', d => M.initNames(d.n)], ['freq.json', d => M.initFreq(d.f)]]) {
+  const p = path.join(__dirname, '..', 'data', 'mnc', f); if (fs.existsSync(p)) init(JSON.parse(fs.readFileSync(p, 'utf8')));
+}
 const file = path.join(__dirname, 'mnc_cases.txt');
 const an = t => t.an[t.pick];
 function show(s) {

@@ -523,6 +523,10 @@
     // (-ng before g or k is as often the Manchu -ngga, -nggū: dayangga)
     return sy.length === 1 || sy.some((x, k) => /iy|[uū]w|oo|eo|io|dz|ts|ž|sy$|jy$|'/.test(x) || /ng$/.test(x) && !/^[gk]/.test(sy[k + 1] || '')) ? sy : null;
   }
+  // how often each headword is read in the SSWJ corpus (c/data/mnc/freq.json): breaks ties between analyses of equal weight
+  let FREQ = new Map();
+  function initFreq(f) { FREQ = new Map(Object.entries(f || {})); }
+  const byScore = (a, b) => a.s - b.s || (FREQ.get(b.lemma) || 0) - (FREQ.get(a.lemma) || 0);
   // proper names (c/data/mnc/names.json): name -> where it was found
   let NAMES = new Map();
   const NAMESRC = { l: '滿文老檔 (Manwen Laodang)', e: 'Eminent Chinese of the Ch‘ing Period' };
@@ -593,10 +597,10 @@
     // a proper name: an alternative beside a weak analysis, the reading when there is nothing better
     if (NAMES.has(w)) push({ key: 'name:' + w, lemma: w, pos: 'NAME', m: [{ f: w, t: 'root', lab: 'NAME',
       d: 'proper name; found in ' + [...NAMES.get(w)].map(c => NAMESRC[c] || c).join(', ') }], s: 2.5 });
-    out.sort((a, b) => a.s - b.s);
+    out.sort(byScore);
     // a spelling variant (u/ū, o/ū): fusihun ~ fusihūn
     if (!out.length) for (const hw of LOOSE.get(loose(w)) || []) push({ key: 'x:' + hw, lemma: hw, pos: /mbi$/.test(hw) ? 'V' : 'N', m: [{ f: w, t: 'root' }], s: 3, variant: hw });
-    out.sort((a, b) => a.s - b.s);
+    out.sort(byScore);
     // a word of Chinese written by its syllables (ciyanši 僉事 qian shi, tsanjiyang 參將 can jiang): a reading of last resort
     if (!out.length) {
       const sy = hanSyl(w);
@@ -972,7 +976,7 @@
     return out;
   }
 
-  const API = { CONS, L2U, LOAN, segs, U2L, norm, wordToScript, toScript, scriptToRoman, letters, harmony, END, DERIV, IRR, GRAM, GRAMX, init, initNames, hanSyl, HAN, lex, gloss,
+  const API = { CONS, L2U, LOAN, segs, U2L, norm, wordToScript, toScript, scriptToRoman, letters, harmony, END, DERIV, IRR, GRAM, GRAMX, init, initNames, initFreq, freq: w => FREQ.get(w) || 0, hanSyl, HAN, lex, gloss,
     analyseWord, tokenize, parse, MANCHU_RE, FORMOF: () => FORMOF, PHR: () => PHR };
   root.MNC = API;
   if (typeof module !== 'undefined') module.exports = API;

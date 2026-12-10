@@ -62,6 +62,25 @@
   // ---------------------------------------------------------------- dictionary --------
   const ENT = {};
   const letterOf = w => { const c = (w[0] || '').replace('ū', 'u').replace('š', 's').replace('ž', 'z'); return /[a-z]/.test(c) ? c : '_'; };
+  // counts and example sentences from the Four Books and Five Classics (SSWJ corpus)
+  let SSWJ = null; const EX = {};
+  async function examples(hw) {
+    const l = letterOf(hw);
+    if (!EX[l]) EX[l] = fetch('data/mnc/ex/' + l + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    return (await EX[l])[hw] || [];
+  }
+  function exHtml(hw, xs) {
+    const n = M.freq(hw);
+    if (!n && !xs.length) return '';
+    let h = `<div class="sswj"><div class="dnote">${n ? `${n.toLocaleString('en')} sentence${n > 1 ? 's' : ''} of ${(SSWJ ? SSWJ.sentences : 47603).toLocaleString('en')}` : 'In'} in the Four Books and Five Classics (御製翻譯四書五經)</div>`;
+    for (const [id, mn, zh, form, pg] of xs) {
+      const fa = id.replace(/_s\d+$/, ''), F = SSWJ && SSWJ.fasc[fa];
+      const mk = mn.split(/(\s+)/).map(x => x.replace(/[,.;]+$/, '') === form ? `<b>${esc(x)}</b>` : esc(x)).join('');
+      const scan = F && pg ? ` <a class="scan" href="https://commons.wikimedia.org/w/index.php?title=${encodeURIComponent(F[0])}&page=${pg}" target="_blank" rel="noopener">scan</a>` : '';
+      h += `<div class="exs"><div class="r">${mk}</div><div class="zh">${esc(zh)}</div><div class="src">${esc(F ? F[1] : '')} · ${esc(id)}${scan} <button type="button" class="btn sm" data-parse="${esc(mn)}">Parse</button></div></div>`;
+    }
+    return h + '</div>';
+  }
   async function entry(hw) {
     const l = letterOf(hw);
     if (!ENT[l]) ENT[l] = fetch('data/mnc/ent/' + l + '.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
@@ -336,6 +355,9 @@
       if (!e) continue;
       h += `<h3><span class="mnc">${esc(M.toScript(hw))}</span> ${esc(hw)}</h3>`;
       for (const k of e.ko || []) h += `<div class="ko">${esc(k)}</div>`;
+      const xs = await examples(hw);
+      if (mySel && mySel !== sel) return;
+      h += exHtml(hw, xs);
       if (e.q) {
         h += '<div class="qwj">';
         for (const b in e.q) {
@@ -387,6 +409,7 @@
   setView(ST.view);
   fetch('data/mnc/lex.json').then(r => r.json()).then(d => {
     ROWS = d.w; M.init(ROWS);
+    fetch('data/mnc/freq.json').then(r => r.ok ? r.json() : null).then(f => { if (f) { SSWJ = f; M.initFreq(f.f); if (ST.view === 'parse') runParse(); } }).catch(() => {});
     fetch('data/mnc/names.json').then(r => r.ok ? r.json() : null).then(n => { if (n) { M.initNames(n.n); if (ST.view === 'parse') runParse(); } }).catch(() => {});
     KEYS = ROWS.map(r => r[0]).sort();
     $('#loading').hidden = true;
