@@ -11,7 +11,7 @@ const R=new Map(), GL={}, FAM={};
 const famColour=n=>FAM[n]?FAM[n].colour:'#888';
 const fillOf=r=>mode==='F'?famColour(r.fam):r.fill;
 
-fetch('data/namerica.json?v=1').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(e=>{
+fetch('data/namerica.json?v=2').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(init).catch(e=>{
   $('#status').textContent='The map data could not be loaded ('+e.message+'). Reload the page to try again.';
 });
 
@@ -141,6 +141,7 @@ function glCard(code,shared){
   <dl>${row('Level',g.level!=='language'?esc(g.level):'')}${row('Classification',esc(g.cls.join(' › ')))}${row('Status',esc(g.aes))}${row('Described by',esc(g.med))}${row('Countries',esc(g.countries))}</dl>
   ${shared.length?`<p class="note">The same entry is matched to ${shared.map(id=>`<button type="button" class="lnk" data-go="${id}">${esc(R.get(id).name)}</button>`).join(', ')}.</p>`:''}</section>`;
 }
+const UNLABELLED=new Set(['Kwalhioqua-Clatskanie','Chimariko','Esselen','Nanticoke-Conoy']);
 const swatch=id=>fillOf(R.get(id));
 function list(items){
   return `<ul class="list">${items.map(([id,v])=>`<li><button type="button" data-go="${id}"><span class="sw" style="background:${swatch(id)}"></span><span>${esc(R.get(id).name)}</span><span class="pct">${v}</span></button></li>`).join('')}</ul>`;
@@ -152,7 +153,8 @@ function regPanel(r){
   return `<div><h2>${esc(r.name)}</h2><div class="path">${r.fam==='Isolate'?'Language isolate':r.fam==='Unclassifiable'?'Unclassified language':'Language area'}</div></div>
   <div class="chips"><button type="button" class="chip" data-fam="${esc(r.fam)}"><span class="sw" style="background:${fam?fam.colour:'#888'}"></span>${esc(r.fam)}</button>${r.no?`<span class="chip">No. ${r.no} on the source map</span>`:''}</div>
   <dl>${row('Area on the map','≈ '+km2(r.area)+' km²')}</dl>`
-  +(r.name==='Pawnee'?'<p class="note">Coloured as Wichita, its Caddoan neighbour: the scan has Pawnee in two tones, which is a slip.</p>':'')
+  +(r.name==='Pawnee'?'<p class="note">Coloured as Wichita, its Caddoan neighbour: the scan colours Pawnee differently on its two pages, which is a slip.</p>':'')
+  +(UNLABELLED.has(r.name)?'<p class="note">Drawn and coloured on the source map but not named there; the name is supplied from the area’s position and family colour.</p>':'')
   +(r.name==='Taos'?'<p class="note">“Toas” in the source map’s list.</p>':'')
   +(r.name==='Baja California (unnamed)'?'<p class="note">The source colours the rest of the peninsula with the Yuman languages but names nothing there; matched to Cochimí.</p>':'')
   +(r.name==='Central Siberian Yupik'?'<p class="note">St Lawrence Island, named but left uncoloured on the source map.</p>':'')

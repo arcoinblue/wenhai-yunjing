@@ -1,4 +1,4 @@
-GC={'Aleut':'aleu1260','Central Siberian Yupik':'cent2128',"Central Alaskan Yup'ik":'cent2127','Pacific Gulf Yupik':'paci1278','Inupiaq':'inup1234',
+GC={'Kwalhioqua-Clatskanie':'kwal1258','Chimariko':'chim1301','Esselen':'esse1238','Nanticoke-Conoy':'nant1248','Aleut':'aleu1260','Central Siberian Yupik':'cent2128',"Central Alaskan Yup'ik":'cent2127','Pacific Gulf Yupik':'paci1278','Inupiaq':'inup1234',
 'Western Canadian Inuktun':'west2618','Eastern Canadian Inuktitut':'east2534','Greenlandic Kalaallisut':'kala1399','Ingalik':'dege1248','Holikachuk':'holi1241',
 'Koyukon':'koyu1237','Kolchan':'uppe1438','Tanaina':'tana1289','Lower Tanana':'lowe1425','Tanacross':'tana1290','Upper Tanana':'uppe1437','Ahtna':'ahte1237',
 'Han':'hann1241','Kutchin':'gwic1235','Hare':'nort2942','Mountain':'nort2942','Dogrib':'dogr1252','Tutchone':'nort2941','Tagish':'tagi1240','Kaska':'kask1239',
