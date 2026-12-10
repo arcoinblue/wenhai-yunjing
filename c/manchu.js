@@ -11,7 +11,8 @@
   const BOOKS = { dq: ['大淸全書', '1683'], mm: ['滿蒙文鑑', '1717'], zd: ['御製增訂淸文鑑', '1771'], sh: ['三合切音淸文鑑', '1780'],
     wt: ['五體淸文鑑', 'c. 1796'], dg: ['蒙文倒綱', '1851'], zh: ['蒙文總彙', '1891'] };
   const CAT = { CASE: 'case marker', PTL: 'particle', NEG: 'negative', Q: 'interrogative particle', EXCL: 'exclamatory particle',
-    POST: 'postposition', CNJ: 'conjunction', PRON: 'pronoun', ADV: 'adverb', IDEO: 'ideophone', V: 'verb', N: 'noun / nominal', UNK: 'not found' };
+    POST: 'postposition', CNJ: 'conjunction', PRON: 'pronoun', ADV: 'adverb', IDEO: 'ideophone', V: 'verb', N: 'noun / nominal', UNK: 'not found',
+    ZH: 'not in the dictionary: read as Chinese written by its syllables', NAME: 'proper name' };
   const GOV = { GEN: 'takes the genitive i before it', ABL: 'takes the ablative ci before it', DAT: 'takes the dative de before it', ACC: 'takes the accusative be before it' };
   const refOf = r => !r ? '' : /^Roth Li/.test(r) ? r : 'Gorelova ' + r;
   let ROWS = null, KEYS = null, P = null, picks = {}, sel = null;
@@ -79,6 +80,8 @@
   const lab = (s, plain) => plain ? s : `<span class="gram">${esc(String(s).toLowerCase())}</span>`;
   function glossOf(a, plain) {
     if (a.pos === 'UNK') return '?';
+    if (a.pos === 'ZH') return plain ? 'zh:' + a.py : lab('zh', plain) + ' ' + esc(a.py);
+    if (a.pos === 'NAME') return lab('name', plain);
     if (a.pos === 'IDEO') { const g = M.gloss(a.lemma, ST.lang); return a.lemma.includes(' ') && g ? esc(g) : lab('IDEO', plain); }
     const parts = [];
     a.m.forEach((m, k) => {
@@ -213,6 +216,8 @@
         const t = T[i], a = an(t);
         const c = ['pch'];
         if (a.pos === 'UNK') c.push('unk');
+        if (a.pos === 'ZH') c.push('zh');
+        if (a.pos === 'NAME') c.push('nm');
         if (u.cl && u.cl.includes(i)) c.push('aff');
         if (a.gram && !['V', 'N'].includes(a.pos)) c.push('gw');
         if (u.head === i) c.push('head');
@@ -279,6 +284,7 @@
       // morphemes
       const rows = a.m.map((m, k) => {
         let what = '', d = m.d || '', ref = m.ref || '';
+        if (a.pos === 'ZH' || a.pos === 'NAME') return `<tr><td class="f">${esc(m.f)}</td><td class="l">${a.pos === 'ZH' ? esc(m.lab) : lab('name')}</td><td>${esc(d)}</td><td class="ref">${esc(ref)}</td></tr>`;
         if (k === 0) {
           if (a.gram && !['V', 'N'].includes(a.pos)) { what = lab(a.gram.g); d = a.gram.d; ref = a.gram.ref; }
           else { what = esc(M.gloss(a.variant || a.lemma, ST.lang) || ''); d = a.pos === 'V' ? 'stem of ' + a.lemma : (a.pos === 'N' ? (a.lemma !== m.f ? a.lemma : '') : ''); if (m.lab) { what += '.' + lab(m.lab); d = (m.d || (a.via === 'dict' ? 'form given as a headword in the dictionary' : '')) + (d ? '; ' + d : ''); ref = m.ref || ''; } }
@@ -381,6 +387,7 @@
   setView(ST.view);
   fetch('data/mnc/lex.json').then(r => r.json()).then(d => {
     ROWS = d.w; M.init(ROWS);
+    fetch('data/mnc/names.json').then(r => r.ok ? r.json() : null).then(n => { if (n) { M.initNames(n.n); if (ST.view === 'parse') runParse(); } }).catch(() => {});
     KEYS = ROWS.map(r => r[0]).sort();
     $('#loading').hidden = true;
     if (ST.view === 'parse') runParse(); else suggest();

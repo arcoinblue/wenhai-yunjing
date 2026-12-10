@@ -79,6 +79,7 @@ body.mong .mnc-only, body:not(.mong) .mng-only { display: none !important; }
 .pch .r i { font-style: normal; color: var(--ink-3); }
 .pch .g { font-size: calc(11.5px * var(--fz)); line-height: 1.25; color: var(--ink-2); text-align: center; overflow-wrap: anywhere; max-height: 3.8em; overflow: hidden; }
 .pch.unk .r { color: var(--bad); } .pch.unk .g { font-style: italic; }
+.pch.zh .r, .pch.nm .r { color: var(--ink-2); } .pch.zh .g { font-style: italic; }
 .pch.alt::before { content: "•"; position: absolute; margin: -6px 0 0 -14px; font-size: calc(11px * var(--fz)); color: var(--accent); }
 .pch.aff .t, .pch.aff .r, .pch.aff .g { color: var(--ink-2); }
 .pch.gw .r { color: var(--accent-2); }

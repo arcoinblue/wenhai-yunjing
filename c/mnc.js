@@ -454,6 +454,79 @@
     return hit > 0 && hit * 2 >= its.length;
   }
 
+  // ------------------------------------------------------------- Chinese in Manchu letters; names ---
+  // The Manchu spellings of the Mandarin syllables, built here from the conventions of Qing transcription (the full
+  // table of equivalences is in Roth Li, pp. 377–81): oo = ao, eo = ou, -iy- and -uw- between vowels, ioi = ü,
+  // gi ki hi and ji ci si both for pinyin ji qi xi, dz ts' ž and the syllables sy jy c'y, g' k' h' before a and o,
+  // ū after g k h. HAN: Manchu syllable -> the pinyin syllables it may stand for.
+  const HAN = (() => {
+    const SYL = { '': 'a ai an ang ao e ei en eng er o ou', b: 'a ai an ang ao ei en eng i ian iao ie in ing o u',
+      p: 'a ai an ang ao ei en eng i ian iao ie in ing o ou u', m: 'a ai an ang ao e ei en eng i ian iao ie in ing iu o ou u',
+      f: 'a an ang ei en eng o ou u', d: 'a ai an ang ao e ei en eng i ian iao ie ing iu ong ou u uan ui un uo',
+      t: 'a ai an ang ao e eng i ian iao ie ing ong ou u uan ui un uo',
+      n: 'a ai an ang ao e ei en eng i ian iang iao ie in ing iu ong ou u uan uo ü üe',
+      l: 'a ai an ang ao e ei eng i ia ian iang iao ie in ing iu ong ou u uan un uo ü üe',
+      g: 'a ai an ang ao e ei en eng ong ou u ua uai uan uang ui un uo', k: 'a ai an ang ao e en eng ong ou u ua uai uan uang ui un uo',
+      h: 'a ai an ang ao e ei en eng ong ou u ua uai uan uang ui un uo',
+      j: 'i ia ian iang iao ie in ing iong iu u uan ue un', q: 'i ia ian iang iao ie in ing iong iu u uan ue un',
+      x: 'i ia ian iang iao ie in ing iong iu u uan ue un',
+      zh: 'a ai an ang ao e ei en eng i ong ou u ua uai uan uang ui un uo', ch: 'a ai an ang ao e en eng i ong ou u ua uai uan uang ui un uo',
+      sh: 'a ai an ang ao e ei en eng i ou u ua uai uan uang ui un uo', r: 'an ang ao e en eng i ong ou u uan ui un uo',
+      z: 'a ai an ang ao e ei en eng i ong ou u uan ui un uo', c: 'a ai an ang ao e en eng i ong ou u uan ui un uo',
+      s: 'a ai an ang ao e en eng i ong ou u uan ui un uo',
+      y: 'a an ang ao e i in ing ong ou u uan ue un', w: 'a ai an ang ei en eng o u' };
+    const INI = { '': [''], zh: ['j'], ch: ['c'], sh: ['š'], r: ['ž'], z: ['dz'], c: ["ts'", 'ts'], j: ['g', 'j'], q: ['k', 'c'], x: ['h', 's'] };
+    const Y = { a: ['ya'], an: ['yan'], ang: ['yang'], ao: ['yoo'], e: ['ye', 'iye'], i: ['i'], in: ['in'], ing: ['ing'], ong: ['yung'], ou: ['io', 'yeo'],
+      u: ['ioi', 'yu'], uan: ['yuwan'], ue: ['yuwei', 'yuwe', 'yo'], un: ['yūn', 'yun'] };
+    const W = { a: ['wa'], ai: ['wai'], an: ['wan'], ang: ['wang'], ei: ['wei'], en: ['wen'], eng: ['ung'], o: ['o', 'wo'], u: ['u'] };
+    const APICAL = { zh: ['jy'], ch: ["c'y", 'cy'], sh: ['ši'], r: ['ži'], z: ['dzi', 'dz', 'dzy'], c: ["ts'i", 'tsi', "ts'y", 'tsy'], s: ['sy'] };
+    const PAL = { i: ['i'], ia: ['iya'], ian: ['iyan'], iang: ['iyang'], iao: ['iyoo'], ie: ['iye', 'iyai'], in: ['in'], ing: ['ing'], iong: ['iong', 'iyung'],
+      iu: ['io'], u: ['ioi'], uan: ['iowan'], ue: ['iowei', 'iyo'], un: ['iyūn', 'iyun'] };
+    const FIN = { ao: ['oo', 'ao'], ou: ['eo'], ong: ['ung'], er: ['el'], ia: ['iya'], ian: ['iyan'], iang: ['iyang'], iao: ['iyoo'], ie: ['iye'], iu: ['io'],
+      ua: ['uwa'], uai: ['uwai'], uan: ['uwan'], uang: ['uwang'], uo: ['o', 'uwe'], 'ü': ['ioi'], 'üe': ['iowei', 'iyo'] };
+    const map = new Map();
+    const put = (mn, py) => { if (!map.has(mn)) map.set(mn, []); if (!map.get(mn).includes(py)) map.get(mn).push(py); };
+    for (const ini in SYL) for (const f of SYL[ini].split(' ')) {
+      const py = (ini + f).replace('ü', 'ü');
+      if (ini === 'y') { Y[f].forEach(x => put(x, py)); continue; }
+      if (ini === 'w') { W[f].forEach(x => put(x, py)); continue; }
+      if (f === 'i' && APICAL[ini]) { APICAL[ini].forEach(x => put(x, py)); continue; }
+      if (/^[jqx]$/.test(ini)) { for (const c of INI[ini]) for (const x of PAL[f]) put(c + x, py); continue; }
+      const velar = /^[gkh]$/.test(ini);
+      let fs = FIN[f] || [f];
+      if (velar && f === 'e') fs = ['e', 'o'];                                   // 河 ho, 哥 g'o
+      if (velar && /^u/.test(f)) fs = fs.concat(fs.map(x => x.replace(/^u/, 'ū')));  // hū, hūwang, gūwa, hūi
+      if (/^[fm]$/.test(ini) && f === 'eng') fs = ['eng', 'ung'];                // fung, mung
+      if (ini === 'l' && f === 'i') fs = ['i', 'ii'];                            // lii 李 in early texts
+      for (const c of INI[ini] || [ini]) for (const x of fs) {
+        put(c + x, py);
+        if (velar && /^[ao]/.test(x)) put(c + "'" + x, py);
+      }
+    }
+    return map;
+  })();
+  // a word wholly made of such syllables, in the fewest syllables: ciyanši -> [ciyan, ši]; null if it is not
+  function hanSyl(w) {
+    const n = w.length, best = new Array(n + 1).fill(null); best[0] = [];
+    for (let i = 0; i < n; i++) {
+      if (!best[i]) continue;
+      for (let j = i + 1; j <= Math.min(n, i + 8); j++) {
+        if (!HAN.has(w.slice(i, j))) continue;
+        if (!best[j] || best[j].length > best[i].length + 1) best[j] = best[i].concat(w.slice(i, j));
+      }
+    }
+    const sy = best[n];
+    if (!sy || !sy.length) return null;
+    // plain open syllables are as likely a Manchu or Mongol name (bosihi, cahadai): a word of several syllables
+    // counts only if one of them has a shape that Chinese transcription gives (-iy-, -uw-, oo, eo, io, -ng, dz, ts, ž, sy, jy, g')
+    // (-ng before g or k is as often the Manchu -ngga, -nggū: dayangga)
+    return sy.length === 1 || sy.some((x, k) => /iy|[uū]w|oo|eo|io|dz|ts|ž|sy$|jy$|'/.test(x) || /ng$/.test(x) && !/^[gk]/.test(sy[k + 1] || '')) ? sy : null;
+  }
+  // proper names (c/data/mnc/names.json): name -> where it was found
+  let NAMES = new Map();
+  const NAMESRC = { l: '滿文老檔 (Manwen Laodang)', e: 'Eminent Chinese of the Ch‘ing Period' };
+  function initNames(rows) { NAMES = new Map(); for (const r of rows || []) NAMES.set(r[0], r[1] || ''); }
+
   // ------------------------------------------------------------- one word ------------
   // An analysis: { lemma, pos, m: [{f, t:'root'|'der'|'inf'|'clit', lab, d, ref}], s: score (lower is better), via }
   function analyseWord(w) {
@@ -516,10 +589,19 @@
       if (r && re && !(a.m[1].lab === 'NR' && VF.some(v => v.slot === 'nom' && v.s <= 1.35)) && (r[1] || '').replace(/\([^)]*\)/g, '').split(/[,;.]\s*/).some(x => re.test(x.trim()) || /속격|여격|대격|탈격/.test(x))) { a.s = 0.15; a.via = 'dict'; }
       push(a);
     }
+    // a proper name: an alternative beside a weak analysis, the reading when there is nothing better
+    if (NAMES.has(w)) push({ key: 'name:' + w, lemma: w, pos: 'NAME', m: [{ f: w, t: 'root', lab: 'NAME',
+      d: 'proper name; found in ' + [...NAMES.get(w)].map(c => NAMESRC[c] || c).join(', ') }], s: 2.5 });
     out.sort((a, b) => a.s - b.s);
     // a spelling variant (u/ū, o/ū): fusihun ~ fusihūn
     if (!out.length) for (const hw of LOOSE.get(loose(w)) || []) push({ key: 'x:' + hw, lemma: hw, pos: /mbi$/.test(hw) ? 'V' : 'N', m: [{ f: w, t: 'root' }], s: 3, variant: hw });
     out.sort((a, b) => a.s - b.s);
+    // a word of Chinese written by its syllables (ciyanši 僉事 qian shi, tsanjiyang 參將 can jiang): a reading of last resort
+    if (!out.length) {
+      const sy = hanSyl(w);
+      if (sy) out.push({ key: 'zh:' + w, lemma: w, pos: 'ZH', py: sy.map(x => HAN.get(x)[0]).join(' '), s: 5,
+        m: sy.map(x => ({ f: x, t: 'root', lab: HAN.get(x).join(' / '), d: 'Chinese syllable in Manchu letters (pinyin)', ref: 'Roth Li pp. 377–81' })) });
+    }
     if (!out.length) out.push({ key: 'u', lemma: w, pos: 'UNK', m: [{ f: w, t: 'root' }], s: 9 });
     return out;
   }
@@ -756,7 +838,7 @@
         if (k >= 0) t.pick = k;
       }
       // an unknown word before seme / sembi / sere…: an ideophone (ler seme)
-      if (an(t).pos === 'UNK' && next && /^se(me|mbi|re|he|fi|ci)$/.test(next.w)) {
+      if (/^(UNK|ZH)$/.test(an(t).pos) && next && /^se(me|mbi|re|he|fi|ci)$/.test(next.w)) {
         t.an.unshift({ key: 'i:' + t.w, lemma: LEX.has(t.w + ' seme') ? t.w + ' seme' : t.w, pos: 'IDEO', m: [{ f: t.w, t: 'root', lab: 'IDEO' }], s: 2,
           gram: { c: 'IDEO', g: 'IDEO', d: 'ideophone (sound or manner word), used with seme / sembi', ref: 'IV.7, pp. 334–44' } });
         t.pick = 0;
@@ -885,7 +967,7 @@
     return out;
   }
 
-  const API = { CONS, L2U, LOAN, segs, U2L, norm, wordToScript, toScript, scriptToRoman, letters, harmony, END, DERIV, IRR, GRAM, GRAMX, init, lex, gloss,
+  const API = { CONS, L2U, LOAN, segs, U2L, norm, wordToScript, toScript, scriptToRoman, letters, harmony, END, DERIV, IRR, GRAM, GRAMX, init, initNames, hanSyl, HAN, lex, gloss,
     analyseWord, tokenize, parse, MANCHU_RE, FORMOF: () => FORMOF, PHR: () => PHR };
   root.MNC = API;
   if (typeof module !== 'undefined') module.exports = API;
