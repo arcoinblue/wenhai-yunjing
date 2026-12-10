@@ -118,7 +118,7 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
 - `index.html`: the main page, linking to the rhyme tables and the verb stem pairs
 - `site.css`: shared base for every page (colours, type, header, controls); each page adds its own stylesheet
 - `shell.js`: on pages with a controls column, folds everything after the title and search box into an "Options" fold on phones
-- `maps.css`, `mapsearch.js`: the frame shared by the three area maps (Japanese dialects, the Tibetosphere, the Sinosphere*): controls | map | details, the zoom buttons, tooltip, search results list and the details panel's title, path line and sections
+- `maps.css`, `mapsearch.js`: the frame shared by the three area maps (Languages of Japan*, the Tibetosphere, the Sinosphere*): controls | map | details, the zoom buttons, tooltip, search results list and the details panel's title, path line and sections
 - `tables.html`, `tables.css`, `app.js`: the rhyme tables
 - `data/wenhai.json`: generated data (charts, 小韻, members, rhymes)
 - `pairs.html`, `pairs.css`, `pairs.js`, `data/pairs.json`: the verb stem pairs page and its data
@@ -214,7 +214,17 @@ Ryukyuan languages; its own slip (海文) leads back.
   Rows marked "leave out" are not drawn. Rebuild after changing the
   sheet, and bump `DV` in `b/villages.js`.
 
-- **Dialect areas of Japan** (`b/dialects.html`): the sub-dialect areas of 方言文法研究会『日本列島方言区画図』 (four
+- **Languages of Japan\*** (`b/dialects.html`; \*without Ryukyuan), formerly *Dialect areas of Japan*. A Language switch
+  shows the Japonic dialect areas, the Ainu layer or both. **Ainu**: the site author's Ainu bibliography (Google sheet,
+  tab Sheet6; place names as in its `ainu` tab), each work placed by the places named in its title, series or volume.
+  A place is a dot on the present-day municipality it lies in (several places can share one dot; size = number of
+  works); 沙流 (沙流郡) and 十勝 are dashed outlines; 樺太 and 千島 are two fixed insets (Natural Earth 1:10m land);
+  北海道, 道南, 道東, 石狩 and the works with no place are in the sidebar. Data: `b/data/dialects/ainu.json`, from
+  `tools/dialects/ainu/` (`sheet6.tsv`, a TSV export of the sheet; `places.json`, where each place goes):
+  `python3 -I tools/dialects/ainu/build.py tools/dialects/ainu land10.geojson b/data/dialects/areas.topo.json
+  b/data/dialects/ainu.json` (how to get `land10.geojson` is in the script). Links add `&l=<ainu|both>` and
+  `&p=<m:municipality|r:region|i:island|g>`.
+- **Japonic dialect areas** (`b/dialects.html`, Language: Japonic): the sub-dialect areas of 方言文法研究会『日本列島方言区画図』 (four
   sheets) redrawn on present-day municipal boundaries, without Ryūkyū and Amami. Dialect lines are the ink, heavier for
   higher ranks (East / West / Kyūshū, dialect group, sub-group, groups inside a prefecture, areas; the ranks above the
   areas follow 東條操's scheme); prefecture boundaries are a pale band underneath. Click an area for its place in the

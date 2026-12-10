@@ -1,0 +1,39 @@
+{
+  "_": "Places of the Ainu sources (Sheet6 column 方言, names as in the sheet 'ainu'). A place is drawn on the present-day municipality it lies in (N03 2021 names as in areas.topo.json); 'hint' picks the part of a municipality made of separate pieces; a region's 'lab' places its label. Regions with 'munis' get a dashed outline; regions with 'inset' are the Sakhalin / Kuril insets; regions with neither are listed in the sidebar only (their extent is not fixed).",
+  "places": {
+    "旭川": {"kana": "あさひかわ", "muni": "北海道旭川市"},
+    "近文": {"kana": "ちかぶみ", "muni": "北海道旭川市"},
+    "千歳": {"kana": "ちとせ", "muni": "北海道千歳市"},
+    "静内": {"kana": "しずない", "muni": "北海道新ひだか町"},
+    "鵡川": {"kana": "むかわ", "muni": "北海道むかわ町"},
+    "釧路": {"kana": "くしろ", "muni": "北海道釧路市"},
+    "様似": {"kana": "さまに", "muni": "北海道様似町"},
+    "本別": {"kana": "ほんべつ", "muni": "北海道本別町"},
+    "平取": {"kana": "びらとり", "muni": "北海道平取町"},
+    "二風谷": {"kana": "にぶたに", "muni": "北海道平取町"},
+    "ペナコリ": {"kana": "ぺなこり", "muni": "北海道平取町"},
+    "貫気別": {"kana": "ぬきべつ", "muni": "北海道平取町"},
+    "門別": {"kana": "もんべつ", "muni": "北海道日高町", "hint": [142.2, 42.53]},
+    "福満": {"kana": "ふくみつ", "muni": "北海道日高町", "hint": [142.2, 42.53]},
+    "白糠": {"kana": "しらぬか", "muni": "北海道白糠町"},
+    "白老": {"kana": "しらおい", "muni": "北海道白老町"},
+    "虻田": {"kana": "あぶた", "muni": "北海道洞爺湖町"},
+    "伊達": {"kana": "だて", "muni": "北海道伊達市"},
+    "有珠": {"kana": "うす", "muni": "北海道伊達市"},
+    "網走": {"kana": "あばしり", "muni": "北海道網走市"},
+    "浦河": {"kana": "うらかわ", "muni": "北海道浦河町"},
+    "長万部": {"kana": "おしゃまんべ", "muni": "北海道長万部町"},
+    "標茶": {"kana": "しべちゃ", "muni": "北海道標茶町"},
+    "シュムシュ島": {"kana": "しゅむしゅとう", "island": [156.3, 50.75], "region": "千島"}
+  },
+  "regions": {
+    "沙流": {"kana": "さる", "en": "Saru", "munis": ["北海道平取町", "北海道日高町"], "lab": [142.5, 42.93], "note": "Drawn as 沙流郡 (平取町 and 日高町)."},
+    "十勝": {"kana": "とかち", "en": "Tokachi", "munis": ["北海道帯広市", "北海道音更町", "北海道士幌町", "北海道上士幌町", "北海道鹿追町", "北海道新得町", "北海道清水町", "北海道芽室町", "北海道中札内村", "北海道更別村", "北海道大樹町", "北海道広尾町", "北海道幕別町", "北海道池田町", "北海道豊頃町", "北海道本別町", "北海道足寄町", "北海道陸別町", "北海道浦幌町"], "note": "Drawn as present-day 十勝 (十勝総合振興局)."},
+    "樺太": {"kana": "からふと", "en": "Sakhalin", "inset": "sakhalin"},
+    "千島": {"kana": "ちしま", "en": "Kurils", "inset": "kurils"},
+    "北海道": {"kana": "ほっかいどう", "en": "Hokkaidō", "all": true},
+    "道南": {"kana": "どうなん", "en": "Southern Hokkaidō", "note": "Extent not fixed here: 道南 is used in more than one sense."},
+    "道東": {"kana": "どうとう", "en": "Eastern Hokkaidō", "note": "Extent not fixed here."},
+    "石狩": {"kana": "いしかり", "en": "Ishikari", "note": "Extent not fixed here: 石狩方言 in 浅井 (1969) and 田村 (1970) may mean the Ishikari river basin rather than present-day 石狩振興局."}
+  }
+}
