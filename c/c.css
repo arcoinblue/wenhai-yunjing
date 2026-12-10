@@ -104,6 +104,7 @@ html.lights .side-c a.slip:hover { box-shadow: -3px 3px 0 rgba(29, 28, 26, .08);
 .side-c .tiles .g.mnc-t { font-family: "Tile mnc", "Noto Sans Mongolian", "Mongolian Baiti", serif;
   writing-mode: vertical-lr; font-size: 20px; line-height: 1; }
 .side-c .tiles .g.kss-t { font-family: "Tile kss", "Noto Serif Khitan Small Script", serif; font-size: 20px; }
+.side-c .tiles .g.cans-t { font-family: "Euphemia UCAS", "Noto Sans Canadian Aboriginal", "Gadugi", "Euphemia", sans-serif; font-size: 21px; }
 .side-c .tiles .g.jur-t { font-family: "Tile jur", serif; font-size: 24px; }
 .side-c .tiles .t { font: 600 var(--fs-s)/1.25 var(--serif); }
 .side-c .tiles .prov { position: absolute; top: 6px; right: 7px; margin: 0; font-size: calc(11px * var(--fz)); }
