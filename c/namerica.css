@@ -1,0 +1,44 @@
+/* Side C: native languages north of Mexico (c/namerica.html). The frame (controls | map | details) is maps.css;
+   this file keeps the map's own drawing. Language areas keep the source map's colours (or one colour per family);
+   land, lakes and borders take the side C palette, dark by default and lit with the switch. */
+.side-c { --na-land: #3b3e46; --na-sea: #0d0f14; --na-edge: rgba(12, 14, 19, .75); --na-halo: rgba(12, 14, 19, .75); --na-border: rgba(232, 227, 214, .35); }
+html.lights .side-c { --na-land: #e2e0d5; --na-sea: #dfe2e2; --na-edge: rgba(255, 255, 255, .85); --na-halo: rgba(255, 255, 255, .8); --na-border: rgba(29, 28, 26, .35); }
+
+.na .mapwrap { background: var(--na-sea); }
+.na .land { fill: var(--na-land); stroke: none; }
+.na .lake { fill: var(--na-sea); stroke: none; pointer-events: none; }
+.na .border { fill: none; stroke: var(--na-border); stroke-width: 1; stroke-dasharray: 6 3 1 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+.na .reg { stroke: var(--na-edge); stroke-width: .8; vector-effect: non-scaling-stroke; cursor: pointer; transition: opacity .15s; }
+.na .reg:hover { filter: brightness(.92); }
+.na .reg.dim { opacity: .28; }
+.na #sel path { fill: none; pointer-events: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.na #sel .casing { stroke: var(--na-halo); stroke-width: 5.5; }
+.na #sel .ring { stroke: var(--ink); stroke-width: 2.2; }
+.na svg.picking #sel .casing { stroke-width: 3.5; }
+.na svg.picking #sel .ring { stroke-width: 1.2; }
+/* names in the text face, as on the other maps; dark on the light source colours */
+.na #labels text { font-family: var(--serif); font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: #1b2230;
+  stroke: rgba(255, 255, 255, .7); pointer-events: none; paint-order: stroke; stroke-linejoin: round; }
+.na #labels text.no { font-variant-numeric: tabular-nums; }
+
+/* ---- legend (controls column) ---- */
+.na .legend { display: grid; grid-template-columns: 1fr; gap: 0; }
+.na .legend button { display: flex; align-items: center; gap: 8px; border: 0; background: none; color: var(--ink); padding: 2px 4px; margin: 0 -4px;
+  border-radius: var(--r); cursor: pointer; text-align: left; font-size: var(--fs-s); width: calc(100% + 8px); }
+.na .legend button:hover { background: var(--wash); }
+.na .legend .pct { margin-left: auto; font-size: var(--fs-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.na .legend-box h2 .n { font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); }
+
+/* ---- details panel ---- */
+.na .chips { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 6px 0; }
+.na .chip { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: var(--fs-xs); }
+.na button.chip { cursor: pointer; color: var(--ink); }
+.na button.chip:hover { color: var(--accent); }
+.na button.lnk { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; font: inherit; }
+.na section.gl { margin-top: 4px; }
+.na .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.na .list button { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 8px; align-items: center; width: calc(100% + 12px); color: var(--ink);
+  text-align: left; border: 0; background: none; padding: 4px 6px; margin: 0 -6px; border-radius: var(--r); cursor: pointer; font-size: var(--fs-s); }
+.na .list button:hover { background: var(--wash); }
+.na .list .pct { font-size: var(--fs-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.na :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
