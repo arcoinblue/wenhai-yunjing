@@ -400,13 +400,26 @@
     'PERF.INT': 'PFV.Q', INT: 'Q', NEG: 'NEG.IPFV', 'PAST.COND': 'PST.COND' };
   const lex = w => LEX.get(w);
   // short gloss in the chosen language: first sense, first item
-  function gloss(hw, lang) {
+  function gloss(hw, lang, seen) {
     const r = LEX.get(hw); if (!r) return '';
-    let s = lang === 'zh' ? (r[2] || '') : (r[1] || '');
-    if (!s && lang === 'zh') s = r[1] || '';
-    if (!s) s = r[2] || '';
-    s = s.replace(/^=\s*\S+\s*/, '').replace(/^\[[^\]]*\]\s*/, '');
-    return s.split(/[,，;；]\s*/)[0].replace(/\s*\([^)]*\)\s*$/, '').trim();
+    const cut = t => t.replace(/^[\s。.]+/, '').replace(/^\[[^\]]*\]\s*/, '').replace(/^\d+\.\s*/, '').replace(/^[\s,，]+/, '').split(/[,，;；]\s*/)[0].replace(/\s*\([^)]*\)\s*$/, '').trim();
+    const real = g => /[가-힣㐀-鿿]/.test(g);
+    const ko = r[1] || '', zh = r[2] || '';
+    // "= agūra", "= abkai tura alin [지명] 天柱山", "= gesuhe = gelaha 다시 깨어났다": a variant of other headwords;
+    // each whole run of Manchu words after a "=" is a target, what follows the last one is the entry's own gloss
+    const targets = []; let rest = ko, m;
+    while ((m = rest.match(/^=\s*([a-zūšž' ,]*[a-zūšž'])\s*/i))) { targets.push(...m[1].toLowerCase().split(/\s*,\s*/)); rest = rest.slice(m[0].length); }
+    const own = cut(rest);
+    const first = lang === 'zh' ? cut(zh) || own : own;
+    if (first && (real(first) || !targets.length)) return first;
+    if (targets.length) {                        // nothing of its own: the gloss of what it is a variant of
+      seen = seen || new Set([hw]);
+      for (const t of targets) {
+        if (seen.has(t)) continue; seen.add(t);
+        const g = gloss(t, lang, seen); if (g && real(g)) return g;
+      }
+    }
+    return cut(zh) || first || (targets.length ? '= ' + (targets.find(t => t !== hw) || targets[0]) : ko.replace(/^\[([^\]]*)\]\s*$/, '$1').trim());
   }
 
   // particles the dictionary splits off its own headwords (the `seg` note: ba+be, bi+o, bi+dere)
