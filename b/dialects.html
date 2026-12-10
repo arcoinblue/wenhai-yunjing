@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dialect areas of Japan · xoj mjun</title>
-<meta name="description" content="The mainland dialect areas of 日本列島方言区画図 on today’s municipal boundaries, with the literature on each area.">
+<title>Languages of Japan* · xoj mjun</title>
+<meta name="description" content="The languages of Japan without Ryukyuan: the mainland dialect areas of 日本列島方言区画図 on today’s municipal boundaries, and the Ainu literature by place, with the literature on each area.">
 <link rel="stylesheet" href="../site.css?v=40">
 <link rel="stylesheet" href="b.css?v=5">
 <link rel="stylesheet" href="../maps.css?v=1">
-<link rel="stylesheet" href="dialects.css?v=2">
+<link rel="stylesheet" href="dialects.css?v=3">
 <link rel="icon" href="../img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="alternate icon" href="../img/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
@@ -23,19 +23,29 @@
     <a href="tones.html">Tone shifts</a>
     <a href="kana/">Kana notation</a>
     <a href="villages.html">Villages</a>
-    <a href="dialects.html" aria-current="page">Dialect map</a>
+    <a href="dialects.html" aria-current="page">Languages of Japan*</a>
     <a href="manyogana.html">Man’yōgana</a>
   </nav>
   <a class="other-side" href="../" title="The Tangut Wenhai">文海</a>
 </header>
 <div class="page map dl">
   <aside class="controls">
-    <h1>Dialect areas of Japan <span class="sub">方言区画</span></h1>
+    <h1>Languages of Japan<a href="#star" class="star" aria-label="Note on the asterisk">*</a> <span class="sub">日本の言語</span></h1>
+    <p class="starnote" id="star">* Without the Ryukyuan languages (Amami to Yonaguni).</p>
     <div class="ctl search">
-      <input type="search" id="q" spellcheck="false" placeholder="Area or municipality" aria-label="Find an area or a municipality" autocomplete="off" aria-controls="results">
+      <input type="search" id="q" spellcheck="false" placeholder="Area, place or municipality" aria-label="Find an area, a place or a municipality" autocomplete="off" aria-controls="results">
       <ul class="results" id="results" hidden></ul>
     </div>
-    <fieldset class="opts"><legend>Colour by</legend>
+    <fieldset class="opts"><legend>Language</legend>
+      <label><input type="radio" name="l" value="jp" checked>Japonic <span class="nm">dialect areas</span></label>
+      <label><input type="radio" name="l" value="ainu">Ainu <span class="nm">literature by place</span></label>
+      <label><input type="radio" name="l" value="both">Both</label>
+    </fieldset>
+    <fieldset class="opts" id="ainuBox" hidden><legend>Ainu sources</legend>
+      <p class="nm" id="ainuN">Loading…</p>
+      <div class="chips" id="ainuRegs"></div>
+    </fieldset>
+    <fieldset class="opts" id="byBox"><legend>Colour by</legend>
       <label><input type="radio" name="by" value="L2" checked>Sub-group <span class="nm">北奥羽, 肥筑</span></label>
       <label><input type="radio" name="by" value="L1">Dialect group <span class="nm">東北, 九州</span></label>
       <label><input type="radio" name="by" value="L0">East / West / Kyūshū</label>
@@ -47,14 +57,17 @@
       <label><input type="checkbox" id="cSplit" checked>Municipalities split by a traced line <span class="nm">(zoomed in)</span></label>
       <label><input type="checkbox" id="cLab" checked>Names</label>
       <label><input type="checkbox" id="cAnn" checked>Point-only labels</label>
+      <label id="insetOpt" hidden><input type="checkbox" id="cInset" checked>Sakhalin and Kuril insets</label>
     </fieldset>
     <div class="legend-box"><h2>Lines</h2><div class="legend" id="legend"></div></div>
+    <div class="legend-box" id="legendA" hidden><h2>Ainu</h2><div class="legend" id="legendAinu"></div></div>
     <details class="about">
       <summary>Open questions</summary>
       <div id="flags"></div>
     </details>
     <details class="about">
       <summary>About</summary>
+      <p><b>Ainu.</b> From the site author's Ainu bibliography (a sheet transcribed from the 参照・参考文献 of an Ainu reference work), with each work placed by the places named in its title, series or volume. A place is drawn as a dot on the present-day municipality it lies in, so several places can share a dot (平取, 二風谷, ペナコリ and 貫気別 are all 平取町); the dot grows with the number of works. 沙流 is drawn as 沙流郡 (平取町 and 日高町) and 十勝 as present-day 十勝; 樺太 and 千島 are the two insets. 北海道, 道南, 道東 and 石狩 are not drawn: their extent in these titles is not fixed. The dots are not a classification of the Ainu dialects. Works that name no place are listed under “No place given”. Insets: Natural Earth 1:10m.</p>
       <p><b>Areas.</b> The sub-dialect areas of 方言文法研究会『日本列島方言区画図』(four sheets), redrawn on present-day municipal boundaries, without Ryūkyū and Amami. Each municipality goes to the area most of it lies in; where a line of the source runs through a present-day municipality (usually along a pre-merger boundary) it is traced from the source and only approximate. Hokkaidō, Iwate and Miyagi are drawn with schematic curves on the source and are traced; Yamagata follows the four standard regions; Yamanashi follows the 山梨県方言区画図.</p>
       <p><b>Line ranks.</b> The source only draws the areas. The ranks above them follow 東條操's scheme: 東部 / 西部 / 九州, then the dialect groups, then sub-groups (北奥羽 / 南奥羽, 東関東 / 西関東, 越後 / ナヤシ / ギア, 東山陰 / 東部中国 / 西部中国, 豊日 / 肥筑 / 薩隅). 北越 and 東蒲原 are put under 東北, 佐渡 under 北陸, 但馬 and 丹後 under 中国, 郡内 under 西関東. Prefecture boundaries are only a pale band under the dialect lines.</p>
       <p><b>Sources.</b> From the site author's 方言文献目録 sheets (辞書・語彙集・方言集, 書評等, 分野別文献, with the アクセント細分類). A work is listed only if the sheet's 都道府県 column places it in a prefecture on the map. It is put on an area when its place columns or title name a municipality, 郡, old province or region of that area; otherwise it is listed for the whole prefecture. The sheet's region columns were extracted automatically from titles, so some placements are wrong. Works from 2004 on were collected from CiNii Research, one prefecture at a time; books held only by the National Diet Library are not yet covered.</p>
@@ -62,7 +75,8 @@
     </details>
   </aside>
   <div class="mapwrap" id="mapwrap">
-    <svg id="map" role="img" aria-label="Map of the dialect areas of Japan"></svg>
+    <svg id="map" role="img" aria-label="Map of the languages of Japan: Japonic dialect areas and Ainu"></svg>
+    <div class="insets" id="insets" hidden></div>
     <div class="zoom">
       <button type="button" id="zin" aria-label="Zoom in">+</button>
       <button type="button" id="zout" aria-label="Zoom out">−</button>
@@ -78,7 +92,7 @@
 <script src="../vendor/d3-7.9.0.min.js"></script>
 <script src="../vendor/topojson-client-3.1.0.min.js"></script>
 <script src="../mapsearch.js?v=1"></script>
-<script src="dialects.js?v=2"></script>
+<script src="dialects.js?v=3"></script>
 <script src="../shell.js?v=4"></script>
 </body>
 </html>

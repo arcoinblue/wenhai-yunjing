@@ -1,6 +1,7 @@
-/* xoj mjun · Dialect areas of Japan (b/dialects.html). The frame (controls | map | details) is maps.css.
-   Dialect lines are the ink (heavier = higher rank); prefecture boundaries are a pale vermilion band beneath. */
-.dl-page { --dl-sea: #e6ecf1; --dl-band: #b3361f; --dl-split: #c8780a; }
+/* xoj mjun · Languages of Japan* (b/dialects.html). The frame (controls | map | details) is maps.css.
+   Dialect lines are the ink (heavier = higher rank); prefecture boundaries are a pale vermilion band beneath.
+   Ainu is printed in the third ink, 緑 green: dots, dashed region outlines and the two insets. */
+.dl-page { --dl-sea: #e6ecf1; --dl-band: #b3361f; --dl-split: #c8780a; --dl-mute: #dfe5ec; --dl-ainu: var(--sC); }
 .dl .mapwrap { background: var(--dl-sea); }
 .dl .ar { cursor: pointer; }
 .dl .ar:hover { filter: brightness(1.06); }
@@ -49,3 +50,55 @@ ol.src .tg .k { border-color: var(--accent); color: var(--accent-2); }
 ol.src .tg .pl { border-style: dashed; }
 .more { margin: 10px 0; }
 .lvh { margin: 12px 0 2px; font: 600 var(--fs-xs) var(--serif); color: var(--ink-2); letter-spacing: .03em; }
+
+/* ---- title note ---- */
+.dl h1 .star { color: inherit; text-decoration: none; }
+.dl .starnote { margin: 2px 0 8px; font-size: var(--fs-xs); color: var(--ink-2); }
+.dl .controls p.nm { margin: 0 0 6px; color: var(--ink-3); font-size: var(--fs-xs); }
+.dl #ainuRegs button { font-family: var(--jp); }
+.dl #ainuRegs button span, .a-chips button span { color: var(--ink-3); font-size: calc(10px * var(--fz)); background: none; padding: 0; }
+.dl #ainuRegs button[aria-pressed="true"] span { color: inherit; }
+
+/* ---- Ainu layer ---- */
+.dl.l-ainu .lv:not(.band):not(.sel):not(.sel-casing):not(.muni):not(.a-reg) { opacity: .22 !important; }
+.dl.l-ainu .ar { cursor: grab; }
+.dl.l-ainu .ar:hover { filter: none; }
+.dl .a-hit { fill: transparent; cursor: pointer; }
+.dl .a-hit:hover { fill: color-mix(in srgb, var(--dl-ainu) 8%, transparent); }
+.dl .a-reg, .dl .legend .a-reg { fill: none; stroke: var(--dl-ainu); stroke-width: 1.8; stroke-dasharray: 5 3; opacity: 1; vector-effect: non-scaling-stroke; }
+.dl .a-regt { fill: var(--dl-ainu); font-weight: 700; }
+.dl .a-dot { fill: var(--dl-ainu); fill-opacity: .82; stroke: #fff; stroke-width: 1.2; vector-effect: non-scaling-stroke; cursor: pointer; }
+.dl .a-dot:hover { fill-opacity: 1; }
+.dl .a-dot.on, .dl .inset .d.on .a-dot { stroke: var(--ink); stroke-width: 2.4; fill-opacity: 1; }
+.dl .a-dott { text-anchor: start; fill: var(--ink); }
+
+/* insets: fixed in the lower right of the map, outside the zoom */
+.dl .insets { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 8px; align-items: flex-end; z-index: 3; }
+.dl .insets[hidden] { display: none; }
+.dl .inset { margin: 0; background: var(--dl-sea); border: 1px solid var(--line); box-shadow: 2px 2px 0 rgba(0, 0, 0, .12); }
+.dl .inset figcaption { padding: 2px 7px; font-size: var(--fs-xs); border-bottom: 1px solid var(--hair); background: var(--paper); cursor: pointer; }
+.dl .inset figcaption span[lang] { font-family: var(--jp); font-weight: 600; }
+.dl .inset figcaption .n { color: var(--ink-3); }
+.dl .inset svg { display: block; }
+.dl .inset .l { stroke: var(--line); stroke-width: .7; stroke-opacity: .7; stroke-linejoin: round; }
+.dl .inset .l.own { fill: var(--dl-mute); cursor: pointer; }
+.dl .inset .l.own:hover { fill: color-mix(in srgb, var(--dl-ainu) 18%, var(--dl-mute)); }
+.dl .inset .l.own.on { fill: color-mix(in srgb, var(--dl-ainu) 30%, var(--dl-mute)); stroke: var(--ink); stroke-opacity: 1; stroke-width: 1; }
+.dl .inset .l.ctx { fill: #eef1f4; stroke-dasharray: 2 2; }
+.dl .inset .b50 { fill: none; stroke: var(--ink-3); stroke-width: .8; stroke-dasharray: 3 2; }
+.dl .inset .b50t { font-size: 9px; fill: var(--ink-3); text-anchor: end; }
+.dl .inset .lab { font-size: 10px; stroke-width: 2.4px; }
+.dl .inset .d { cursor: pointer; }
+@media (max-width: 900px) { .dl .inset:first-child svg { width: 88px; height: 134px; } .dl .inset:last-child svg { width: 150px; height: 134px; } }
+
+/* ---- Ainu panel ---- */
+.dl-side .kana { font: 400 var(--fs-xs) var(--jp); color: var(--ink-3); margin-left: 4px; }
+.dl-side h2 .kana { font-size: var(--fs-s); }
+.dl-side .lvh .n, .dl-side details.also .n { font-weight: 400; color: var(--ink-3); }
+.dl-side details.also { margin: 10px 0 0; }
+.dl-side details.also summary { cursor: pointer; font: 600 var(--fs-xs) var(--serif); color: var(--ink-2); }
+.dl-side details.also summary i { font-weight: 400; }
+.dl-side .a-chips { margin: 4px 0 2px; }
+.dl-side .a-chips button { border: 1px solid var(--hair); background: var(--white); border-radius: var(--r); padding: 1px 7px; cursor: pointer; font: var(--fs-xs) var(--jp); color: var(--ink); }
+.dl-side .a-chips button:hover { border-color: var(--dl-ainu); }
+ol.src .nt { font-style: italic; }
