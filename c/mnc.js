@@ -340,10 +340,6 @@
   const GRAMX = new Map();                      // form -> [entries]
   for (const g of GRAM) { if (!GRAMX.has(g.f)) GRAMX.set(g.f, []); GRAMX.get(g.f).push(g); }
 
-  // auxiliaries that join the verb before them into one block (Gorelova IV.5.9, pp. 309–22)
-  const AUXV = { bimbi: 'be', ombi: 'become/may', sembi: 'say', acambi: 'should', mutembi: 'can', jabdumbi: 'manage',
-    wajimbi: 'finish', bahanambi: 'know.how', tuwambi: 'try', mutebumbi: 'can', ojorakū: 'must.not' };
-
   const CONS = {
     PROG: ['progressive / durative', 'V-me bi, V-me bihe: an action going on, or habitual (bi- as auxiliary)', 'IV.5.9, pp. 309–13'],
     PERF: ['perfect', 'V-ha bi: a completed action with its result', 'IV.5.8.1, pp. 290–1; IV.5.9'],
@@ -901,13 +897,6 @@
     return null;
   }
   const an = t => t.an[t.pick];
-  function auxOf(t) {
-    const a = an(t);
-    if (a.pos === 'V' && AUXV[a.lemma]) return a.lemma;
-    if (a.pos === 'PTL' && t.w === 'bi') return 'bimbi';
-    if (a.gram && /^(bici|bicibe|bime|bifi|bihede|bisirede|oci|ocibe|ofi|ohode|ojorode|seme|seci|sehede)$/.test(t.w)) return null;
-    return null;
-  }
   // verb complexes: V-me/V-fi + bi-, V-ha + bi/akū, V-ci + o-/aca-, V-me + mute-/jabdu-/waji-, V-ki + se-, ume + V-re, V-re + unde
   function groupVerbs(T, U) {
     const out = [];

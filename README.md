@@ -25,11 +25,6 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   Link: `tables.html#k=<chain>` (e.g. `I-07`, `R-087`).
 - Links are shareable: `tables.html#c=<chart>&s=<section>-<grade>-<initial>` (older links to the site root with the same
   `#c=…` are forwarded to `tables.html`).
-- **Verb stem pairs** (`pairs.html`): every character marked [ᴀ] or [ʙ] in *Tangut characters by group* v2.0, paired
-  stem A ~ stem B and grouped by how the GHC final alternates (or listed by meaning), with GHC / MB / Miyake readings,
-  English / Chinese meanings and the Wenhai position where the character is in the Wenhai. MB is blank for characters
-  the Digital Wenhai does not have; tentative pairs are marked, and forms with no partner are listed at the end.
-
 - **Rhyme reconstructions** (`rhymes.html`): the 105 rhymes laid out by 攝, lax ~ tense ~ rhotic (the site author's
   table), with GHC and Beaudouin (2023) shown by default and Gong Xun, Gong Xun 2020, Miyake (2006), Arakawa (2006),
   Nishida (1964), Sofronov (1968, two stages) and the Tibetan / Sanskrit transcriptions as options. GHC, GX and Miyake
@@ -115,13 +110,12 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   as homophones by Miyake reading. **Rows**: tone → 等 (default) or 等 → tone (three 等 groups of four sections).
 
 ## Files
-- `index.html`: the main page, linking to the rhyme tables and the verb stem pairs
+- `index.html`: the main page, linking to every side A page
 - `site.css`: shared base for every page (colours, type, header, controls); each page adds its own stylesheet
 - `shell.js`: on pages with a controls column, folds everything after the title and search box into an "Options" fold on phones
 - `maps.css`, `mapsearch.js`: the frame shared by the three area maps (Languages of Japan*, the Tibetosphere, the Sinosphere*): controls | map | details, the zoom buttons, tooltip, search results list and the details panel's title, path line and sections
 - `tables.html`, `tables.css`, `app.js`: the rhyme tables
 - `data/wenhai.json`: generated data (charts, 小韻, members, rhymes)
-- `pairs.html`, `pairs.css`, `pairs.js`, `data/pairs.json`: the verb stem pairs page and its data
 - `rhymes.html`, `rhymes.css`, `rhymes.js`, `data/rhymes.json`: the rhyme reconstructions page and its data
 - `practice.html`, `practice.js`, `write.html`, `write.js`, `tg-common.js`, `tg.css`: the practice and writing pages
 - `data/tangut.json`: all 6,175 characters and 18,042 words of the Tangut Character Dictionary v2.2 (readings, meanings,

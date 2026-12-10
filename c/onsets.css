@@ -40,20 +40,6 @@
 
 /* Proto-Mǐn chart */
 .pmintro { font-size: var(--fs-s); color: var(--ink-2); max-width: 760px; margin: 0 0 12px; }
-.pmgrid { border-collapse: separate; border-spacing: 4px; }
-.pmgrid thead th { font: italic var(--fs-xs) var(--serif); color: var(--ink-2); font-weight: 400; padding: 0 4px; }
-.pmgrid th.grp { font: 600 18px var(--serif); color: var(--ink-2); vertical-align: top; padding: 6px 6px 0 0; }
-.pmgrid th.mn { font: italic var(--fs-xs) var(--serif); color: var(--ink-3); text-align: right; font-weight: 400; padding-right: 6px; white-space: nowrap; }
-.pmgrid tr.gstart td, .pmgrid tr.gstart th { border-top: 1px solid var(--hair); padding-top: 6px; }
-.pmgrid td { min-width: 92px; }
-.pmc { display: grid; width: 100%; min-height: 54px; padding: 4px 6px; border: 1px solid transparent; color: var(--ink); cursor: pointer; text-align: left; }
-.pmc:hover { border-color: var(--ink-2); }
-.pmc .sym { font: italic 600 17px var(--serif); }
-.pmc .rx { font: calc(12px * var(--fz)) var(--serif); color: var(--ink-2); }
-.pmc .n { font-size: calc(11px * var(--fz)); color: var(--ink-2); }
-.pmc.sel { outline: 2px solid var(--ink); outline-offset: -2px; }
-.searching .pmc.dim { opacity: .28; }
-.searching .pmc.hit { box-shadow: 0 0 0 2px var(--accent), 0 0 10px 1px var(--accent); }
 .pmr td.rx { font: 600 var(--fs) var(--serif); }
 .pmt td { text-align: center; font-family: var(--serif); }
 .pmx td { font: var(--fs-s) var(--serif); white-space: nowrap; }

@@ -158,7 +158,6 @@ table.mgt.two .tot { font-size: var(--fs-xs); color: var(--ink-3); margin-left: 
 .mg .est { margin: 0 0 2px 86px; font-size: var(--fs-xs); color: var(--aoj); }
 .mg .est .estl { font-size: 10px; margin-right: 3px; opacity: .8; }
 .mg .est .lgw { opacity: .6; }
-.mg.disamb ul { margin: 6px 0; padding-left: 20px; }
 @media (max-width: 900px) {
   .mscroll { max-height: 80vh; }
   .mg .est { margin-left: 12px; }

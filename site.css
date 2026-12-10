@@ -202,7 +202,7 @@ input[type=search] { font-family: var(--tg); }
 .display.corner > summary { padding: 5px 10px; border-left: 0; border-radius: var(--r); }
 .display.corner .menu { right: 0; }
 
-/* two-column pages: controls + content (pairs, rhymes, practice, write) */
+/* two-column pages: controls + content (rhymes, practice, write, transcription…) */
 .page.split { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); }
 .page.split > main { overflow: auto; padding: 18px 28px 60px; }
 .legend-btn { float: right; }

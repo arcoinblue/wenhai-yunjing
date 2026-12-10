@@ -115,7 +115,7 @@
   }
   function select(r, fromhash = false) {
     cur = r || null;
-    $('#pairsApp').classList.toggle('has-panel', !!cur);
+    $('#rhymesApp').classList.toggle('has-panel', !!cur);
     $('#rpanel').hidden = !cur;
     if (!fromhash) history.replaceState(null, '', cur ? '#r=' + cur : location.pathname + location.search);
     if (!D) return;

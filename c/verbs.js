@@ -277,7 +277,7 @@ $('#letters').addEventListener('click', e=>{ const b=e.target.closest('button[da
 let srcsLoaded = false;
 async function loadSources(){
   if (srcsLoaded) return; srcsLoaded = true;
-  try { $('#srcsBody').innerHTML = await fetch('about.html').then(r=>r.text()); }
+  try { $('#srcsBody').innerHTML = await fetch('data/verbs-sources.html').then(r=>r.text()); }
   catch(e){ srcsLoaded = false; $('#srcsBody').innerHTML = '<p>Could not load the sources.</p>'; }
 }
 $('#srcs').addEventListener('toggle', ()=>{ if ($('#srcs').open) loadSources(); });
