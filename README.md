@@ -32,6 +32,15 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   morphologie* (thèse, INALCO, 2023), “Reconstruction des rimes du tangoute”. Click a rhyme number for every reading,
   Beaudouin's analysis (initial, medial, phonation), and the chart and row in the rhyme tables. Links: `rhymes.html#r=<rhyme>`.
 
+- **Syllabary** (`syllabary.html`, provisional): one character for each syllable of the rhyme tables, as a start
+  towards a syllabary in the manner of the Yi script. A syllable is the 小韻 (Wenhai and not) that share a GHC final,
+  等 and initial column once tone and vowel length are set aside; 1,274 of them, in 155 rows (GHC finals by 等, sorted
+  by 攝) in four sections: plain, tense, rhotic, nasal. Each cell shows the character commonest in the texts (one
+  syllable per character where possible), with marks for the tones that occur (1, 2 or both) and for a long
+  counterpart (or long only); a click lists every character of the syllable with its count (the runners-up) and
+  links to its cells in the rhyme tables. Links: `syllabary.html#c=<character>`, `#s=<section>`, `#q=<search>`.
+  Data built by `tools/build_syllabary.py` from `data/wenhai.json` and `data/freq.json`.
+
 - **Radical code practice** (`practice.html`): a Tangut character is shown and you type its radical code
   (Alan Downes's recursive radical method, top left to bottom right; hyphens optional), with a clickable radical
   table, hints, a score and a list of missed characters to practise again. Options: all characters, Wenhai
@@ -106,7 +115,7 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   which is not redistributable and is used only if installed or loaded from the reader's own file (kept in their browser).
 
 - Options: **Wenhai characters only** (on by default). Off adds the characters not in the Wenhai (2,867 from
-  *Tangut characters by group* v2.0), placed by Miyake's rhyme, tone, -w- and initial with the 等 from GHC, and grouped
+  *Tangut characters by group* v2.0), placed by Miyake's rhyme, tone and initial with the 等 and -w- from GHC (a GHC ꞏw- goes under ꞏ, not w), and grouped
   as homophones by Miyake reading. **Rows**: tone → 等 (default) or 等 → tone (three 等 groups of four sections).
 
 ## Files
@@ -127,6 +136,7 @@ Dataset of the Backbone of Tangut Linguistics and Philology* (Zenodo). Character
   [mkpoli/tangut-input](https://github.com/mkpoli/tangut-input) (its code is MIT; the data keep their own licences,
   named above) and says which in its first lines.
 - `cognates.html`, `cognates.css`, `cognates.js`, `data/cognates.json`: the cognates page (provisional) and its data, built by `tools/build_cognates.py`
+- `syllabary.html`, `syllabary.css`, `syllabary.js`, `data/syllabary.json`: the syllabary page (provisional) and its data, built by `tools/build_syllabary.py`
 - `transcription.html`, `transcription.css`, `transcription.js`, `data/transcription.json`: the Chinese transcription page (provisional) and its data, built by
   `tools/build_transcription.py` from the dictionary glosses and the Menggu Ziyun (`tools/menggu-ziyun/`, nk2028/menggu-ziyun-data, MIT)
 - `pages/`: Wenhai page images, one per folio side (2400 px, grayscale); sides with no surviving text have none
