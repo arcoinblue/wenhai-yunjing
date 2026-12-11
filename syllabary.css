@@ -1,0 +1,65 @@
+/* Syllabary (syllabary.html, provisional): one table of square one-character cells, with a detail panel. */
+.syl-page { --side: calc(270px * var(--fz, 1)); --cell: calc(42px * var(--fz, 1)); }
+.controls h1 .sub { font-family: var(--cjk); font-size: var(--fs-s); margin-left: 4px; white-space: nowrap; }
+.syl-page .seg { display: flex; } .syl-page .seg > button { flex: 1 1 auto; padding: 4px 6px; }
+.syl-page input[type=search] { width: 100%; }
+.syl-page .stats { font-size: var(--fs-s); color: var(--ink-2); margin: 6px 0 2px; }
+.syl-page .legend .k-t { display: inline-block; min-width: 14px; font-size: 10px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.syl-page .legend .k-l { font-weight: 700; color: var(--ink-2); } .syl-page .legend .k-l.lo { color: var(--accent); }
+.syl-page .legend .k-z { font-family: var(--tg); color: var(--ink-3); }
+
+/* ---- the table ---- */
+.sscroll { overflow: auto; border: 1px solid var(--line); background: var(--white); max-height: calc(100vh - var(--head) - 40px); display: inline-block; max-width: 100%; vertical-align: top; }
+table.syt { border-collapse: separate; border-spacing: 0; font-size: var(--fs-s); }
+table.syt th, table.syt td { border-right: 1px solid var(--hair-2); border-bottom: 1px solid var(--hair-2); padding: 0; vertical-align: middle; }
+table.syt thead th { position: sticky; background: var(--fill); z-index: 3; text-align: center; white-space: nowrap; }
+table.syt thead tr:first-child th { top: 0; height: calc(34px * var(--fz, 1)); }
+table.syt thead tr:nth-child(2) th { top: calc(34px * var(--fz, 1)); border-bottom: 1px solid var(--line); font-style: italic; font-weight: 600; height: calc(22px * var(--fz, 1)); }
+table.syt thead th.cls .zh { display: block; font: 600 var(--fs-s)/1.2 var(--cjk); }
+table.syt thead th.cls .sub { display: block; font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); line-height: 1.1; }
+table.syt thead th.corner { left: 0; z-index: 4; font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); border-right: 1px solid var(--line); }
+table.syt thead th.corner span { margin: 0 4px; }
+table.syt .cb { border-left: 1px solid var(--line); }
+table.syt tbody th.rh { position: sticky; left: 0; background: var(--fill); z-index: 2; text-align: left; white-space: nowrap; font-weight: 400; padding: 0 6px; border-right: 1px solid var(--line); }
+table.syt th.rh .she { display: inline-block; min-width: 30px; color: var(--ink-3); font-size: var(--fs-xs); }
+table.syt th.rh .fin { display: inline-block; min-width: 46px; font-style: italic; font-weight: 600; }
+table.syt th.rh .dg { color: var(--ink-2); }
+table.syt tr.brk > * { border-top: 1px solid var(--line); }
+table.syt tr.sech th { position: sticky; left: 0; background: var(--paper); text-align: left; padding: 10px 8px 4px; font: 600 var(--fs)/1.3 var(--serif); border-bottom: 1px solid var(--line); }
+table.syt tr.sech th .zh { font-family: var(--cjk); color: var(--accent); margin-right: 4px; }
+table.syt tr.sech th .sub { font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); margin-left: 6px; }
+table.syt td.c, table.syt td.e { width: var(--cell); min-width: var(--cell); max-width: var(--cell); height: var(--cell); text-align: center; position: relative; }
+table.syt td.c { cursor: pointer; }
+table.syt td.c:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+table.syt td.c.sel { box-shadow: inset 0 0 0 2px var(--accent); background: var(--wash); }
+table.syt td.c .ch { font: 400 calc(24px * var(--fz, 1)) / 1 var(--tg); color: var(--ink); }
+table.syt td.c.z .ch { color: var(--ink-3); }
+table.syt td.c .ru { display: block; font: 400 calc(12px * var(--fz, 1)) / 1 var(--tg); color: var(--ink-3); margin-top: 1px; }
+table.syt td.c sup.t { position: absolute; top: 1px; right: 2px; font-size: 9px; line-height: 1; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+table.syt td.c sup.t12 { color: var(--ink-2); font-weight: 700; }
+table.syt td.c sub.l { position: absolute; bottom: 1px; left: 2px; font-size: 11px; line-height: 1; font-weight: 700; color: var(--ink-2); }
+table.syt td.c sub.l.lo { color: var(--accent); }
+table.syt td.c.hit { background: #ffe9a8; }
+table.syt td.c.dim .ch { opacity: .3; }
+
+/* ---- details of a syllable ---- */
+#sylDetail { display: none; position: fixed; right: 0; top: calc(var(--head) + 2px); bottom: 0; width: min(380px, 92vw); z-index: 50; border-left: 1px solid var(--line);
+  padding: 16px; background: var(--white); overflow: auto; box-shadow: -4px 0 0 rgba(29, 28, 26, .06); font-size: var(--fs-s); line-height: 1.5; }
+@media (max-width: 900px) { #sylDetail { top: 0; } .sscroll { max-height: 80vh; } }
+#sylDetail.open { display: block; }
+#sylDetail .x { float: right; width: 28px; height: 28px; padding: 0; }
+#sylDetail .hd { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
+#sylDetail .hd .g { font: 400 calc(52px * var(--fz, 1)) / 1 var(--tg); }
+#sylDetail .hd .rd { font-size: var(--fs-l); font-style: italic; font-weight: 600; }
+#sylDetail .cls { color: var(--ink-2); }
+#sylDetail .gl { margin: 0 0 2px; } #sylDetail .gl .zh { font-family: var(--cjk); color: var(--ink-2); }
+#sylDetail h3 { font: 600 var(--fs)/1.3 var(--serif); margin: 16px 0 6px; }
+#sylDetail table.alts { border-collapse: collapse; width: 100%; }
+#sylDetail table.alts td { padding: 2px 8px 2px 0; border-bottom: 1px solid var(--hair-2); vertical-align: baseline; }
+#sylDetail table.alts td.g a { font: calc(22px * var(--fz, 1)) var(--tg); color: var(--ink); }
+#sylDetail table.alts td.n { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+#sylDetail table.alts td.rd { font-style: italic; white-space: nowrap; }
+#sylDetail table.alts tr.cur td { background: var(--wash); }
+#sylDetail .tag { font-size: calc(10.5px * var(--fz, 1)); border-radius: var(--r); padding: 0 4px; background: var(--fill); color: var(--ink-3); white-space: nowrap; }
+#sylDetail .key { font-size: var(--fs-xs); color: var(--ink-3); margin: 6px 0 0; }
+#sylDetail ul.sq { margin: 0; padding-left: 18px; }
