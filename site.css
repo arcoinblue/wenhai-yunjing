@@ -51,7 +51,7 @@
   --white: #ffffff;
   --ink: #1d1c1a;
   --ink-2: #5b5852;          /* secondary text */
-  --ink-3: #75716a;          /* tertiary: counts, characters outside the Wenhai */
+  --ink-3: #6e6a63;          /* tertiary: counts, characters outside the Wenhai (4.5:1 on --fill) */
   --line: #1d1c1a;           /* frames and section rules */
   --hair: #d8d5ce;           /* hairlines */
   --hair-2: #ecebe6;         /* row separators */
@@ -75,6 +75,10 @@ body { font: var(--fs)/1.45 var(--serif); color: var(--ink); background: var(--p
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 2px; }
+/* a link inside running text is told from the text by more than its colour: a faint underline */
+p a:not([class]), .lede a:not([class]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+p a:not([class]):hover, .lede a:not([class]):hover { text-decoration-color: currentColor; }
 button, input, select { font: inherit; color: inherit; }
 .tg { font-family: var(--tg); }
 .muted { color: var(--ink-2); font-size: var(--fs-s); }

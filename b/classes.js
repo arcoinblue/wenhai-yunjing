@@ -65,7 +65,7 @@
     }
     return `<svg width="${x}" height="18" viewBox="0 0 ${x} 18" aria-hidden="true">${s}</svg>`;
   }
-  const glyph = (p, title) => p ? `<span class="pg-g" title="${esc(title || p)}" aria-label="${esc(p)}">${p.split(' / ').map(one).join('<span class="vs">/</span>')}</span>` : '';
+  const glyph = (p, title) => p ? `<span class="pg-g" role="img" title="${esc(title || p)}" aria-label="${esc(p)}">${p.split(' / ').map(one).join('<span class="vs">/</span>')}</span>` : '';
 
   // ---------- helpers ----------
   const lect = k => LECT[k];

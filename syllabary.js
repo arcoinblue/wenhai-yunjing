@@ -30,9 +30,10 @@
   }
 
   // ------------------------------------------------------------------ address
+  function dec(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }   // a stray % in a typed address
   function parse(h) {
     var p = {}; h = h.replace(/^#/, '');
-    h.split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
+    h.split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) p[kv.slice(0, i)] = dec(kv.slice(i + 1)); });
     S.sec = SECNAME[p.s] ? p.s : '';
     S.q = p.q || '';
     S.sel = p.c && BYCHAR[p.c] != null ? BYCHAR[p.c] : -1;
@@ -74,7 +75,7 @@
     if (hit) Object.keys(hit).forEach(function (i) { if (!S.sec || D.rows[ROWOF[i]].s === S.sec) nhit++; else nout++; });
     var cols = D.cols, h = [];
     // header: initial classes, then initials
-    h.push('<div class="sscroll"><table class="syt"><thead><tr><th class="corner" rowspan="2"><span>攝</span><span>final</span><span>等</span></th>');
+    h.push('<div class="sscroll" tabindex="0"><table class="syt"><thead><tr><th class="corner" rowspan="2"><span>攝</span><span>final</span><span>等</span></th>');
     var spans = [];
     cols.forEach(function (c) { if (spans.length && spans[spans.length - 1][0] === c[1]) spans[spans.length - 1][1]++; else spans.push([c[1], 1]); });
     spans.forEach(function (s) { h.push('<th class="cls cb" colspan="' + s[1] + '"><span class="zh" lang="zh">' + CLASS[s[0]] + '</span><span class="sub">' + s[0] + '</span></th>'); });

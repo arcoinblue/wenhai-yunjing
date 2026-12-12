@@ -1,9 +1,15 @@
 /* Chinese transcription (transcription.html): the layout of b/manyogana, on the Wenhai side.
-   Characters, Chinese and Words are lists and pages; the Middle Chinese tab is tables of square one-character cells (table.mgt). */
+   Characters, Chinese and Words are lists and pages; the Menggu Ziyun tab is tables of square one-character cells (table.mgt). */
 .trans-page { --side: calc(280px * var(--fz, 1)); --on: #1c4a82; --kt: #8e2a17; --ks: #98680f; --ka: #5b5852; }
 .controls h1 .sub { font-family: var(--cjk); font-size: var(--fs-s); margin-left: 4px; white-space: nowrap; }
 .controls h1 .prov { font: 400 var(--fs-xs) var(--serif); color: var(--warn); background: var(--warn-wash); border-radius: var(--r); padding: 1px 5px; vertical-align: 2px; white-space: nowrap; }
-.trans-page #views { display: flex; flex-wrap: wrap; } .trans-page #views > button { flex: 1 1 auto; padding: 4px 6px; white-space: nowrap; }
+/* the four tabs and the four character kinds: two rows of two, not three and a stray one */
+.trans-page #views, .trans-page #cKind { display: grid; grid-template-columns: 1fr 1fr; padding: 0 0 1px 1px; }
+.trans-page #views > button, .trans-page #cKind > button { padding: 4px 6px; white-space: nowrap; margin: 0 0 -1px -1px; border-radius: 0; }
+.trans-page #views > button:nth-child(1), .trans-page #cKind > button:nth-child(1) { border-radius: var(--r) 0 0 0; }
+.trans-page #views > button:nth-child(2), .trans-page #cKind > button:nth-child(2) { border-radius: 0 var(--r) 0 0; }
+.trans-page #views > button:nth-child(3), .trans-page #cKind > button:nth-child(3) { border-radius: 0 0 0 var(--r); }
+.trans-page #views > button:nth-child(4), .trans-page #cKind > button:nth-child(4) { border-radius: 0 0 var(--r) 0; }
 .trans-page .controls { overflow-x: hidden; }
 .trans-page .seg { display: flex; } .trans-page .seg > button { flex: 1 1 auto; padding: 4px 6px; }
 .trans-page input[type=search] { font-family: var(--tg); width: 100%; }
@@ -69,7 +75,7 @@ table.wl td.w a { color: var(--ink); } table.wl td.w a.hl { color: var(--accent)
 table.wl td.r { font-style: italic; white-space: nowrap; color: var(--ink-2); }
 table.wl td.zh { font-size: var(--fs); white-space: nowrap; } table.wl td.zh a { color: var(--ink); } table.wl td.zh a.hl { color: var(--accent); }
 
-/* ---- Middle Chinese tables ---- */
+/* ---- Menggu Ziyun tables ---- */
 .mchips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px; }
 .mchips button { border: 1px solid var(--hair); background: var(--white); border-radius: var(--r); padding: 2px 9px; cursor: pointer; font: var(--fs)/1.4 var(--cjk); color: var(--ink); }
 .mchips button.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
@@ -87,6 +93,10 @@ table.mgt tbody th .zh { font-family: var(--cjk); margin-right: 6px; }
 table.mgt tbody th .no { display: inline-block; min-width: 26px; font-variant-numeric: tabular-nums; }
 table.mgt tbody th .she { font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); display: inline-block; min-width: 28px; }
 table.mgt tr.brk > * { border-top: 1px solid var(--line); }
+table.mgt tr.dg > * { border-top: 1px dashed var(--line); }
+table.mgt tbody th .dg { display: inline-block; min-width: 26px; font-family: var(--cjk); font-weight: 400; color: var(--ink-3); font-size: var(--fs-xs); }
+table.mgt tbody th .fn { display: inline-block; min-width: 42px; }
+table.mgt tbody th .no { font-weight: 400; color: var(--ink-2); font-size: calc(10.5px * var(--fz)); min-width: 0; border: 1px solid var(--hair); border-radius: var(--r); padding: 0 3px; margin-left: 4px; }   /* the rhymes of the row */
 table.mgt .cb { border-left: 1px solid var(--line); }
 table.mgt td.c, table.mgt td.e { width: 40px; min-width: 40px; max-width: 40px; height: 40px; padding: 0; text-align: center; position: relative; }
 table.mgt td.c { cursor: pointer; background: color-mix(in srgb, var(--accent) calc(var(--sh, 0) * 38%), var(--white)); }
@@ -94,7 +104,7 @@ table.mgt td.c:hover { box-shadow: inset 0 0 0 1px var(--accent); }
 table.mgt td.c.sel { box-shadow: inset 0 0 0 2px var(--line); }
 table.mgt td.c .ch { font: 400 23px/40px var(--tg); }
 table.mgt .ch.hit { background: #ffe9a8; box-shadow: 0 0 0 2px #ffe9a8; }
-table.mgt sup.k { position: absolute; top: 1px; right: 2px; font-size: 9px; line-height: 1; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+table.mgt sup.k { position: absolute; top: 1px; right: 2px; font-size: 9px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* ---- details of a cell ---- */
 #trDetail { display: none; position: fixed; right: 0; top: calc(var(--head) + 2px); bottom: 0; width: min(360px, 92vw); z-index: 50; border-left: 1px solid var(--line);

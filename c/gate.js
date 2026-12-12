@@ -55,7 +55,10 @@
       sha256(inp.value).then(function (h) {
         if (setting) { msg.className = 'msg'; msg.innerHTML = 'Put this in HASH:<br><code>' + h + '</code>'; return; }
         if (h === HASH) {
-          try { localStorage.setItem(KEY, h); } catch (err) {}
+          // Reload rather than reveal: maps and charts laid out while hidden behind the lock had no size to fit to.
+          // Where the key cannot be kept (storage blocked), reveal the page in place instead of asking again.
+          if (stored() !== h) { try { localStorage.setItem(KEY, h); } catch (err) {} }
+          if (stored() === h) { location.reload(); return; }
           root.classList.remove('c-locked'); g.remove();
           window.dispatchEvent(new Event('resize'));
         } else {

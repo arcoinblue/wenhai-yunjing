@@ -42,7 +42,7 @@
 
   // ------------------------------------------------------------------ address
   function parse(h) {
-    h = decodeURIComponent(h.replace(/^#/, '')); var p = {};
+    h = h.replace(/^#/, ''); try { h = decodeURIComponent(h); } catch (e) { /* a stray % in a typed address */ } var p = {};
     h.split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i < 0) p[kv] = ''; else p[kv.slice(0, i)] = kv.slice(i + 1); });
     if ('z' in p) { S.tab = 'z'; S.z = p.z; }
     else if ('w' in p) { S.tab = 'w'; S.w = p.w; }
@@ -183,7 +183,7 @@
     show(head + wordRows(list.slice(0, cap)) + (list.length > cap ? '<p class="muted">' + num(list.length - cap) + ' more: type to search.</p>' : ''));
   }
 
-  // ---- Middle Chinese
+  // ---- Menggu Ziyun tables
   var ACT = [], CELLS = {};
   function active() {
     var k = { t: $('k_t').checked, s: $('k_s').checked, a: $('k_a').checked }, hq = $('hq').checked;
@@ -219,15 +219,22 @@
       lists.forEach(function (l) { if (l) all = all.concat(l); });
       if (!all.length) return;
       var rt = measure(all);
-      h += '<tr' + (r.brk ? ' class="brk"' : '') + '><th>' + rowHead(r) + '<span class="sub">' + num(rt) + '</span></th>' + used.map(function (c, i) {
+      h += '<tr' + (r.brk ? ' class="brk"' : r.dg ? ' class="dg"' : '') + '><th>' + rowHead(r) + '<span class="sub">' + num(rt) + '</span></th>' + used.map(function (c, i) {
         var key = r.k + '\t' + c.k; if (lists[i]) CELLS[key] = { list: lists[i], title: r.t + ' × ' + c.t };
         return cellHTML(lists[i], rt, key, c.brk);
       }).join('') + '</tr>';
     });
     return '<div class="mscroll" tabindex="0"><table class="mgt">' + h + '</tbody></table></div>';
   }
-  function rhCols() { return D.rhymes.map(function (r, i) { return { k: String(r.n), t: 'rhyme ' + r.n + ' ' + r.ghc, r: r, brk: i > 0 && D.rhymes[i - 1].she !== r.she }; }); }
-  function tgCols() { return D.cols.map(function (c, i) { return { k: c[0], t: 'Tangut ' + c[2] + '-', lab: c[2], brk: i > 0 && D.cols[i - 1][1] !== c[1] }; }); }
+  // Tangut finals: rhymes with one GHC final are one row (2 and 3 are both -ju); within a 攝 by 等, then plain, tense, rhotic, long.
+  function finRows() {
+    return D.finals.map(function (f, i) {
+      var pr = D.finals[i - 1];
+      return { k: f.f, t: (f.rh.length > 1 ? 'rhymes ' : 'rhyme ') + f.rh.join(', ') + ' ' + f.f, f: f, first: !pr || pr.she !== f.she, dfirst: !pr || pr.she !== f.she || pr.deng !== f.deng, brk: !!pr && pr.she !== f.she, dg: !!pr && pr.she === f.she && pr.deng !== f.deng };
+    });
+  }
+  function tgCols() { return D.cols.map(function (c, i) { var b = i > 0 && D.cols[i - 1][1] !== c[1]; return { k: c[0], t: 'Tangut ' + c[2] + '-', lab: c[2], cls: i === 0 || b ? c[1] : '', brk: b }; }); }
+  function finHead(r) { return '<span class="she">' + (r.first ? ROMAN[r.f.she] : '') + '</span><span class="dg">' + (r.dfirst ? r.f.deng + '等' : '') + '</span><i class="fn">' + esc(r.f.f) + '</i><span class="no">' + r.f.rh.join('·') + '</span>'; }
   function renderMC() {
     ACT = active();
     ['t', 's', 'a'].forEach(function (k) { $('n_' + k).textContent = num(P.filter(function (p) { return p.e.k === k && p.g && p.e.col; }).length); });
@@ -236,27 +243,27 @@
     var h = '<p class="stats">' + num(ACT.length) + ' pairs: ' + num(Object.keys(tg).length) + ' Tangut characters, ' + num(Object.keys(zi).length) + ' Chinese characters.</p>';
     var M = D.mg, it = function (s) { return '<i>' + esc(s) + '</i>'; };
     if (S.view === 'rhymes') {
-      $('mNote').textContent = 'Each Tangut rhyme and the Menggu Ziyun rhyme groups (韻部) of the characters it transcribes.';
-      h += table(D.rhymes.map(function (r, i) { return { k: String(r.n), t: 'rhyme ' + r.n + ' ' + r.ghc, r: r, brk: i > 0 && D.rhymes[i - 1].she !== r.she }; }),
+      $('mNote').textContent = 'Each Tangut final and the Menggu Ziyun rhyme groups (韻部) of the characters it transcribes. Rhymes with the same GHC final share a row (small numbers: the rhymes); within a 攝 the rows go by 等.';
+      h += table(finRows(),
         M.bu.map(function (s) { return { k: s, t: s }; }),
-        function (p) { return [String(p.e.rh), p.g.bu]; },
-        function (r) { return '<span class="she">' + ROMAN[r.r.she] + '</span><span class="no">' + r.r.n + '</span><i>' + esc(r.r.ghc) + '</i>'; },
+        function (p) { return [p.e.fn, p.g.bu]; },
+        finHead,
         function (c) { return '<span class="zh" lang="zh">' + c.k.slice(-1) + '</span><span class="sub" lang="zh">' + c.k.slice(0, -1) + '</span>'; });
     } else if (S.view === 'finals') {
-      $('mNote').textContent = 'Each Menggu Ziyun final of one rhyme group and the Tangut rhymes that transcribe it.';
+      $('mNote').textContent = 'Each Menggu Ziyun final of one rhyme group and the Tangut finals that transcribe it.';
       var cnt = {}; ACT.forEach(function (p) { cnt[p.g.bu] = (cnt[p.g.bu] || 0) + 1; });
       if (!cnt[S.bu]) S.bu = M.bu.filter(function (s) { return cnt[s]; })[0] || M.bu[0];
       h += '<div class="mchips" role="group" aria-label="Rhyme group">' + M.bu.map(function (s) { return cnt[s] ? '<button type="button" data-s="' + s + '" class="' + (s === S.bu ? 'on' : '') + '" lang="zh">' + s + '<span class="n">' + num(cnt[s]) + '</span></button>' : ''; }).join('') + '</div>';
-      h += table(M.fin[S.bu].map(function (f) { return { k: f[0], t: S.bu + ' -' + f[0], pp: f[1] }; }), rhCols(),
-        function (p) { return p.g.bu === S.bu ? [p.g.ft, String(p.e.rh)] : null; },
+      h += table(M.fin[S.bu].map(function (f) { return { k: f[0], t: S.bu + ' -' + f[0], pp: f[1] }; }), finRows().map(function (c) { return { k: c.k, t: c.t, f: c.f, brk: c.brk }; }),
+        function (p) { return p.g.bu === S.bu ? [p.g.ft, p.e.fn] : null; },
         function (r) { return pp(r.pp || '\u00a0') + it('-' + r.k); },
-        function (c) { return c.r.n + '<span class="sub"><i>' + esc(c.r.ghc) + '</i></span>'; });
+        function (c) { return '<i>' + esc(c.f.f) + '</i><span class="sub">' + c.f.rh.join('·') + '</span>'; });
     } else if (S.view === 'initials') {
-      $('mNote').textContent = 'Each Menggu Ziyun initial and the Tangut initials that transcribe it.';
-      h += table(M.ini.map(function (x) { return { k: x[1], t: 'Menggu Ziyun ' + (x[1] || '∅') + '-', pp: x[0], brk: !!x[2] }; }), tgCols(),
+      $('mNote').textContent = 'Each Menggu Ziyun initial and the Tangut initials that transcribe it, both in the order of the Tangut classes (I–IX).';
+      h += table(M.ini.map(function (x) { return { k: x[1], t: 'Menggu Ziyun ' + (x[1] || '∅') + '-', pp: x[0], cls: x[3] || '', brk: !!x[2] }; }), tgCols(),
         function (p) { return [p.g.it, p.e.col]; },
-        function (r) { return pp(r.pp || '\u00a0') + it((r.k || '∅') + '-'); },
-        function (c) { return it(c.lab + '-'); });
+        function (r) { return '<span class="she">' + r.cls + '</span>' + pp(r.pp || '\u00a0') + it((r.k || '∅') + '-'); },
+        function (c) { return it(c.lab + '-') + '<span class="sub">' + (c.cls || '\u00a0') + '</span>'; });
     } else {
       $('mNote').textContent = 'The four tones of the Menggu Ziyun and the two Tangut tones.';
       h += table(TONES.map(function (t) { return { k: t, t: t + '聲' }; }), [{ k: '1', t: 'Tangut tone 1' }, { k: '2', t: 'Tangut tone 2' }],
@@ -324,7 +331,7 @@
   window.addEventListener('popstate', function () { parse(location.hash); render(); });
 
   // ------------------------------------------------------------------ start
-  fetch('data/transcription.json?v=1').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+  fetch('data/transcription.json?v=2').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     D = d;
     d.cols.forEach(function (c) { COL[c[0]] = c; });
     d.rhymes.forEach(function (r) { RH[r.n] = r; });

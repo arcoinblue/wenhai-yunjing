@@ -253,7 +253,7 @@
     }
     main.innerHTML = `<div class="tlbar"><span class="muted" id="tlinfo"></span>
         <span class="zoom"><button type="button" class="btn sm" data-z="-1" title="Zoom out">−</button><button type="button" class="btn sm" data-z="1" title="Zoom in">+</button></span></div>
-      <div id="tl"><div class="tlin" style="width:${W}px;height:${y + 10}px">
+      <div id="tl" tabindex="0" aria-label="Timeline"><div class="tlin" style="width:${W}px;height:${y + 10}px">
         <div class="grid">${grid.join('')}</div>
         <div class="axis" style="width:${W}px"><div class="ticks">${ticks.join('')}</div>
           <div class="periods">${st.regs.has('cn') ? PERIODS.map(([a, b, n]) => `<span style="left:${(a - Y0) * st.ppy}px;width:${(b - a) * st.ppy}px" title="${esc(n)}: ${esc(yr(a))} – ${esc(yr(b))}"><b>${esc(n)}</b></span>`).join('') : ''}</div>
