@@ -24,8 +24,8 @@
   $('#optReduced').checked = P.reduced; $('#optInfo').checked = P.info; $('#optPicker').checked = P.picker;
   document.querySelectorAll('input[name=pool], input[name=len]').forEach(i => i.onchange = () => { P[i.name] = i.value; save(); next(); });
   $('#optReduced').onchange = e => { P.reduced = e.target.checked; save(); if (done) check(true); };
-  $('#optInfo').onchange = e => { P.info = e.target.checked; save(); $('#info').hidden = !P.info && !done; };
-  $('#optPicker').onchange = e => { P.picker = e.target.checked; save(); $('#pk').hidden = !P.picker; };
+  $('#optInfo').onchange = e => { P.info = e.target.checked; save(); const i = $('#info'); if (i) i.hidden = !P.info && !done; };   // no #info when the pool is empty
+  $('#optPicker').onchange = e => { P.picker = e.target.checked; save(); const k = $('#pk'); if (k) k.hidden = !P.picker; };
   $('#clearMissed').onclick = () => { P.missed = []; save(); drawMissed(); };
 
   function pool() {

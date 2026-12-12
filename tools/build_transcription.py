@@ -101,9 +101,12 @@ for e in ent:
 # ---- Menggu Ziyun (tools/menggu-ziyun, nk2028/menggu-ziyun-data): the reading of each pair
 import csv
 MGD = os.path.join(ROOT, 'tools/menggu-ziyun')
-INI_ORDER = ['k', 'kʰ', 'ɡ', 'ŋ', 't', 'tʰ', 'd', 'n', 'tʂ', 'tʂʰ', 'dʐ', 'ɲ', 'p', 'pʰ', 'b', 'm', 'v', 'f', 'w', 'ts', 'tsʰ', 'dz', 's', 'z', 'ʂ', 'ʐ',
-             'ħ', 'ʁ', 'ʝ', 'ʔ', 'ʔ͡j', 'ɦ', 'j', '', 'l', 'ɻ']
-INI_BRK = ['t', 'tʂ', 'p', 'v', 'ts', 'ʂ', 'ħ', 'l']
+# Rows in the order of the Tangut initial classes (九音 I-IX, the columns of the Initials table), so that each Menggu Ziyun
+# initial sits level with the Tangut initials that most often transcribe it: 唇 輕唇 舌頭 舌上 牙 齒頭 正齒 喉 來日.
+INI_ORDER = ['p', 'pʰ', 'b', 'm', 'v', 'f', 'w', 't', 'tʰ', 'd', 'n', 'ɲ', 'k', 'kʰ', 'ɡ', 'ŋ', 'ts', 'tsʰ', 'dz', 's', 'z',
+             'tʂ', 'tʂʰ', 'dʐ', 'ʂ', 'ʐ', 'ʔ', 'ʔ͡j', 'ɦ', 'j', '', 'ħ', 'ʁ', 'ʝ', 'l', 'ɻ']
+INI_CLS = dict(zip(['p', 'v', 't', 'ɲ', 'k', 'ts', 'tʂ', 'ʔ', 'l'], 'I II III IV V VI VII VIII IX'.split()))   # first initial of each class
+INI_BRK = list(INI_CLS)
 sr = list(csv.DictReader(open(os.path.join(MGD, 'small_rhymes.tsv'), encoding='utf8'), delimiter='\t'))
 byini = collections.defaultdict(list)
 for r in sr: byini[r['八思巴字聲母']].append(r['unt轉寫'])
@@ -143,7 +146,7 @@ for e in ent:
         else: p += [0, 1 if many else 0]
 print('Menggu Ziyun: pairs with a reading %d, uncertain %d; Chinese characters not in it %d' % (
     sum(p[5] >= 0 for e in ent for p in e['z']), sum(p[6] for e in ent for p in e['z']), sum(not z['g'] for z in zis)))
-mgmeta = dict(bu=bus, ini=[[next(k for k, v in ini_tr.items() if v == t), t, 1 if t in INI_BRK else 0] for t in INI_ORDER], fin=fins)
+mgmeta = dict(bu=bus, ini=[[next(k for k, v in ini_tr.items() if v == t), t, 1 if t in INI_BRK else 0] + ([INI_CLS[t]] if t in INI_CLS else []) for t in INI_ORDER], fin=fins)
 
 # ---- rhymes: order of the rhyme tables, 攝, GHC final
 rh = {}
@@ -151,6 +154,25 @@ for ch in W['charts']:
     for n in ch['rows'] if False else ch['rhymes']:
         rh[n] = dict(n=n, she=ch['she'], sheName=ch['sheName'], block=ch['blockLabel'], ghc=R['rhymes'][str(n)]['v']['ghc'], chart=ch['n'])
 rhymes = list(rh.values())
+
+# ---- finals: Tangut rhymes with the same GHC final are one row of the tables (2 and 3 are both -ju). A rhyme that GHC
+# reads two ways (63 -ẹj/-iẹj) goes by each character's reading. Order: 攝, then 等 of the final (none 1, -i- 2, -j- 3),
+# then plain, tense, rhotic, long, long rhotic.
+BLOCKS = ['本', '緊', '捲', '長', '長捲', '雜']
+def deng_of(f): return 3 if f[1:2] == 'j' else 2 if f[1:2] == 'i' else 1
+def final_of(e):
+    r = rh[e['rh']]; opts = r['ghc'] if isinstance(r['ghc'], list) else [r['ghc']]
+    if len(opts) == 1: return opts[0]
+    rd = plain(e['ghc'])
+    return next((o for o in opts if plain(o[1:]) in rd), next((o for o in opts if deng_of(o) == e['deng']), opts[0]))
+fin_rows = {}
+for e in ent:
+    if not e.get('rh') or e['rh'] not in rh: continue
+    r = rh[e['rh']]; f = final_of(e); e['fn'] = f
+    x = fin_rows.setdefault(f, dict(f=f, she=r['she'], deng=deng_of(f), block=r['block'], rh=[]))
+    if r['n'] not in x['rh']: x['rh'].append(r['n'])
+for x in fin_rows.values(): x['rh'].sort()
+finals = sorted(fin_rows.values(), key=lambda x: (x['she'], x['deng'], BLOCKS.index(x['block']), len(x['f']), x['rh'][0]))
 
 # ---- dictionary words spelled syllable by syllable with these characters
 byc = collections.defaultdict(set)
@@ -166,7 +188,7 @@ for w, (ghc, gx, en, zh) in T['w'].items():
 
 for e in ent: e['z'] = [[p[0], p[5], p[6], p[3]] for p in e['z']]
 for z in zis: del z['r']
-out = dict(note='Built by tools/build_transcription.py', mg=mgmeta, cols=[[c, CLS[c], INI_LAB.get(c, c)] for c in COLS], rhymes=rhymes, tg=ent, zi=zis, words=words)
+out = dict(note='Built by tools/build_transcription.py', mg=mgmeta, cols=[[c, CLS[c], INI_LAB.get(c, c)] for c in COLS], rhymes=rhymes, finals=finals, tg=ent, zi=zis, words=words)
 json.dump(out, open(os.path.join(ROOT, 'data/transcription.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
 n = sum(len(e['z']) for e in ent)
 print('Tangut readings %d (%d characters), placed %d; Chinese characters %d; pairs %d; words %d' % (

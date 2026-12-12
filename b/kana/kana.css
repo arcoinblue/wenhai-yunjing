@@ -21,7 +21,7 @@
 .cnav a:hover{border-color:var(--sea)}
 .cnav a[aria-current="page"]{background:var(--sea);color:var(--paper);border-color:var(--sea)}
 .cnav a small{display:block;font-family:var(--mono);font-size:calc(11px * var(--fz));color:var(--muted);line-height:1}
-.cnav a[aria-current="page"] small{color:var(--paper);opacity:.8}
+.cnav a[aria-current="page"] small{color:var(--paper)}
 
 .phead{display:flex;align-items:flex-end;gap:16px;margin:22px 0 0;flex-wrap:wrap}
 .phead .big{font-family:var(--ipa);font-size:44px;line-height:1}

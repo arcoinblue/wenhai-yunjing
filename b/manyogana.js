@@ -38,7 +38,7 @@
 
   // ------------------------------------------------------------------ address
   function readHash() {
-    var h = decodeURIComponent(location.hash.slice(1)), p = {};
+    var h = location.hash.slice(1), p = {}; try { h = decodeURIComponent(h); } catch (e) { /* a stray % in a typed address */ }
     h.split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i < 0) p[kv] = ''; else p[kv.slice(0, i)] = kv.slice(i + 1); });
     if ('w' in p) { S.tab = 'w'; S.w = p.w; }
     else if ('m' in p) {
